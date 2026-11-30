@@ -34,7 +34,7 @@
             "matchBaseBranches": [
                 "master"
             ],
-            "automerge": true
+            "automerge": false
         },
         {
             "description": "Disable automerge on release/14.0 and release/12.0",
