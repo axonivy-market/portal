@@ -1798,6 +1798,7 @@ Dialogs:
             MenuType: Tipo de menú
             NoAvailableSubDashboard: No hay ningún panel del submenú disponible para añadir como panel de control principal.
             OpenInNewTab: Abrir en una nueva pestaña
+            ProcessListStatusHint: Los usuarios sin el permiso AccessFullProcessList no pueden ver la opción de menú «Procesos», aunque su estado sea «Visible».
             ProcessPermissionHint: La visibilidad depende de los permisos de inicio del proceso.
             StaticPagePath: Ruta de página estática
           StatisticConfiguration:

@@ -228,9 +228,17 @@
                     </h:panelGroup>
                   </p:column>
                   <p:column headerText="#{ivy.cms.co('/Dialogs/com/axonivy/portal/page/MenuManagement/Status')}" width="10%">
-                    <span class="ui-tag ui-tag-rounded white-space-nowrap #{menu.visible ? 'menu-status-visible' : 'menu-status-hidden'}">
-                      <h:outputText value="#{menu.visible ? ivy.cms.co('/Dialogs/com/axonivy/portal/page/MenuManagement/Visible') : ivy.cms.co('/Dialogs/com/axonivy/portal/page/MenuManagement/Hidden')}" />
-                    </span>
+                    <h:panelGroup layout="block" styleClass="flex align-items-center gap-2">
+                      <span class="ui-tag ui-tag-rounded white-space-nowrap #{menu.visible ? 'menu-status-visible' : 'menu-status-hidden'}">
+                        <h:outputText value="#{menu.visible ? ivy.cms.co('/Dialogs/com/axonivy/portal/page/MenuManagement/Visible') : ivy.cms.co('/Dialogs/com/axonivy/portal/page/MenuManagement/Hidden')}" />
+                      </span>
+                      <h:panelGroup rendered="#{menu.type eq 'STANDARD' and menu.standardType eq 'PROCESS'}">
+                        <h:outputText id="process-list-status-info-icon" styleClass="ti ti-info-circle menu-source-info-icon" />
+                        <p:tooltip for="process-list-status-info-icon"
+                          value="#{ivy.cms.co('/Dialogs/com/axonivy/portal/page/MenuManagement/ProcessListStatusHint')}"
+                          position="left" styleClass="dashboard-configuration-tooltip" />
+                      </h:panelGroup>
+                    </h:panelGroup>
                   </p:column>
 
                   <p:column headerText="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/action')}"

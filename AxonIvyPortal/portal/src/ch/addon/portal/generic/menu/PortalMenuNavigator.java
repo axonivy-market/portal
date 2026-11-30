@@ -6,12 +6,11 @@ import static org.apache.commons.lang3.StringUtils.EMPTY;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import jakarta.faces.context.FacesContext;
-import jakarta.faces.event.ActionEvent;
+import java.util.Set;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -46,10 +45,14 @@ import ch.ivy.addon.portalkit.util.UserUtils;
 import ch.ivyteam.ivy.environment.Ivy;
 import ch.ivyteam.ivy.workflow.ITask;
 import ch.ivyteam.ivy.workflow.TaskState;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.event.ActionEvent;
 
 public class PortalMenuNavigator {
   public final static String LOAD_SUB_MENU_PROCESS = "loadSubMenuItems()";
   public final static String SUB_MENU = "subMenuItems";
+
+  private static final Set<MenuKind> HOMEPAGE_EXCLUDED_MENU_KINDS = EnumSet.of(MenuKind.EXTERNAL_LINK);
 
   public static void navigateToTargetPage(Map<String, List<String>> params) throws IOException {
     MenuKind selectedMenuKind = MenuKind.getKind(getMenuParam(params, PortalMenuItem.MENU_KIND));
@@ -155,7 +158,7 @@ public class PortalMenuNavigator {
 
     List<SubMenuItem> subMenuItems = new ArrayList<>();
     for (PortalMenuItemDefinition definition : MenuLoader.loadMenuDefinitions()) {
-      if (!definition.isVisible()) {
+      if (!definition.isVisible() || HOMEPAGE_EXCLUDED_MENU_KINDS.contains(definition.getType())) {
         continue;
       }
       SubMenuItem item = toHomepageSubMenuItem(definition, customItems, currentLanguage);
@@ -166,17 +169,12 @@ public class PortalMenuNavigator {
     return subMenuItems;
   }
 
-  /**
-   * Maps a visible sidebar definition to its homepage candidate in sidebar order. Returns null when the
-   * definition is not a homepage candidate (hidden access, third-party app, unsupported built-in).
-   */
   private static SubMenuItem toHomepageSubMenuItem(PortalMenuItemDefinition definition,
       Map<String, SubMenuItem> customItems, String currentLanguage) {
     return switch (definition.getSource()) {
       case STANDARD -> toStandardSubMenuItem((StandardMenuItemDefinition) definition);
       case DASHBOARD -> toMainDashboardSubMenuItem((DashboardMenuItemDefinition) definition, currentLanguage);
-      case CALLABLE, CUSTOM_MENU_CONFIGURATION ->
-        customItems.get(definition.getId());
+      case CUSTOM_MENU_CONFIGURATION -> customItems.get(definition.getId());
       default -> null;
     };
   }

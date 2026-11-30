@@ -1797,6 +1797,7 @@ Dialogs:
             MenuType: Type de menu
             NoAvailableSubDashboard: Aucun tableau de bord du sous-menu n'est disponible pour être ajouté comme tableau de bord principal.
             OpenInNewTab: Ouvrir dans un nouvel onglet
+            ProcessListStatusHint: Les utilisateurs qui ne disposent pas de l’autorisation AccessFullProcessList ne voient pas l’entrée de menu « Processus », même si son statut est « Visible ».
             ProcessPermissionHint: La visibilité dépend des autorisations de démarrage du processus.
             StaticPagePath: Chemin de page statique
           StatisticConfiguration:

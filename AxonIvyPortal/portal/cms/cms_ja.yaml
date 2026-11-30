@@ -1784,6 +1784,7 @@ Dialogs:
             MenuType: メニュータイプ
             NoAvailableSubDashboard: メインダッシュボードとして追加できるサブメニューダッシュボードがありません。
             OpenInNewTab: 新しいタブで開く
+            ProcessListStatusHint: AccessFullProcessList 権限を持たないユーザーには、ステータスが「表示」であっても「プロセス」メニュー項目は表示されません。
             ProcessPermissionHint: 表示はプロセスの開始権限に従います。
             StaticPagePath: 静的ページのパス
           StatisticConfiguration:

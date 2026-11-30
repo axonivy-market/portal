@@ -1800,6 +1800,7 @@ Dialogs:
             MenuType: Menütyp
             NoAvailableSubDashboard: Es ist kein Untermenü-Dashboard verfügbar, das als Haupt-Dashboard hinzugefügt werden kann.
             OpenInNewTab: In neuem Tab öffnen
+            ProcessListStatusHint: Benutzer ohne die Berechtigung AccessFullProcessList sehen den Menüeintrag „Prozesse“ nicht, auch wenn sein Status „Sichtbar“ ist.
             ProcessPermissionHint: Die Sichtbarkeit richtet sich nach den Startberechtigungen des Prozesses.
             StaticPagePath: Statischer Seitenpfad
           StatisticConfiguration:

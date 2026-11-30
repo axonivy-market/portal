@@ -1790,6 +1790,7 @@ Dialogs:
             MenuType: Menu type
             NoAvailableSubDashboard: No submenu dashboard is available to be added as a main dashboard.
             OpenInNewTab: Open in new tab
+            ProcessListStatusHint: Users without the AccessFullProcessList permission cannot see the Processes menu item, even when its status is Visible.
             ProcessPermissionHint: Visibility follows the process's start permissions.
             StaticPagePath: Static Page Path
           StatisticConfiguration:
