@@ -124,8 +124,9 @@ public class MainMenuPage extends TemplatePage {
   }
 
   public void clickMainMenuItem(String name) {
-    $(By.id("left-menu")).shouldBe(appear, DEFAULT_TIMEOUT).hover().scrollTo();
-    $("[title='" + name + "']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    $(By.id("left-menu")).shouldBe(appear, DEFAULT_TIMEOUT).hover().scrollTo()
+        .$$("a[aria-label]").findBy(Condition.attribute("aria-label", name))
+        .shouldBe(clickable(), DEFAULT_TIMEOUT).click();
   }
 
   public void assertNavigateToExternalLink(String url) {
@@ -138,9 +139,8 @@ public class MainMenuPage extends TemplatePage {
   }
 
   public void assertMainMenuItem(String name) {
-    WebDriver driver = getDriver();
-    String tilte = String.format("%s - Portal - Axon Ivy", name);
-    WaitHelper.assertTrueWithWait(() -> tilte.equals(driver.getTitle()));
+    $("#left-menu").$$("li.active-menuitem > a").findBy(Condition.attribute("aria-label", name))
+        .shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
   public boolean isProcessesDisplayed() {
