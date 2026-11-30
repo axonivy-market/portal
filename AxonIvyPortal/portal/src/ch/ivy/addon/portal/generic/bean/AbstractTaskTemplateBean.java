@@ -4,8 +4,6 @@ import java.io.Serializable;
 import java.util.Collections;
 import java.util.List;
 
-import jakarta.faces.context.FacesContext;
-
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 
@@ -24,6 +22,7 @@ import ch.ivyteam.ivy.security.exec.Sudo;
 import ch.ivyteam.ivy.security.query.UserQuery;
 import ch.ivyteam.ivy.workflow.ICase;
 import ch.ivyteam.ivy.workflow.ITask;
+import jakarta.faces.context.FacesContext;
 
 public abstract class AbstractTaskTemplateBean implements Serializable {
   private static final long serialVersionUID = 1L;
@@ -48,21 +47,27 @@ public abstract class AbstractTaskTemplateBean implements Serializable {
     PortalNavigator.redirect(link);
   }
 
+  public void loadSideStepList(ICase iCase) {
+    if (iCase == null) {
+      sideStepList = null;
+      return;
+    }
+    if (sideStepList == null || isSkippingTaskList()) {
+      sideStepList = generateSideStepList(iCase);
+    }
+    currentTask = task;
+  }
+
   public List<IStartableSideStep> generateSideStepList(ICase iCase) {
     if (iCase == null) {
       return Collections.emptyList();
     }
-
-    if (sideStepList == null || isSkippingTaskList()) {
-      ICaseMapService caseMapService =
-          ICaseMapService.current().getCaseMapService(iCase.getBusinessCase(),
-              Ivy.session().getSessionUser().getUserToken());
-      sideStepList = caseMapService.findStartableSideSteps();
-      sortSideStepsByName(sideStepList);
-    }
-
-    currentTask = task != null ? task : null;
-    return sideStepList;
+    ICaseMapService caseMapService =
+        ICaseMapService.current().getCaseMapService(iCase.getBusinessCase(),
+            Ivy.session().getSessionUser().getUserToken());
+    List<IStartableSideStep> sideSteps = caseMapService.findStartableSideSteps();
+    sortSideStepsByName(sideSteps);
+    return sideSteps;
   }
 
   private boolean isSkippingTaskList() {
@@ -98,10 +103,6 @@ public abstract class AbstractTaskTemplateBean implements Serializable {
       }
       return user;
     });
-  }
-
-  public boolean checkSideStepsEnabled(ICase iCase) {
-    return CollectionUtils.isNotEmpty(generateSideStepList(iCase));
   }
 
   private void sortSideStepsByName(List<IStartableSideStep> sideSteps) {
