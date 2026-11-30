@@ -30,9 +30,6 @@ public class HomepageUtils {
   public static final String HOMEPAGE_ID_PATTERN = "%s_%s";
   private static final String USER_GUIDE_HOMEPAGE_NAME = "MAIN_DASHBOARD_default-user-guide-dashboard";
 
-  /**
-   * Visible and accessible homepage candidates in sidebar order. Empty when no candidate is available.
-   */
   public static List<Homepage> loadHomepages() {
     List<Homepage> homepages = new ArrayList<>();
     for (SubMenuItem item : PortalMenuNavigator.callSubMenuItemsProcess()) {
