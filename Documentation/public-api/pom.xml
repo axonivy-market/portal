@@ -4,14 +4,14 @@
   <parent>
     <groupId>com.axonivy.ivy.api</groupId>
     <artifactId>ivy-project-parent</artifactId>
-    <version>14.0.2-SNAPSHOT</version>
+    <version>14.0.2</version>
     <relativePath />
   </parent>
   <groupId>com.axonivy.portal</groupId>
   <artifactId>public-api</artifactId>
-  <version>14.0.2-SNAPSHOT</version>
+  <version>14.0.2</version>
   <properties>
-    <ivy.engine.version>14.0.0</ivy.engine.version>
+    <ivy.engine.version>14.0.2</ivy.engine.version>
   </properties>
   <distributionManagement>
     <repository>
