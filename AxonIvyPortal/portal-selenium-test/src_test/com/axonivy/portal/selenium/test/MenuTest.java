@@ -175,19 +175,15 @@ public class MenuTest extends BaseTest {
   @Test
   public void testBrowserTitleChangeFollowPage() {
     redirectToRelativeLink(cleanupDataLink);
-    createJSonFile("application-name.json", Variable.APPLICATION_NAME.getKey());
+    updatePortalSetting(Variable.APPLICATION_NAME.getKey(), "Axon Ivy");
     login(TestAccount.DEMO_USER);
     NewDashboardPage newDashboardPage = new NewDashboardPage();
-    assertEquals(DASHBOARD_PAGE_TITLE, newDashboardPage.getPageTitle());
+    newDashboardPage.assertPageTitle(DASHBOARD_PAGE_TITLE);
 
     MainMenuPage mainMenuPage = newDashboardPage.openMainMenu();
-    String processesPageTitle = mainMenuPage.openProcessList().getPageTitle();
-    String taskListPageTitle = mainMenuPage.openTaskList().getPageTitle();
-    String caseListPageTitle = mainMenuPage.openCaseList().getPageTitle();
-
-    assertEquals(PROCESSES_PAGE_TITLE, processesPageTitle);
-    assertEquals(TASKS_PAGE_TITLE, taskListPageTitle);
-    assertEquals(CASES_PAGE_TITLE, caseListPageTitle);
+    mainMenuPage.openProcessList().assertPageTitle(PROCESSES_PAGE_TITLE);
+    mainMenuPage.openTaskList().assertPageTitle(TASKS_PAGE_TITLE);
+    mainMenuPage.openCaseList().assertPageTitle(CASES_PAGE_TITLE);
   }
 
   @Test
