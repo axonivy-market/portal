@@ -4,22 +4,22 @@
   <parent>
     <groupId>com.axonivy.ivy.api</groupId>
     <artifactId>ivy-project-parent</artifactId>
-    <version>14.0.2-SNAPSHOT</version>
+    <version>14.0.2</version>
     <relativePath />
   </parent>
   <groupId>com.axonivy.portal</groupId>
   <artifactId>internalSupport</artifactId>
-  <version>14.0.2-SNAPSHOT</version>
+  <version>14.0.2</version>
   <packaging>iar</packaging>
   <properties>
-    <ivy.engine.version>14.0.0</ivy.engine.version>
+    <ivy.engine.version>14.0.2</ivy.engine.version>
     <maven.deploy.skip>true</maven.deploy.skip>
   </properties>
   <dependencies>
     <dependency>
       <groupId>com.axonivy.portal</groupId>
       <artifactId>portal-developer-examples</artifactId>
-      <version>14.0.2-SNAPSHOT</version>
+      <version>14.0.2</version>
       <type>iar</type>
     </dependency>
     <dependency>
