@@ -15,6 +15,10 @@ on:
         type: string
         default: 'https://developer.axonivy.com/permalink/nightly-12/axonivy-engine.zip'
         required: true
+      verifyReportRetry:
+        description: 'Deliberately fail reporting on the first attempt to verify a report-only retry'
+        type: boolean
+        default: false
 
 env:
   ENGINE_DIR: $GITHUB_WORKSPACE/ivy/engine
@@ -422,6 +426,12 @@ jobs:
       if: ${{ !cancelled() && (needs.portal-selenium-test.result == 'success' || needs.portal-selenium-test.outputs.test-report-artifact-id != '') }}
       runs-on: ubuntu-latest
       steps:
+        - name: Force a report-only failure for retry validation
+          if: ${{ inputs.verifyReportRetry && github.run_attempt == 1 && needs.portal-selenium-test.result == 'success' }}
+          run: |
+            echo '::error::Intentional reporting failure. Use Re-run failed jobs to verify artifact reuse.'
+            exit 1
+
         - name: Checkout code
           uses: actions/checkout@v6
 
