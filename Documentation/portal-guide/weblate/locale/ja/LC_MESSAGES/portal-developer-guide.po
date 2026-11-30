@@ -7228,11 +7228,11 @@ msgstr "現在のユーザーが作業可能なタスクのみをフィルタリ
 
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-task-widget.rst:165
 msgid "``excludeTechnicalTaskStates`` (list, default empty)"
-msgstr ""
+msgstr "``excludeTechnicalTaskStates`` (list、デフォルトは空)"
 
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-task-widget.rst:166
 msgid "This setting can only be configured in JSON. It lets you exclude specific technical task states :doc-url:`Task state </reference/public-api/ch/ivyteam/ivy/workflow/TaskState.html>`. For example, ``\"excludeTechnicalTaskStates\": [\"CREATED\", \"SUSPENDED\"]`` filters out all tasks in the ``CREATED`` or ``SUSPENDED`` state, even when ``canWorkOn`` is enabled."
-msgstr ""
+msgstr "この設定はJSONでのみ構成できます。特定の技術的なタスク状態 :doc-url:`タスク状態 </reference/public-api/ch/ivyteam/ivy/workflow/TaskState.html>` を除外できます。たとえば、``\"excludeTechnicalTaskStates\": [\"CREATED\", \"SUSPENDED\"]`` を指定すると、``canWorkOn`` が有効な場合でも、``CREATED`` または ``SUSPENDED`` 状態のすべてのタスクが除外されます。"
 
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-task-widget.rst:169
 msgid "``filterTasksByCurrentCaseOwner`` (boolean, default: ``false``)"
@@ -9988,29 +9988,28 @@ msgid "This part lists all relevant changes since the last official product rele
 msgstr "ここには、 Axon Ivy の前回の正式な製品リリース以降のすべての関連する変更が記載されています。"
 
 #: ../../source/portal-developer-guide/installation/index.rst:586
-#, fuzzy
 msgid "Changes in 14.0.2"
-msgstr "14.0.0 での変更内容"
+msgstr "14.0.2 での変更内容"
 
 #: ../../source/portal-developer-guide/installation/index.rst:588
 msgid "Improved the performance of global search, case details and Excel export by no longer counting all matching tasks and cases:"
-msgstr ""
+msgstr "一致するすべてのタスクとケースを数えないようにすることで、グローバル検索、ケース詳細、Excelエクスポートのパフォーマンスを向上しました。"
 
 #: ../../source/portal-developer-guide/installation/index.rst:590
 msgid "The global search results no longer show the number of results in the **View all results** link."
-msgstr ""
+msgstr "グローバル検索結果の **すべての結果を表示** リンクに、結果数が表示されなくなりました。"
 
 #: ../../source/portal-developer-guide/installation/index.rst:591
 msgid "The global search result page no longer counts the total number of tasks and cases. If your customized search result page displays the row count, override ``SearchResultsDataModel.isCountDisabled()`` to return ``false``."
-msgstr ""
+msgstr "グローバル検索結果ページで、タスクとケースの合計数がカウントされなくなりました。カスタマイズした検索結果ページで行数を表示する場合は、``SearchResultsDataModel.isCountDisabled()`` をオーバーライドして ``false`` を返すようにしてください。"
 
 #: ../../source/portal-developer-guide/installation/index.rst:593
 msgid "The **Related Tasks** and **Technical Cases** panels in the case details page load more entries while scrolling instead of showing a paginator."
-msgstr ""
+msgstr "ケース詳細ページの **関連タスク** パネルと **技術ケース** パネルでは、ページネーターを表示する代わりに、スクロール時にさらに項目を読み込みます。"
 
 #: ../../source/portal-developer-guide/installation/index.rst:595
 msgid "Exporting tasks and cases to Excel no longer counts them before exporting."
-msgstr ""
+msgstr "タスクとケースをExcelにエクスポートする前に件数をカウントしなくなりました。"
 
 #: ../../source/portal-developer-guide/installation/index.rst:598
 msgid "Changes in 14.0.0"
@@ -13138,62 +13137,57 @@ msgid "Organize related pages in subdirectories (e.g., ``help/``, ``documentatio
 msgstr "関連するページはサブディレクトリに整理し（例： ``help/``, ``documentation/``）、構造を明確に保ってください。"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:75
-#, fuzzy
 msgid "Static Page Link"
-msgstr "静的ページ"
+msgstr "静的ページのリンク"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:77
-#, fuzzy
 msgid "**Format:**"
-msgstr "フォーマット"
+msgstr "**形式：**"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:83
-#, fuzzy, python-brace-format
 msgid "**Engine:** ``{applicationPath}`` is the application name, e.g. ``Portal``"
-msgstr "``application`` - アプリケーション名"
+msgstr "**Engine:** ``{applicationPath}`` はアプリケーション名です（例：``Portal``）"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:84
 #, python-brace-format
 msgid "**Designer:** ``{applicationPath}`` is ``~Developer-{workspace}/Developer-{workspace}``, where ``{workspace}`` is the name of the folder opened in the Designer (not the project name). Only the first part starts with ``~``."
-msgstr ""
+msgstr "**Designer:** ``{applicationPath}`` は ``~Developer-{workspace}/Developer-{workspace}`` です。``{workspace}`` はDesignerで開いたフォルダーの名前（プロジェクト名ではありません）です。最初の部分のみ ``~`` で始まります。"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:88
 msgid "**Example:** file ``webContent/view/help/user-guide.xhtml`` in project ``portal-components-examples``, Designer workspace folder ``my-workspace``"
-msgstr ""
+msgstr "**例：** プロジェクト ``portal-components-examples`` 内のファイル ``webContent/view/help/user-guide.xhtml``、Designerのワークスペースフォルダー ``my-workspace``"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:91
-#, fuzzy
 msgid "Engine: ``Portal/faces/view/portal-components-examples/help/user-guide.xhtml``"
-msgstr "例：``Portal/faces/view/portal-components-examples/help/user-guide.xhtml``"
+msgstr "Engine: ``Portal/faces/view/portal-components-examples/help/user-guide.xhtml``"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:92
-#, fuzzy
 msgid "Designer: ``~Developer-my-workspace/Developer-my-workspace/faces/view/portal-components-examples/help/user-guide.xhtml``"
-msgstr "例：``Portal/faces/view/portal-components-examples/help/user-guide.xhtml``"
+msgstr "Designer: ``~Developer-my-workspace/Developer-my-workspace/faces/view/portal-components-examples/help/user-guide.xhtml``"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:95
 msgid "Open the page directly in the browser. If it loads, copy the URL path after the host and port, without the leading ``/`` and without the application version segment (e.g. remove ``/1/`` in ``Portal/1/faces/view/...``), and use it as the link."
-msgstr ""
+msgstr "ページをブラウザーで直接開きます。ページが読み込まれたら、ホストとポートの後に続くURLパスをコピーします。先頭の ``/`` とアプリケーションバージョン部分（例：``Portal/1/faces/view/...`` の ``/1/``）は含めず、リンクとして使用してください。"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:100
 msgid "Avoid:"
-msgstr ""
+msgstr "次の形式は使用しないでください："
 
 #: ../../source/portal-developer-guide/static-page/index.rst:102
 msgid "``~`` on both parts in Designer, e.g. ``~Developer-my-workspace/~Developer-my-workspace/...``"
-msgstr ""
+msgstr "Designerで両方の部分に ``~`` を付ける形式（例：``~Developer-my-workspace/~Developer-my-workspace/...``）"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:103
 msgid "A leading ``/``"
-msgstr ""
+msgstr "先頭の ``/``"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:104
 msgid "A full URL such as ``https://your-server/...``"
-msgstr ""
+msgstr "``https://your-server/...`` のような完全なURL"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:105
 msgid "The application version, e.g. ``Portal/1/faces/view/...``. Without it, the engine redirects to the currently released version, so the link keeps working after a redeployment."
-msgstr ""
+msgstr "アプリケーションバージョン（例：``Portal/1/faces/view/...``）。これを含めない場合、エンジンは現在リリースされているバージョンにリダイレクトするため、再デプロイ後もリンクを引き続き使用できます。"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:111
 msgid "Integrating Static Pages into Portal"
@@ -13264,15 +13258,13 @@ msgstr "``link`` (string、必須)"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:164
 #: ../../source/portal-developer-guide/static-page/index.rst:298
-#, fuzzy
 msgid "Link to your static page"
-msgstr "静的ページへの相対パス"
+msgstr "静的ページへのリンク"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:166
 #: ../../source/portal-developer-guide/static-page/index.rst:300
-#, fuzzy, python-brace-format
 msgid "Format: ``{applicationPath}/faces/view/{projectName}/{path in webContent/view}``, see :ref:`static-page-link-format`"
-msgstr "書式：``<application>/faces/view/<process model>/{path-to-file in webContent/view}.xhtml``"
+msgstr "形式：``{applicationPath}/faces/view/{projectName}/{path in webContent/view}``。:ref:`static-page-link-format` を参照してください。"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:168
 #: ../../source/portal-developer-guide/static-page/index.rst:302
@@ -13447,16 +13439,15 @@ msgstr "**変換プロセス：**"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:319
 msgid "**Input Format**: Static page link, see :ref:`static-page-link-format`"
-msgstr ""
+msgstr "**入力形式**：静的ページのリンク。:ref:`static-page-link-format` を参照してください。"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:321
 msgid "Example: ``Portal/faces/view/portal-components-examples/help/user-guide.xhtml``"
 msgstr "例：``Portal/faces/view/portal-components-examples/help/user-guide.xhtml``"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:323
-#, fuzzy
 msgid "**Conversion**: Portal uses the ``PortalNavigatorAPI.buildPortalStaticPageUrl()`` method"
-msgstr "**変換方法：**: Portal は ``StaticPageUtils.buildUrl()`` の方法を使用します。"
+msgstr "**変換**：Portalは ``PortalNavigatorAPI.buildPortalStaticPageUrl()`` メソッドを使用します。"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:325
 msgid "Wraps page in Portal's iframe container"
@@ -13468,17 +13459,16 @@ msgstr "ポータルのスタイルとナビゲーションを適用します。
 
 #: ../../source/portal-developer-guide/static-page/index.rst:328
 msgid "**Output Format**: URL of Portal's frame page, with the URL-encoded link in the ``relativeUrl`` parameter"
-msgstr ""
+msgstr "**出力形式**：PortalのフレームページのURL。URLエンコードされたリンクは ``relativeUrl`` パラメーターに含まれます。"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:330
 #, python-brace-format
 msgid "Template: ``{frame page URL}?relativeUrl=/{encoded link}``"
-msgstr ""
+msgstr "テンプレート：``{frame page URL}?relativeUrl=/{encoded link}``"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:331
-#, fuzzy, python-format
 msgid "Example: ``/Portal/pro/portal/1549F58C18A6C562/DefaultFramePage.ivp?relativeUrl=/Portal%2Ffaces%2Fview%2Fportal-components-examples%2Fhelp%2Fuser-guide.xhtml``"
-msgstr "例：``https://server/ivy/pro/portal/?relativeUrl=/Portal/faces/view/portal-components-examples/help/user-guide.xhtml``"
+msgstr "例：``/Portal/pro/portal/1549F58C18A6C562/DefaultFramePage.ivp?relativeUrl=/Portal%2Ffaces%2Fview%2Fportal-components-examples%2Fhelp%2Fuser-guide.xhtml``"
 
 #: ../../source/portal-developer-guide/static-page/index.rst:337
 msgid "Examples"

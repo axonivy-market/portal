@@ -1348,13 +1348,12 @@ msgid "Controls sidebar mode. HOVER (default): sidebar expands on mouse hover. C
 msgstr "サイドバーモードを制御する。 HOVER(デフォルト): サイドバーはマウスホバーに拡大します。 CLICK: サイドバーは、アイコンのレールとトグルボタンとして保持し、それを拡張/縮小します。 STICK: サイドバーは常に拡張されます。 HIDDEN:サイドバーは完全に隠されています."
 
 #: ../../source/portal-user-guide/admin-settings/documents/available_settings.csv:1
-#, fuzzy
 msgid "Portal.TaskTemplate.HeaderMode"
-msgstr "Portal.Theme.Mode"
+msgstr "Portal.TaskTemplate.HeaderMode"
 
 #: ../../source/portal-user-guide/admin-settings/documents/available_settings.csv:1
 msgid "Controls the header of the task view. DEFAULT: the current task header with the task name, process chain and task actions. LEGACY: the compact header known from Portal 12. HIDDEN: the task header is not displayed."
-msgstr ""
+msgstr "タスクビューのヘッダーを制御します。DEFAULT：タスク名、プロセスチェーン、タスクアクションを含む現在のタスクヘッダー。LEGACY：Portal 12で使用されていたコンパクトなヘッダー。HIDDEN：タスクヘッダーを表示しません。"
 
 #: ../../source/portal-user-guide/admin-settings/documents/available_settings.csv:1
 msgid "Portal.GlobalFooterInfo"
@@ -1505,82 +1504,72 @@ msgid "Defines the maximum number of tasks a user can select simultaneously with
 msgstr "ユーザが一括操作のためのタスクウィジェット内で同時に選択できるタスクの最大数を定義します。 この値を設定して、特定の制限を強制したり、無制限のタスク選択を可能にするために空にしておくことができます."
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:83
-#, fuzzy
 msgid "HowTo: Change the Task Header Mode"
-msgstr "ハウツー：タスクウィジェットの設定方法"
+msgstr "手順：タスクヘッダーモードを変更する"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:85
 msgid "Use the :guilabel:`Portal.TaskTemplate.HeaderMode` setting to control the header of the task view. The setting applies to tasks displayed with the iframe task template."
-msgstr ""
+msgstr ":guilabel:`Portal.TaskTemplate.HeaderMode` 設定を使用して、タスクビューのヘッダーを制御します。この設定は、iframeタスクテンプレートで表示されるタスクに適用されます。"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:88
-#, fuzzy
 msgid "Select the :guilabel:`Settings` tab."
-msgstr ":guilabel:`ロールの管理` タブを選択します。"
+msgstr ":guilabel:`設定` タブを選択します。"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:90
-#, fuzzy
 msgid "Open the |actions-menu-icon| menu of the :guilabel:`Portal.TaskTemplate.HeaderMode` setting in the Actions column and select :guilabel:`Edit`."
-msgstr "設定の値を更新するには、アクション列で |actions-menu-icon| メニューを開き、:guilabel:`Edit` を選択します。"
+msgstr "アクション列で :guilabel:`Portal.TaskTemplate.HeaderMode` 設定の |actions-menu-icon| メニューを開き、:guilabel:`編集` を選択します。"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:92
-#, fuzzy
 msgid "Select the value and click :guilabel:`Save`."
-msgstr "ノートを保存するには、:guilabel:`保存` をクリックします。"
+msgstr "値を選択し、:guilabel:`保存` をクリックします。"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:94
-#, fuzzy
 msgid "|task-header-mode|"
-msgstr "|portal-header|"
+msgstr "|task-header-mode|"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:230
 msgid "Task header mode setting with Default, Legacy, and Hide options"
-msgstr ""
+msgstr "デフォルト、レガシー、非表示の各オプションを含むタスクヘッダーモード設定"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:96
-#, fuzzy
 msgid "To reset the header mode to its default value, open the |actions-menu-icon| menu and select :guilabel:`Restore to default`."
-msgstr "設定をデフォルト値にリセットするには、アクション列で |actions-menu-icon| メニューを開き、:guilabel:`Restore to default` を選択します。"
+msgstr "ヘッダーモードをデフォルト値にリセットするには、|actions-menu-icon| メニューを開き、:guilabel:`デフォルトに戻す` を選択します。"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:102
-#, fuzzy
 msgid "Value"
-msgstr "**価値**"
+msgstr "値"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:103
-#, fuzzy
 msgid "Effect on the task view"
-msgstr "タスクを破棄します"
+msgstr "タスクビューへの影響"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:104
-#, fuzzy
 msgid "Default"
 msgstr "デフォルト"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:105
 msgid "Shows the task name, process chain, case information button, and task actions menu."
-msgstr ""
+msgstr "タスク名、プロセスチェーン、ケース情報ボタン、タスクアクションメニューを表示します。"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:106
 msgid "Legacy"
-msgstr ""
+msgstr "レガシー"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:107
 msgid "Shows the compact task header known from Portal 12."
-msgstr ""
+msgstr "Portal 12で使用されていたコンパクトなタスクヘッダーを表示します。"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:108
-#, fuzzy
 msgid "Hide"
-msgstr "ウィジェット"
+msgstr "非表示"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:109
 msgid "Hides the task header, including the case information button and the task actions menu."
-msgstr ""
+msgstr "ケース情報ボタンとタスクアクションメニューを含むタスクヘッダーを非表示にします。"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:112
 msgid "With **Hide**, users cannot open case information or task actions from the task view."
-msgstr ""
+msgstr "**非表示** の場合、ユーザーはタスクビューからケース情報やタスクアクションを開けません。"
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:115
 msgid "HowTo: Show/Hide the Announcement"
@@ -3981,14 +3970,12 @@ msgid "You could refer to project ``portal-developer-examples`` for examples."
 msgstr "例については、 ``portal-developer-examples`` プロジェクトを参照してください。"
 
 #: ../../source/portal-user-guide/full-process-list/index.rst:89
-#, fuzzy
 msgid "Start Process: Default Process Image selection example"
-msgstr "``PhotoLibraryOfDefaultProcessImageExample`` プロセスを開始します。"
+msgstr "プロセスの開始：デフォルトプロセス画像の選択例"
 
 #: ../../source/portal-user-guide/full-process-list/index.rst:91
-#, fuzzy
 msgid "|photo-library-of-default-process-image-example|"
-msgstr "デフォルトのプロセスの画像の写真"
+msgstr "|photo-library-of-default-process-image-example|"
 
 #: ../../source/portal-user-guide/full-process-list/index.rst:229
 msgid "Photos of default process images"
@@ -6263,7 +6250,7 @@ msgstr "選択したメニュータイプに応じて、対応する値（リン
 
 #: ../../source/portal-user-guide/portal-configuration/index.rst:361
 msgid "For a static page, enter its link, e.g. ``Portal/faces/view/my-project/help.xhtml``. The link differs between Engine and Designer, see :ref:`static-page-link-format`."
-msgstr ""
+msgstr "静的ページの場合は、リンク（例：``Portal/faces/view/my-project/help.xhtml``）を入力します。リンクはEngineとDesignerで異なります。:ref:`static-page-link-format` を参照してください。"
 
 #: ../../source/portal-user-guide/portal-configuration/index.rst:364
 msgid "Enter a title for the item. To provide translations, use the multi-language input (see :ref:`portal-multi-language`)."
@@ -8175,11 +8162,11 @@ msgstr "タスクの詳細：ステータスバナー"
 
 #: ../../source/portal-user-guide/task-widget/index.rst:208
 msgid "Working on a Task"
-msgstr ""
+msgstr "タスクの操作"
 
 #: ../../source/portal-user-guide/task-widget/index.rst:212
 msgid "Try to avoid using back button while you work on a task. When you submit a task, Axon Ivy completes it and removes its form from the session. Going back does not reopen the task. The browser requests a form that no longer exists, and Portal shows a **View Expired** page. For tasks shown in an iframe, the header may even show the name of the previous task. Your data is not lost and the workflow is not affected, because the task is already completed. To navigate, use the Portal controls instead: the breadcrumb, the :guilabel:`Close` button, or the task list. If you see **View Expired**, click :guilabel:`Back to application` and open the next task from the task list."
-msgstr ""
+msgstr "タスクの操作中は、ブラウザーの戻るボタンを使わないでください。タスクを送信すると、Axon Ivyはタスクを完了し、そのフォームをセッションから削除します。戻るボタンを押してもタスクは再開されません。ブラウザーが存在しないフォームを要求するため、Portalに **ビューの有効期限切れ** ページが表示されます。iframe内に表示されたタスクでは、ヘッダーに前のタスク名が表示されることもあります。タスクはすでに完了しているため、データが失われたりワークフローに影響したりすることはありません。移動には、代わりにPortalの操作項目（パンくずリスト、:guilabel:`閉じる` ボタン、またはタスクリスト）を使用してください。**ビューの有効期限切れ** が表示された場合は、:guilabel:`アプリケーションに戻る` をクリックし、タスクリストから次のタスクを開いてください。"
 
 #: ../../source/portal-user-guide/task-widget/index.rst:226
 msgid "HowTo: Configure the Task Widget"
