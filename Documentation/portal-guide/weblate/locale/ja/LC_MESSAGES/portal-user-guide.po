@@ -40,10 +40,10 @@ msgstr "ショートカット"
 #: ../../source/portal-user-guide/case-widget/index.rst:124
 #: ../../source/portal-user-guide/case-widget/index.rst:465
 #: ../../source/portal-user-guide/full-process-list/index.rst:204
-#: ../../source/portal-user-guide/portal-configuration/index.rst:487
+#: ../../source/portal-user-guide/portal-configuration/index.rst:490
 #: ../../source/portal-user-guide/portal-header/index.rst:244
 #: ../../source/portal-user-guide/task-widget/index.rst:145
-#: ../../source/portal-user-guide/task-widget/index.rst:394
+#: ../../source/portal-user-guide/task-widget/index.rst:409
 msgid "Action"
 msgstr "アクション"
 
@@ -642,7 +642,7 @@ msgstr ":guilabel:`管理者設定` ユーザーメニュー項目を選択し�
 msgid "|select-admin-settings|"
 msgstr "|select-admin-settings|"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:186
+#: ../../source/portal-user-guide/admin-settings/index.rst:218
 msgid "Admin setting menu"
 msgstr "管理者設定メニュー"
 
@@ -651,7 +651,7 @@ msgid "The interface is organized into tabs for different administrative functio
 msgstr "インターフェースは、さまざまな管理機能ごとにタブで構成されています："
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:26
-#: ../../source/portal-user-guide/admin-settings/index.rst:110
+#: ../../source/portal-user-guide/admin-settings/index.rst:142
 #: ../../source/portal-user-guide/new-dashboard/index.rst:28
 #: ../../source/portal-user-guide/portal-configuration/index.rst:23
 #: ../../source/portal-user-guide/qr-code/index.rst:17
@@ -706,7 +706,7 @@ msgstr ":guilabel:`設定` タブを選択します。利用可能なすべて�
 msgid "|global-settings|"
 msgstr "|global-settings|"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:188
+#: ../../source/portal-user-guide/admin-settings/index.rst:220
 msgid "Admin setting: Global settings"
 msgstr "管理者設定：グローバル設定"
 
@@ -722,7 +722,7 @@ msgstr "actions-menu-icon"
 msgid "|edit-global-settings|"
 msgstr "|edit-global-settings|"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:190
+#: ../../source/portal-user-guide/admin-settings/index.rst:222
 msgid "Admin setting: Edit global setting dialog"
 msgstr "管理者設定：グローバル設定の編集ダイアログ"
 
@@ -1348,6 +1348,14 @@ msgid "Controls sidebar mode. HOVER (default): sidebar expands on mouse hover. C
 msgstr "サイドバーモードを制御する。 HOVER(デフォルト): サイドバーはマウスホバーに拡大します。 CLICK: サイドバーは、アイコンのレールとトグルボタンとして保持し、それを拡張/縮小します。 STICK: サイドバーは常に拡張されます。 HIDDEN:サイドバーは完全に隠されています."
 
 #: ../../source/portal-user-guide/admin-settings/documents/available_settings.csv:1
+msgid "Portal.TaskTemplate.HeaderMode"
+msgstr "Portal.TaskTemplate.HeaderMode"
+
+#: ../../source/portal-user-guide/admin-settings/documents/available_settings.csv:1
+msgid "Controls the header of the task view. DEFAULT: the current task header with the task name, process chain and task actions. LEGACY: the compact header known from Portal 12. HIDDEN: the task header is not displayed."
+msgstr "タスクビューのヘッダーを制御します。DEFAULT：タスク名、プロセスチェーン、タスクアクションを含む現在のタスクヘッダー。LEGACY：Portal 12で使用されていたコンパクトなヘッダー。HIDDEN：タスクヘッダーを表示しません。"
+
+#: ../../source/portal-user-guide/admin-settings/documents/available_settings.csv:1
 msgid "Portal.GlobalFooterInfo"
 msgstr "Portal.GlobalFooterInfo"
 
@@ -1496,187 +1504,255 @@ msgid "Defines the maximum number of tasks a user can select simultaneously with
 msgstr "ユーザが一括操作のためのタスクウィジェット内で同時に選択できるタスクの最大数を定義します。 この値を設定して、特定の制限を強制したり、無制限のタスク選択を可能にするために空にしておくことができます."
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:83
+msgid "HowTo: Change the Task Header Mode"
+msgstr "手順：タスクヘッダーモードを変更する"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:85
+msgid "Use the :guilabel:`Portal.TaskTemplate.HeaderMode` setting to control the header of the task view. The setting applies to tasks displayed with the iframe task template."
+msgstr ":guilabel:`Portal.TaskTemplate.HeaderMode` 設定を使用して、タスクビューのヘッダーを制御します。この設定は、iframeタスクテンプレートで表示されるタスクに適用されます。"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:88
+msgid "Select the :guilabel:`Settings` tab."
+msgstr ":guilabel:`設定` タブを選択します。"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:90
+msgid "Open the |actions-menu-icon| menu of the :guilabel:`Portal.TaskTemplate.HeaderMode` setting in the Actions column and select :guilabel:`Edit`."
+msgstr "アクション列で :guilabel:`Portal.TaskTemplate.HeaderMode` 設定の |actions-menu-icon| メニューを開き、:guilabel:`編集` を選択します。"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:92
+msgid "Select the value and click :guilabel:`Save`."
+msgstr "値を選択し、:guilabel:`保存` をクリックします。"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:94
+msgid "|task-header-mode|"
+msgstr "|task-header-mode|"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:230
+msgid "Task header mode setting with Default, Legacy, and Hide options"
+msgstr "デフォルト、レガシー、非表示の各オプションを含むタスクヘッダーモード設定"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:96
+msgid "To reset the header mode to its default value, open the |actions-menu-icon| menu and select :guilabel:`Restore to default`."
+msgstr "ヘッダーモードをデフォルト値にリセットするには、|actions-menu-icon| メニューを開き、:guilabel:`デフォルトに戻す` を選択します。"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:102
+msgid "Value"
+msgstr "値"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:103
+msgid "Effect on the task view"
+msgstr "タスクビューへの影響"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:104
+msgid "Default"
+msgstr "デフォルト"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:105
+msgid "Shows the task name, process chain, case information button, and task actions menu."
+msgstr "タスク名、プロセスチェーン、ケース情報ボタン、タスクアクションメニューを表示します。"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:106
+msgid "Legacy"
+msgstr "レガシー"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:107
+msgid "Shows the compact task header known from Portal 12."
+msgstr "Portal 12で使用されていたコンパクトなタスクヘッダーを表示します。"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:108
+msgid "Hide"
+msgstr "非表示"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:109
+msgid "Hides the task header, including the case information button and the task actions menu."
+msgstr "ケース情報ボタンとタスクアクションメニューを含むタスクヘッダーを非表示にします。"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:112
+msgid "With **Hide**, users cannot open case information or task actions from the task view."
+msgstr "**非表示** の場合、ユーザーはタスクビューからケース情報やタスクアクションを開けません。"
+
+#: ../../source/portal-user-guide/admin-settings/index.rst:115
 msgid "HowTo: Show/Hide the Announcement"
 msgstr "ハウツー：通知の表示／非表示を切り替える"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:85
+#: ../../source/portal-user-guide/admin-settings/index.rst:117
 msgid "Select the :guilabel:`Announcements` tab."
 msgstr ":guilabel:`通知` タブを選択します。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:87
+#: ../../source/portal-user-guide/admin-settings/index.rst:119
 msgid "|announcement|"
 msgstr "|announcement|"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:184
+#: ../../source/portal-user-guide/admin-settings/index.rst:216
 msgid "Admin setting: Announcement"
 msgstr "管理者設定：通知"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:89
+#: ../../source/portal-user-guide/admin-settings/index.rst:121
 msgid "Input your announcement text and click on :guilabel:`Save` button."
 msgstr "通知テキストを入力し、:guilabel:`保存` ボタンをクリックします"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:91
+#: ../../source/portal-user-guide/admin-settings/index.rst:123
 msgid "Turn on the :guilabel:`Enable announcement` option to display the announcement."
 msgstr ":guilabel:`通知の有効化` オプションをオンにして、通知を表示します。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:93
+#: ../../source/portal-user-guide/admin-settings/index.rst:125
 msgid "Turn off the :guilabel:`Enable announcement` option to hide the announcement."
 msgstr ":guilabel:`通知の有効化` オプションをオフにして、通知を非表示にします。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:96
+#: ../../source/portal-user-guide/admin-settings/index.rst:128
 msgid "HowTo: Manage Roles"
 msgstr "ハウツー：ロールを管理する"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:98
+#: ../../source/portal-user-guide/admin-settings/index.rst:130
 msgid "Portal provides the :guilabel:`Role Management` tab in the :guilabel:`Admin Settings` area for creating and managing dynamic roles."
 msgstr "Portalでは、動的ロールの作成および管理のために、:guilabel:`ロールの管理` 領域に :guilabel:`役割管理` タブが用意されております。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:102
-#: ../../source/portal-user-guide/admin-settings/index.rst:156
+#: ../../source/portal-user-guide/admin-settings/index.rst:134
+#: ../../source/portal-user-guide/admin-settings/index.rst:188
 msgid "Prerequisites"
 msgstr "前提条件"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:104
+#: ../../source/portal-user-guide/admin-settings/index.rst:136
 msgid "To access and use Role Management, you need specific permissions:"
 msgstr "ロール管理にアクセスしご利用いただくには、特定の権限が必要となります："
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:110
+#: ../../source/portal-user-guide/admin-settings/index.rst:142
 msgid "Permission"
 msgstr "許可"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:112
+#: ../../source/portal-user-guide/admin-settings/index.rst:144
 msgid ":ref:`🔑RoleManagement <RoleManagement>`"
 msgstr ":ref:`🔑RoleManagement <RoleManagement>`"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:112
+#: ../../source/portal-user-guide/admin-settings/index.rst:144
 msgid "View the Role Management tab"
 msgstr "ロール管理タブを表示する"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:115
+#: ../../source/portal-user-guide/admin-settings/index.rst:147
 msgid ":ref:`🔑RoleCreate <RoleCreate>`"
 msgstr ":ref:`🔑RoleCreate <RoleCreate>`"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:115
+#: ../../source/portal-user-guide/admin-settings/index.rst:147
 msgid "Create new dynamic roles"
 msgstr "新しい動的ロールを作成します"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:117
+#: ../../source/portal-user-guide/admin-settings/index.rst:149
 msgid ":ref:`🔑RoleDelete <RoleDelete>`"
 msgstr ":ref:`🔑RoleDelete <RoleDelete>`"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:117
+#: ../../source/portal-user-guide/admin-settings/index.rst:149
 msgid "Delete existing dynamic roles"
 msgstr "既存の動的ロールを削除してください。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:119
+#: ../../source/portal-user-guide/admin-settings/index.rst:151
 msgid ":ref:`🔑RoleMove <RoleMove>`"
 msgstr ":ref:`🔑RoleMove <RoleMove>`"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:119
+#: ../../source/portal-user-guide/admin-settings/index.rst:151
 msgid "Select parent role during creation (default parent: ``Everybody``)"
 msgstr "作成時に親ロールを選択してください（デフォルトの親： ``Everybody`` ）"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:124
+#: ../../source/portal-user-guide/admin-settings/index.rst:156
 msgid "Steps to Manage Roles"
 msgstr "ロールを管理する手順"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:126
+#: ../../source/portal-user-guide/admin-settings/index.rst:158
 msgid "Select the :guilabel:`Role Management` tab."
 msgstr ":guilabel:`ロールの管理` タブを選択します。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:128
+#: ../../source/portal-user-guide/admin-settings/index.rst:160
 msgid "|role-assignment-tab|"
 msgstr "|role-assignment-tab|"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:192
+#: ../../source/portal-user-guide/admin-settings/index.rst:224
 msgid "Admin setting: Role management"
 msgstr "管理者設定：ロールの管理"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:130
+#: ../../source/portal-user-guide/admin-settings/index.rst:162
 msgid "Click on the :guilabel:`Create new role` button and fill in the data."
 msgstr ":guilabel:`新しいロールを作成する` ボタンをクリックし、データを入力します。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:132
+#: ../../source/portal-user-guide/admin-settings/index.rst:164
 msgid "|role-assignment-creation-dialog|"
 msgstr "|role-assignment-creation-dialog|"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:194
+#: ../../source/portal-user-guide/admin-settings/index.rst:226
 msgid "Admin setting: role creation dialog"
 msgstr "管理者設定：ロールの作成ダイアログ"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:134
+#: ../../source/portal-user-guide/admin-settings/index.rst:166
 msgid "After filling all mandatory fields, click on the :guilabel:`Save` button to create the role."
 msgstr "すべての必須フィールドにデータを入力した後、 :guilabel:`保存` ボタンをクリックして、ロールを作成します。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:136
+#: ../../source/portal-user-guide/admin-settings/index.rst:168
 msgid "On the role tree table, you will see the new role."
 msgstr "ロールツリーテーブルに新しいロールが表示されます。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:138
+#: ../../source/portal-user-guide/admin-settings/index.rst:170
 msgid "The user can manage this new role by editing role properties, assigning users to the role, and deleting the role using the actions available on the :guilabel:`Actions` column."
 msgstr "ユーザーは、ロールのプロパティを編集し、ユーザーをロールに割り当て、 :guilabel:`アクション` 列にあるアクションを使用してロールを削除し、新しいロールを管理できます。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:141
+#: ../../source/portal-user-guide/admin-settings/index.rst:173
 msgid "Portal provides two advanced configuration variables to control the number of roles displayed in the Role Management tab. See :ref:`Settings Variables <portal-available-settings>` for details."
 msgstr "Portalでは、ロール管理タブに表示されるロールの数を制御するための高度な設定変数が2つ用意されています。詳細は :ref:`利用可能な設定 <portal-available-settings>` を参照してください。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:145
+#: ../../source/portal-user-guide/admin-settings/index.rst:177
 msgid "HowTo: Enable/Disable Password Validation"
 msgstr "ハウツー：パスワード検証を有効／無効にする"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:147
+#: ../../source/portal-user-guide/admin-settings/index.rst:179
 msgid "Portal provides the :guilabel:`Password Validation` tab in the :guilabel:`Admin Settings` area to configure password strength requirements and validation rules. This feature works with the Portal's built-in password management (e.g., :ref:`Forgot Password <forgot-password>` and password change functionality)."
 msgstr "Portalでは、パスワードの強度要件と検証ルールを設定するため、:guilabel:`管理者設定` エリアに :guilabel:`パスワード検証` タブが用意されています。この機能は、Portalの組み込みパスワード管理機能（例：:ref:`パスワードを忘れた場合 <forgot-password>` およびパスワード変更機能）と連携して動作します。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:152
+#: ../../source/portal-user-guide/admin-settings/index.rst:184
 msgid "**External Authentication**: Password validation does **not** apply when using external identity providers like Active Directory, Entra ID, or LDAP, as those systems manage their own password policies."
 msgstr "**外部認証**: パスワードの検証は、Active Directory、Entra ID、またはLDAPなどの外部IDプロバイダーを使用する場合、**適用されません**。これらのシステムは独自のパスワードポリシーを管理しているためです。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:158
+#: ../../source/portal-user-guide/admin-settings/index.rst:190
 msgid "To access Password Validation settings, you need the :ref:`🔑PasswordValidation <PasswordValidation>` permission."
 msgstr "パスワード検証設定にアクセスするには、:ref:`🔑PasswordValidation <PasswordValidation>` 権限が必要です。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:161
+#: ../../source/portal-user-guide/admin-settings/index.rst:193
 msgid "Steps to Configure Password Validation"
 msgstr "パスワード検証の設定手順"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:163
+#: ../../source/portal-user-guide/admin-settings/index.rst:195
 msgid "Select the :guilabel:`Password Validation` tab."
 msgstr ":guilabel:`パスワード検証` タブを選択します。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:165
+#: ../../source/portal-user-guide/admin-settings/index.rst:197
 msgid "|password-validation-tab|"
 msgstr "|password-validation-tab|"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:196
+#: ../../source/portal-user-guide/admin-settings/index.rst:228
 msgid "Admin setting: Password Validation"
 msgstr "管理者設定：パスワード検証"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:167
+#: ../../source/portal-user-guide/admin-settings/index.rst:199
 msgid "Toggle the :guilabel:`Enable Password Validation` switch to enable or disable the feature."
 msgstr ":guilabel:`パスワード検証の有効化` スイッチを切り替えて、この機能を有効または無効にしてください。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:169
+#: ../../source/portal-user-guide/admin-settings/index.rst:201
 msgid "When enabled, you can:"
 msgstr "有効にすると、以下の操作が可能になります："
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:171
+#: ../../source/portal-user-guide/admin-settings/index.rst:203
 msgid "Activate or deactivate individual password policies"
 msgstr "個々のパスワードポリシーを有効化または無効化します。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:172
+#: ../../source/portal-user-guide/admin-settings/index.rst:204
 msgid "Adjust policy settings (minimum length, required character types, etc.)"
 msgstr "ポリシー設定（最小文字数、必須文字種別など）を調整してください。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:174
+#: ../../source/portal-user-guide/admin-settings/index.rst:206
 msgid "Click :guilabel:`Save` to apply the configuration."
 msgstr "設定を適用するには、:guilabel:`保存` をクリックしてください。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:176
+#: ../../source/portal-user-guide/admin-settings/index.rst:208
 msgid "Verify the configuration by testing password change or reset password functionality."
 msgstr "パスワード変更またはパスワード再設定機能のテストにより、設定内容をご確認ください。"
 
-#: ../../source/portal-user-guide/admin-settings/index.rst:179
+#: ../../source/portal-user-guide/admin-settings/index.rst:211
 msgid "Define password policies that balance security requirements with user experience. Overly complex requirements may frustrate users and lead to insecure password management practices."
 msgstr "セキュリティ要件とユーザーエクスペリエンスのバランスが取れたパスワードポリシーを定義してください。過度に複雑な要件はユーザーを苛立たせ、安全でないパスワード管理方法につながる可能性があります。"
 
@@ -1703,7 +1779,7 @@ msgstr "機能"
 #: ../../source/portal-user-guide/case-widget/index.rst:383
 #: ../../source/portal-user-guide/full-process-list/index.rst:42
 #: ../../source/portal-user-guide/portal-configuration/index.rst:311
-#: ../../source/portal-user-guide/portal-configuration/index.rst:416
+#: ../../source/portal-user-guide/portal-configuration/index.rst:419
 #: ../../source/portal-user-guide/portal-header/index.rst:33
 #: ../../source/portal-user-guide/statistic-chart/index.rst:170
 #: ../../source/portal-user-guide/task-widget/index.rst:40
@@ -2297,7 +2373,7 @@ msgid "**Related Cases**: The technical cases of the case. This widget is only d
 msgstr "**関連するケース**：ケースのテクニカルケースです。このウィジェットは、ケースに関連するケースがある場合のみ表示されます。"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:187
-#: ../../source/portal-user-guide/task-widget/index.rst:208
+#: ../../source/portal-user-guide/task-widget/index.rst:223
 msgid "How-to"
 msgstr "ハウツー"
 
@@ -2316,17 +2392,17 @@ msgstr "ハウツー：ケースの詳細のウィジェットを移動し、サ
 #: ../../source/portal-user-guide/case-widget/index.rst:371
 #: ../../source/portal-user-guide/case-widget/index.rst:437
 #: ../../source/portal-user-guide/case-widget/index.rst:446
-#: ../../source/portal-user-guide/task-widget/index.rst:256
+#: ../../source/portal-user-guide/task-widget/index.rst:271
 msgid "Open the case details"
 msgstr "ケースの詳細を開きます。"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:194
-#: ../../source/portal-user-guide/task-widget/index.rst:224
+#: ../../source/portal-user-guide/task-widget/index.rst:239
 msgid "Click on the :guilabel:`Edit layout` button to drag, drop and resize widgets."
 msgstr ":guilabel:`Edit layout` ボタンをクリックして、ウィジェットをドラッグ＆ドロップし、サイズを変更します。"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:196
-#: ../../source/portal-user-guide/task-widget/index.rst:226
+#: ../../source/portal-user-guide/task-widget/index.rst:241
 msgid "|how-to-switch-to-edit-mode|"
 msgstr "|how-to-switch-to-edit-mode|"
 
@@ -2339,7 +2415,7 @@ msgid "Click on the :guilabel:`Save` button to save the current state of the pag
 msgstr "現在のページの状態を保存し、読み取り専用モードに切り替えるには、:guilabel:`保存` ボタンをクリックしてください。"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:200
-#: ../../source/portal-user-guide/task-widget/index.rst:230
+#: ../../source/portal-user-guide/task-widget/index.rst:245
 msgid "|how-to-switch-to-view-mode|"
 msgstr "|how-to-switch-to-view-mode|"
 
@@ -2352,7 +2428,7 @@ msgid "Click the :guilabel:`Reset` button to reset the widget to its default con
 msgstr "ウィジェットをデフォルト設定にリセットするには、[:guilabel:`リセット` ]ボタンをクリックしてください。"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:204
-#: ../../source/portal-user-guide/task-widget/index.rst:234
+#: ../../source/portal-user-guide/task-widget/index.rst:249
 msgid "|how-to-reset-to-default|"
 msgstr "|how-to-reset-to-default|"
 
@@ -2361,12 +2437,12 @@ msgid "Case Details: button to reset to the default configurations"
 msgstr "ケース詳細：デフォルト設定にリセットするボタン"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:209
-#: ../../source/portal-user-guide/task-widget/index.rst:238
+#: ../../source/portal-user-guide/task-widget/index.rst:253
 msgid "HowTo: Attach a Document to a Case"
 msgstr "ハウツー：ケースにドキュメントを添付する方法"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:213
-#: ../../source/portal-user-guide/task-widget/index.rst:242
+#: ../../source/portal-user-guide/task-widget/index.rst:257
 msgid "Click the |add-icon| button in the header of the **Documents** widget"
 msgstr "**Documents** ウィジェットのヘッダーにある |add-icon| ボタンをクリックします"
 
@@ -2375,12 +2451,12 @@ msgid "add-icon"
 msgstr "add-icon"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:215
-#: ../../source/portal-user-guide/task-widget/index.rst:244
+#: ../../source/portal-user-guide/task-widget/index.rst:259
 msgid "The :guilabel:`Add document` dialog is opened"
 msgstr ":guilabel:`ドキュメントを追加` ダイアログが開きます。"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:217
-#: ../../source/portal-user-guide/task-widget/index.rst:246
+#: ../../source/portal-user-guide/task-widget/index.rst:261
 msgid "Upload a file by clicking :guilabel:`Upload here` or by dragging the file into the dialog"
 msgstr ":guilabel:`ここにアップロード` をクリックするか、ファイルをダイアログにドラッグして、ファイルをアップロードします。"
 
@@ -2397,7 +2473,7 @@ msgid "Case Details: Add document dialog"
 msgstr "ケースの詳細ドキュメントの追加ダイアログ"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:227
-#: ../../source/portal-user-guide/task-widget/index.rst:273
+#: ../../source/portal-user-guide/task-widget/index.rst:288
 msgid "HowTo: Remove an Attachment from the Case"
 msgstr "ハウツー：ケースから添付ファイルを削除する"
 
@@ -2410,7 +2486,7 @@ msgid "delete-icon"
 msgstr "delete-icon"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:234
-#: ../../source/portal-user-guide/task-widget/index.rst:280
+#: ../../source/portal-user-guide/task-widget/index.rst:295
 msgid "A confirmation dialog is opened"
 msgstr "確認ダイアログが開きます。"
 
@@ -2431,7 +2507,7 @@ msgid "HowTo: Preview a Document of a Case"
 msgstr "ハウツー：ケース文書のプレビュー方法"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:245
-#: ../../source/portal-user-guide/task-widget/index.rst:292
+#: ../../source/portal-user-guide/task-widget/index.rst:307
 msgid "Click on the |preview-icon| button next to the attachment you want to preview"
 msgstr "プレビューしたい添付ファイルの隣にある |preview-icon| ボタンをクリックします。"
 
@@ -2440,18 +2516,18 @@ msgid "preview-icon"
 msgstr "preview-icon"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:247
-#: ../../source/portal-user-guide/task-widget/index.rst:295
+#: ../../source/portal-user-guide/task-widget/index.rst:310
 msgid "A preview dialog is opened"
 msgstr "プレビューダイアログが開きます。"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:249
-#: ../../source/portal-user-guide/task-widget/index.rst:249
-#: ../../source/portal-user-guide/task-widget/index.rst:297
+#: ../../source/portal-user-guide/task-widget/index.rst:264
+#: ../../source/portal-user-guide/task-widget/index.rst:312
 msgid "Click the button :guilabel:`Close` to close the dialog"
 msgstr ":guilabel:`閉じる` ボタンをクリックしてダイアログを閉じます。"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:251
-#: ../../source/portal-user-guide/task-widget/index.rst:299
+#: ../../source/portal-user-guide/task-widget/index.rst:314
 msgid "|how-to-preview-document|"
 msgstr "|how-to-preview-document|"
 
@@ -2460,17 +2536,17 @@ msgid "Case Details: preview document dialog"
 msgstr "事例の詳細: ドキュメントのプレビューダイアログ"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:254
-#: ../../source/portal-user-guide/task-widget/index.rst:302
+#: ../../source/portal-user-guide/task-widget/index.rst:317
 msgid "**Supported Document Types:**"
 msgstr "**対応ドキュメントタイプ：**"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:256
-#: ../../source/portal-user-guide/task-widget/index.rst:304
+#: ../../source/portal-user-guide/task-widget/index.rst:319
 msgid "**Default**: Images (jpg, jpeg, bmp, png), plain text (txt, log), and PDF documents"
 msgstr "**デフォルトの** ：画像（jpg、jpeg、bmp、png）、プレーンテキスト（txt、log）、PDF文書"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:257
-#: ../../source/portal-user-guide/task-widget/index.rst:305
+#: ../../source/portal-user-guide/task-widget/index.rst:320
 msgid "**With DocFactory**: Word (doc, docx), Excel (xls, xlsx), and email (eml) files"
 msgstr "**DocFactory** を使用した場合：Word (doc, docx)、Excel (xls, xlsx)、およびメール (eml) ファイル"
 
@@ -2479,12 +2555,12 @@ msgid "Set :ref:`Portal settings <update-portal-settings>` ``Portal.Document.Ena
 msgstr "この機能を有効にするには、:ref:`Portal settings <update-portal-settings>` ``Portal.Document.EnablePreview`` をtrueに設定してください。Office文書の場合は、`DocFactory <https://market.axonivy.com/doc-factory#tab-description>`_ を同じセキュリティコンテキストでデプロイしてください。"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:263
-#: ../../source/portal-user-guide/task-widget/index.rst:254
+#: ../../source/portal-user-guide/task-widget/index.rst:269
 msgid "HowTo: Rename a Document of a Case"
 msgstr "ハウツー：ケースのドキュメント名を変更する方法"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:267
-#: ../../source/portal-user-guide/task-widget/index.rst:258
+#: ../../source/portal-user-guide/task-widget/index.rst:273
 msgid "Click on the |edit-icon| button next to the attachment you want to rename"
 msgstr "名前を変更したい添付ファイルの横にある |edit-icon| ボタンをクリックしてください"
 
@@ -2493,27 +2569,27 @@ msgid "edit-icon"
 msgstr "edit-icon"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:270
-#: ../../source/portal-user-guide/task-widget/index.rst:261
+#: ../../source/portal-user-guide/task-widget/index.rst:276
 msgid "A dialog is opened to rename the selected document"
 msgstr "選択したドキュメントの名前を変更するためのダイアログが開きます"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:272
-#: ../../source/portal-user-guide/task-widget/index.rst:263
+#: ../../source/portal-user-guide/task-widget/index.rst:278
 msgid "Update filename as you expect in the input field"
 msgstr "入力フィールドでファイル名を期待通りに更新する"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:274
-#: ../../source/portal-user-guide/task-widget/index.rst:265
+#: ../../source/portal-user-guide/task-widget/index.rst:280
 msgid "Click the button :guilabel:`Save` to save your change"
 msgstr "変更を保存するには :guilabel:`保存` ボタンをクリックしてください"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:276
-#: ../../source/portal-user-guide/task-widget/index.rst:267
+#: ../../source/portal-user-guide/task-widget/index.rst:282
 msgid "Filename will be updated and a note about the renaming will be added"
 msgstr "ファイル名が更新され、名前の変更に関する注記が追加されます"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:278
-#: ../../source/portal-user-guide/task-widget/index.rst:269
+#: ../../source/portal-user-guide/task-widget/index.rst:284
 msgid "|how-to-rename-document|"
 msgstr "|how-to-rename-document|"
 
@@ -2550,7 +2626,7 @@ msgid "Case Details: Add note dialog"
 msgstr "ケース詳細：メモ追加ダイアログ"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:296
-#: ../../source/portal-user-guide/task-widget/index.rst:327
+#: ../../source/portal-user-guide/task-widget/index.rst:342
 msgid "**Note Visibility:**"
 msgstr "**注記の可視性：**"
 
@@ -2575,7 +2651,7 @@ msgid "show-more-icon"
 msgstr "show-more-icon"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:308
-#: ../../source/portal-user-guide/task-widget/index.rst:339
+#: ../../source/portal-user-guide/task-widget/index.rst:354
 msgid "|how-to-show-note-details|"
 msgstr "|how-to-show-note-details|"
 
@@ -2762,7 +2838,7 @@ msgid "HowTo: Share Case Details"
 msgstr "ハウツー：ケースの詳細を共有する"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:439
-#: ../../source/portal-user-guide/task-widget/index.rst:381
+#: ../../source/portal-user-guide/task-widget/index.rst:396
 msgid "Click on the share button |share-icon|"
 msgstr "共有ボタン |share-icon| をクリックします。"
 
@@ -2800,9 +2876,9 @@ msgstr "ケース詳細：カスタムフィールドダイアログ"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:457
 #: ../../source/portal-user-guide/full-process-list/index.rst:196
-#: ../../source/portal-user-guide/portal-configuration/index.rst:479
+#: ../../source/portal-user-guide/portal-configuration/index.rst:482
 #: ../../source/portal-user-guide/portal-header/index.rst:236
-#: ../../source/portal-user-guide/task-widget/index.rst:386
+#: ../../source/portal-user-guide/task-widget/index.rst:401
 msgid "Permission Reference"
 msgstr "権限リファレンス"
 
@@ -2813,9 +2889,9 @@ msgstr "異なる大文字小文字の操作には、特定の権限が必要と
 #: ../../source/portal-user-guide/case-widget/index.rst:465
 #: ../../source/portal-user-guide/full-process-list/index.rst:204
 #: ../../source/portal-user-guide/portal-configuration/index.rst:23
-#: ../../source/portal-user-guide/portal-configuration/index.rst:487
+#: ../../source/portal-user-guide/portal-configuration/index.rst:490
 #: ../../source/portal-user-guide/portal-header/index.rst:244
-#: ../../source/portal-user-guide/task-widget/index.rst:394
+#: ../../source/portal-user-guide/task-widget/index.rst:409
 msgid "Required Permission"
 msgstr "必要な許可"
 
@@ -2832,7 +2908,7 @@ msgid "**Add/delete case documents**"
 msgstr "**ケース文書の追加／削除**"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:471
-#: ../../source/portal-user-guide/task-widget/index.rst:418
+#: ../../source/portal-user-guide/task-widget/index.rst:433
 msgid ":ref:`🔑DocumentOfInvolvedCaseWrite <DocumentOfInvolvedCaseWrite>` or :ref:`🔑DocumentWrite <DocumentWrite>`"
 msgstr ":ref:`🔑DocumentOfInvolvedCaseWrite <DocumentOfInvolvedCaseWrite>` または :ref:`🔑DocumentWrite <DocumentWrite>`"
 
@@ -2841,7 +2917,7 @@ msgid "**Add note to case**"
 msgstr "**※ 注記：**"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:475
-#: ../../source/portal-user-guide/task-widget/index.rst:422
+#: ../../source/portal-user-guide/task-widget/index.rst:437
 msgid ":ref:`🔑TaskCaseAddNote <TaskCaseAddNote>`"
 msgstr ":ref:`🔑TaskCaseAddNote <TaskCaseAddNote>`"
 
@@ -2854,7 +2930,7 @@ msgid ":ref:`🔑ShareCaseDetailsLink <ShareCaseDetailsLink>`"
 msgstr ":ref:`🔑ShareCaseDetailsLink <ShareCaseDetailsLink>`"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:481
-#: ../../source/portal-user-guide/task-widget/index.rst:415
+#: ../../source/portal-user-guide/task-widget/index.rst:430
 msgid "**View custom fields**"
 msgstr "**カスタムフィールドを表示**"
 
@@ -3894,12 +3970,12 @@ msgid "You could refer to project ``portal-developer-examples`` for examples."
 msgstr "例については、 ``portal-developer-examples`` プロジェクトを参照してください。"
 
 #: ../../source/portal-user-guide/full-process-list/index.rst:89
-msgid "Start Process ``PhotoLibraryOfDefaultProcessImageExample``"
-msgstr "``PhotoLibraryOfDefaultProcessImageExample`` プロセスを開始します。"
+msgid "Start Process: Default Process Image selection example"
+msgstr "プロセスの開始：デフォルトプロセス画像の選択例"
 
 #: ../../source/portal-user-guide/full-process-list/index.rst:91
-msgid "|process-default-image-values|"
-msgstr "|process-default-image-values|"
+msgid "|photo-library-of-default-process-image-example|"
+msgstr "|photo-library-of-default-process-image-example|"
 
 #: ../../source/portal-user-guide/full-process-list/index.rst:229
 msgid "Photos of default process images"
@@ -4415,7 +4491,7 @@ msgid "|widget-actions-menu|"
 msgstr "|widget-actions-menu|"
 
 #: ../../source/portal-user-guide/new-dashboard/index.rst:499
-#: ../../source/portal-user-guide/task-widget/index.rst:476
+#: ../../source/portal-user-guide/task-widget/index.rst:491
 msgid "Dashboard widget's actions menu panel"
 msgstr "ダッシュボードウィジェットのアクションメニューパネル"
 
@@ -4441,7 +4517,7 @@ msgid "|widget-info|"
 msgstr "|widget-info|"
 
 #: ../../source/portal-user-guide/new-dashboard/index.rst:503
-#: ../../source/portal-user-guide/task-widget/index.rst:478
+#: ../../source/portal-user-guide/task-widget/index.rst:493
 msgid "Dashboard widget's info panel"
 msgstr "ダッシュボードウィジェットの情報パネル"
 
@@ -5475,7 +5551,7 @@ msgstr "「ポータル設定」では、個人および組織全体のダッシ
 msgid "|portal-configuration|"
 msgstr "|portal-configuration|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:506
+#: ../../source/portal-user-guide/portal-configuration/index.rst:509
 msgid "Portal Configuration entry pinned to the bottom of the left sidebar"
 msgstr "左サイドバーの下部に固定されたポータル設定項目"
 
@@ -5512,7 +5588,7 @@ msgid "**Sidebar**"
 msgstr "**サイドバー**"
 
 #: ../../source/portal-user-guide/portal-configuration/index.rst:31
-#: ../../source/portal-user-guide/portal-configuration/index.rst:499
+#: ../../source/portal-user-guide/portal-configuration/index.rst:502
 msgid ":ref:`🔑PortalSidebarConfiguration <PortalSidebarConfiguration>`"
 msgstr ":ref:`🔑PortalSidebarConfiguration <PortalSidebarConfiguration>`"
 
@@ -5525,7 +5601,7 @@ msgid "**Package Management**"
 msgstr "**パッケージ管理**"
 
 #: ../../source/portal-user-guide/portal-configuration/index.rst:34
-#: ../../source/portal-user-guide/portal-configuration/index.rst:501
+#: ../../source/portal-user-guide/portal-configuration/index.rst:504
 msgid ":ref:`🔑PortalPackageManagement <PortalPackageManagement>`"
 msgstr ":ref:`🔑PortalPackageManagement <PortalPackageManagement>`"
 
@@ -5541,7 +5617,7 @@ msgstr "個人用ダッシュボードの設定"
 msgid "|private-dashboard-configuration|"
 msgstr "|private-dashboard-configuration|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:508
+#: ../../source/portal-user-guide/portal-configuration/index.rst:511
 msgid "Private dashboard configuration"
 msgstr "個人用ダッシュボードの設定"
 
@@ -5574,7 +5650,7 @@ msgstr "以下のオプションを含む :guilabel:`アクション` メニュ�
 msgid "|private-dashboard-actions-menu|"
 msgstr "|private-dashboard-actions-menu|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:510
+#: ../../source/portal-user-guide/portal-configuration/index.rst:513
 msgid "Private dashboard actions menu"
 msgstr "個人用ダッシュボードのアクションメニュー"
 
@@ -5636,7 +5712,7 @@ msgstr "ダッシュボードリストに戻ると、新しい個人用ダッシ
 msgid "|create-private-dashboard-dialog|"
 msgstr "|create-private-dashboard-dialog|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:512
+#: ../../source/portal-user-guide/portal-configuration/index.rst:515
 #: ../../source/portal-user-guide/portal-multi-language/index.rst:55
 msgid "Create private dashboard dialog"
 msgstr "個人用ダッシュボードの作成ダイアログ"
@@ -5661,7 +5737,7 @@ msgstr ":guilabel:`Default Template`、:guilabel:`Two Task list dashboard` テ�
 msgid "|dashboard-templates|"
 msgstr "|dashboard-templates|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:526
+#: ../../source/portal-user-guide/portal-configuration/index.rst:529
 msgid "Dashboard template selection dialog"
 msgstr "ダッシュボードのテンプレートの選択ダイアログ"
 
@@ -5720,7 +5796,7 @@ msgstr "ダッシュボードリストに戻ると、新しい個人用ダッシ
 msgid "|import-private-dashboard-dialog|"
 msgstr "|import-private-dashboard-dialog|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:530
+#: ../../source/portal-user-guide/portal-configuration/index.rst:533
 msgid "Import private dashboard dialog"
 msgstr "個人用ダッシュボードのインポートダイアログ"
 
@@ -5752,7 +5828,7 @@ msgstr ":guilabel:`保存` をクリックして、変更を適用してくだ�
 msgid "|edit-private-dashboards|"
 msgstr "|edit-private-dashboards|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:514
+#: ../../source/portal-user-guide/portal-configuration/index.rst:517
 msgid "Edit private dashboard dialog"
 msgstr "個人用ダッシュボードの編集ダイアログ"
 
@@ -5772,7 +5848,7 @@ msgstr "reorder-dashboard-icon"
 msgid "|reorder-your-dashboards|"
 msgstr "|reorder-your-dashboards|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:516
+#: ../../source/portal-user-guide/portal-configuration/index.rst:519
 msgid "Reorder private dashboards"
 msgstr "個人用ダッシュボードを並べ替える"
 
@@ -5832,7 +5908,7 @@ msgstr "以下のオプションを含む :guilabel:`アクション` メニュ�
 msgid "|public-dashboard-actions-menu|"
 msgstr "|public-dashboard-actions-menu|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:520
+#: ../../source/portal-user-guide/portal-configuration/index.rst:523
 msgid "Public dashboard actions menu"
 msgstr "公開用ダッシュボードのアクションメニュー"
 
@@ -5860,7 +5936,7 @@ msgstr "**並べ替え**: ドラッグハンドル |reorder-dashboard-icon| を�
 msgid "|public-dashboard-configuration|"
 msgstr "|public-dashboard-configuration|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:518
+#: ../../source/portal-user-guide/portal-configuration/index.rst:521
 msgid "Public dashboard configuration"
 msgstr "公開用ダッシュボードの設定"
 
@@ -5916,7 +5992,7 @@ msgstr "ダッシュボードリストに戻り、新しい公開用ダッシュ
 msgid "|create-public-dashboard-dialog|"
 msgstr "|create-public-dashboard-dialog|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:522
+#: ../../source/portal-user-guide/portal-configuration/index.rst:525
 msgid "Create public dashboard dialog"
 msgstr "公開用ダッシュボードの作成ダイアログ"
 
@@ -5952,7 +6028,7 @@ msgstr "ダッシュボードリストに戻り、新しい公開用ダッシュ
 msgid "|import-public-dashboard-dialog|"
 msgstr "|import-public-dashboard-dialog|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:528
+#: ../../source/portal-user-guide/portal-configuration/index.rst:531
 msgid "Import public dashboard dialog"
 msgstr "公開用ダッシュボードのインポートダイアログ"
 
@@ -5964,7 +6040,7 @@ msgstr "ハウツー：公開ダッシュボードの編集方法"
 msgid "|edit-public-dashboards|"
 msgstr "|edit-public-dashboards|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:524
+#: ../../source/portal-user-guide/portal-configuration/index.rst:527
 msgid "Edit public dashboard dialog"
 msgstr "公開用ダッシュボードの編集ダイアログ"
 
@@ -5996,7 +6072,7 @@ msgstr "公開用ダッシュボードのリンクを生成するには、ダッ
 msgid "|share-public-dashboards|"
 msgstr "|share-public-dashboards|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:532
+#: ../../source/portal-user-guide/portal-configuration/index.rst:535
 msgid "Share dashboard panel"
 msgstr "ダッシュボードの共有パネル"
 
@@ -6032,7 +6108,7 @@ msgstr "「:guilabel:`」タブの「` 」では、ポータル管理者がサ�
 msgid "|sidebar-navigation-configuration|"
 msgstr "|sidebar-navigation-configuration|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:534
+#: ../../source/portal-user-guide/portal-configuration/index.rst:537
 msgid "Sidebar navigation configuration tab"
 msgstr "サイドバーナビゲーションの設定タブ"
 
@@ -6048,7 +6124,7 @@ msgstr "**サイドバー設定** カードには、すべてのユーザーの�
 msgid "|sidebar-settings-panel|"
 msgstr "|sidebar-settings-panel|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:538
+#: ../../source/portal-user-guide/portal-configuration/index.rst:541
 msgid "Sidebar settings panel"
 msgstr "サイドバーの設定パネル"
 
@@ -6140,7 +6216,7 @@ msgstr ":guilabel:`の「Add Item」` をクリックして、「:guilabel:`Add 
 msgid "|add-menu-item-dialog|"
 msgstr "|add-menu-item-dialog|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:536
+#: ../../source/portal-user-guide/portal-configuration/index.rst:539
 msgid "Add menu item dialog"
 msgstr "メニュー項目の追加ダイアログ"
 
@@ -6173,291 +6249,295 @@ msgid "Depending on the selected menu type, select the corresponding value (e.g.
 msgstr "選択したメニュータイプに応じて、対応する値（リンク先のプロセス、ダッシュボード、URL、または静的ページなど）を選択してください。"
 
 #: ../../source/portal-user-guide/portal-configuration/index.rst:361
+msgid "For a static page, enter its link, e.g. ``Portal/faces/view/my-project/help.xhtml``. The link differs between Engine and Designer, see :ref:`static-page-link-format`."
+msgstr "静的ページの場合は、リンク（例：``Portal/faces/view/my-project/help.xhtml``）を入力します。リンクはEngineとDesignerで異なります。:ref:`static-page-link-format` を参照してください。"
+
+#: ../../source/portal-user-guide/portal-configuration/index.rst:364
 msgid "Enter a title for the item. To provide translations, use the multi-language input (see :ref:`portal-multi-language`)."
 msgstr "項目のタイトルを入力してください。翻訳を提供するには、多言語入力機能を使用してください（:ref:`portal-multi-language` を参照）。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:363
+#: ../../source/portal-user-guide/portal-configuration/index.rst:366
 msgid "Select an icon to represent the item in the sidebar."
 msgstr "サイドバーで項目を表すアイコンを選択してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:365
+#: ../../source/portal-user-guide/portal-configuration/index.rst:368
 msgid "Click :guilabel:`Save` to add the item to the sidebar."
 msgstr ":guilabel:`をクリックし、` を保存して、サイドバーに項目を追加してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:368
+#: ../../source/portal-user-guide/portal-configuration/index.rst:371
 msgid "HowTo: edit a sidebar menu item"
 msgstr "ハウツー：サイドバーメニュー項目の編集"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:370
+#: ../../source/portal-user-guide/portal-configuration/index.rst:373
 msgid "In the menu items table, click |actions-menu-icon| next to the item you want to edit."
 msgstr "メニュー項目一覧で、編集したい項目の横にある「|actions-menu-icon| 」をクリックしてください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:372
+#: ../../source/portal-user-guide/portal-configuration/index.rst:375
 msgid "Select |edit-icon| **Edit**."
 msgstr "|edit-icon| **を選択し、** を編集してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:374
+#: ../../source/portal-user-guide/portal-configuration/index.rst:377
 msgid "Update the title, icon, link target, or permissions as needed."
 msgstr "必要に応じて、タイトル、アイコン、リンク先、または権限を更新してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:376
+#: ../../source/portal-user-guide/portal-configuration/index.rst:379
 msgid "Click :guilabel:`Save` to apply the changes."
 msgstr ":guilabel:`をクリックし、` を保存して変更を適用してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:379
+#: ../../source/portal-user-guide/portal-configuration/index.rst:382
 msgid "HowTo: delete a sidebar menu item"
 msgstr "ハウツー：サイドバーメニュー項目を削除する"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:381
+#: ../../source/portal-user-guide/portal-configuration/index.rst:384
 msgid "In the menu items table, click |actions-menu-icon| next to the item you want to remove."
 msgstr "メニュー項目のテーブルで、削除したい項目の横にある「|actions-menu-icon| 」をクリックしてください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:383
+#: ../../source/portal-user-guide/portal-configuration/index.rst:386
 msgid "Select |trash-icon| **Delete**."
 msgstr "|trash-icon| **を選択し、** を削除してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:385
+#: ../../source/portal-user-guide/portal-configuration/index.rst:388
 msgid "Confirm the deletion in the confirmation dialog."
 msgstr "確認ダイアログで削除を確認してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:388
+#: ../../source/portal-user-guide/portal-configuration/index.rst:391
 msgid "Deletion is permanent. Standard (built-in) items cannot be deleted."
 msgstr "削除は取り消せません。標準（組み込み）の項目は削除できません。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:391
+#: ../../source/portal-user-guide/portal-configuration/index.rst:394
 msgid "HowTo: reorder sidebar menu items"
 msgstr "ハウツー：サイドバーメニュー項目の順序を変更する"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:393
+#: ../../source/portal-user-guide/portal-configuration/index.rst:396
 msgid "You can rearrange sidebar menu items by dragging and dropping |reorder-dashboard-icon| icon to the desired position."
 msgstr "サイドバーのメニュー項目は、|reorder-dashboard-icon| のアイコンを目的の位置にドラッグ＆ドロップすることで並べ替えることができます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:396
+#: ../../source/portal-user-guide/portal-configuration/index.rst:399
 msgid "Package Management configuration"
 msgstr "パッケージ管理の設定"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:399
+#: ../../source/portal-user-guide/portal-configuration/index.rst:402
 msgid "**Access Requirements**: The :guilabel:`Package Management` tab is only accessible to users with the :ref:`🔑PortalPackageManagement <PortalPackageManagement>` permission."
 msgstr "**アクセス要件**：:guilabel:`パッケージ管理` タブにアクセスできるのは、:ref:`🔑PortalPackageManagement <PortalPackageManagement>` 権限を持つユーザーのみです。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:401
+#: ../../source/portal-user-guide/portal-configuration/index.rst:404
 msgid "The tab :guilabel:`Package Management` allows you to export the current Portal configuration into a single zip package, or import a zip package to apply its configuration."
 msgstr ":guilabel:`」タブの「Package Management」` では、現在のポータル設定を単一の ZIP パッケージとしてエクスポートしたり、ZIP パッケージをインポートしてその設定を適用したりすることができます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:403
+#: ../../source/portal-user-guide/portal-configuration/index.rst:406
 msgid "|package-management-configuration|"
 msgstr "|package-management-configuration|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:540
+#: ../../source/portal-user-guide/portal-configuration/index.rst:543
 msgid "Package management configuration tab"
 msgstr "パッケージ管理の設定タブ"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:408
+#: ../../source/portal-user-guide/portal-configuration/index.rst:411
 msgid "Exportable configuration files"
 msgstr "エクスポート可能な設定ファイル"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:410
+#: ../../source/portal-user-guide/portal-configuration/index.rst:413
 msgid "A package contains the following JSON files. Only files with existing data are included in an export."
 msgstr "パッケージには以下の JSON ファイルが含まれています。エクスポートには、データが存在するファイルのみが含まれます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:416
+#: ../../source/portal-user-guide/portal-configuration/index.rst:419
 msgid "File"
 msgstr "ファイル"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:418
+#: ../../source/portal-user-guide/portal-configuration/index.rst:421
 msgid "``Portal_Dashboard.json``"
 msgstr "``Portal_Dashboard.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:418
+#: ../../source/portal-user-guide/portal-configuration/index.rst:421
 msgid "Dashboard widget layouts and configurations for all Portal dashboards"
 msgstr "すべてのポータルダッシュボードにおけるダッシュボードウィジェットのレイアウトと設定"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:420
+#: ../../source/portal-user-guide/portal-configuration/index.rst:423
 msgid "``Portal_CustomStatistic.json``"
 msgstr "``Portal_CustomStatistic.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:420
+#: ../../source/portal-user-guide/portal-configuration/index.rst:423
 msgid "Custom statistic chart definitions displayed on Portal dashboards"
 msgstr "ポータルのダッシュボードに表示されるカスタム統計チャートの定義"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:422
+#: ../../source/portal-user-guide/portal-configuration/index.rst:425
 msgid "``Portal_UserMenu.json``"
 msgstr "``Portal_UserMenu.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:422
+#: ../../source/portal-user-guide/portal-configuration/index.rst:425
 msgid "Custom items and links added to the default user menu"
 msgstr "デフォルトのユーザーメニューに追加されたカスタム項目およびリンク"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:424
+#: ../../source/portal-user-guide/portal-configuration/index.rst:427
 msgid "``Portal_CaseDetails.json``"
 msgstr "``Portal_CaseDetails.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:424
+#: ../../source/portal-user-guide/portal-configuration/index.rst:427
 msgid "Configuration of built-in widgets or custom panels on the case details page"
 msgstr "ケース詳細ページにおける組み込みウィジェットまたはカスタムパネルの設定"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:426
+#: ../../source/portal-user-guide/portal-configuration/index.rst:429
 msgid "``Portal_ThirdPartyApplications.json``"
 msgstr "``Portal_ThirdPartyApplications.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:426
+#: ../../source/portal-user-guide/portal-configuration/index.rst:429
 msgid "Third-party application links integrated into the Portal menu"
 msgstr "ポータルメニューに統合されたサードパーティ製アプリケーションへのリンク"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:428
+#: ../../source/portal-user-guide/portal-configuration/index.rst:431
 msgid "``Portal_CustomMenuItems.json``"
 msgstr "``Portal_CustomMenuItems.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:428
+#: ../../source/portal-user-guide/portal-configuration/index.rst:431
 msgid "Custom items added to the left-side navigation menu"
 msgstr "左側のナビゲーションメニューに追加されたカスタム項目"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:430
+#: ../../source/portal-user-guide/portal-configuration/index.rst:433
 msgid "``Portal_ExternalLinks.json``"
 msgstr "``Portal_ExternalLinks.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:430
+#: ../../source/portal-user-guide/portal-configuration/index.rst:433
 msgid "External link processes displayed in the left-side navigation or process list page"
 msgstr "左側のナビゲーションまたはプロセス一覧ページに表示される外部リンクの処理"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:432
+#: ../../source/portal-user-guide/portal-configuration/index.rst:435
 msgid "``Portal_MenuOrder.json``"
 msgstr "``Portal_MenuOrder.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:432
+#: ../../source/portal-user-guide/portal-configuration/index.rst:435
 msgid "Custom ordering of the main navigation menu items in the sidebar"
 msgstr "サイドバーのメインナビゲーションメニュー項目の順序をカスタマイズする"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:436
+#: ../../source/portal-user-guide/portal-configuration/index.rst:439
 #, python-brace-format
 msgid "Except for ``Portal_MenuOrder.json`` (a single configuration object, not a list), each file's content is a wrapper object: ``{\"version\": \"...\", \"items\": [...]}``. The ``version`` field identifies the format of the file itself and is used to migrate older exports on import - individual entries in ``items`` do not carry their own ``version`` field."
 msgstr "``Portal_MenuOrder.json`` （リストではなく単一の設定オブジェクト）を除き、各ファイルの内容はラッパーオブジェクトです：``{\"version\": \"...\", \"items\": [...]}``。``version`` フィールドはファイル自体のフォーマットを識別するもので、インポート時に古いエクスポートを移行するために使用されます。``items`` 内の個々のエントリーは、それぞれ独自の ``version`` フィールドを持ちません。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:442
+#: ../../source/portal-user-guide/portal-configuration/index.rst:445
 msgid "HowTo: export a Portal package"
 msgstr "ハウツー：ポータルパッケージのエクスポート"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:444
+#: ../../source/portal-user-guide/portal-configuration/index.rst:447
 msgid "Select :guilabel:`Export` button."
 msgstr ":guilabel:`の「` 」エクスポートボタンを選択してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:446
+#: ../../source/portal-user-guide/portal-configuration/index.rst:449
 msgid "The package is downloaded as ``Portal_Package.zip``."
 msgstr "このパッケージは、``Portal_Package.zip`` からダウンロードできます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:449
+#: ../../source/portal-user-guide/portal-configuration/index.rst:452
 msgid "HowTo: import a Portal package"
 msgstr "ハウツー：ポータルパッケージのインポート"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:451
+#: ../../source/portal-user-guide/portal-configuration/index.rst:454
 msgid "Select :guilabel:`Import` button."
 msgstr ":guilabel:`の「` 」ボタンをクリックしてインポートしてください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:453
+#: ../../source/portal-user-guide/portal-configuration/index.rst:456
 msgid "The :guilabel:`Import Portal Package` dialog is opened."
 msgstr "「:guilabel:`」のインポートポータルパッケージ「` 」ダイアログが開きます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:455
+#: ../../source/portal-user-guide/portal-configuration/index.rst:458
 msgid "Drag and drop, or click :guilabel:`browse files` to select the zip file containing the Portal package you want to import."
 msgstr "ドラッグ＆ドロップするか、:guilabel:`をクリックしてファイルを参照し、` から、インポートしたい Portal パッケージを含む ZIP ファイルを選択してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:457
+#: ../../source/portal-user-guide/portal-configuration/index.rst:460
 msgid "|import-portal-package-dialog|"
 msgstr "|import-portal-package-dialog|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:542
+#: ../../source/portal-user-guide/portal-configuration/index.rst:545
 msgid "Import Portal package dialog"
 msgstr "Portal パッケージのインポートダイアログ"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:459
+#: ../../source/portal-user-guide/portal-configuration/index.rst:462
 msgid "The dialog previews the recognized and unrecognized files found in the uploaded zip:"
 msgstr "このダイアログでは、アップロードされたzipファイル内に見つかった、認識されたファイルと認識されなかったファイルをプレビュー表示します："
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:461
+#: ../../source/portal-user-guide/portal-configuration/index.rst:464
 msgid "Recognized files are marked valid and will be imported."
 msgstr "認識されたファイルは有効とマークされ、インポートされます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:462
+#: ../../source/portal-user-guide/portal-configuration/index.rst:465
 msgid "Unrecognized files are skipped and will not be imported."
 msgstr "認識されないファイルはスキップされ、インポートされません。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:464
+#: ../../source/portal-user-guide/portal-configuration/index.rst:467
 msgid "|import-portal-package-preview|"
 msgstr "|import-portal-package-preview|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:544
+#: ../../source/portal-user-guide/portal-configuration/index.rst:547
 msgid "Import Portal package preview with valid and invalid files"
 msgstr "有効なファイルと無効なファイルを含む Portal パッケージのプレビューをインポートする"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:466
+#: ../../source/portal-user-guide/portal-configuration/index.rst:469
 msgid "Select :guilabel:`Import` button to apply the package."
 msgstr "「:guilabel:`」を選択し、「` 」ボタンをクリックしてパッケージを適用してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:468
+#: ../../source/portal-user-guide/portal-configuration/index.rst:471
 msgid "The dialog shows the result for each file: imported successfully, skipped (unrecognized), or failed."
 msgstr "ダイアログには、各ファイルの結果（インポート成功、スキップ（認識不可）、失敗）が表示されます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:472
+#: ../../source/portal-user-guide/portal-configuration/index.rst:475
 msgid "Importing a package **replaces** the existing configuration for each recognized file type. This action cannot be undone."
 msgstr "**パッケージをインポートすると、** 各認識されたファイルタイプに対する既存の設定が置き換えられます。この操作は元に戻すことができません。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:473
+#: ../../source/portal-user-guide/portal-configuration/index.rst:476
 msgid "File names must match exactly as :ref:`listed above <exportable-configuration-files>` for a file to be recognized on import."
 msgstr "インポート時にファイルが認識されるためには、ファイル名が :ref:`上記に記載されているもの <exportable-configuration-files>` と完全に一致している必要があります。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:476
+#: ../../source/portal-user-guide/portal-configuration/index.rst:479
 msgid "Only ``.zip`` files are accepted. If the uploaded file cannot be read, or contains no recognized Portal configuration files, an error message is shown and nothing is imported."
 msgstr "``.zip`` 形式のファイルのみ受け付けます。アップロードされたファイルが読み取れない場合、または認識可能なポータル設定ファイルが含まれていない場合は、エラーメッセージが表示され、何もインポートされません。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:481
+#: ../../source/portal-user-guide/portal-configuration/index.rst:484
 msgid "Different Portal Configuration actions require specific permissions:"
 msgstr "ポータルの各種設定操作には、それぞれ特定の権限が必要です："
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:489
+#: ../../source/portal-user-guide/portal-configuration/index.rst:492
 msgid "**Import private dashboard**"
 msgstr "**プライベートダッシュボードをインポート**"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:489
+#: ../../source/portal-user-guide/portal-configuration/index.rst:492
 msgid ":ref:`🔑DashboardImportOwn <DashboardImportOwn>`"
 msgstr ":ref:`🔑DashboardImportOwn <DashboardImportOwn>`"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:491
+#: ../../source/portal-user-guide/portal-configuration/index.rst:494
 msgid "**Export private dashboard**"
 msgstr "**非公開ダッシュボードのエクスポート**"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:491
+#: ../../source/portal-user-guide/portal-configuration/index.rst:494
 msgid ":ref:`🔑DashboardExportOwn <DashboardExportOwn>`"
 msgstr ":ref:`🔑DashboardExportOwn <DashboardExportOwn>`"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:493
+#: ../../source/portal-user-guide/portal-configuration/index.rst:496
 msgid "**Import public dashboard**"
 msgstr "**公開ダッシュボードのインポート**"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:493
+#: ../../source/portal-user-guide/portal-configuration/index.rst:496
 msgid ":ref:`🔑DashboardImportPublic <DashboardImportPublic>`"
 msgstr ":ref:`🔑DashboardImportPublic <DashboardImportPublic>`"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:495
+#: ../../source/portal-user-guide/portal-configuration/index.rst:498
 msgid "**Export public dashboard**"
 msgstr "**公開ダッシュボードのエクスポート**"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:495
+#: ../../source/portal-user-guide/portal-configuration/index.rst:498
 msgid ":ref:`🔑DashboardExportPublic <DashboardExportPublic>`"
 msgstr ":ref:`🔑DashboardExportPublic <DashboardExportPublic>`"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:497
+#: ../../source/portal-user-guide/portal-configuration/index.rst:500
 msgid "**Share public dashboard link**"
 msgstr "**公開ダッシュボードのリンクを共有する**"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:497
+#: ../../source/portal-user-guide/portal-configuration/index.rst:500
 msgid ":ref:`🔑ShareDashboardLink <ShareDashboardLink>`"
 msgstr ":ref:`🔑ShareDashboardLink <ShareDashboardLink>`"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:499
+#: ../../source/portal-user-guide/portal-configuration/index.rst:502
 msgid "**Manage sidebar navigation**"
 msgstr "**サイドバーのナビゲーションを管理する**"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:501
+#: ../../source/portal-user-guide/portal-configuration/index.rst:504
 msgid "**Export/import Portal package**"
 msgstr "**Portal パッケージのエクスポート/インポート**"
 
@@ -7848,7 +7928,7 @@ msgstr "task-list-icon"
 msgid "|navigate-to-task-widget-page|"
 msgstr "|navigate-to-task-widget-page|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:432
+#: ../../source/portal-user-guide/task-widget/index.rst:447
 msgid "Menu to navigate to the Task Widget page"
 msgstr "タスクウィジェットページへ移動するメニュー"
 
@@ -7888,7 +7968,7 @@ msgstr "技術ケースID（この列はデフォルトでは表示されませ�
 msgid "|task-key-information|"
 msgstr "|task-key-information|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:434
+#: ../../source/portal-user-guide/task-widget/index.rst:449
 msgid "Task Widget: key information"
 msgstr "タスクウィジェット：主な情報"
 
@@ -7908,7 +7988,7 @@ msgstr "これらの操作のうちどれが利用可能かは、ウィジェッ
 msgid "|task-quick-search-textbox|"
 msgstr "|task-quick-search-textbox|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:472
+#: ../../source/portal-user-guide/task-widget/index.rst:487
 msgid "Dashboard task widget's quick search"
 msgstr "ダッシュボードのタスクウィジェットのクイック検索"
 
@@ -7924,7 +8004,7 @@ msgstr ":guilabel:`一括選択` を使用すると、複数のタスクを選�
 msgid "|bulk-delegate-task|"
 msgstr "|bulk-delegate-task|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:474
+#: ../../source/portal-user-guide/task-widget/index.rst:489
 msgid "Dashboard task widget bulk delegate feature"
 msgstr "ダッシュボードタスクウィジェット一括デリゲート機能"
 
@@ -8020,7 +8100,7 @@ msgstr "行をクリックすると、既定ではタスクの詳細が開きま
 msgid "|detailed-task-information|"
 msgstr "|detailed-task-information|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:442
+#: ../../source/portal-user-guide/task-widget/index.rst:457
 msgid "The Task Details page"
 msgstr "タスクの詳細ページ"
 
@@ -8040,7 +8120,7 @@ msgstr "**タスクの詳細**: タスクの説明に続き、ロールおよび
 msgid "|detailed-task-information-data-description|"
 msgstr "|detailed-task-information-data-description|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:436
+#: ../../source/portal-user-guide/task-widget/index.rst:451
 msgid "Task Details: General section"
 msgstr "タスクの詳細：一般セクション"
 
@@ -8052,7 +8132,7 @@ msgstr "**ドキュメント**: ケースに添付されたドキュメントは
 msgid "|detailed-task-information-documents|"
 msgstr "|detailed-task-information-documents|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:440
+#: ../../source/portal-user-guide/task-widget/index.rst:455
 msgid "Task Details: Documents section"
 msgstr "タスクの詳細：ドキュメントセクション"
 
@@ -8064,7 +8144,7 @@ msgstr "**ノート**: タスクのノートです。:guilabel:`System notes` �
 msgid "|detailed-task-information-note|"
 msgstr "|detailed-task-information-note|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:438
+#: ../../source/portal-user-guide/task-widget/index.rst:453
 msgid "Task Details: Notes section"
 msgstr "タスクの詳細：ノートセクション"
 
@@ -8076,291 +8156,299 @@ msgstr "タスクに注意が必要な場合は、ウィジェットの上にス
 msgid "|task-status-banner|"
 msgstr "|task-status-banner|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:466
+#: ../../source/portal-user-guide/task-widget/index.rst:481
 msgid "Task Details: the Status banner"
 msgstr "タスクの詳細：ステータスバナー"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:211
+#: ../../source/portal-user-guide/task-widget/index.rst:208
+msgid "Working on a Task"
+msgstr "タスクの操作"
+
+#: ../../source/portal-user-guide/task-widget/index.rst:212
+msgid "Try to avoid using back button while you work on a task. When you submit a task, Axon Ivy completes it and removes its form from the session. Going back does not reopen the task. The browser requests a form that no longer exists, and Portal shows a **View Expired** page. For tasks shown in an iframe, the header may even show the name of the previous task. Your data is not lost and the workflow is not affected, because the task is already completed. To navigate, use the Portal controls instead: the breadcrumb, the :guilabel:`Close` button, or the task list. If you see **View Expired**, click :guilabel:`Back to application` and open the next task from the task list."
+msgstr "タスクの操作中は、ブラウザーの戻るボタンを使わないでください。タスクを送信すると、Axon Ivyはタスクを完了し、そのフォームをセッションから削除します。戻るボタンを押してもタスクは再開されません。ブラウザーが存在しないフォームを要求するため、Portalに **ビューの有効期限切れ** ページが表示されます。iframe内に表示されたタスクでは、ヘッダーに前のタスク名が表示されることもあります。タスクはすでに完了しているため、データが失われたりワークフローに影響したりすることはありません。移動には、代わりにPortalの操作項目（パンくずリスト、:guilabel:`閉じる` ボタン、またはタスクリスト）を使用してください。**ビューの有効期限切れ** が表示された場合は、:guilabel:`アプリケーションに戻る` をクリックし、タスクリストから次のタスクを開いてください。"
+
+#: ../../source/portal-user-guide/task-widget/index.rst:226
 msgid "HowTo: Configure the Task Widget"
 msgstr "ハウツー：タスクウィジェットの設定方法"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:213
+#: ../../source/portal-user-guide/task-widget/index.rst:228
 msgid "The Task Widget page functions as a dashboard accessible from the top-level menu. To customize the task list, navigate to :ref:`Dashboard configuration <dashboard-configuration>`."
 msgstr "タスクウィジェットページは、トップレベルメニューからアクセス可能なダッシュボードとして機能します。タスクリストをカスタマイズするには、:ref:`ダッシュボードの設定 <dashboard-configuration>` に移動します。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:216
+#: ../../source/portal-user-guide/task-widget/index.rst:231
 msgid "To restore the dashboard to its default settings, including the menu icon and task list layout, delete the dashboard. Portal will automatically recreate the dashboard with the default settings."
 msgstr "メニューアイコン、タスクリストのレイアウトを含め、ダッシュボードを初期設定に戻すには、ダッシュボードを削除します。ポータルは自動的に初期設定でダッシュボードを作成し直します。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:220
+#: ../../source/portal-user-guide/task-widget/index.rst:235
 msgid "HowTo: Move and Resize Widgets in Task Details"
 msgstr "ハウツー：タスクの詳細のウィジェットを移動し、サイズを変更する"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:222
-#: ../../source/portal-user-guide/task-widget/index.rst:240
-#: ../../source/portal-user-guide/task-widget/index.rst:275
+#: ../../source/portal-user-guide/task-widget/index.rst:237
+#: ../../source/portal-user-guide/task-widget/index.rst:255
 #: ../../source/portal-user-guide/task-widget/index.rst:290
-#: ../../source/portal-user-guide/task-widget/index.rst:314
-#: ../../source/portal-user-guide/task-widget/index.rst:335
-#: ../../source/portal-user-guide/task-widget/index.rst:353
-#: ../../source/portal-user-guide/task-widget/index.rst:366
+#: ../../source/portal-user-guide/task-widget/index.rst:305
+#: ../../source/portal-user-guide/task-widget/index.rst:329
+#: ../../source/portal-user-guide/task-widget/index.rst:350
+#: ../../source/portal-user-guide/task-widget/index.rst:368
+#: ../../source/portal-user-guide/task-widget/index.rst:381
 msgid "Open the task details of a task"
 msgstr "タスクのタスクの詳細を開きます。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:460
+#: ../../source/portal-user-guide/task-widget/index.rst:475
 msgid "Task Details: button to switch to the edit mode"
 msgstr "タスクの詳細：編集モードに切り替えるボタン"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:228
+#: ../../source/portal-user-guide/task-widget/index.rst:243
 msgid "Click on the :guilabel:`Save` button to save current state of page and switch to readonly mode."
 msgstr ":guilabel:`保存` ボタンをクリックして、ページの現在の状態を保存し、読み取り専用モードに切り替えます。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:458
+#: ../../source/portal-user-guide/task-widget/index.rst:473
 msgid "Task Details: save button"
 msgstr "タスクの詳細：保存ボタン"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:232
+#: ../../source/portal-user-guide/task-widget/index.rst:247
 msgid "Click :guilabel:`Reset` button to reset to default configuration."
 msgstr ":guilabel:`リセット` ボタンをクリックして初期設定にリセットします。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:462
+#: ../../source/portal-user-guide/task-widget/index.rst:477
 msgid "Task Details: button to reset to the default configurations"
 msgstr "タスクの詳細：デフォルト設定にリセットするボタン"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:251
+#: ../../source/portal-user-guide/task-widget/index.rst:266
 msgid "|how-to-upload-document|"
 msgstr "|how-to-upload-document|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:444
+#: ../../source/portal-user-guide/task-widget/index.rst:459
 msgid "Task Details:Add document dialog"
 msgstr "タスクの詳細：ドキュメントの追加ダイアログ"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:470
+#: ../../source/portal-user-guide/task-widget/index.rst:485
 msgid "Task Details: rename document dialog"
 msgstr "タスク詳細: ドキュメント名の変更ダイアログ"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:277
+#: ../../source/portal-user-guide/task-widget/index.rst:292
 msgid "Click on the |delete-icon| button next to the attachment you want to remove"
 msgstr "削除したい添付ファイルの隣にある |delete-icon| ボタンをクリックします。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:282
+#: ../../source/portal-user-guide/task-widget/index.rst:297
 msgid "Confirm the deletion with the button :guilabel:`Delete`"
 msgstr ":guilabel:`削除` ボタンをクリックして、削除を確定します。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:284
+#: ../../source/portal-user-guide/task-widget/index.rst:299
 msgid "|how-to-delete-document|"
 msgstr "|how-to-delete-document|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:446
+#: ../../source/portal-user-guide/task-widget/index.rst:461
 msgid "Task Details: Delete document confirm dialog"
 msgstr "タスクの詳細：ドキュメントの削除の確認ダイアログ"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:288
+#: ../../source/portal-user-guide/task-widget/index.rst:303
 msgid "HowTo: Preview a Document of a Task"
 msgstr "ハウツー：タスクのドキュメントをプレビューする方法"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:468
+#: ../../source/portal-user-guide/task-widget/index.rst:483
 msgid "Task Details: preview document dialog"
 msgstr "タスクの詳細: ドキュメントのプレビューダイアログ"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:307
+#: ../../source/portal-user-guide/task-widget/index.rst:322
 msgid "To enable this feature, set :ref:`Portal settings <update-portal-settings>` ``Portal.Document.EnablePreview`` to true. For Office documents, deploy `DocFactory <https://market.axonivy.com/doc-factory#tab-description>`_ in the same security context."
 msgstr "この機能を有効にするには、:ref:`Portal 設定 <update-portal-settings>` の ``Portal.Document.EnablePreview`` をtrueに設定してください。Office文書の場合は、`DocFactory <https://market.axonivy.com/doc-factory#tab-description>`_ を同じセキュリティコンテキストでデプロイしてください。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:312
+#: ../../source/portal-user-guide/task-widget/index.rst:327
 msgid "HowTo: Add a Note to a Task"
 msgstr "ハウツー：タスクにメモを追加する方法"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:316
+#: ../../source/portal-user-guide/task-widget/index.rst:331
 msgid "Click the |add-icon| button in the header of the **Notes** widget"
 msgstr "**ノート** ウィジェットのヘッダーにある |add-icon| ボタンをクリックします。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:318
+#: ../../source/portal-user-guide/task-widget/index.rst:333
 msgid "The :guilabel:`Add note` dialog is opened"
 msgstr ":guilabel:`ノートを追加` ダイアログが開きます。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:320
+#: ../../source/portal-user-guide/task-widget/index.rst:335
 msgid "Enter your note"
 msgstr "ノートを入力します。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:322
+#: ../../source/portal-user-guide/task-widget/index.rst:337
 msgid "Confirm your note by clicking the button :guilabel:`Save`"
 msgstr ":guilabel:`保存` ボタンをクリックして、ノートを確定します。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:324
+#: ../../source/portal-user-guide/task-widget/index.rst:339
 msgid "|how-to-add-note|"
 msgstr "|how-to-add-note|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:448
+#: ../../source/portal-user-guide/task-widget/index.rst:463
 msgid "Task Details: Add note dialog"
 msgstr "タスクの詳細：ノートの追加ダイアログ"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:329
+#: ../../source/portal-user-guide/task-widget/index.rst:344
 msgid "Task notes are displayed in the ``Notes`` table of the task details and in the ``History`` table of its business case"
 msgstr "タスクノートは、タスク詳細の ``Notes`` テーブルおよびそのビジネスケースの ``History`` テーブルに表示されます。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:330
+#: ../../source/portal-user-guide/task-widget/index.rst:345
 msgid "If the task belongs to a technical case, notes are also displayed in the ``History`` table of that technical case"
 msgstr "当該タスクが技術的なケースに属する場合、注記は当該技術ケースの ``History`` テーブルにも表示されます。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:333
+#: ../../source/portal-user-guide/task-widget/index.rst:348
 msgid "HowTo: Export a Task History"
 msgstr "ハウツー：タスク履歴のエクスポート方法"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:337
+#: ../../source/portal-user-guide/task-widget/index.rst:352
 msgid "Click on |show-more-icon| :guilabel:`Show more` in the header of the **Notes** widget"
 msgstr "**ノート** ウィジェットのヘッダーにある |show-more-icon| :guilabel:`さらに表示` をクリックします。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:450
+#: ../../source/portal-user-guide/task-widget/index.rst:465
 msgid "Task Details: Link to show more notes details"
 msgstr "タスクの詳細：ノートの詳細を表示するリンク"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:341
+#: ../../source/portal-user-guide/task-widget/index.rst:356
 msgid "A new page with the task history is opened"
 msgstr "タスク履歴を含む新しいページが開きます。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:343
+#: ../../source/portal-user-guide/task-widget/index.rst:358
 msgid "You may export the history by clicking on the button :guilabel:`Export to Excel`"
 msgstr ":guilabel:`Excel にエクスポート` ボタンをクリックして、履歴をエクスポートできます。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:345
+#: ../../source/portal-user-guide/task-widget/index.rst:360
 msgid "|how-to-export-note-details|"
 msgstr "|how-to-export-note-details|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:452
+#: ../../source/portal-user-guide/task-widget/index.rst:467
 msgid "Link to export task notes"
 msgstr "タスクのノートをエクスポートするリンク"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:351
+#: ../../source/portal-user-guide/task-widget/index.rst:366
 msgid "HowTo: Show Workflow Events"
 msgstr "ハウツー：ワークフローイベントを表示する"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:355
-#: ../../source/portal-user-guide/task-widget/index.rst:368
+#: ../../source/portal-user-guide/task-widget/index.rst:370
+#: ../../source/portal-user-guide/task-widget/index.rst:383
 msgid "Click on the |actions-menu-icon| :guilabel:`Actions` menu in the **Summary** widget"
 msgstr "**サマリー** ウィジェットにある |actions-menu-icon| :guilabel:`Actions` メニューをクリックします。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:357
+#: ../../source/portal-user-guide/task-widget/index.rst:372
 msgid "Click :guilabel:`Workflow Events` to open the Workflow Events dialog"
 msgstr ":guilabel:`Workflow Events` をクリックすると、ワークフローイベントダイアログが開きます。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:359
+#: ../../source/portal-user-guide/task-widget/index.rst:374
 msgid "**Workflow Events dialog**"
 msgstr "**ワークフローイベントダイアログ**"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:361
+#: ../../source/portal-user-guide/task-widget/index.rst:376
 msgid "|workflow-events-table|"
 msgstr "|workflow-events-table|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:454
+#: ../../source/portal-user-guide/task-widget/index.rst:469
 msgid "Workflow events of task dialog"
 msgstr "タスクのワークフローイベントダイアログ"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:364
+#: ../../source/portal-user-guide/task-widget/index.rst:379
 msgid "HowTo: Show Custom Fields"
 msgstr "ハウツー：カスタムフィールドを表示する"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:370
+#: ../../source/portal-user-guide/task-widget/index.rst:385
 msgid "Click :guilabel:`Custom Fields` to open the Custom Fields dialog"
 msgstr ":guilabel:`Custom Fields` をクリックすると、カスタムフィールドダイアログが開きます。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:372
+#: ../../source/portal-user-guide/task-widget/index.rst:387
 msgid "**Custom Fields dialog**"
 msgstr "**カスタムフィールドダイアログ**"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:374
+#: ../../source/portal-user-guide/task-widget/index.rst:389
 msgid "|custom-fields-dialog|"
 msgstr "|custom-fields-dialog|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:456
+#: ../../source/portal-user-guide/task-widget/index.rst:471
 msgid "Custom fields of task dialog"
 msgstr "タスクダイアログのカスタムフィールド"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:377
+#: ../../source/portal-user-guide/task-widget/index.rst:392
 msgid "HowTo: Share Task Details"
 msgstr "ハウツー：タスクの詳細を共有する"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:379
+#: ../../source/portal-user-guide/task-widget/index.rst:394
 msgid "Open the task details"
 msgstr "タスクの詳細を開きます。"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:383
+#: ../../source/portal-user-guide/task-widget/index.rst:398
 msgid "|how-to-share-task-details|"
 msgstr "|how-to-share-task-details|"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:464
+#: ../../source/portal-user-guide/task-widget/index.rst:479
 msgid "Task Details: button to get the shareable link of the task details"
 msgstr "タスクの詳細：タスクの詳細の共有可能なリンクを取得するボタン"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:388
+#: ../../source/portal-user-guide/task-widget/index.rst:403
 msgid "Different task operations require specific permissions:"
 msgstr "異なるタスク操作には、特定の権限が必要となります："
 
-#: ../../source/portal-user-guide/task-widget/index.rst:396
+#: ../../source/portal-user-guide/task-widget/index.rst:411
 msgid "**Reset task**"
 msgstr "**タスクをリセットします**"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:396
+#: ../../source/portal-user-guide/task-widget/index.rst:411
 msgid ":ref:`🔑TaskDisplayResetAction <TaskDisplayResetAction>`"
 msgstr ":ref:`🔑TaskDisplayResetAction <TaskDisplayResetAction>`"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:399
+#: ../../source/portal-user-guide/task-widget/index.rst:414
 msgid "**Reserve task**"
 msgstr "**タスクを予約する**"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:399
+#: ../../source/portal-user-guide/task-widget/index.rst:414
 msgid ":ref:`🔑TaskDisplayReserveAction <TaskDisplayReserveAction>`"
 msgstr ":ref:`🔑TaskDisplayReserveAction <TaskDisplayReserveAction>`"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:402
+#: ../../source/portal-user-guide/task-widget/index.rst:417
 msgid "**Delegate task**"
 msgstr "**タスクを委任する**"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:402
+#: ../../source/portal-user-guide/task-widget/index.rst:417
 msgid ":ref:`🔑TaskDisplayDelegateAction <TaskDisplayDelegateAction>`"
 msgstr ":ref:`🔑TaskDisplayDelegateAction <TaskDisplayDelegateAction>`"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:405
+#: ../../source/portal-user-guide/task-widget/index.rst:420
 msgid "**Destroy task**"
 msgstr "**タスクを破棄する**"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:405
+#: ../../source/portal-user-guide/task-widget/index.rst:420
 msgid ":ref:`🔑TaskDisplayDestroyAction <TaskDisplayDestroyAction>`"
 msgstr ":ref:`🔑TaskDisplayDestroyAction <TaskDisplayDestroyAction>`"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:408
+#: ../../source/portal-user-guide/task-widget/index.rst:423
 msgid "**View additional options**"
 msgstr "**追加オプションを表示**"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:408
+#: ../../source/portal-user-guide/task-widget/index.rst:423
 msgid ":ref:`🔑TaskDisplayAdditionalOptions <TaskDisplayAdditionalOptions>`"
 msgstr ":ref:`🔑TaskDisplayAdditionalOptions <TaskDisplayAdditionalOptions>`"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:411
+#: ../../source/portal-user-guide/task-widget/index.rst:426
 msgid "**View workflow events**"
 msgstr "**ワークフローイベントを表示する**"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:411
+#: ../../source/portal-user-guide/task-widget/index.rst:426
 msgid ":ref:`🔑TaskDisplayWorkflowEventAction <TaskDisplayWorkflowEventAction>` and 🔑WorkflowEventReadAll"
 msgstr ":ref:`🔑TaskDisplayWorkflowEventAction <TaskDisplayWorkflowEventAction>` および 🔑WorkflowEventReadAll"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:415
+#: ../../source/portal-user-guide/task-widget/index.rst:430
 msgid ":ref:`🔑TaskDisplayCustomFieldsAction <TaskDisplayCustomFieldsAction>`"
 msgstr ":ref:`🔑TaskDisplayCustomFieldsAction <TaskDisplayCustomFieldsAction>`"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:418
+#: ../../source/portal-user-guide/task-widget/index.rst:433
 msgid "**Add/delete task documents**"
 msgstr "**タスク文書の追加／削除**"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:422
+#: ../../source/portal-user-guide/task-widget/index.rst:437
 msgid "**Add note to task**"
 msgstr "**タスクに注記を追加してください。**"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:425
+#: ../../source/portal-user-guide/task-widget/index.rst:440
 msgid "**Share task details link**"
 msgstr "**タスク詳細を共有するリンク**"
 
-#: ../../source/portal-user-guide/task-widget/index.rst:425
+#: ../../source/portal-user-guide/task-widget/index.rst:440
 msgid ":ref:`🔑ShareTaskDetailsLink <ShareTaskDetailsLink>`"
 msgstr ":ref:`🔑ShareTaskDetailsLink <ShareTaskDetailsLink>`"
 
@@ -9306,3 +9394,6 @@ msgstr ":ref:`🔑ShareTaskDetailsLink <ShareTaskDetailsLink>`"
 
 #~ msgid "Press **Alt + Q** repeatedly to navigate menu options"
 #~ msgstr "メニューオプションを移動するには、**Alt + Q** を繰り返し押してください。"
+
+#~ msgid "|process-default-image-values|"
+#~ msgstr "|process-default-image-values|"
