@@ -9,7 +9,7 @@
   </parent>
   <groupId>com.axonivy.portal</groupId>
   <artifactId>public-api</artifactId>
-  <version>14.0.2</version>
+  <version>14.0.3-SNAPSHOT</version>
   <properties>
     <ivy.engine.version>14.0.2</ivy.engine.version>
   </properties>
