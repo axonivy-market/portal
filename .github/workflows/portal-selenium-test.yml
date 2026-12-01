@@ -18,7 +18,7 @@ on:
 
 env:
   ENGINE_DIR: $GITHUB_WORKSPACE/ivy/engine
-  ENGINE_URL: https://developer.axonivy.com/permalink/nightly-12/axonivy-engine.zip
+  ENGINE_URL: ${{ inputs.engineDownloadURL }}
 
 jobs:
   show-branch-info:
@@ -334,7 +334,7 @@ jobs:
         - name: Download engine
           run: |
             cd $ENGINE_DIR
-            wget $ENGINE_URL -O axonivy-engine.zip
+            wget "$ENGINE_URL" -O axonivy-engine.zip
             unzip -o axonivy-engine.zip -d .
             rm axonivy-engine.zip
 
@@ -374,7 +374,7 @@ jobs:
         - name: Run test
           id: run-test
           run: |
-            mvn clean test -f AxonIvyPortal/portal-selenium-test/customized_pom.xml -Divy.engine.download.url=${{ inputs.engineDownloadURL }} -Dtest=${{ inputs.testPatternToRun }} -DbrowserType=FIREFOX -DtrimStackTrace=false -Divy.engine.directory=$ENGINE_DIR -Divy.deploy.timeout.seconds=60 -Divy.engine.start.timeout.seconds=500 -Dsurefire.rerunFailingTestsCount=2
+            mvn clean test -f AxonIvyPortal/portal-selenium-test/customized_pom.xml -Dtest=${{ inputs.testPatternToRun }} -DbrowserType=FIREFOX -DtrimStackTrace=false -Divy.engine.directory="$ENGINE_DIR" -Divy.deploy.timeout.seconds=60 -Divy.engine.start.timeout.seconds=500 -Dsurefire.rerunFailingTestsCount=2
           continue-on-error: true
 
         - name: Archive test diagnostics
