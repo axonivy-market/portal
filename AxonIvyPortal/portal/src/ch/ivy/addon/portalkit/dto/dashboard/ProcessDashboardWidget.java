@@ -65,7 +65,7 @@ public class ProcessDashboardWidget extends DashboardWidget {
 
   @Override
   public void buildStatisticInfos() {
-    PrimeFaces.current().executeScript(String.format(REMOTE_COMMAND_PATTERN, "buildStatisticProcessTypes", id));
+    PrimeFaces.current().executeScript(String.format(REMOTE_COMMAND_PATTERN, "buildStatisticProcessTypes", getSafeId()));
   }
 
   @Override
