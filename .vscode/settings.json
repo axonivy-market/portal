@@ -8,5 +8,7 @@
       "source.organizeImports": "explicit"
     }
   },
-  "axonivy.engine.releaseTrain": "nightly-14"
+  "json.schemaDownload.trustedDomains": {
+    "https://axonivy-market.github.io/": true
+  }
 }
