@@ -111,6 +111,15 @@ public abstract class AbstractTaskTemplateBean implements Serializable {
     });
   }
 
+  /**
+   * @deprecated use {@link #loadSideStepList(ICase)} and {@link #getSideStepList()} instead.
+   */
+  @Deprecated
+  public boolean checkSideStepsEnabled(ICase iCase) {
+    loadSideStepList(iCase);
+    return CollectionUtils.isNotEmpty(sideStepList);
+  }
+
   private void sortSideStepsByName(List<IStartableSideStep> sideSteps) {
     sideSteps.sort((s1, s2) -> s1.getName().compareTo(s2.getName()));
   }
