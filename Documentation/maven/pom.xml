@@ -8,7 +8,7 @@
     <version>${revision}</version>
 
     <properties>
-        <revision>14.0.2</revision>
+        <revision>14.0.3-SNAPSHOT</revision>
     </properties>
 
     <distributionManagement>
