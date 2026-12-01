@@ -124,6 +124,7 @@ jobs:
           fi
 
       - name: Archive screenshot image
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: screenshots
