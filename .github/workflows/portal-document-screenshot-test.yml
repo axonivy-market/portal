@@ -151,8 +151,7 @@ jobs:
       - name: Report
         uses: dorny/test-reporter@v3
         with:
-          # Force a report-only failure on the first attempt for retry validation.
-          artifact: ${{ github.run_attempt == 1 && 'intentionally-missing-reports' || 'screenshot-test-reports' }}
+          artifact: screenshot-test-reports
           name: Screenshot Tests
           path: '*.xml'
           reporter: java-junit
