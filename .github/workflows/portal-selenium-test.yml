@@ -387,7 +387,6 @@ jobs:
           uses: actions/upload-artifact@v7
           with:
             name: selenium-test-diagnostics
-            overwrite: true
             retention-days: 5
             path: |
               AxonIvyPortal/portal-selenium-test/target/testEngineOut.log
@@ -398,7 +397,6 @@ jobs:
           uses: actions/upload-artifact@v7
           with:
             name: screenshots
-            overwrite: true
             retention-days: 5
             path: |
               AxonIvyPortal/portal-selenium-test/target/selenide/reports/*
@@ -409,7 +407,6 @@ jobs:
           uses: actions/upload-artifact@v7
           with:
             name: selenium-test-reports
-            overwrite: true
             retention-days: 5
             path: |
               AxonIvyPortal/portal-selenium-test/target/surefire-reports/*
