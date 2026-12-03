@@ -867,7 +867,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       SidebarSettings: サイドバー設定
       SidebarSettingsReloadWarning: サイドバーの設定が保存されました。変更を反映するにはページをリロードしてください。
       SidebarTopLevelDashboards: サイドバートップレベルダッシュボード
-      SidebarTopLevelDashboardsDescription: サイドバーのトップレベル項目として表示されます。
+      SidebarTopLevelDashboardsDescription: サイドバーのトップレベル項目として表示されます。「メニュー管理」タブで、並べ替えや表示・非表示の切り替えができます。
       SomeThingWentWrong: 問題が発生しました
       Source: ソース
       Start: 開始

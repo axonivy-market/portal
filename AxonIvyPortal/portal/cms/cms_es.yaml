@@ -878,7 +878,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       SidebarSettings: Configuración de la barra lateral
       SidebarSettingsReloadWarning: Configuración de la barra lateral guardada. Recargue la página para aplicar los cambios.
       SidebarTopLevelDashboards: Paneles principales de la barra lateral
-      SidebarTopLevelDashboardsDescription: Aparecen como elementos principales en la barra lateral.
+      SidebarTopLevelDashboardsDescription: Se muestran como elementos principales en la barra lateral. Use la pestaña «Gestión de menús» para reordenarlos, ocultarlos o mostrarlos.
       SomeThingWentWrong: Algo salió mal
       Source: Origen
       Start: Inicio

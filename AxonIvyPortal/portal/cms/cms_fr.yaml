@@ -880,7 +880,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       SidebarSettings: Paramètres de la barre latérale
       SidebarSettingsReloadWarning: Paramètres de la barre latérale enregistrés. Rechargez la page pour appliquer les modifications.
       SidebarTopLevelDashboards: Tableaux de bord principaux de la barre latérale
-      SidebarTopLevelDashboardsDescription: Apparaissent comme éléments principaux dans la barre latérale.
+      SidebarTopLevelDashboardsDescription: S’affichent comme éléments principaux dans la barre latérale. Utilisez l’onglet « Gestion des menus » pour les réorganiser, les masquer ou les afficher.
       SomeThingWentWrong: Quelque chose n'a pas fonctionné
       Source: Source
       Start: Démarrage

@@ -874,7 +874,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       SidebarSettings: Sidebar settings
       SidebarSettingsReloadWarning: Sidebar settings saved. Reload the page to apply the changes.
       SidebarTopLevelDashboards: Sidebar top-level dashboards
-      SidebarTopLevelDashboardsDescription: Appear as top-level items in the sidebar.
+      SidebarTopLevelDashboardsDescription: Shown as top-level items in the sidebar. Use the Menu management tab to reorder them or to hide/show them.
       SomeThingWentWrong: Something went wrong
       Source: Source
       Start: Start

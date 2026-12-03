@@ -881,7 +881,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       SidebarSettings: Seitenleisten-Einstellungen
       SidebarSettingsReloadWarning: Seitenleisten-Einstellungen gespeichert. Laden Sie die Seite neu, um die Änderungen zu übernehmen.
       SidebarTopLevelDashboards: Seitenleisten-Haupteinträge
-      SidebarTopLevelDashboardsDescription: Erscheinen als Haupteinträge in der Seitenleiste.
+      SidebarTopLevelDashboardsDescription: Werden als Haupteinträge in der Seitenleiste angezeigt. Im Tab „Menüverwaltung“ können Sie die Reihenfolge ändern oder Einträge ein- und ausblenden.
       SomeThingWentWrong: Etwas ist schief gelaufen
       Source: Quelle
       Start: Start
