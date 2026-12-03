@@ -1851,10 +1851,10 @@ body.dark .focused {
 }
 
 /* ============== DIALOG FOOTER - CONFIRMATION DIALOG ============================  **/
-.ui-leave-button {
+.ui-reserve-task-button {
   color: var(--text-color) !important;
-  background-color: var(--ui-leave-button-color) !important;
-  border: 1px solid var(--ui-leave-button-color) !important;
+  background-color: var(--ui-reserve-task-button-color) !important;
+  border: 1px solid var(--ui-reserve-task-button-color) !important;
 }
 .ui-leave-button,
 .ui-reserve-task-button,

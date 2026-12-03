@@ -353,7 +353,7 @@
   --accessibility-shortcut-text-color: var(--ivy-primary-color-black);
 
   /* Confirmation dialog footer button*/
-  --ui-leave-button-color: var(--ivy-primary-color-grey-dark);
+  --ui-reserve-task-button-color: var(--ivy-primary-color-grey-dark);
 
   /* Dashboard configuration*/
   --dashboard-action-container-text-color: var(--ivy-primary-color-white);
