@@ -65,7 +65,12 @@ class TestHomepageUtils {
     assumeTrue(PermissionUtils.checkAccessFullProcessListPermission(), "demo user needs process list access");
     Ivy.var().set(DEFAULT_HOMEPAGE_KEY, PROCESS);
 
-    assertThat(HomepageUtils.findHomepage().getName()).isEqualTo(PROCESS);
+    Homepage homepage = HomepageUtils.findHomepage();
+    assertThat(homepage.getName()).isEqualTo(PROCESS);
+    Homepage defaultOption = HomepageUtils.loadHomepageOptionsForProfile().getFirst();
+    assertThat(defaultOption.getName()).isEmpty();
+    assertThat(defaultOption.getLabel()).isEqualTo(Ivy.cms().co(
+        "/ch.ivy.addon.portalkit.ui.jsf/MyProfile/defaultOption", List.of(homepage.getLabel())));
   }
 
   @Test
@@ -112,6 +117,10 @@ class TestHomepageUtils {
     Homepage homepage = HomepageUtils.findHomepage();
     assertThat(homepage).isNull();
     assertThat(HomepageUtils.findDefaultHomepage()).isNull();
+    assertThat(HomepageUtils.loadHomepageOptionsForProfile()).singleElement().satisfies(option -> {
+      assertThat(option.getName()).isEmpty();
+      assertThat(option.getLabel()).isEmpty();
+    });
     assertThat(HomepageUtils.findHomepageInMyProfile().getName()).isEmpty();
     assertThat(HomepageUtils.isNoHomepageAvailable(homepage, false, false)).isTrue();
     assertThat(HomepageUtils.isNoHomepageAvailable(homepage, true, false)).isFalse();

@@ -40,6 +40,17 @@ public class HomepageUtils {
     return homepages;
   }
 
+  public static List<Homepage> loadHomepageOptionsForProfile() {
+    List<Homepage> homepages = loadHomepages();
+    Homepage defaultHomepage = homepages.isEmpty() ? null : findGlobalOrFirst(homepages);
+    String label = defaultHomepage == null ? null : defaultHomepage.getLabel();
+    Homepage defaultOption = new Homepage();
+    defaultOption.setLabel(StringUtils.isBlank(label) ? StringUtils.EMPTY
+        : Ivy.cms().co("/ch.ivy.addon.portalkit.ui.jsf/MyProfile/defaultOption", List.of(label)));
+    homepages.addFirst(defaultOption);
+    return homepages;
+  }
+
   private static String findRelativeUrlByKeywork(String keyword) {
     String friendlyRequestPath = ProcessStartUtils.findFriendlyRequestPathContainsKeyword(keyword);
     String newDashboardLink = ProcessStartAPI.findRelativeUrlByProcessStartFriendlyRequestPath(friendlyRequestPath);
