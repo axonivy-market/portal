@@ -174,7 +174,7 @@ public class PortalMenuNavigator {
     return switch (definition.getSource()) {
       case STANDARD -> toStandardSubMenuItem((StandardMenuItemDefinition) definition);
       case DASHBOARD -> toMainDashboardSubMenuItem((DashboardMenuItemDefinition) definition, currentLanguage);
-      case CUSTOM_MENU_CONFIGURATION -> customItems.get(definition.getId());
+      case CALLABLE, CUSTOM_MENU_CONFIGURATION -> customItems.get(definition.getId());
       default -> null;
     };
   }
