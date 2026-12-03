@@ -67,7 +67,7 @@ public final class MenuLoader implements Serializable {
       if (def == null) {
         continue;
       }
-      def.setVisible(entry.visible());
+      def.setVisible(entry.isVisible());
       def.setIndex(ordered.size());
       ordered.add(def);
     }

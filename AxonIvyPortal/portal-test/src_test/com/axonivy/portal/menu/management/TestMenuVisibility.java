@@ -41,7 +41,7 @@ class TestMenuVisibility {
 
     List<MenuOrderEntry> saved = MenuOrderService.getInstance().findAll();
     assertThat(saved).extracting(MenuOrderEntry::getId).containsExactly("PROCESS", "DASHBOARD");
-    assertThat(saved).extracting(MenuOrderEntry::visible).containsExactly(true, false);
+    assertThat(saved).extracting(MenuOrderEntry::isVisible).containsExactly(true, false);
   }
 
   @Test
@@ -50,7 +50,7 @@ class TestMenuVisibility {
 
     MenuLoader.persistManifest(List.of(discovered));
 
-    assertThat(MenuOrderService.getInstance().findAll()).extracting(MenuOrderEntry::visible).containsExactly(true);
+    assertThat(MenuOrderService.getInstance().findAll()).extracting(MenuOrderEntry::isVisible).containsExactly(true);
   }
 
   @Test
@@ -95,7 +95,7 @@ class TestMenuVisibility {
 
     assertThat(bean.lastVisibleMenuWarningShown).isTrue();
     assertThat(bean.isSidebarSettingsSaved()).isFalse();
-    assertThat(MenuOrderService.getInstance().findAll()).extracting(MenuOrderEntry::visible)
+    assertThat(MenuOrderService.getInstance().findAll()).extracting(MenuOrderEntry::isVisible)
         .containsExactly(true, false);
   }
 
@@ -138,7 +138,7 @@ class TestMenuVisibility {
     assertThat(bean.lastVisibleMenuWarningShown).isFalse();
     List<MenuOrderEntry> saved = MenuOrderService.getInstance().findAll();
     assertThat(saved).extracting(MenuOrderEntry::getId).containsExactly("DASHBOARD", "PROCESS");
-    assertThat(saved).extracting(MenuOrderEntry::visible).containsExactly(false, true);
+    assertThat(saved).extracting(MenuOrderEntry::isVisible).containsExactly(false, true);
   }
 
   @Test
@@ -151,7 +151,7 @@ class TestMenuVisibility {
     bean.enableMenu(standard(StandardMenuItemDefinitionType.DASHBOARD, MenuSource.STANDARD));
 
     assertThat(bean.isSidebarSettingsSaved()).isTrue();
-    assertThat(MenuOrderService.getInstance().findAll()).extracting(MenuOrderEntry::visible)
+    assertThat(MenuOrderService.getInstance().findAll()).extracting(MenuOrderEntry::isVisible)
         .containsExactly(true, false);
   }
 
@@ -166,7 +166,7 @@ class TestMenuVisibility {
 
     List<MenuOrderEntry> saved = MenuOrderService.getInstance().findAll();
     assertThat(saved).extracting(MenuOrderEntry::getSource).containsExactly(MenuSource.STANDARD, MenuSource.CALLABLE);
-    assertThat(saved).extracting(MenuOrderEntry::visible).containsExactly(true, false);
+    assertThat(saved).extracting(MenuOrderEntry::isVisible).containsExactly(true, false);
   }
 
   private static class TestMenuBean extends MenuManagementBean {
@@ -193,7 +193,7 @@ class TestMenuVisibility {
         } else {
           menu = standard(StandardMenuItemDefinitionType.valueOf(entry.getId()), entry.getSource());
         }
-        menu.setVisible(entry.visible());
+        menu.setVisible(entry.isVisible());
         return menu;
       }).toList());
     }

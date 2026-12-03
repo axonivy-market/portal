@@ -2,8 +2,6 @@ package com.axonivy.portal.dto.menu;
 
 import java.io.Serializable;
 
-import org.apache.commons.lang3.StringUtils;
-
 import com.axonivy.portal.menu.management.enums.MenuSource;
 
 /**
@@ -11,19 +9,15 @@ import com.axonivy.portal.menu.management.enums.MenuSource;
  * and whether it is shown in the sidebar. Ordering is positional (the index within
  * {@link MenuOrder#getMenus()}); the version lives on the {@link MenuOrder} wrapper.
  *
- * <p>{@code visibility} is the string {@code "true"} or {@code "false"}. Missing, null or blank
- * means visible, so manifests written before the field existed keep showing every entry. Only
- * {@code "false"} hides an entry, and a hidden entry keeps its position.
+ * <p>Entries are visible by default. Hidden entries keep their position.
  */
 public class MenuOrderEntry implements Serializable {
 
   private static final long serialVersionUID = 1L;
-  private static final String VISIBLE = "true";
-  private static final String HIDDEN = "false";
 
   private String id;
   private MenuSource source;
-  private String visibility = VISIBLE;
+  private boolean visible = true;
 
   public MenuOrderEntry() {}
 
@@ -34,7 +28,7 @@ public class MenuOrderEntry implements Serializable {
   public MenuOrderEntry(String id, MenuSource source, boolean visible) {
     this.id = id;
     this.source = source;
-    this.visibility = toVisibilityValue(visible);
+    this.visible = visible;
   }
 
   public String getId() {
@@ -53,19 +47,11 @@ public class MenuOrderEntry implements Serializable {
     this.source = source;
   }
 
-  public String getVisibility() {
-    return visibility;
+  public boolean isVisible() {
+    return visible;
   }
 
-  public void setVisibility(String visibility) {
-    this.visibility = visibility;
-  }
-
-  public boolean visible() {
-    return !HIDDEN.equalsIgnoreCase(StringUtils.trim(visibility));
-  }
-
-  public static String toVisibilityValue(boolean visible) {
-    return visible ? VISIBLE : HIDDEN;
+  public void setVisible(boolean visible) {
+    this.visible = visible;
   }
 }

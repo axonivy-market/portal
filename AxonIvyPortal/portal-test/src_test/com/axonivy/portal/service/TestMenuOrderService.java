@@ -100,32 +100,23 @@ class TestMenuOrderService {
   }
 
   @Test
-  void findAll_missingOrBlankVisibility_meansVisible() {
+  void findAll_missingVisible_defaultsToTrue() {
     Ivy.var().set(PortalVariable.MENU_ORDER.key,
-        "{\"version\":\"14.0.0\",\"menus\":[{\"id\":\"DASHBOARD\",\"source\":\"standard\"},"
-            + "{\"id\":\"PROCESS\",\"source\":\"standard\",\"visibility\":\"  \"}]}");
+        "{\"version\":\"14.0.0\",\"menus\":[{\"id\":\"DASHBOARD\",\"source\":\"standard\"}]}");
 
     List<MenuOrderEntry> loaded = service.findAll();
 
-    assertThat(loaded).extracting(MenuOrderEntry::visible).containsExactly(true, true);
+    assertThat(loaded).extracting(MenuOrderEntry::isVisible).containsExactly(true);
   }
 
   @Test
-  void findAll_visibilityFalse_hidesEntry_andKeepsPosition() {
-    Ivy.var().set(PortalVariable.MENU_ORDER.key,
-        "{\"version\":\"14.0.0\",\"menus\":[{\"id\":\"DASHBOARD\",\"source\":\"standard\",\"visibility\":\"false\"},"
-            + "{\"id\":\"PROCESS\",\"source\":\"standard\",\"visibility\":\"true\"}]}");
+  void save_thenFindAll_roundTripsBooleanVisibility() {
+    service.save(List.of(
+        new MenuOrderEntry("DASHBOARD", MenuSource.STANDARD, false),
+        new MenuOrderEntry("PROCESS", MenuSource.STANDARD, true)));
 
-    List<MenuOrderEntry> loaded = service.findAll();
-
-    assertThat(loaded).extracting(MenuOrderEntry::getId).containsExactly("DASHBOARD", "PROCESS");
-    assertThat(loaded).extracting(MenuOrderEntry::visible).containsExactly(false, true);
-  }
-
-  @Test
-  void save_writesCanonicalStringVisibility() {
-    service.save(List.of(new MenuOrderEntry("DASHBOARD", MenuSource.STANDARD, false)));
-
-    assertThat(Ivy.var().get(PortalVariable.MENU_ORDER.key)).contains("\"visibility\":\"false\"");
+    assertThat(Ivy.var().get(PortalVariable.MENU_ORDER.key))
+        .contains("\"visible\":false", "\"visible\":true");
+    assertThat(service.findAll()).extracting(MenuOrderEntry::isVisible).containsExactly(false, true);
   }
 }
