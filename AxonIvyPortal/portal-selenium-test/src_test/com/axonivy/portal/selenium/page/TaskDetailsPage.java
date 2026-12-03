@@ -329,7 +329,8 @@ public class TaskDetailsPage extends TemplatePage {
   }
 
   public String getTaskUuid() {
-    return $("a[id$='show-more-note-link']").getAttribute("href").split("uuid=")[1];
+    String url = getWindowOpenUrl($("[id$='show-more-note-link']"));
+    return url.split("uuid=")[1];
   }
 
   public List<String> getTaskNoteHasAuthors() {
