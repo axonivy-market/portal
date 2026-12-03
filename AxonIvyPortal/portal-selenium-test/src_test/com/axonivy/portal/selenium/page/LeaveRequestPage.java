@@ -112,7 +112,8 @@ public class LeaveRequestPage extends TaskTemplateIFramePage {
   }
 
   public void enterApproverComment(String approverComment) {
-    findElementById("leave-request:approver-comment").sendKeys(approverComment);
+    findElementById("leave-request:approver-comment").setValue(approverComment)
+        .shouldHave(Condition.value(approverComment), DEFAULT_TIMEOUT);
   }
 
   public NewDashboardPage clickApproveBtn() {

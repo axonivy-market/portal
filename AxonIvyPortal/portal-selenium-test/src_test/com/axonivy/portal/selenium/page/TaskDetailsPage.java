@@ -96,7 +96,7 @@ public class TaskDetailsPage extends TemplatePage {
   }
 
   public SelenideElement getStateOfTask() {
-    return $("[id$=':general-information:task-detail-state']").shouldBe(Condition.appear, DEFAULT_TIMEOUT)
+    return $("[id$=':task-detail-state']").shouldBe(Condition.appear, DEFAULT_TIMEOUT)
         .$("span[class*='task-state']");
   }
 
