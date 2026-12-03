@@ -128,7 +128,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: screenshots
-          overwrite: true
           retention-days: 5
           path: |
             AxonIvyPortal/portal-selenium-test/target/*.zip
@@ -139,7 +138,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: screenshot-test-reports
-          overwrite: true
           retention-days: 5
           path: |
             AxonIvyPortal/portal-selenium-test/target/surefire-reports/*
