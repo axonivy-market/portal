@@ -8,6 +8,7 @@
   <properties>
     <build.plugin.version>12.0.15</build.plugin.version>
     <ivy.engine.version>12.0.21</ivy.engine.version>
+    <maven.test.failure.ignore>true</maven.test.failure.ignore>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
   <dependencies>
@@ -93,7 +94,7 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.5.6</version>
         <configuration>
-          <testFailureIgnore>true</testFailureIgnore>
+          <testFailureIgnore>${maven.test.failure.ignore}</testFailureIgnore>
           <rerunFailingTestsCount>2</rerunFailingTestsCount>
           <argLine>
             -Dtest.engine.url=${test.engine.url}

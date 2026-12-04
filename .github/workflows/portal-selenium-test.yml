@@ -15,6 +15,10 @@ on:
         type: string
         default: 'https://developer.axonivy.com/permalink/nightly-12/axonivy-engine.zip'
         required: true
+      verifyReportRetry:
+        description: 'Deliberately fail reporting on the first attempt to verify a report-only retry'
+        type: boolean
+        default: false
 
 env:
   ENGINE_DIR: $GITHUB_WORKSPACE/ivy/engine
@@ -303,6 +307,8 @@ jobs:
   portal-selenium-test:
       runs-on: ubuntu-latest
       needs: show-branch-info
+      outputs:
+        test-report-artifact-id: ${{ steps.archive-test-reports.outputs.artifact-id }}
       steps:
         - name: Checkout code
           uses: actions/checkout@v6
@@ -374,11 +380,10 @@ jobs:
         - name: Run test
           id: run-test
           run: |
-            mvn clean test -f AxonIvyPortal/portal-selenium-test/customized_pom.xml -Dtest=${{ inputs.testPatternToRun }} -DbrowserType=FIREFOX -DtrimStackTrace=false -Divy.engine.directory="$ENGINE_DIR" -Divy.deploy.timeout.seconds=60 -Divy.engine.start.timeout.seconds=500 -Dsurefire.rerunFailingTestsCount=2
-          continue-on-error: true
+            mvn clean test -f AxonIvyPortal/portal-selenium-test/customized_pom.xml -Dtest=${{ inputs.testPatternToRun }} -DbrowserType=FIREFOX -DtrimStackTrace=false -Divy.engine.directory="$ENGINE_DIR" -Divy.deploy.timeout.seconds=60 -Divy.engine.start.timeout.seconds=500 -Dsurefire.rerunFailingTestsCount=2 -Dmaven.test.failure.ignore=false
 
         - name: Archive test diagnostics
-          if: always()
+          if: ${{ !cancelled() }}
           uses: actions/upload-artifact@v7
           with:
             name: selenium-test-diagnostics
@@ -388,6 +393,7 @@ jobs:
               ${{ env.ENGINE_DIR }}/logs/
 
         - name: Archive screenshot image
+          if: ${{ !cancelled() && steps.run-test.outcome != 'skipped' }}
           uses: actions/upload-artifact@v7
           with:
             name: screenshots
@@ -396,6 +402,8 @@ jobs:
               AxonIvyPortal/portal-selenium-test/target/selenide/reports/*
 
         - name: Archive test reports
+          id: archive-test-reports
+          if: ${{ !cancelled() && steps.run-test.outcome != 'skipped' }}
           uses: actions/upload-artifact@v7
           with:
             name: selenium-test-reports
@@ -404,13 +412,35 @@ jobs:
               AxonIvyPortal/portal-selenium-test/target/surefire-reports/*
 
         - name: Show inputs
+          if: ${{ !cancelled() && steps.run-test.outcome != 'skipped' }}
           run: |
             echo "## Inputs" >> $GITHUB_STEP_SUMMARY
             echo "- Test pattern: ${{inputs.testPatternToRun}}" >> $GITHUB_STEP_SUMMARY
             echo "- Engine download url: ${{inputs.engineDownloadURL}}" >> $GITHUB_STEP_SUMMARY
 
+  report-selenium-tests:
+      needs: portal-selenium-test
+      if: ${{ !cancelled() && (needs.portal-selenium-test.result == 'success' || needs.portal-selenium-test.outputs.test-report-artifact-id != '') }}
+      runs-on: ubuntu-latest
+      steps:
+        - name: Force a report-only failure for retry validation
+          if: ${{ inputs.verifyReportRetry && github.run_attempt == 1 && needs.portal-selenium-test.result == 'success' }}
+          run: |
+            echo '::error::Intentional reporting failure. Use Re-run failed jobs to verify artifact reuse.'
+            exit 1
+
+        - name: Checkout code
+          uses: actions/checkout@v6
+
+        - name: Download test reports
+          if: ${{ needs.portal-selenium-test.outputs.test-report-artifact-id != '' }}
+          uses: actions/download-artifact@v7
+          with:
+            artifact-ids: ${{ needs.portal-selenium-test.outputs.test-report-artifact-id }}
+            github-token: ${{ github.token }}
+            path: AxonIvyPortal/portal-selenium-test/target/surefire-reports
+
         - name: Parse and show failed tests
-          if: always()
           uses: actions/github-script@v8
           with:
             script: |
@@ -657,8 +687,8 @@ jobs:
         - name: Report
           uses: dorny/test-reporter@v3
           with:
-            artifact: selenium-test-reports
             name: Selenium tests
-            path: '*.xml'
+            path: 'AxonIvyPortal/portal-selenium-test/target/surefire-reports/TEST-*.xml'
             reporter: java-junit
+            fail-on-error: 'false'
             only-summary: 'false'
