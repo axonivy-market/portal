@@ -130,6 +130,36 @@ class TestSortableFieldRegression {
   }
 
   @Test
+  void taskWidget_sortByCustomFieldWithoutFormat_fallsBackToStringOrdering() {
+    TaskColumnModel column = column("Citizenship", DashboardColumnType.CUSTOM);
+    column.setFormat(null);
+    DashboardTaskSearchCriteria criteria = new DashboardTaskSearchCriteria();
+    criteria.setColumns(new ArrayList<>(List.of(column)));
+    criteria.setFilters(new ArrayList<>());
+    criteria.setUserFilters(new ArrayList<>());
+    criteria.setSortField("Citizenship");
+
+    assertThat(criteria.buildQuery().toString())
+        .contains("ORDER BY Column(TskCstmStrngFld_Citizenship.Value) ASCENDING");
+  }
+
+  @Test
+  void caseWidget_sortByCustomFieldWithoutFormat_fallsBackToStringOrdering() {
+    CaseColumnModel column = new CaseColumnModel();
+    column.setField("Citizenship");
+    column.setType(DashboardColumnType.CUSTOM);
+    column.setFormat(null);
+    DashboardCaseSearchCriteria criteria = new DashboardCaseSearchCriteria();
+    criteria.setColumns(new ArrayList<>(List.of(column)));
+    criteria.setFilters(new ArrayList<>());
+    criteria.setUserFilters(new ArrayList<>());
+    criteria.setSortField("Citizenship");
+
+    assertThat(criteria.buildQuery().toString())
+        .contains("ORDER BY Column(CsCstmStrngFld_Citizenship.Value) ASCENDING");
+  }
+
+  @Test
   void taskWidget_emptyNumberFilterOnSortedCustomField_skipsCustomFieldOrdering() {
     String query = taskQueryWithCustomFieldFilter("AccountNumber", DashboardColumnFormat.NUMBER,
         DashboardColumnType.CUSTOM, FilterOperator.EMPTY, false);

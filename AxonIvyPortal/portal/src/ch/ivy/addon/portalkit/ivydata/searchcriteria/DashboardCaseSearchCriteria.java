@@ -269,7 +269,8 @@ public class DashboardCaseSearchCriteria {
     
     CaseColumnModel sortColumn = columns.stream().filter(c -> Strings.CI.equals(sortField, c.getField()))
         .findFirst().orElse(null);
-    DashboardColumnFormat format = sortColumn == null ? DashboardColumnFormat.STRING : sortColumn.getFormat();
+    DashboardColumnFormat format = sortColumn == null || sortColumn.getFormat() == null
+        ? DashboardColumnFormat.STRING : sortColumn.getFormat();
     if (sortColumn != null && sortColumn.getType() == DashboardColumnType.CUSTOM
         && hasEmptyCustomFieldFilter(criteria, sortField, format)) {
       return;
