@@ -61,8 +61,9 @@ HowTo: Add a New Language to Portal
 
 #. In the :doc-url:`Engine Cockpit </engine-guide/reference/engine-cockpit/security.html#security-system-detail>`
    open :guilabel:`Security Systems`, select your security system and open its detail view.
+   Add the new language to the workflow (content) languages. Without this, the language is not
+   available in the Portal language selector.
    Set the default content language and the formatting language as needed.
-   If you use multilingual CMS texts for case and task names, add the new language to the workflow languages.
 
 .. note::
    Copying the CMS file is not enough. The JSON variables must also be overridden.
