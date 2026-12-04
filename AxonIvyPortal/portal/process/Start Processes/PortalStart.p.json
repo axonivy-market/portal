@@ -1100,7 +1100,8 @@
       "type" : "Alternative",
       "config" : {
         "conditions" : {
-          "f20" : "(java.util.Objects.equals(ch.ivy.addon.portalkit.enums.PortalPage.HOME_PAGE, in.#portalPage) || java.util.Objects.equals(ch.ivy.addon.portalkit.enums.PortalPage.TASK_LIST, in.#portalPage)) && org.apache.commons.lang3.StringUtils.isBlank(in.#callbackUrl)"
+          "f20" : "java.util.Objects.equals(ch.ivy.addon.portalkit.enums.PortalPage.HOME_PAGE, in.#portalPage) && org.apache.commons.lang3.StringUtils.isBlank(in.#callbackUrl)",
+          "f900" : "java.util.Objects.equals(ch.ivy.addon.portalkit.enums.PortalPage.TASK_LIST, in.#portalPage) && org.apache.commons.lang3.StringUtils.isBlank(in.#callbackUrl)"
         }
       },
       "visual" : {
@@ -1108,8 +1109,21 @@
       },
       "connect" : [
         { "id" : "f20", "to" : "f0" },
+        { "id" : "f900", "to" : "f902" },
         { "id" : "f18", "to" : "S10" }
       ]
+    }, {
+      "id" : "f902",
+      "type" : "Script",
+      "name" : "Redirect to Tasks dashboard",
+      "config" : {
+        "output" : {
+          "code" : "ch.ivy.addon.portalkit.util.RequestUtils.redirect(ch.ivy.addon.portalkit.util.UrlUtils.getServerUrl() + ch.ivy.addon.portal.generic.navigation.PortalNavigator.getDashboardPageUrl(ch.ivy.addon.portalkit.util.DashboardUtils.DEFAULT_TASK_LIST_DASHBOARD));"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 1200, "y" : 800 }
+      }
     }, {
       "id" : "f14",
       "type" : "RequestStart",
