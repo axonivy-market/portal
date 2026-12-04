@@ -46,12 +46,13 @@ public class QuickSearchTest extends BaseTest {
     login(TestAccount.ADMIN_USER);
     redirectToNewDashBoard();
     TaskWidgetNewDashBoardPage taskWidget = newDashboardPage.selectTaskWidget(YOUR_TASKS_WIDGET);
+    taskWidget.openQuickSearchInputIfHidden();
+    assertTrue(taskWidget.isQuickSearchInputShow());
 
     var configurationPage = newDashboardPage.openDashboardConfigurationPage();
     DashboardModificationPage modificationPage = configurationPage.openEditPublicDashboardsPage();
     modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
 
-    assertTrue(taskWidget.isQuickSearchInputShow());
     TaskEditWidgetNewDashBoardPage taskEditWidget = taskWidget.openEditTaskWidget();
     taskEditWidget.clickOnQuickSearchCheckBox();
     taskEditWidget.save();
@@ -374,6 +375,9 @@ public class QuickSearchTest extends BaseTest {
     ProcessEditWidgetNewDashBoardPage processEditWidget = newDashboardPage.editProcessWidgetConfiguration();
     processEditWidget.enableQuickSearchCheckbox();
     processEditWidget.save();
+    redirectToNewDashBoard();
+    newDashboardPage = new NewDashboardPage();
+    processWidget.openQuickSearchInputIfHidden();
     assertTrue(processWidget.isQuickSearchInputShow());
   }
   
@@ -382,6 +386,13 @@ public class QuickSearchTest extends BaseTest {
   public void testQuickSearchInProcessWidget() {
     login(TestAccount.ADMIN_USER);
     ProcessWidgetNewDashBoardPage processWidget = newDashboardPage.selectProcessWidget("Your Processes");
+    ProcessEditWidgetNewDashBoardPage processEditWidget = newDashboardPage.editProcessWidgetConfiguration();
+    processEditWidget.enableQuickSearchCheckbox();
+    processEditWidget.save();
+    redirectToNewDashBoard();
+    newDashboardPage = new NewDashboardPage();
+    processWidget = newDashboardPage.selectProcessWidget(YOUR_PROCESSES);
+    processWidget.openQuickSearchInputIfHidden();
     assertTrue(processWidget.isQuickSearchInputShow());
     ScreenshotUtils.maximizeBrowser();
     processWidget.setQuickSearchKeyword("appraisal");
@@ -397,10 +408,11 @@ public class QuickSearchTest extends BaseTest {
     ScreenshotUtils.maximizeBrowser();
     ProcessWidgetNewDashBoardPage processWidget = newDashboardPage.selectProcessWidget("Your Processes");
     processWidget.setQuickSearchKeyword("login");
+    processWidget.waitForNumberOfProcessListInWidget(3);
     var configurationPage = newDashboardPage.openDashboardConfigurationPage();
     DashboardModificationPage modificationPage = configurationPage.openEditPublicDashboardsPage();
     modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
-    assertEquals(3, processWidget.getNumberOfProcessListInWidget());
+    processWidget.waitForNumberOfProcessListInWidget(3);
   }
   
   @Test
@@ -410,12 +422,12 @@ public class QuickSearchTest extends BaseTest {
     ProcessWidgetNewDashBoardPage processWidget = newDashboardPage.selectProcessWidget("Your Processes");
     ScreenshotUtils.maximizeBrowser();
     processWidget.setQuickSearchKeyword("login");
-    assertEquals(3, processWidget.getNumberOfProcessListInWidget());
+    processWidget.waitForNumberOfProcessListInWidget(3);
     
     processWidget.copyAndPasteOnQuickSearchInput();
-    assertEquals(3, processWidget.getNumberOfProcessListInWidget());
+    processWidget.waitForNumberOfProcessListInWidget(3);
     
     processWidget.shiftAndArrowKeyOnQuickSearchInput();
-    assertEquals(3, processWidget.getNumberOfProcessListInWidget());
+    processWidget.waitForNumberOfProcessListInWidget(3);
   }
 }

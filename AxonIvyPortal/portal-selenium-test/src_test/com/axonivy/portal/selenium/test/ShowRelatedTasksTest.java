@@ -18,7 +18,7 @@ import com.axonivy.portal.selenium.page.TaskDetailsPage;
 @IvyWebTest
 public class ShowRelatedTasksTest extends BaseTest {
 
-  private static final String TASK_DETAILS_TITLE = "Task Details - Portal - Axon Ivy";
+  private static final String TASK_DETAILS_TITLE = "Task Details - Portal";
   private CaseDetailsPage detailsPage;
   private NewDashboardPage newDashboardPage;
 

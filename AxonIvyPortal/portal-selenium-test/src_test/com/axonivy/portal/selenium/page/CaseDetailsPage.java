@@ -264,8 +264,14 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
 
-  private void openDocumentActionsMenu() {
-    $("button[id$='document-actions-menu']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+  private SelenideElement openDocumentActionsMenu() {
+    SelenideElement menuButton =
+        $("button[id$='document-actions-menu']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
+    String menuId = menuButton.getAttribute("aria-controls");
+    menuButton.click();
+    SelenideElement menu = $("[id='" + menuId + "']").shouldBe(appear, DEFAULT_TIMEOUT);
+    menu.$("a[id$='download-file-command']").shouldBe(appear, DEFAULT_TIMEOUT);
+    return menu;
   }
 
   public SelenideElement getDeleteDocumentConfirmDialog() {
@@ -490,7 +496,8 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public String getCaseUuid() {
-    return findElementByCssSelector("a[id$='show-more-note-link']").getAttribute("href").split("uuid=")[1];
+    String url = getWindowOpenUrl(caseItem.$("[id$='show-more-note-link']"));
+    return url.split("uuid=")[1];
   }
 
   public void clickRelatedCaseActionButton(int index) {
@@ -1042,11 +1049,11 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public boolean isShowMoreNoteButtonDisplayed(boolean expected) {
-    return isElementDisplayed(By.cssSelector("a[id$='case-histories:show-more-note-link']"), expected);
+    return isElementDisplayed(By.cssSelector("[id$='case-histories:show-more-note-link']"), expected);
   }
 
   public boolean isShowMoreNoteButtonNotDisplayed() {
-    return isElementDisplayed(By.cssSelector("a[id$='case-histories:show-more-note-link']"), false);
+    return isElementDisplayed(By.cssSelector("[id$='case-histories:show-more-note-link']"), false);
   }
 
   public boolean isShowDetailsDisplayed(boolean expected) {
@@ -1101,8 +1108,9 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public List<String> getCaseNoteAuthors() {
-    ElementsCollection noteAuthorElements = $$("span.history-fullname").shouldBe(CollectionCondition.sizeGreaterThanOrEqual(0), DEFAULT_TIMEOUT);
-    return noteAuthorElements.asFixedIterable().stream().map(w -> w.getText()).collect(Collectors.toList());
+    ElementsCollection noteAuthorElements =
+        $$("span.history-fullname").shouldBe(CollectionCondition.sizeGreaterThanOrEqual(1), DEFAULT_TIMEOUT);
+    return noteAuthorElements.asFixedIterable().stream().map(w -> w.getAttribute("title")).collect(Collectors.toList());
   }
 
   public void clickBackButton() {
@@ -1135,7 +1143,7 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public boolean getFirstItemPreviewDocumentVisible() {
-    return $("a[id$=':0:preview-file']").exists();
+    return openDocumentActionsMenu().$("a[id$='preview-file']").exists();
   }
 
   public void clickOnSystemNotesCheckbox(boolean checkboxShouldBeChecked) {

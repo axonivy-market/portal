@@ -96,7 +96,7 @@ public class TaskDetailsPage extends TemplatePage {
   }
 
   public SelenideElement getStateOfTask() {
-    return $("[id$=':general-information:task-detail-state']").shouldBe(Condition.appear, DEFAULT_TIMEOUT)
+    return $("[id$=':task-detail-state']").shouldBe(Condition.appear, DEFAULT_TIMEOUT)
         .$("span[class*='task-state']");
   }
 
@@ -329,7 +329,8 @@ public class TaskDetailsPage extends TemplatePage {
   }
 
   public String getTaskUuid() {
-    return $("a[id$='show-more-note-link']").getAttribute("href").split("uuid=")[1];
+    String url = getWindowOpenUrl($("[id$='show-more-note-link']"));
+    return url.split("uuid=")[1];
   }
 
   public List<String> getTaskNoteHasAuthors() {

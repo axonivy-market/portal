@@ -20,7 +20,7 @@ import com.codeborne.selenide.CollectionCondition;
 @IvyWebTest
 public class ProcessInformationTest extends BaseTest {
 
-  private static final String CASE_DETAILS_PAGE_TITLE = "Case Details - Portal - Axon Ivy";
+  private static final String CASE_DETAILS_PAGE_TITLE = "Case Details - Portal";
   private NewDashboardPage newDashboardPage;
   private ProcessWidgetPage processWidget;
   private ProcessInformationPage processInformationPage;

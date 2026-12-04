@@ -39,7 +39,7 @@ public class ProcessInformationPage extends TemplatePage {
   }
 
   public String getProcessName() {
-    waitForElementDisplayed(By.cssSelector("[id$='header']"), true);
+    waitForElementDisplayed(By.cssSelector("[id='header']"), true);
     return findElementByCssSelector("[id='header'] > p").getText();
   }
 
