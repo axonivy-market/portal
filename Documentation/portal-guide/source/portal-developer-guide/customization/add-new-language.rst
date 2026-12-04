@@ -18,6 +18,11 @@ HowTo: Add a New Language to Portal
    - ``AxonIvyPortal/portal/cms/cms_en.yaml``
    - ``AxonIvyPortal/portal-components/cms/cms_en.yaml``
 
+   Both files contain the top-level sections ``Dialogs`` and ``Labels``.
+   Do not paste the files one after the other, because YAML does not allow duplicate keys
+   and the second block would overwrite the first.
+   Instead, keep each top-level key only once and put the child entries of both files under it.
+
    Keep all keys and the structure, and translate only the values.
 
    .. code-block:: yaml
