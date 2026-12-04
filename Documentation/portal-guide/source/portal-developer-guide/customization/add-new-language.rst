@@ -12,10 +12,13 @@ To add another language, for example Italian (``it``), add a CMS file for it to 
 HowTo: Add a New Language to Portal
 ===================================
 
-#. Use a customization project that has the Portal project as a required project, or create one.
+#. Prepare the YAML file ``cms_it.yaml`` (pattern: ``cms_<language code>.yaml``).
+   Use the following two files as templates and merge all their sections into this one file:
 
-#. Create the file ``cms/cms_it.yaml`` in the ``cms/`` folder of that project (pattern: ``cms_<language code>.yaml``).
-   Copy the keys you want to translate from ``cms_en.yaml`` of the Portal project, keep the same structure, and enter the translated values.
+   - ``AxonIvyPortal/portal/cms/cms_en.yaml``
+   - ``AxonIvyPortal/portal-components/cms/cms_en.yaml``
+
+   Keep all keys and the structure, and translate only the values.
 
    .. code-block:: yaml
 
@@ -23,18 +26,37 @@ HowTo: Add a New Language to Portal
         AbsenceAndDeputy:
           absences: Assenze
           addAbsence: Aggiungi assenza
+      Dialogs:
+        com:
+          axonivy:
+            portal:
+              components:
+                Common:
+                  Cancel: Annulla
 
-#. Deploy the project to the same application as Portal.
+#. Copy the file manually into the ``cms`` folder of the application in your engine:
 
-#. In Portal, click your avatar, open :guilabel:`My profile` and select the new language.
+   ``<engine>/data/<security system>/apps/<app>/cms``
+
+#. Override the following variables of the Portal project.
+   In each of them, add an entry for the new locale, for example ``{ "locale": "it", "value": "..." }``,
+   to every ``locale``/``value`` list (such as ``titles``, ``names`` and ``descriptions``):
+
+   - ``Portal.Dashboard`` (``config/variables/Portal/Dashboard.json``)
+   - ``Portal.DashboardTemplates`` (``config/variables/Portal/DashboardTemplates.json``)
+   - ``Portal.ClientStatistic`` (``config/variables/Portal/ClientStatistic.json``)
+
+   Deploy the modified JSON files in the ``config/variables`` folder of the application ``.zip``.
+   See :dev-url:`Application Configuration </doc/12.0/engine-guide/deployment/prepare/application-configuration/index.html>`.
+
+#. Add the new language to the security system of the application.
+   In the :dev-url:`Engine Cockpit </doc/12.0/engine-guide/reference/engine-cockpit/security.html#security-system-detail>`
+   open :guilabel:`Security Systems`, select your security system and open its detail view.
+   There you can set the default (content) language, the formatting language (date, time, number, currency) and the workflow languages.
+   Add the new language to the workflow languages.
+
+.. note::
+   Copying the CMS file is not enough. The JSON variables must also be overridden.
 
 .. tip::
    Entries without a value in the new language are displayed in the default language.
-
-Optional: Translate the Default Dashboards
-==========================================
-
-The default task list and case list dashboards are not CMS entries and stay in a fallback language for ``it``.
-To translate them, add dashboards with the IDs ``default-task-list-dashboard`` and ``default-case-list-dashboard`` to the **Portal.Dashboard** variable of your customization project,
-including an ``it`` entry in every ``titles`` and widget ``names`` array.
-See :ref:`customization-dashboards-customization` for the JSON structure.
