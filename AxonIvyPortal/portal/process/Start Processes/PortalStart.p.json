@@ -1100,7 +1100,7 @@
       "type" : "Alternative",
       "config" : {
         "conditions" : {
-          "f20" : "java.util.Objects.equals(ch.ivy.addon.portalkit.enums.PortalPage.HOME_PAGE, in.#portalPage) && org.apache.commons.lang3.StringUtils.isBlank(in.#callbackUrl)"
+          "f20" : "(java.util.Objects.equals(ch.ivy.addon.portalkit.enums.PortalPage.HOME_PAGE, in.#portalPage) || java.util.Objects.equals(ch.ivy.addon.portalkit.enums.PortalPage.TASK_LIST, in.#portalPage)) && org.apache.commons.lang3.StringUtils.isBlank(in.#callbackUrl)"
         }
       },
       "visual" : {
