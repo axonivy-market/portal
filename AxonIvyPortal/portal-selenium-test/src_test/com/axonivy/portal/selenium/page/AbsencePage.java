@@ -41,6 +41,7 @@ public class AbsencePage extends TemplatePage {
   }
 
   public NewAbsencePage openNewAbsenceDialog() {
+    waitForAbsencesGrowlMessageHide();
     $("button[id*='add-absence']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
     getAddAbsenceDialog();
     return new NewAbsencePage();
@@ -138,7 +139,11 @@ public class AbsencePage extends TemplatePage {
   }
 
   public void clearSubstitutionSearch() {
-    $(".substitution-table input[id$='globalFilter']").shouldBe(appear, DEFAULT_TIMEOUT).clear();
+    SelenideElement searchInput = $(".substitution-table input[id$='globalFilter']").shouldBe(appear, DEFAULT_TIMEOUT);
+    searchInput.click();
+    searchInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+    Sleeper.sleep(500);
+    WaitHelper.waitPageNoAjaxAndAnimation();
   }
 
   public void pressEnterInSubstitutionSearch() {
@@ -196,8 +201,8 @@ public class AbsencePage extends TemplatePage {
 
   public void showAbsencesInThePast(boolean shown) {
     SelenideElement toggleSwitch = $(".show-absence-in-the-past-panel");
-    boolean isChecked = toggleSwitch.getDomAttribute("class").contains("ui-toggleswitch-checked");
-    if (isChecked != shown) {
+    boolean pastAbsencesDisabled = toggleSwitch.getDomAttribute("class").contains("ui-toggleswitch-checked");
+    if (pastAbsencesDisabled == shown) {
       toggleSwitch.$(".ui-toggleswitch-slider").shouldBe(appear, DEFAULT_TIMEOUT).click();
     }
   }
@@ -289,8 +294,13 @@ public class AbsencePage extends TemplatePage {
         DEFAULT_TIMEOUT);
     selectTrigger.click();
     $("div[id$='deputy-role-selection_panel']").shouldBe(appear, DEFAULT_TIMEOUT)
-        .$$("li.ui-selectonemenu-item").findBy(Condition.text(displayName))
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+      .$$("li.ui-selectonemenu-item").findBy(Condition.text(displayName)).shouldBe(appear, DEFAULT_TIMEOUT);
+    SelenideElement selectedRole = selectTrigger.$(".ui-selectonemenu-label");
+    if (!selectedRole.getText().equals(displayName)) {
+      selectedRole.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
+    }
+    WaitHelper.waitPageNoAjaxAndAnimation();
+    selectedRole.shouldHave(Condition.text(displayName), DEFAULT_TIMEOUT);
   }
 
   public void addDeputyInChooseDialog(String fullName) {
@@ -443,6 +453,7 @@ public class AbsencePage extends TemplatePage {
     }
     SelenideElement growlItem = growlMessage.$(By.className("ui-growl-item-container"));
     if (growlItem.exists() && growlItem.isDisplayed()) {
+      clickByJavaScript(growlItem.$(".ui-growl-icon-close.ui-icon.ui-icon-closethick"));
       growlItem.shouldBe(disappear, DEFAULT_TIMEOUT);
     }
   }

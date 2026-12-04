@@ -34,7 +34,7 @@ public class PasswordChangeTest extends BaseTest {
     changePasswordPage.changePassword(TestAccount.TEST_CHANGE_PASSWORD_USER.getPassword(), newPassword);
     changePasswordPage.isNewPasswordNotStrongEnough();
 
-    newPassword = "a2C!";
+    newPassword = "a2C!5";
     changePasswordPage.changePassword(TestAccount.TEST_CHANGE_PASSWORD_USER.getPassword(), newPassword);
     newDashboardPage.clickOnLogout();
     redirectToRelativeLink(NewDashboardPage.PORTAL_HOME_PAGE_URL);

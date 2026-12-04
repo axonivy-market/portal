@@ -396,10 +396,10 @@ public class QuickSearchTest extends BaseTest {
     assertTrue(processWidget.isQuickSearchInputShow());
     ScreenshotUtils.maximizeBrowser();
     processWidget.setQuickSearchKeyword("appraisal");
-    assertEquals(1, processWidget.getNumberOfProcessListInWidget());
+    processWidget.waitForNumberOfProcessListInWidget(1);
     processWidget.clearQuickSearchInput();
     processWidget.setQuickSearchKeyword("pizza");
-    assertEquals(1, processWidget.getNumberOfProcessListInWidget());
+    processWidget.waitForNumberOfProcessListInWidget(1);
   }
   
   @Test
