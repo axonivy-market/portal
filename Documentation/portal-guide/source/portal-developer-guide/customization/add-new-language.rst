@@ -50,11 +50,10 @@ HowTo: Add a New Language to Portal
    ``Portal.ClientStatistic.json`` and place them directly in the ``config/variables`` folder of the application ``.zip``.
    See :dev-url:`Application Configuration </doc/12.0/engine-guide/deployment/prepare/application-configuration/index.html>`.
 
-#. Add the new language to the security system of the application.
-   In the :dev-url:`Engine Cockpit </doc/12.0/engine-guide/reference/engine-cockpit/security.html#security-system-detail>`
+#. In the :dev-url:`Engine Cockpit </doc/12.0/engine-guide/reference/engine-cockpit/security.html#security-system-detail>`
    open :guilabel:`Security Systems`, select your security system and open its detail view.
-   There you can set the default (content) language, the formatting language (date, time, number, currency) and the workflow languages.
-   Add the new language to the workflow languages.
+   Set the default content language and the formatting language as needed. 
+   If you use multilingual CMS texts for case and task names, add the new language to the workflow languages.
 
 .. note::
    Copying the CMS file is not enough. The JSON variables must also be overridden.
