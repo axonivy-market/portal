@@ -119,7 +119,8 @@ class TestHomepageUtils {
     assertThat(HomepageUtils.findDefaultHomepage()).isNull();
     assertThat(HomepageUtils.loadHomepageOptionsForProfile()).singleElement().satisfies(option -> {
       assertThat(option.getName()).isEmpty();
-      assertThat(option.getLabel()).isEmpty();
+      assertThat(option.getLabel()).isNotBlank()
+          .isEqualTo(Ivy.cms().co("/ch.ivy.addon.portalkit.ui.jsf/MyProfile/NoHomepageAvailable"));
     });
     assertThat(HomepageUtils.findHomepageInMyProfile().getName()).isEmpty();
     assertThat(HomepageUtils.isNoHomepageAvailable(homepage, false, false)).isTrue();

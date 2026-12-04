@@ -45,7 +45,8 @@ public class HomepageUtils {
     Homepage defaultHomepage = homepages.isEmpty() ? null : findGlobalOrFirst(homepages);
     String label = defaultHomepage == null ? null : defaultHomepage.getLabel();
     Homepage defaultOption = new Homepage();
-    defaultOption.setLabel(StringUtils.isBlank(label) ? StringUtils.EMPTY
+    defaultOption.setLabel(StringUtils.isBlank(label)
+        ? Ivy.cms().co("/ch.ivy.addon.portalkit.ui.jsf/MyProfile/NoHomepageAvailable")
         : Ivy.cms().co("/ch.ivy.addon.portalkit.ui.jsf/MyProfile/defaultOption", List.of(label)));
     homepages.addFirst(defaultOption);
     return homepages;

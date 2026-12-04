@@ -183,6 +183,7 @@ ch.ivy.addon.portalkit.ui.jsf:
     FormattingLanguage: Formatting language
     General: General
     Homepage: Homepage
+    NoHomepageAvailable: No homepage available
     KeyboardShorcutsNavigationInfor: Toggle to enable or disable keyboard navigation shortcuts.
     KeyboardShortcutsNavigation: Keyboard shortcuts for navigation
     KeyboardShortcutsTooltip: This button is currently unavailable and cannot be used due to settings.
@@ -874,7 +875,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       SidebarSettings: Sidebar settings
       SidebarSettingsReloadWarning: Sidebar settings saved. Reload the page to apply the changes.
       SidebarTopLevelDashboards: Sidebar top-level dashboards
-      SidebarTopLevelDashboardsDescription: Shown as top-level items in the sidebar. Use the Menu management tab to reorder them or to hide/show them.
+      SidebarTopLevelDashboardsDescription: Shown as top-level items in the sidebar. Use the Sidebar tab to reorder them or to hide/show them.
       SomeThingWentWrong: Something went wrong
       Source: Source
       Start: Start

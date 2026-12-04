@@ -182,6 +182,7 @@ ch.ivy.addon.portalkit.ui.jsf:
     FormattingLanguage: Lenguaje de formato
     General: Generales
     Homepage: Página web
+    NoHomepageAvailable: No hay ninguna página de inicio disponible
     KeyboardShorcutsNavigationInfor: Alternar para habilitar o deshabilitar los atajos de teclado para la navegación.
     KeyboardShortcutsNavigation: Atajos de teclado para la navegación
     KeyboardShortcutsTooltip: Este botón no está disponible actualmente y no se puede usar debido a la configuración.
@@ -878,7 +879,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       SidebarSettings: Configuración de la barra lateral
       SidebarSettingsReloadWarning: Configuración de la barra lateral guardada. Recargue la página para aplicar los cambios.
       SidebarTopLevelDashboards: Paneles principales de la barra lateral
-      SidebarTopLevelDashboardsDescription: Se muestran como elementos principales en la barra lateral. Use la pestaña «Gestión de menús» para reordenarlos, ocultarlos o mostrarlos.
+      SidebarTopLevelDashboardsDescription: Se muestran como elementos principales en la barra lateral. Use la pestaña «Barra lateral» para reordenarlos, ocultarlos o mostrarlos.
       SomeThingWentWrong: Algo salió mal
       Source: Origen
       Start: Inicio
