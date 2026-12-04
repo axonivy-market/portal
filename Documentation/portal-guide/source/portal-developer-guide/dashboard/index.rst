@@ -99,8 +99,7 @@ Below is a comprehensive JSON example configuring a dashboard with a task widget
          ],
          "permissions": [
             "Everybody"
-         ],
-         "accessibility": false
+         ]
       }
    ]
    }
@@ -151,12 +150,6 @@ Each dashboard in the JSON array supports the following properties:
         - Roles: ``["Everybody", "Employee", "Manager"]``
         - Users: Prefix with ``#`` (e.g., ``["#john.doe"]``)
         - Default: If omitted, all users can see the dashboard
-
-    ``accessibility`` (boolean)
-        Enable accessibility features for the dashboard
-        
-        - Default: ``false``
-        - Set to ``true`` for enhanced screen reader support
 
 .. tip::
    **Dashboard Permission Best Practices:**
