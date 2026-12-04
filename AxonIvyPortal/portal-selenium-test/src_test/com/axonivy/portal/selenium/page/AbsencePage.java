@@ -127,7 +127,11 @@ public class AbsencePage extends TemplatePage {
   }
 
   public void clearMySubstitutesSearch() {
-    $(".substitute-table input[id$='globalFilter']").shouldBe(appear, DEFAULT_TIMEOUT).clear();
+    SelenideElement searchInput = $(".substitute-table input[id$='globalFilter']").shouldBe(appear, DEFAULT_TIMEOUT);
+    searchInput.click();
+    searchInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+    Sleeper.sleep(500);
+    WaitHelper.waitPageNoAjaxAndAnimation();
   }
 
   public void pressEnterInMySubstitutesSearch() {
@@ -182,6 +186,11 @@ public class AbsencePage extends TemplatePage {
   public void waitForSubstituteRowCount(int expectedRowCount) {
     $$("tbody[id$='substitute-table_data'] tr:not(.ui-datatable-empty-message)")
         .shouldHave(CollectionCondition.size(expectedRowCount), DEFAULT_TIMEOUT);
+  }
+
+  public void waitForSubstituteRowToContain(String text) {
+    $$("tbody[id$='substitute-table_data'] tr:not(.ui-datatable-empty-message)")
+        .findBy(Condition.text(text)).shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
   public boolean isSubstituteEmptyMessageDisplayed() {
