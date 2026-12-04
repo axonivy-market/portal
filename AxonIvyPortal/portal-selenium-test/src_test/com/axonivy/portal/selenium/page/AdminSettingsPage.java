@@ -73,8 +73,10 @@ public class AdminSettingsPage extends TemplatePage {
     waitForElementDisplayed(By.id("admin-setting-component:valueSetting_panel"), true);
     $("[id='admin-setting-component:valueSetting_panel']").$$("li.ui-selectonemenu-item")
         .filter(Condition.exactText(optionLabel)).first().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    $("[id='admin-setting-component:valueSetting_label']").shouldHave(Condition.exactText(optionLabel), DEFAULT_TIMEOUT);
     waitForElementClickableThenClick("[id='admin-setting-component:save-setting']");
     waitForElementDisplayed(By.cssSelector("[id$=':settingDialogForm']"), false);
+    WaitHelper.waitPageNoAjaxAndAnimation();
   }
 
   public String getGlobalSingleSelectionLabel(String variableName) {
