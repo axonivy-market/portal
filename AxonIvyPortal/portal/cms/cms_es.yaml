@@ -849,7 +849,6 @@ ch.ivy.addon.portalkit.ui.jsf:
       HiddenDashboardsDescription: No se muestra en la barra lateral. Se puede seguir usando como destino de enlace directo.
       Label: Etiqueta
       MenuDashboards: Elementos de la barra lateral
-      MenuDashboardsDescription: Estos paneles aparecen como elementos principales en la barra lateral. Gestione su orden en la pestaña Navegación de la barra lateral.
       MenuManagement: Gestión de menús
       MenuManagementTabInfo: Gestione los elementos de navegación de la barra lateral. Puede:<ul><li>Agregar nuevas entradas de menú (paneles, enlaces externos, procesos Ivy)</li><li>Reordenar elementos arrastrando y soltando</li><li>Editar o eliminar entradas de menú existentes</li></ul>
       MenuManagementTabInfoPanel: '<p><b>¿Qué puedo hacer aquí?</b></p><p>Configure todo lo visible en la barra lateral: elementos, su orden y el comportamiento global de la barra lateral.</p><p><b>Añadir nuevos elementos</b></p><p>Use Añadir elemento para crear una nueva entrada. Puede elegir entre:

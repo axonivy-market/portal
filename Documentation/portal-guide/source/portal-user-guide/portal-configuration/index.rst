@@ -338,7 +338,7 @@ The menu items table displays all sidebar navigation entries with the following 
 - **Reorder**: Drag handle (|reorder-dashboard-icon|) to reorder items
 
 .. note::
-   Built-in items such as **Dashboard** and **Processes** are Standard items and cannot be edited or deleted. The Actions menu is not available for these items.
+   Built-in items such as **Dashboard** and **Processes** are Standard items and cannot be edited or deleted.
 
 HowTo: add a sidebar menu item
 -------------------------------

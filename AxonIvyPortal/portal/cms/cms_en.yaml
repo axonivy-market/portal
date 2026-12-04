@@ -846,7 +846,6 @@ ch.ivy.addon.portalkit.ui.jsf:
       HiddenDashboardsDescription: Not shown in the sidebar. Can still be used as a direct link target — e.g. as a landing page inside a process flow
       Label: Label
       MenuDashboards: Sidebar items
-      MenuDashboardsDescription: These dashboards appear as top-level items in the sidebar. Manage their order in the Menu management tab.
       MenuManagement: Menu management
       MenuManagementTabInfo: Manage the top-level sidebar navigation items. You can:<ul><li>Add new menu entries (dashboards, external links, Ivy processes)</li><li>Reorder items by drag and drop</li><li>Edit or remove existing menu entries</li></ul>
       MenuManagementTabInfoPanel: '<p><b>What can I do here?</b></p><p>Configure everything visible in the sidebar: items, their order, and global sidebar behaviour.</p><p><b>Adding new items</b></p><p>Use Add Item to create a new sidebar entry. You can choose between Main Dashboard (links to a dashboard),
