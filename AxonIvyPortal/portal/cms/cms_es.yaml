@@ -182,6 +182,7 @@ ch.ivy.addon.portalkit.ui.jsf:
     FormattingLanguage: Lenguaje de formato
     General: Generales
     Homepage: Página web
+    HomepageExternalLinkHint: Los enlaces externos no se pueden establecer como página de inicio predeterminada.
     NoHomepageAvailable: No hay ninguna página de inicio disponible
     KeyboardShorcutsNavigationInfor: Alternar para habilitar o deshabilitar los atajos de teclado para la navegación.
     KeyboardShortcutsNavigation: Atajos de teclado para la navegación

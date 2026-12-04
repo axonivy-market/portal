@@ -183,6 +183,7 @@ ch.ivy.addon.portalkit.ui.jsf:
     FormattingLanguage: 書式設定言語
     General: 一般
     Homepage: ホームページ
+    HomepageExternalLinkHint: 外部リンクを既定のホームページに設定することはできません。
     NoHomepageAvailable: 利用可能なホームページがありません
     KeyboardShorcutsNavigationInfor: キーボード操作ショートカットを有効または無効にするにはトグルを切り替えてください。
     KeyboardShortcutsNavigation: ナビゲーション用キーボードショートカット

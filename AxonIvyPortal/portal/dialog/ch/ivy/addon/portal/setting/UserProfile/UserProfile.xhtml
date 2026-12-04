@@ -25,7 +25,14 @@
                   <div class="setting-header">
                     <p class="text-style-h5">#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/MyProfile/General')}</p>
                   </div>
-                  <p:outputLabel for="homepage" styleClass="user-profile-setting-title">#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/MyProfile/Homepage')}</p:outputLabel >
+                  <div class="flex align-items-center gap-2 mb-2">
+                    <p:outputLabel for="homepage" value="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/MyProfile/Homepage')}" />
+                    <c:set var="homepageHelp" value="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/MyProfile/HomepageExternalLinkHint')}" />
+                    <h:outputText id="homepage-help" styleClass="ti ti-help-circle" pt:tabindex="0"
+                      pt:role="img" pt:aria-label="#{homepageHelp}" />
+                    <p:tooltip for="homepage-help" value="#{homepageHelp}"
+                      showEvent="mouseenter focus" hideEvent="mouseleave blur" />
+                  </div>
                   <div class="ui-fluid">
                     <p:selectOneMenu id="homepage" value="#{data.selectedHomepage}" converter="pojoConverter"
                       disabled="#{data.homepages.size() le 1}">
