@@ -1784,7 +1784,7 @@ Dialogs:
             Hidden: Oculto
             Show: Mostrar
             Visible: Visible
-            AtLeastOneMenuVisible: Al menos un elemento del menú debe permanecer visible.
+            AtLeastOneMenuVisible: Debe permanecer visible al menos un elemento del menú que no sea un enlace externo.
             Status: Estado
             AddNewMenu: Agrega un nuevo menú
             CallableMenuMessage: Este menú se genera mediante un proceso invocable y no se puede editar.

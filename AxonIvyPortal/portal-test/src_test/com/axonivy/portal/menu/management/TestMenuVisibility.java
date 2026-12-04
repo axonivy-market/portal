@@ -12,12 +12,14 @@ import com.axonivy.portal.dto.menu.ExternalLinkMenuItemDefinition;
 import com.axonivy.portal.dto.menu.MenuOrderEntry;
 import com.axonivy.portal.dto.menu.PortalMenuItemDefinition;
 import com.axonivy.portal.dto.menu.StandardMenuItemDefinition;
+import com.axonivy.portal.dto.menu.StaticPageMenuItemDefinition;
 import com.axonivy.portal.enums.StandardMenuItemDefinitionType;
 import com.axonivy.portal.menu.management.enums.MenuSource;
 import com.axonivy.portal.service.CustomSubMenuItemService;
 import com.axonivy.portal.service.MenuOrderService;
 
 import ch.ivy.addon.portalkit.enums.PortalVariable;
+import ch.ivyteam.ivy.environment.AppFixture;
 import ch.ivyteam.ivy.environment.Ivy;
 import ch.ivyteam.ivy.environment.IvyTest;
 
@@ -68,24 +70,27 @@ class TestMenuVisibility {
   }
 
   @Test
-  void lastVisibleMenu_countsDefaultVisibleRows_andAllowsHiddenRows() {
+  void lastVisibleMenu_ignoresExternalLinksAndHiddenRows() {
     TestMenuBean bean = new TestMenuBean();
     PortalMenuItemDefinition dashboard = standard(StandardMenuItemDefinitionType.DASHBOARD, MenuSource.STANDARD);
     PortalMenuItemDefinition process = standard(StandardMenuItemDefinitionType.PROCESS, MenuSource.STANDARD);
-    bean.setMenuDefinitions(List.of(dashboard, process));
+    var link = new ExternalLinkMenuItemDefinition();
+    bean.setMenuDefinitions(List.of(dashboard, process, link));
     assertThat(bean.isLastVisibleMenu(dashboard)).isFalse();
 
     process.setVisible(false);
-    bean.setMenuDefinitions(List.of(dashboard, process));
+    bean.setMenuDefinitions(List.of(dashboard, process, link));
     assertThat(bean.isLastVisibleMenu(dashboard)).isTrue();
     assertThat(bean.isLastVisibleMenu(process)).isFalse();
+    assertThat(bean.isLastVisibleMenu(link)).isFalse();
   }
 
   @Test
-  void hideLastVisibleMenu_reloadsState_andLeavesManifestUnchanged() {
+  void hideLastVisibleNonExternalMenu_reloadsStateAndLeavesManifestUnchanged() {
     MenuOrderService.getInstance().save(List.of(
         new MenuOrderEntry("DASHBOARD", MenuSource.STANDARD, true),
-        new MenuOrderEntry("PROCESS", MenuSource.STANDARD, false)));
+        new MenuOrderEntry("PROCESS", MenuSource.STANDARD, false),
+        new MenuOrderEntry("link", MenuSource.CUSTOM_MENU_CONFIGURATION)));
     TestMenuBean bean = new TestMenuBean();
     bean.setMenuDefinitions(List.of(
         standard(StandardMenuItemDefinitionType.DASHBOARD, MenuSource.STANDARD),
@@ -96,33 +101,67 @@ class TestMenuVisibility {
     assertThat(bean.lastVisibleMenuWarningShown).isTrue();
     assertThat(bean.isSidebarSettingsSaved()).isFalse();
     assertThat(MenuOrderService.getInstance().findAll()).extracting(MenuOrderEntry::isVisible)
-        .containsExactly(true, false);
+        .containsExactly(true, false, true);
   }
 
   @Test
-  void deleteLastVisibleMenu_rejectsBeforeSourceRemoval() {
-    ExternalLinkMenuItemDefinition link = new ExternalLinkMenuItemDefinition();
-    link.setDisplayTitle("IvyTest-LastVisible");
+  void deleteLastVisibleNonExternalMenu_isBlockedButExternalLinkCanBeDeleted(AppFixture fixture) {
+    fixture.loginUser("demo");
+    var page = new StaticPageMenuItemDefinition();
+    page.setDisplayTitle("IvyTest-LastVisiblePage");
+    page.setUrl("test-pages/last-visible");
+    page.setSource(MenuSource.CUSTOM_MENU_CONFIGURATION);
+    var link = new ExternalLinkMenuItemDefinition();
+    link.setDisplayTitle("IvyTest-LastVisibleLink");
     link.setUrl("https://example.com");
     link.setSource(MenuSource.CUSTOM_MENU_CONFIGURATION);
-    MenuCreationHandler.createMenu(link);
+    MenuCreationHandler.createMenu(page);
     try {
-      MenuOrderService.getInstance().save(List.of(
-          new MenuOrderEntry(link.getId(), link.getSource(), true),
-          new MenuOrderEntry("PROCESS", MenuSource.STANDARD, false)));
-      TestMenuBean bean = new TestMenuBean();
-      bean.setSelectedMenuDefinition(link);
+      MenuCreationHandler.createMenu(link);
+      var menus = MenuLoader.loadMenuDefinitions();
+      menus.forEach(menu -> menu.setVisible(page.getId().equals(menu.getId()) || link.getId().equals(menu.getId())));
+      MenuLoader.persistManifest(menus);
 
+      TestMenuBean bean = new TestMenuBean() {
+        @Override
+        public void loadMenus() {
+          setMenuDefinitions(MenuLoader.loadMenuDefinitions());
+        }
+      };
+      bean.setSelectedMenuDefinition(page);
       bean.removeMenu();
 
       assertThat(bean.lastVisibleMenuWarningShown).isTrue();
       assertThat(CustomSubMenuItemService.loadFromConfiguration())
-          .anyMatch(item -> link.getId().equals(item.getId()));
+          .anyMatch(item -> page.getId().equals(item.getId()));
+
+      bean.setSelectedMenuDefinition(link);
+      bean.removeMenu();
+
+      assertThat(CustomSubMenuItemService.loadFromConfiguration())
+          .noneMatch(item -> link.getId().equals(item.getId()));
       assertThat(MenuOrderService.getInstance().findAll()).extracting(MenuOrderEntry::getId)
-          .containsExactly(link.getId(), "PROCESS");
+          .contains(page.getId()).doesNotContain(link.getId());
     } finally {
+      MenuRemovalHandler.removeMenu(page);
       MenuRemovalHandler.removeMenu(link);
     }
+  }
+
+  @Test
+  void hideOnlyVisibleExternalLink_isAllowed() {
+    var link = new ExternalLinkMenuItemDefinition();
+    link.setId("link");
+    link.setSource(MenuSource.CUSTOM_MENU_CONFIGURATION);
+    MenuOrderService.getInstance().save(List.of(
+        new MenuOrderEntry("DASHBOARD", MenuSource.STANDARD, false),
+        new MenuOrderEntry(link.getId(), link.getSource())));
+
+    TestMenuBean bean = new TestMenuBean();
+    bean.disableMenu(link);
+
+    assertThat(MenuOrderService.getInstance().findAll()).extracting(MenuOrderEntry::isVisible)
+        .containsExactly(false, false);
   }
 
   @Test

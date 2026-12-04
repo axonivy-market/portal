@@ -42,7 +42,7 @@ public class MenuManagementBean extends AbstractMenuBean {
   private PortalMenuItemDefinition selectedMenuDefinition;
   private SidebarMode sidebarMode;
   private boolean sidebarSettingsSaved;
-  private long visibleMenuCount;
+  private long visibleNonExternalMenuCount;
 
   @PostConstruct
   public void init() {
@@ -120,7 +120,11 @@ public class MenuManagementBean extends AbstractMenuBean {
 
   public boolean isLastVisibleMenu(PortalMenuItemDefinition menuDefinition) {
     getMenuDefinitions();
-    return menuDefinition != null && menuDefinition.isVisible() && visibleMenuCount == 1;
+    return menuDefinition != null && isVisibleNonExternalMenu(menuDefinition) && visibleNonExternalMenuCount == 1;
+  }
+
+  private static boolean isVisibleNonExternalMenu(PortalMenuItemDefinition menu) {
+    return menu.isVisible() && menu.getType() != MenuKind.EXTERNAL_LINK;
   }
 
   private PortalMenuItemDefinition findMenu(PortalMenuItemDefinition target) {
@@ -205,8 +209,8 @@ public class MenuManagementBean extends AbstractMenuBean {
 
   public void setMenuDefinitions(List<PortalMenuItemDefinition> menuDefinitions) {
     this.menuDefinitions = menuDefinitions;
-    visibleMenuCount = menuDefinitions == null ? 0
-        : menuDefinitions.stream().filter(PortalMenuItemDefinition::isVisible).count();
+    visibleNonExternalMenuCount = menuDefinitions == null ? 0
+        : menuDefinitions.stream().filter(MenuManagementBean::isVisibleNonExternalMenu).count();
   }
 
   public PortalMenuItemDefinition getSelectedMenuDefinition() {

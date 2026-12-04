@@ -1776,7 +1776,7 @@ Dialogs:
             Hidden: Hidden
             Show: Show
             Visible: Visible
-            AtLeastOneMenuVisible: At least one menu item must remain visible.
+            AtLeastOneMenuVisible: At least one menu item other than an external link must remain visible.
             Status: Status
             AddNewMenu: Add new menu
             CallableMenuMessage: This menu is generated programmatically by a callable process and cannot be edited.
