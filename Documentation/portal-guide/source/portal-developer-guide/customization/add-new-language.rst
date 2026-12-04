@@ -46,7 +46,8 @@ HowTo: Add a New Language to Portal
    - ``Portal.DashboardTemplates`` (``config/variables/Portal/DashboardTemplates.json``)
    - ``Portal.ClientStatistic`` (``config/variables/Portal/ClientStatistic.json``)
 
-   Deploy the modified JSON files in the ``config/variables`` folder of the application ``.zip``.
+   Rename the modified files to ``Portal.Dashboard.json``, ``Portal.DashboardTemplates.json`` and
+   ``Portal.ClientStatistic.json`` and place them directly in the ``config/variables`` folder of the application ``.zip``.
    See :dev-url:`Application Configuration </doc/12.0/engine-guide/deployment/prepare/application-configuration/index.html>`.
 
 #. Add the new language to the security system of the application.
