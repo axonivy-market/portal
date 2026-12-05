@@ -525,7 +525,7 @@ public class StatisticWidgetTest extends BaseTest {
     configurationPage.clickOnAddWidgetButton();
     configurationPage.addNewStatisticWidget("Case Number Chart");
     configurationPage.backToHomePage();
-    StatisticWidgetNewDashboardPage statisticWidget = newDashboardPage.selectStatisticChartWidget("Case Number Chart");
+    StatisticWidgetNewDashboardPage statisticWidget = newDashboardPage.selectStatisticChartWidget("Task Number Chart");
     assertTrue(statisticWidget.isChartNumberElementClickable());
     // Test with Demo user who does not have TaskReadAll or CaseReadAll permission to use the feature
     login(TestAccount.DEMO_USER);

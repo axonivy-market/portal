@@ -103,6 +103,12 @@ public final class WaitHelper {
         .until(visibleAndAnimationComplete());
   }
 
+  public static void waitPageAjaxComplete() {
+    Selenide.Wait()
+        .withTimeout(DEFAULT_TIMEOUT)
+        .until(script("return ((!window.jQuery || jQuery.active == 0) && (!window.PrimeFaces || PrimeFaces.ajax.Queue.isEmpty()));"));
+  }
+
   public static ExpectedCondition<Boolean> visibleAndAnimationComplete() {
     return ExpectedConditions.and(new ExpectedCondition[] { animationNotActive(), ajaxQueueEmpty() });
   }

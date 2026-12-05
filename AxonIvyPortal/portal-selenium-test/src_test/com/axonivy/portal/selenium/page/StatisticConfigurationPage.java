@@ -5,6 +5,7 @@ import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import com.axonivy.portal.selenium.common.ComplexFilterHelper;
@@ -168,10 +169,12 @@ public class StatisticConfigurationPage extends TemplatePage {
   }
   
   public void toggleConditionBasedColoring() {
-    Sleeper.sleep(5000);
+    WaitHelper.waitPageAjaxComplete();
     SelenideElement toggle = $("div[id$='config-form:condition-based-coloring-enabled-toggle']");
     toggle.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
     toggle.click();
+    WaitHelper.waitPageAjaxComplete();
+    $("div[id$='config-form:coloring-option']").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
   private SelenideElement getUserThreshold() {
@@ -180,6 +183,7 @@ public class StatisticConfigurationPage extends TemplatePage {
   
   public void addNewCondition() {
     getUserThreshold().shouldBe(appear, DEFAULT_TIMEOUT).$("button[id$='config-form:add-threshold']").shouldBe(clickable()).click();
+    WaitHelper.waitPageAjaxComplete();
   }
   
   private SelenideElement getChartBackgroundColor() {
@@ -195,10 +199,7 @@ public class StatisticConfigurationPage extends TemplatePage {
   }
   
   public void selectColoringScope(String scope) {
-    $("div[id$='config-form:coloring-option'] div.ui-selectonemenu-trigger").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li[id^='config-form:coloring-option_']").filter(text(scope)).first().shouldBe(getClickableCondition()).click();
-    waitForElementDisplayed($("div[id$='config-form:coloring-option_panel']"), false);
+    selectDropdownOption($("div[id$='config-form:coloring-option']"), scope);
   }
   
   public WebElement getColoringScope() {
@@ -209,11 +210,7 @@ public class StatisticConfigurationPage extends TemplatePage {
   
   public void configureThreshold(int index, String operator, String value, String color) {
     String thresholdPrefix = String.format("div[id$='config-form:condition-background-color-list:%d:threshold-component:threshold-panel']", index);
-    
-    $(thresholdPrefix).$(".threshold-operator-value div.ui-selectonemenu-trigger").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li").filter(text(operator)).first().shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
+    selectDropdownOption($(thresholdPrefix).$(".threshold-operator-value"), operator);
     $(thresholdPrefix).$(".threshold-input-value input").shouldBe(appear, DEFAULT_TIMEOUT).clear();
     $(thresholdPrefix).$(".threshold-input-value input").sendKeys(value);
     $(thresholdPrefix).$("input.threshold-color-value").shouldBe(appear, DEFAULT_TIMEOUT).clear();
@@ -221,14 +218,8 @@ public class StatisticConfigurationPage extends TemplatePage {
   }
   public void configureThresholdWithCategory(int index, String operator, String value, String color, String category) {
     String thresholdPrefix = String.format("div[id$='config-form:condition-background-color-list:%d:threshold-component:threshold-panel']", index);
-    $(thresholdPrefix).$(".threshold-category-data div.ui-selectonemenu-trigger").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li").filter(text(category)).first().shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    $(thresholdPrefix).$(".threshold-operator-value div.ui-selectonemenu-trigger").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li").filter(text(operator)).first().shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
+    selectDropdownOption($(thresholdPrefix).$(".threshold-category-data"), category);
+    selectDropdownOption($(thresholdPrefix).$(".threshold-operator-value"), operator);
 
     $(thresholdPrefix).$(".threshold-input-value input").shouldBe(appear, DEFAULT_TIMEOUT).clear();
     $(thresholdPrefix).$(".threshold-input-value input").sendKeys(value);
@@ -254,10 +245,24 @@ public class StatisticConfigurationPage extends TemplatePage {
   }
   
   public void selectCustomField(String customFieldName) {
-    $("div[id$='config-form:aggregates-custom-fields'] div.ui-selectonemenu-trigger").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li").filter(text(customFieldName)).first().shouldBe(getClickableCondition()).click();
-    waitForElementDisplayed($("div[id$='config-form:aggregates-custom-fields_panel']"), false);
+    selectDropdownOption($("div[id$='config-form:aggregates-custom-fields']"), customFieldName);
+  }
+
+  private void selectDropdownOption(SelenideElement dropdown, String option) {
+    SelenideElement menu = dropdown.shouldBe(Condition.appear, DEFAULT_TIMEOUT);
+    SelenideElement label = menu.$("span.ui-selectonemenu-label").shouldBe(appear, DEFAULT_TIMEOUT);
+    if (label.getText().trim().equals(option)) {
+      return;
+    }
+    String panelId = menu.getAttribute("id") + "_panel";
+    menu.$("div.ui-selectonemenu-trigger").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    SelenideElement panel = $(By.id(panelId)).shouldBe(appear, DEFAULT_TIMEOUT)
+        .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
+    panel.$$("li.ui-selectonemenu-item").filter(text(option)).first()
+        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    WaitHelper.waitPageAjaxComplete();
+    label.shouldHave(Condition.exactText(option), DEFAULT_TIMEOUT)
+        .shouldHave(Condition.attribute("aria-expanded", "false"), DEFAULT_TIMEOUT);
   }
   
   public void verifyCustomFieldSelectionVisible() {
