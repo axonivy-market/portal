@@ -285,8 +285,7 @@ public class NewDashboardDetailsEditPage extends TemplatePage {
     WaitHelper.waitPageNoAnimation();
     $("[id $= 'clone-widget-from-dashboard:clone-widget-form:clone-dashboard_items']")
         .shouldBe(appear, DEFAULT_TIMEOUT).$$("li")
-        .filter(Condition.text(dashboardName)).first().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageAjaxComplete();
+        .filter(Condition.text(dashboardName)).get(0).click();
 
     $("[id $= 'clone-widget-from-dashboard:clone-widget-form:clone-widget']")
         .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
@@ -294,8 +293,7 @@ public class NewDashboardDetailsEditPage extends TemplatePage {
 
     $("[id $= 'clone-widget-from-dashboard:clone-widget-form:clone-widget_items']")
         .shouldBe(appear, DEFAULT_TIMEOUT).$$("li")
-        .filter(Condition.text(widgetName)).first().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageAjaxComplete();
+        .filter(Condition.text(widgetName)).get(0).click();
   }
 
   public void cloneWidgetFromDashboard(String dashboardName, String widgetName,
@@ -304,12 +302,13 @@ public class NewDashboardDetailsEditPage extends TemplatePage {
 
     fillCloneWidgetDialog(dashboardName, widgetName);
 
-    String cloneButtonSelector = isStatisticWidget
-        ? "[id $= 'clone-widget-from-dashboard:clone-button-statistic']"
-        : "[id $= 'clone-widget-from-dashboard:clone-button']";
-    SelenideElement cloneButton = $(cloneButtonSelector).shouldBe(appear, DEFAULT_TIMEOUT)
-        .shouldBe(Condition.enabled, DEFAULT_TIMEOUT);
-    cloneButton.click();
+    if (isStatisticWidget) {
+      $("[id $= 'clone-widget-from-dashboard:clone-button-statistic']")
+          .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    } else {
+      $("[id $= 'clone-widget-from-dashboard:clone-button']")
+          .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    }
 
     $("[id $= 'clone-widget-from-dashboard:clone-widget-dialog']")
         .shouldBe(disappear, DEFAULT_TIMEOUT);

@@ -106,11 +106,9 @@ public class TopMenuTaskWidgetPage extends TaskWidgetNewDashBoardPage {
 
   public ElementsCollection getAllTaskActions(int taskIndex) {
     clickOnTaskActionLink(taskIndex);
-    ElementsCollection actions = $$(String.format("div.js-task-side-steps-panel-default_task_list_dashboard_task_1-%d", taskIndex))
+    return $$(String.format("div.js-task-side-steps-panel-default_task_list_dashboard_task_1-%d", taskIndex))
         .filter(appear).first().shouldBe(appear, DEFAULT_TIMEOUT).$("div.ui-overlaypanel-content")
         .$$("a[class*='option-item']");
-    WaitHelper.waitPageAjaxComplete();
-    return actions;
   }
 
   public List<String> getActiveTaskActionNames(int index) {

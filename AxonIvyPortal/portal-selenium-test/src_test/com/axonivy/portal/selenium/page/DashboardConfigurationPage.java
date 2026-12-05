@@ -367,7 +367,7 @@ public class DashboardConfigurationPage extends TemplatePage {
     String label = displayTypeLabel(type);
     SelenideElement menu = createDashboardDialog.$("div[id$=':dashboard-display-menu']")
         .shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    menu.$("div.ui-selectonemenu-trigger").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    menu.click();
     SelenideElement panel = $(By.id(menu.getAttribute("id") + "_panel"))
         .shouldBe(appear, DEFAULT_TIMEOUT)
         .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);

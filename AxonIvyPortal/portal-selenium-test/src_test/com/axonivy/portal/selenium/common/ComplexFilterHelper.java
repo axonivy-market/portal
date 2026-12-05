@@ -33,9 +33,7 @@ public class ComplexFilterHelper {
     filterElement.$("div[id$=':filter-component:field-selection']").shouldBe(getClickableCondition()).click();
     WaitHelper.waitPageNoAnimation();
     String columnSelection = String.format("div[id$=':%s:filter-component:field-selection_panel'][style*='display: block']", filterIndex);
-    $(columnSelection).$$("ul li").filter(text(columnName)).first()
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageAjaxComplete();
+    $(columnSelection).$$("ul li").filter(text(columnName)).first().click();
   }
 
   public static void selectFilterOperator(FilterOperator operator, int filterIndex) {
