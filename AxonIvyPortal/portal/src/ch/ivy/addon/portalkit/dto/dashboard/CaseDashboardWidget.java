@@ -71,8 +71,8 @@ public class CaseDashboardWidget extends DashboardWidget {
   @JsonIgnore
   @Override
   public void buildStatisticInfos() {
-    String combinedAjaxCommand = String.format(REMOTE_COMMAND_PATTERN, "buildStatisticCaseStates", id)
-        .concat(String.format(REMOTE_COMMAND_PATTERN, "buildStatisticCaseCategory", id));
+    String combinedAjaxCommand = String.format(REMOTE_COMMAND_PATTERN, "buildStatisticCaseStates", getSafeId())
+        .concat(String.format(REMOTE_COMMAND_PATTERN, "buildStatisticCaseCategory", getSafeId()));
     PrimeFaces.current().executeScript(combinedAjaxCommand);
   }
 
