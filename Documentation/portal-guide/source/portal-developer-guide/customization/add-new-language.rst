@@ -43,6 +43,8 @@ HowTo: Add a New Language to Portal
 
    ``<engine>/data/<security system>/apps/<app>/cms``
 
+   See :dev-url:`Writing CMS Texts </doc/12.0/designer-guide/cms/writing.html>` for more information.
+
 #. Override the following variables of the Portal project.
    In each of them, add an entry for the new locale, for example ``{ "locale": "it", "value": "..." }``,
    to every ``locale``/``value`` list (such as ``titles``, ``names`` and ``descriptions``):
@@ -55,12 +57,8 @@ HowTo: Add a New Language to Portal
    ``Portal.ClientStatistic.json`` and place them directly in the ``config/variables`` folder of the application ``.zip``.
    See :dev-url:`Application Configuration </doc/12.0/engine-guide/deployment/prepare/application-configuration/index.html>`.
 
-#. In the :dev-url:`Engine Cockpit </doc/12.0/engine-guide/reference/engine-cockpit/security.html#security-system-detail>`
-   open :guilabel:`Security Systems`, select your security system and open its detail view.
-   Add the new language to the workflow (content) languages. This step is required:
-   Portal builds its list of supported languages from them, so a language that is not registered there
-   is not offered in the Portal language selector.
-   Then set the default content language and the formatting language as needed.
+.. note::
+      If you want to change the default language of the security system, reach the :dev-url:`Engine Cockpit Security System detail </doc/12.0/engine-guide/reference/engine-cockpit/security.html#security-system-detail>` from here.
 
 .. note::
    Copying the CMS file is not enough. The JSON variables must be overridden
