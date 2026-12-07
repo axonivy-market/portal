@@ -20,7 +20,9 @@
                 "import ch.ivy.addon.portalkit.jsf.ManagedBeans;",
                 "",
                 "UserProfileBean userProfileBean =  ManagedBeans.get(\"userProfileBean\") as UserProfileBean;",
-                "userProfileBean.saveHomepage(in.selectedHomepage.getName());"
+                "if (in.homepages.size() > 1) {",
+                "  userProfileBean.saveHomepage(in.selectedHomepage.getName());",
+                "}"
               ]
             },
             "sudo" : true
@@ -170,14 +172,9 @@
           "config" : {
             "output" : {
               "code" : [
-                "import ch.addon.portal.generic.userprofile.homepage.Homepage;",
                 "import ch.addon.portal.generic.userprofile.homepage.HomepageUtils;",
                 "",
-                "Homepage defaultHomepage = HomepageUtils.findDefaultHomepage();",
-                "defaultHomepage.setName(\"\");",
-                "defaultHomepage.setLabel(ivy.cms.co(\"/ch.ivy.addon.portalkit.ui.jsf/MyProfile/defaultOption\", [defaultHomepage.getLabel()]));",
-                "out.homepages = HomepageUtils.loadHomepages();",
-                "out.homepages.add(0, defaultHomepage);",
+                "out.homepages = HomepageUtils.loadHomepageOptionsForProfile();",
                 "out.selectedHomepage = HomepageUtils.findHomepageInMyProfile();"
               ]
             }
