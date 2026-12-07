@@ -243,6 +243,9 @@ public abstract class TemplatePage extends AbstractPage {
   }
 
   public LoginPage clickOnLogout() {
+    ((JavascriptExecutor) WebDriverRunner.getWebDriver()).executeScript(
+        "if (window.PF && PF('changePasswordDialog')) PF('changePasswordDialog').hide();");
+    $("[id='change-password-dialog_modal']").shouldBe(disappear, DEFAULT_TIMEOUT);
     openUserSettingMenu();
     $("[id='logout-setting:logout-menu-item']").shouldBe(appear, DEFAULT_TIMEOUT);
     WaitHelper.waitForNavigation(

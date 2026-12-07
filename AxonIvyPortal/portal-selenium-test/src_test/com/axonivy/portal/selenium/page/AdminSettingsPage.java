@@ -70,9 +70,12 @@ public class AdminSettingsPage extends TemplatePage {
     openGlobalVariableEditDialog(variableName);
     waitForElementDisplayed(By.cssSelector("[id$=':settingDialogForm']"), true);
     waitForElementClickableThenClick("[id='admin-setting-component:valueSetting_label']");
-    waitForElementDisplayed(By.id("admin-setting-component:valueSetting_panel"), true);
-    $("[id='admin-setting-component:valueSetting_panel']").$$("li.ui-selectonemenu-item")
+    SelenideElement optionPanel = $(By.id("admin-setting-component:valueSetting_panel"))
+        .shouldBe(Condition.appear, DEFAULT_TIMEOUT)
+        .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
+    optionPanel.$$("li.ui-selectonemenu-item")
         .filter(Condition.exactText(optionLabel)).first().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    optionPanel.shouldBe(Condition.disappear, DEFAULT_TIMEOUT);
     $("[id='admin-setting-component:valueSetting_label']").shouldHave(Condition.exactText(optionLabel), DEFAULT_TIMEOUT);
     waitForElementClickableThenClick("[id='admin-setting-component:save-setting']");
     waitForElementDisplayed(By.cssSelector("[id$=':settingDialogForm']"), false);

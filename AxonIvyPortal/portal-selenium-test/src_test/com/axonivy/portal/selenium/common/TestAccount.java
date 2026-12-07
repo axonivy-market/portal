@@ -18,7 +18,7 @@ public enum TestAccount {
 
   HR_ROLE_USER_2("peter", "peter", "peter"),
 
-  GM_USER("gm1", "gm1", "General Manager"),
+  GM_USER("gm1", "gm1", "Martin Manager"),
 
   TEST_CHANGE_PASSWORD_USER("test_change_password_user", "123", "Elton"),
 

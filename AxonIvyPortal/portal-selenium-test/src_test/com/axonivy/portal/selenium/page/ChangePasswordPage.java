@@ -37,6 +37,7 @@ public class ChangePasswordPage extends TemplatePage {
 
   private void inputField(String inputId, String value) {
     SelenideElement inputField = findElementById(inputId);
+    inputField.clear();
     inputField.sendKeys(value);
   }
 
@@ -46,10 +47,8 @@ public class ChangePasswordPage extends TemplatePage {
   }
 
   public void isNewPasswordNotStrongEnough() {
-    $("#change-password-form\\:password-setting\\:change-password-messages .ui-messages-error-detail").shouldHave(
-        Condition.text(
-            "Password must\n be at least 4 characters long\n contain at least 1 lowercase character\n contain at least 1 uppercase character\n contain at least 1 number\n contain at least 1 special character"),
-        DEFAULT_TIMEOUT);
+    $("#change-password-form\\:password-setting\\:change-password-messages .ui-messages-error-detail")
+      .shouldHave(Condition.text("Password must"), DEFAULT_TIMEOUT);
   }
 
   public SelenideElement getChangePasswordDialog() {

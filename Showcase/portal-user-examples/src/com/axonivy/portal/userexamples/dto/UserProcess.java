@@ -1,7 +1,6 @@
 package com.axonivy.portal.userexamples.dto;
 
 import java.util.List;
-
 import java.util.Locale;
 
 import org.apache.commons.collections4.CollectionUtils;
@@ -111,7 +110,7 @@ public class UserProcess {
 
   @Override
   public String toString() {
-    return String.format("UserProcess {processName=%s, icon=%s, link=%s, id=%s}", processName, icon, link);
+    return String.format("UserProcess {processName=%s, icon=%s, link=%s, id=%s}", processName, icon, link, processId);
   }
 
   private String getDisplayNameWithCms() {

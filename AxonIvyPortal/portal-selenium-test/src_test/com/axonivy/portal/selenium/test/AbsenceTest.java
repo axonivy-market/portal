@@ -267,10 +267,12 @@ public class AbsenceTest extends BaseTest {
 
     absencePage.searchMySubstitutes("during the absence");
     absencePage.waitForSubstituteRowCount(1);
+    absencePage.waitForSubstituteRowToContain(TestAccount.CASE_OWNER_USER.getFullName());
     assertTrue(absencePage.getDeputiesByRoleIndex(0).contains(TestAccount.CASE_OWNER_USER.getFullName()));
 
     absencePage.searchMySubstitutes(TestAccount.GUEST_USER.getFullName().toUpperCase());
     absencePage.waitForSubstituteRowCount(1);
+    absencePage.waitForSubstituteRowToContain(TestAccount.GUEST_USER.getFullName());
     assertTrue(absencePage.getDeputiesByRoleIndex(0).contains(TestAccount.GUEST_USER.getFullName()));
 
     absencePage.searchMySubstitutes("no such substitute");
