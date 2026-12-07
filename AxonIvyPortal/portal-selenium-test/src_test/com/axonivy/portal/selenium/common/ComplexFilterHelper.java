@@ -4,7 +4,6 @@ import java.time.Duration;
 import java.util.Arrays;
 
 import org.openqa.selenium.Keys;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
@@ -32,27 +31,18 @@ public class ComplexFilterHelper {
   public static void selectFilterColumnName(String columnName, int filterIndex) {
     var filterElement = getNewFilter(filterIndex);
     filterElement.$("div[id$=':filter-component:field-selection']").shouldBe(getClickableCondition()).click();
+    WaitHelper.waitPageNoAnimation();
     String columnSelection = String.format("div[id$=':%s:filter-component:field-selection_panel'][style*='display: block']", filterIndex);
-    var panel = $(columnSelection).shouldBe(appear, DEFAULT_TIMEOUT)
-        .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
-    var option = panel.$$("ul li").filter(text(columnName)).first().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
-    String selectedColumn = option.getText();
-    var previousFilter = filterElement.toWebElement();
-    option.click();
-    Selenide.Wait().withTimeout(DEFAULT_TIMEOUT).until(ExpectedConditions.stalenessOf(previousFilter));
-    getNewFilter(filterIndex).$("span[id$=':field-selection_label']")
-        .shouldHave(Condition.exactText(selectedColumn), DEFAULT_TIMEOUT);
+    $(columnSelection).$$("ul li").filter(text(columnName)).first().click();
   }
 
   public static void selectFilterOperator(FilterOperator operator, int filterIndex) {
     var filterElement = getNewFilter(filterIndex);
     filterElement.$("div[id$=':operator-selection']").shouldBe(appear, DEFAULT_TIMEOUT).shouldBe(getClickableCondition()).click();
-    var panel = $("div[id$=':operator-selection_panel'][style*='display: block']")
-        .shouldBe(appear, DEFAULT_TIMEOUT)
-        .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
+    WaitHelper.waitPageNoAnimation();
     WaitHelper.waitForActionComplete(".dashboard-widget-filter__main-panel",
-        () -> panel.$$("li").filter(text(operator.getValue())).first()
-            .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click());
+        () -> $("div[id$=':operator-selection_panel'] [id$=':operator-selection_items']").$$("li")
+            .filter(text(operator.getValue())).first().click());
   }
 
   public static void inputValueOnLatestFilter(FilterValueType type, Object... values) {
