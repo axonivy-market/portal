@@ -333,11 +333,12 @@ The menu items table displays all sidebar navigation entries with the following 
 - **Permissions**: The permissions set for each item. Not all item types have permissions. This depends on the item's **Type**, items without permissions show ``-``
 - **Type**: The kind of item (Standard, External Link, Main Dashboard, Static Page, etc.)
 - **Source**: Where the item was created (Built-in, Dashboard configuration, Callable process, Configuration, etc.)
-- **Actions**: Edit and Delete operations accessible via the overflow menu
+- **Status**: Shows **Visible** or **Hidden** for every row, based on the entry's sidebar visibility
+- **Actions**: Every row offers **Hide** (when visible) or **Show** (when hidden). Edit and Delete are available for custom rows only
 - **Reorder**: Drag handle (|reorder-dashboard-icon|) to reorder items
 
 .. note::
-   Built-in items such as **Dashboard** and **Processes** are Standard items and cannot be edited or deleted. The Actions menu is not available for these items.
+   Built-in items such as **Dashboard** and **Processes** are Standard items and cannot be edited or deleted.
 
 HowTo: add a sidebar menu item
 -------------------------------
