@@ -95,6 +95,9 @@ Portal has a flexible security system that allows you to configure who can acces
    +------------------------------------------+-------------------------------------------------------+
    | :ref:`permission-general-permissions`    | Dashboard, document, process list, and role access    |
    +------------------------------------------+-------------------------------------------------------+
+   | :ref:`permission-statistic-permissions`  | Creating and managing custom statistics on public     |
+   |                                          | dashboards                                            |
+   +------------------------------------------+-------------------------------------------------------+
    | :ref:`permission-absence-substitute`     | Absence and substitute management permissions         |
    +------------------------------------------+-------------------------------------------------------+
 
@@ -1323,6 +1326,31 @@ Portal General Permissions
        | **Use case**           | Grant to **selected administrators** who are responsible    |
        |                        | for **maintaining the sidebar navigation menu** without     |
        |                        | needing full admin rights.                                  |
+       +------------------------+-------------------------------------------------------------+
+       | **Granted by default** | No                                                          |
+       +------------------------+-------------------------------------------------------------+
+
+.. _permission-statistic-permissions:
+
+Portal Statistic Permissions
+-----------------------------
+
+.. _StatisticWritePublic:
+
+   :ref:`🔑StatisticWritePublic <StatisticWritePublic>`
+       +------------------------+-------------------------------------------------------------+
+       | Field                  | Description                                                 |
+       +========================+=============================================================+
+       | **Type**               | Portal permission                                           |
+       +------------------------+-------------------------------------------------------------+
+       | **Category**           | Statistic Permissions                                       |
+       +------------------------+-------------------------------------------------------------+
+       | **Description**        | Allows a user to **create, edit, and delete custom          |
+       |                        | statistic widgets** on **public dashboards**.               |
+       +------------------------+-------------------------------------------------------------+
+       | **Use case**           | Grant it to users responsible for managing **custom         |
+       |                        | statistics on public dashboards**, such as dashboard        |
+       |                        | administrators.                                             |
        +------------------------+-------------------------------------------------------------+
        | **Granted by default** | No                                                          |
        +------------------------+-------------------------------------------------------------+
