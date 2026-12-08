@@ -60,9 +60,5 @@ HowTo: Add a New Language to Portal
 .. note::
       If you want to change the default language of the security system, reach the :dev-url:`Engine Cockpit Security System detail </doc/12.0/engine-guide/reference/engine-cockpit/security.html#security-system-detail>` from here.
 
-.. note::
-   Copying the CMS file is not enough. The JSON variables must be overridden
-   and the language must be added to the workflow languages of the security system.
-
 .. tip::
    Entries without a value in the new language are displayed in the default language.
