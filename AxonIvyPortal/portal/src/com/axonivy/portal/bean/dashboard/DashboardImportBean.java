@@ -52,6 +52,7 @@ public class DashboardImportBean extends DashboardModificationBean {
   private int index = 0;
   private int activeIndex;
   private Map<String, String> oldToNewIdMap = new HashMap<>();
+  private Set<String> preExistingDashboardIds = new HashSet<>();
 
   @Override
   @PostConstruct
@@ -120,6 +121,7 @@ public class DashboardImportBean extends DashboardModificationBean {
     });
 
     Map<String, String> portalOldIdToCurrentIdMap = buildPortalOldIdToCurrentIdMap();
+    preExistingDashboardIds = new HashSet<>(portalOldIdToCurrentIdMap.keySet());
     importedDashboards
         .forEach(dashboard -> remapNavigationWidgetTargetIds(dashboard, oldToNewIdMap, portalOldIdToCurrentIdMap));
 
@@ -274,6 +276,7 @@ public class DashboardImportBean extends DashboardModificationBean {
     index = 0;
     activeIndex = 0;
     oldToNewIdMap = new HashMap<>();
+    preExistingDashboardIds = new HashSet<>();
   }
 
   public boolean isLoaded() {
@@ -337,7 +340,7 @@ public class DashboardImportBean extends DashboardModificationBean {
     }
     List<Dashboard> publicDashboards = DashboardUtils.getPublicDashboards();
     List<Dashboard> privateDashboards = DashboardUtils.getPrivateDashboards();
-    Set<String> existingDashboardIds = new HashSet<>();
+    Set<String> existingDashboardIds = new HashSet<>(preExistingDashboardIds);
     publicDashboards.stream().map(Dashboard::getId).filter(Objects::nonNull).forEach(existingDashboardIds::add);
     privateDashboards.stream().map(Dashboard::getId).filter(Objects::nonNull).forEach(existingDashboardIds::add);
 
