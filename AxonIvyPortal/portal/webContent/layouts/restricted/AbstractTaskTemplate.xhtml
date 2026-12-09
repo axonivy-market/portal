@@ -61,7 +61,7 @@
                 oncomplete="keepSession();" global="false" />
       
         <c:set var="case" value="#{caseId ne null ? caseWidgetBean.findCase(caseId) : currentTask.getCase().getBusinessCase()}" />
-        <c:set var="isCaseViewable" value="#{!caseWidgetBean.isHiddenCase(case) and caseWidgetBean.isCaseFound(case)}" scope="request" />
+        <c:set var="isCaseViewable" value="#{abstractTaskTemplateBean.isCaseViewable(case)}" scope="request" />
         <ui:insert name="breadCrumb" />
         <p:inputText id="application-name-for-title" value="#{masterDataBean.applicationName}" type="hidden"/>
         <c:set var="headerStages" value="#{abstractTaskTemplateBean.getStagesBaseOnCurrentStage(case, steps)}" scope="request" />

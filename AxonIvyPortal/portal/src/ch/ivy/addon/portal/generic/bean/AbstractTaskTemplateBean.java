@@ -10,6 +10,8 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import ch.ivy.addon.portal.generic.navigation.PortalNavigator;
+import ch.ivy.addon.portalkit.enums.AdditionalProperty;
+import ch.ivy.addon.portalkit.ivydata.service.impl.CaseService;
 import ch.ivy.addon.portalkit.util.TaskUtils;
 import ch.ivy.addon.portalkit.util.UrlUtils;
 import ch.ivy.addon.portalkit.util.UserUtils;
@@ -38,6 +40,8 @@ public abstract class AbstractTaskTemplateBean implements Serializable {
   private Long stageTaskId;
   private List<IStage> headerStages = Collections.emptyList();
   private int headerStageIndex = -1;
+  private Long viewableCaseId;
+  private boolean caseViewable;
 
   public List<IStartableSideStep> getSideStepList() {
     return sideStepList;
@@ -172,6 +176,18 @@ public abstract class AbstractTaskTemplateBean implements Serializable {
       stages = new ArrayList<>(stages.subList(0, firstTerminatingStageIndex + 1));
     }
     headerStages = stages;
+  }
+
+  public boolean isCaseViewable(ICase iCase) {
+    if (iCase == null) {
+      return false;
+    }
+    if (!Objects.equals(viewableCaseId, iCase.getId())) {
+      viewableCaseId = iCase.getId();
+      boolean isHidden = iCase.customFields().stringField(AdditionalProperty.HIDE.toString()).isPresent();
+      caseViewable = !isHidden && CaseService.newInstance().isCaseAccessible(iCase.uuid());
+    }
+    return caseViewable;
   }
 
   private ICaseMapService getCaseMapService(ICase wfCase) {
