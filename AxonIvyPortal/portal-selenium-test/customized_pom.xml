@@ -11,6 +11,9 @@
   <artifactId>portal-selenium-test</artifactId>
   <version>14.0.3-SNAPSHOT</version>
   <packaging>jar</packaging>
+  <properties>
+    <maven.test.failure.ignore>true</maven.test.failure.ignore>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>com.axonivy.portal</groupId>
@@ -81,7 +84,7 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
-          <testFailureIgnore>true</testFailureIgnore>
+          <testFailureIgnore>${maven.test.failure.ignore}</testFailureIgnore>
           <rerunFailingTestsCount>2</rerunFailingTestsCount>
           <argLine>
             -Dtest.engine.url=${test.engine.url}
