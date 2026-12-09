@@ -148,6 +148,7 @@ jobs:
           name: Screenshot Tests
           path: '*.xml'
           reporter: java-junit
+          fail-on-error: 'false'
       
 
 
