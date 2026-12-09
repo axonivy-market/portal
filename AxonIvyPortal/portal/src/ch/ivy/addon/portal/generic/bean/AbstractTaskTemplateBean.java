@@ -1,15 +1,17 @@
 package ch.ivy.addon.portal.generic.bean;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
-import jakarta.faces.context.FacesContext;
+import java.util.Objects;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import ch.ivy.addon.portal.generic.navigation.PortalNavigator;
+import ch.ivy.addon.portalkit.enums.AdditionalProperty;
+import ch.ivy.addon.portalkit.ivydata.service.impl.CaseService;
 import ch.ivy.addon.portalkit.util.TaskUtils;
 import ch.ivy.addon.portalkit.util.UrlUtils;
 import ch.ivy.addon.portalkit.util.UserUtils;
@@ -24,6 +26,7 @@ import ch.ivyteam.ivy.security.exec.Sudo;
 import ch.ivyteam.ivy.security.query.UserQuery;
 import ch.ivyteam.ivy.workflow.ICase;
 import ch.ivyteam.ivy.workflow.ITask;
+import jakarta.faces.context.FacesContext;
 
 public abstract class AbstractTaskTemplateBean implements Serializable {
   private static final long serialVersionUID = 1L;
@@ -33,6 +36,12 @@ public abstract class AbstractTaskTemplateBean implements Serializable {
   protected String caseDetailsLink;
   protected ITask task;
   protected ITask currentTask;
+  private Long stageCaseId;
+  private Long stageTaskId;
+  private List<IStage> headerStages = Collections.emptyList();
+  private int headerStageIndex = -1;
+  private Long viewableCaseId;
+  private boolean caseViewable;
 
   public List<IStartableSideStep> getSideStepList() {
     return sideStepList;
@@ -48,21 +57,27 @@ public abstract class AbstractTaskTemplateBean implements Serializable {
     PortalNavigator.redirect(link);
   }
 
+  public void loadSideStepList(ICase iCase) {
+    if (iCase == null) {
+      sideStepList = null;
+      return;
+    }
+    if (sideStepList == null || isSkippingTaskList()) {
+      sideStepList = generateSideStepList(iCase);
+    }
+    currentTask = task;
+  }
+
   public List<IStartableSideStep> generateSideStepList(ICase iCase) {
     if (iCase == null) {
       return Collections.emptyList();
     }
-
-    if (sideStepList == null || isSkippingTaskList()) {
-      ICaseMapService caseMapService =
-          ICaseMapService.current().getCaseMapService(iCase.getBusinessCase(),
-              Ivy.session().getSessionUser().getUserToken());
-      sideStepList = caseMapService.findStartableSideSteps();
-      sortSideStepsByName(sideStepList);
-    }
-
-    currentTask = task != null ? task : null;
-    return sideStepList;
+    ICaseMapService caseMapService =
+        ICaseMapService.current().getCaseMapService(iCase.getBusinessCase(),
+            Ivy.session().getSessionUser().getUserToken());
+    List<IStartableSideStep> sideSteps = caseMapService.findStartableSideSteps();
+    sortSideStepsByName(sideSteps);
+    return sideSteps;
   }
 
   private boolean isSkippingTaskList() {
@@ -100,8 +115,13 @@ public abstract class AbstractTaskTemplateBean implements Serializable {
     });
   }
 
+  /**
+   * @deprecated use {@link #loadSideStepList(ICase)} and {@link #getSideStepList()} instead.
+   */
+  @Deprecated
   public boolean checkSideStepsEnabled(ICase iCase) {
-    return CollectionUtils.isNotEmpty(generateSideStepList(iCase));
+    loadSideStepList(iCase);
+    return CollectionUtils.isNotEmpty(sideStepList);
   }
 
   private void sortSideStepsByName(List<IStartableSideStep> sideSteps) {
@@ -109,38 +129,65 @@ public abstract class AbstractTaskTemplateBean implements Serializable {
   }
 
   public List<IStage> getStagesBaseOnCurrentStage(ICase iCase, List<String> processSteps) {
-    if(iCase == null || CollectionUtils.isNotEmpty(processSteps)) {
+    if (iCase == null || CollectionUtils.isNotEmpty(processSteps)) {
       return Collections.emptyList();
     }
-    ICaseMap caseMap = getCaseMapService(iCase).find().current();
-    if (caseMap == null) {
-      return Collections.emptyList();
-    }
-    List<IStage> stages = caseMap.getStages();
-    // if current stage is in the main flow, do not display secondary flow
-    int firstTerminatingStageIndex = getFirstTerminatingStageIndex(stages);
-    if (firstTerminatingStageIndex >= getIndexOfCurrentStage(iCase)) {
-      stages = stages.subList(0, firstTerminatingStageIndex + 1);
-    }
-    return stages;
+    loadStages(iCase);
+    return headerStages;
   }
 
   public int getIndexOfCurrentStage(ICase iCase) {
     if (iCase == null) {
       return -1;
     }
-    return getStages(iCase).indexOf(getCaseMapService(iCase).findCurrentStage());
+    loadStages(iCase);
+    return headerStageIndex;
   }
 
-  private List<IStage> getStages(ICase wfCase) {
-    if (wfCase == null) {
-      return Collections.emptyList();
+  private void loadStages(ICase iCase) {
+    Long taskId = task == null ? null : task.getId();
+    if (stageTaskId == null) {
+      stageTaskId = taskId;
     }
-    ICaseMap caseMap = getCaseMapService(wfCase.getBusinessCase()).find().current();
+    boolean isSameCase = Objects.equals(stageCaseId, iCase.getId());
+    boolean isSameTask = taskId == null || taskId.equals(stageTaskId);
+    if (isSameCase && isSameTask) {
+      return;
+    }
+    stageCaseId = iCase.getId();
+    stageTaskId = taskId;
+    queryStages(iCase);
+  }
+
+  private void queryStages(ICase iCase) {
+    headerStages = Collections.emptyList();
+    headerStageIndex = -1;
+
+    ICaseMapService caseMapService = getCaseMapService(iCase);
+    ICaseMap caseMap = caseMapService.find().current();
     if (caseMap == null) {
-      return Collections.emptyList();
+      return;
     }
-    return caseMap.getStages();
+    List<IStage> stages = caseMap.getStages();
+    headerStageIndex = stages.indexOf(caseMapService.findCurrentStage());
+    // if current stage is in the main flow, do not display secondary flow
+    int firstTerminatingStageIndex = getFirstTerminatingStageIndex(stages);
+    if (firstTerminatingStageIndex >= headerStageIndex) {
+      stages = new ArrayList<>(stages.subList(0, firstTerminatingStageIndex + 1));
+    }
+    headerStages = stages;
+  }
+
+  public boolean isCaseViewable(ICase iCase) {
+    if (iCase == null) {
+      return false;
+    }
+    if (!Objects.equals(viewableCaseId, iCase.getId())) {
+      viewableCaseId = iCase.getId();
+      boolean isHidden = iCase.customFields().stringField(AdditionalProperty.HIDE.toString()).isPresent();
+      caseViewable = !isHidden && CaseService.newInstance().isCaseAccessible(iCase.uuid());
+    }
+    return caseViewable;
   }
 
   private ICaseMapService getCaseMapService(ICase wfCase) {

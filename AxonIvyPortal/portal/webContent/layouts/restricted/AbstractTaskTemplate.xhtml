@@ -10,33 +10,49 @@
     <ui:param name="viewName" value="#{empty viewName ? 'TASK_DETAIL' : viewName}" />
     <ui:param name="currentTask" value="#{not empty abstractTaskTemplateBean.task ? abstractTaskTemplateBean.task : task}" />
     <ui:define name="pageContent">
-          <script type="text/javascript">
-        function backToPrevPage(isHistoryBack) {
-          if (document.referrer &amp;&amp; isHistoryBack) {
-            window.history.back();
-            if (event) {
-              event.preventDefault();
+        <script type="text/javascript">
+          function backToPrevPage(isHistoryBack) {
+            if (document.referrer &amp;&amp; isHistoryBack) {
+              window.history.back();
+              if (event) {
+                event.preventDefault();
+              }
+            } else {
+              backToCasesList();
             }
-          } else {
-            backToCasesList();
           }
-        }
 
-        function setupHeightForIFrame() {
-          var dialogHeight = $('.js-iframe-container').closest('.ui-dialog-content').outerHeight(true) || 0;
-          $('.js-iframe-container').height(dialogHeight);
-        };
+          function setupHeightForIFrame() {
+            var dialogHeight = $('.js-iframe-container').closest('.ui-dialog-content').outerHeight(true) || 0;
+            $('.js-iframe-container').height(dialogHeight);
+          };
 
-        function reloadIFrame() {
-          var frame = document.getElementById('i-frame-case-details');
-          var link = frame.src;
-          frame.src = '';
-          frame.src = link;
-        }
+          function reloadIFrame() {
+            var frame = document.getElementById('i-frame-case-details');
+            var link = frame.src;
+            frame.src = '';
+            frame.src = link;
+          }
+          
+          var taskActionMenuLoading = false;
 
-        $(window).resize(function() {
-          setTimeout(setupHeightForIFrame(), 1);
-        });
+          function toggleTaskActionMenu(event) {
+            if (event) {
+              event.stopPropagation();
+            }
+            const menu = PF('horizontal-task-action-menu');
+            if (menu &amp;&amp; menu.jq.is(':visible')) {
+              menu.hide();
+            } else if (!taskActionMenuLoading) {
+              taskActionMenuLoading = true;
+              loadTaskActionMenu();
+            }
+          }
+            
+
+          $(window).resize(function() {
+            setTimeout(setupHeightForIFrame(), 1);
+          });
       </script>
       <p:growl id="task-template-growl" />
       <div class="task-template-container #{taskTemplateContainerStyleClass}">
@@ -45,8 +61,7 @@
                 oncomplete="keepSession();" global="false" />
       
         <c:set var="case" value="#{caseId ne null ? caseWidgetBean.findCase(caseId) : currentTask.getCase().getBusinessCase()}" />
-        <c:set var="isSideStepDisabled" value="#{!abstractTaskTemplateBean.checkSideStepsEnabled(case)}" scope="request" />
-        <c:set var="isCaseViewable" value="#{!caseWidgetBean.isHiddenCase(case) and caseWidgetBean.isCaseFound(case)}" scope="request" />
+        <c:set var="isCaseViewable" value="#{abstractTaskTemplateBean.isCaseViewable(case)}" scope="request" />
         <ui:insert name="breadCrumb" />
         <p:inputText id="application-name-for-title" value="#{masterDataBean.applicationName}" type="hidden"/>
         <c:set var="headerStages" value="#{abstractTaskTemplateBean.getStagesBaseOnCurrentStage(case, steps)}" scope="request" />
@@ -89,26 +104,32 @@
               global="false" />
             <p:commandButton id="horizontal-task-actions" type="button" rendered="#{!isHideTaskAction}" styleClass="#{isLegacyTaskHeader ? 'rounded-button ui-button-outlined' : 'rounded-button portal-icon-btn portal-icon-btn--lg'}"
               ariaLabel="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/action')}"
-              title="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/action')}" icon="#{isLegacyTaskHeader ? 'si si-navigation-menu' : 'ti ti-list-search'}" />
-          
+              title="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/action')}" icon="#{isLegacyTaskHeader ? 'si si-navigation-menu' : 'ti ti-list-search'}"
+              onclick="toggleTaskActionMenu(event)" />
+
             <h:form id="horizontal-task-action-form">
-              <p:menu id="horizontal-task-action-menu" overlay="true" trigger="horizontal-task-actions" my="right top" at="right bottom"
+              <p:remoteCommand id="load-task-action-menu" name="loadTaskActionMenu" process="@this" global="false"
+                actionListener="#{abstractTaskTemplateBean.loadSideStepList(case)}"
+                update="horizontal-task-action-menu" oncomplete="taskActionMenuLoading = false; PF('horizontal-task-action-menu').show()" />
+
+              <p:menu id="horizontal-task-action-menu" widgetVar="horizontal-task-action-menu" overlay="true"
+                trigger="horizontal-task-actions" triggerEvent="none" my="right top" at="right bottom"
                 styleClass="portal-action-menu action-steps-panel task-actions-menu" rendered="#{!isHideTaskAction}">
-    
+
                 <p:menuitem id="chat-group" icon="ti ti-message-plus" action="#{chatAssigneeBean.createGroupChatForConfiguredRoleList(currentTask)}"
                   rendered="#{chatRendererBean.isGroupChatRendered and !(currentTask.state eq 'CREATED')}"
                   value="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/chat/createProcessChat')}" update="chat-assignee-dialog" />
-                
-                 <p:menuitem id="side-steps-process" icon="ti ti-sitemap ti-rotate-270"
+
+                <p:menuitem id="side-steps-process" icon="ti ti-sitemap ti-rotate-270"
                   rendered="#{sideStepProcessBean.isRendered(currentTask)}" onclick="PF('side-step-process-dialog').show();"
                   value="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/SideStep/SideStepProcess')}" />
                 <p:divider styleClass="separator"
                     rendered="#{chatRendererBean.isGroupChatRendered and !(currentTask.state eq 'CREATED')}" />
-    
+
                 <p:menuitem id="side-steps-menu" styleClass="empty-side-steps" global="false"
-                  disabled="#{empty abstractTaskTemplateBean.sideStepList}" rendered="#{isSideStepDisabled}"
+                  disabled="#{empty abstractTaskTemplateBean.sideStepList}" rendered="#{empty abstractTaskTemplateBean.sideStepList}"
                   value="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/caseDetails/noSideSteps')}" />
-                  
+
                 <c:forEach var="sidestep" items="#{abstractTaskTemplateBean.sideStepList}" varStatus="taskStatus">
                   <p:menuitem id="side-step-item-#{taskStatus.index}" styleClass="side-step-item"
                     value="#{sidestep.getName()}" global="false"
