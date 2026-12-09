@@ -299,17 +299,17 @@ public class AbsencePage extends TemplatePage {
   }
 
   public void selectDeputyRoleByDisplayName(String displayName) {
-    SelenideElement selectTrigger = $(By.id("deputy-selection-form:deputy-role-selection")).shouldBe(appear,
-        DEFAULT_TIMEOUT);
+    SelenideElement selectTrigger = $(By.id("deputy-selection-form:deputy-role-selection"))
+        .shouldBe(appear, DEFAULT_TIMEOUT);
     selectTrigger.click();
-    $("div[id$='deputy-role-selection_panel']").shouldBe(appear, DEFAULT_TIMEOUT)
-      .$$("li.ui-selectonemenu-item").findBy(Condition.text(displayName)).shouldBe(appear, DEFAULT_TIMEOUT);
-    SelenideElement selectedRole = selectTrigger.$(".ui-selectonemenu-label");
-    if (!selectedRole.getText().equals(displayName)) {
-      selectedRole.sendKeys(Keys.ARROW_DOWN, Keys.ENTER);
-    }
+    SelenideElement panel = $(By.id("deputy-selection-form:deputy-role-selection_panel"))
+        .shouldBe(appear, DEFAULT_TIMEOUT)
+        .shouldHave(cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
+    panel.$$("li.ui-selectonemenu-item").findBy(Condition.attribute("data-label", displayName))
+        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    panel.shouldBe(disappear, DEFAULT_TIMEOUT);
     WaitHelper.waitPageNoAjaxAndAnimation();
-    selectedRole.shouldHave(Condition.text(displayName), DEFAULT_TIMEOUT);
+    selectTrigger.$(".ui-selectonemenu-label").shouldHave(Condition.exactText(displayName), DEFAULT_TIMEOUT);
   }
 
   public void addDeputyInChooseDialog(String fullName) {

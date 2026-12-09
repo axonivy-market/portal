@@ -187,18 +187,6 @@ public class TopMenuTaskWidgetPage extends TaskWidgetNewDashBoardPage {
     return $(taskWidgetId).is(Condition.hidden);
   }
 
-  public boolean isTaskResetNotDisplayed(int index) {
-    return getAllTaskActions(index).filter(text("Reset")).isEmpty();
-  }
-
-  public boolean isTaskDelegateNotDisplayed(int index) {
-    return getAllTaskActions(index).filter(text("Delegate")).isEmpty();
-  }
-
-  public boolean isTaskReserverNotDisplayed(int index) {
-    return getAllTaskActions(index).filter(text("Reserve")).isEmpty();
-  }
-
   public void checkReserveTaskButtonDisable(int index) {
     clickOnTaskActionLink(index);
     $$(String.format("div.js-task-side-steps-panel-default_task_list_dashboard_task_1-%d", index)).filter(appear)
