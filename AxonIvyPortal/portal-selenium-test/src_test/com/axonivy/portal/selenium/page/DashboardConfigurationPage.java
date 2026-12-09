@@ -487,8 +487,8 @@ public class DashboardConfigurationPage extends TemplatePage {
   }
 
   public void reorderPrivateDashboard(String fromDashboardName, String toDashboardName) {
-    var toRow = findPrivateDashboardRowByName(toDashboardName).$("i.ti-menu-2");
-    var fromRow = findPrivateDashboardRowByName(fromDashboardName).$("i.ti-menu-2");
+    var toRow = findPrivateDashboardRowByName(toDashboardName).$("i.dashboard-icon-drag-drop");
+    var fromRow = findPrivateDashboardRowByName(fromDashboardName).$("i.dashboard-icon-drag-drop");
     dragAndDropTo(toRow, fromRow);
   }
 
@@ -509,8 +509,8 @@ public class DashboardConfigurationPage extends TemplatePage {
   }
 
   public void reorderPublicDashboard(String fromDashboardName, String toDashboardName) {
-    var toRow = findPublicDashboardRowByName(toDashboardName).$("i.ti-menu-2");
-    var fromRow = findPublicDashboardRowByName(fromDashboardName).$("i.ti-menu-2");
+    var toRow = findPublicDashboardRowByName(toDashboardName).$("i.dashboard-icon-drag-drop");
+    var fromRow = findPublicDashboardRowByName(fromDashboardName).$("i.dashboard-icon-drag-drop");
     dragAndDropTo(toRow, fromRow);
   }
 

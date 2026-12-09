@@ -17,7 +17,7 @@ import com.codeborne.selenide.Condition;
 @IvyWebTest
 public class ExampleOverviewTest extends BaseTest {
 
-  private static final String CREATE_LEAVE_REQUEST_TITLE = "Create leave request - Axon Ivy";
+  private static final String CREATE_LEAVE_REQUEST_TITLE = "Create leave request";
   public final static String PORTAL_EXAMPLES_PROCESS_CHAIN =
       "portal-user-examples/17236DB1D3DA14C0/userExampleGuide.ivp";
   private ExampleOverviewPage exampleOverviewPage;

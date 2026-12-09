@@ -6,11 +6,11 @@ import static org.apache.commons.lang3.StringUtils.EMPTY;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import jakarta.faces.context.FacesContext;
-import jakarta.faces.event.ActionEvent;
+import java.util.Set;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -20,9 +20,14 @@ import org.primefaces.model.menu.MenuItem;
 
 import com.axonivy.portal.components.enums.MenuKind;
 import com.axonivy.portal.components.publicapi.PortalNavigatorAPI;
+import com.axonivy.portal.dto.menu.DashboardMenuItemDefinition;
+import com.axonivy.portal.dto.menu.PortalMenuItemDefinition;
+import com.axonivy.portal.dto.menu.StandardMenuItemDefinition;
+import com.axonivy.portal.menu.management.MenuLoader;
 import com.axonivy.portal.service.CustomSubMenuItemService;
 import com.axonivy.portal.util.MenuUtils;
 
+import ch.addon.portal.generic.userprofile.homepage.HomepageType;
 import ch.addon.portal.generic.userprofile.homepage.HomepageUtils;
 import ch.ivy.addon.portal.generic.navigation.PortalNavigator;
 import ch.ivy.addon.portalkit.comparator.ApplicationIndexAscendingComparator;
@@ -40,10 +45,14 @@ import ch.ivy.addon.portalkit.util.UserUtils;
 import ch.ivyteam.ivy.environment.Ivy;
 import ch.ivyteam.ivy.workflow.ITask;
 import ch.ivyteam.ivy.workflow.TaskState;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.event.ActionEvent;
 
 public class PortalMenuNavigator {
   public final static String LOAD_SUB_MENU_PROCESS = "loadSubMenuItems()";
   public final static String SUB_MENU = "subMenuItems";
+
+  private static final Set<MenuKind> HOMEPAGE_EXCLUDED_MENU_KINDS = EnumSet.of(MenuKind.EXTERNAL_LINK);
 
   public static void navigateToTargetPage(Map<String, List<String>> params) throws IOException {
     MenuKind selectedMenuKind = MenuKind.getKind(getMenuParam(params, PortalMenuItem.MENU_KIND));
@@ -142,27 +151,58 @@ public class PortalMenuNavigator {
 
   private static List<SubMenuItem> getSubmenuList() {
     String currentLanguage = UserUtils.getUserLanguage();
-    List<SubMenuItem> subMenuItems = new ArrayList<>();
-
-    addProcessSubmenuItems(subMenuItems);
-
-    List<Dashboard> mainDashboards = DashboardUtils.collectMainDashboards();
-    for (Dashboard dashboard : mainDashboards) {
-      if (!DashboardUtils.canSessionUserAccessDashboard(dashboard)) {
-        continue;
-      }
-      subMenuItems.add(convertDashboardToSubMenuItem(dashboard, currentLanguage));
+    Map<String, SubMenuItem> customItems = new HashMap<>();
+    for (SubMenuItem item : CustomSubMenuItemService.findAll()) {
+      customItems.putIfAbsent(item.getId(), item);
     }
 
-    subMenuItems.addAll(CustomSubMenuItemService.findAll());
-
+    List<SubMenuItem> subMenuItems = new ArrayList<>();
+    for (PortalMenuItemDefinition definition : MenuLoader.loadMenuDefinitions()) {
+      if (!definition.isVisible() || HOMEPAGE_EXCLUDED_MENU_KINDS.contains(definition.getType())) {
+        continue;
+      }
+      SubMenuItem item = toHomepageSubMenuItem(definition, customItems, currentLanguage);
+      if (item != null) {
+        subMenuItems.add(item);
+      }
+    }
     return subMenuItems;
   }
 
-  private static void addProcessSubmenuItems(List<SubMenuItem> subMenuItems) {
-    if (PermissionUtils.checkAccessFullProcessListPermission()) {
-      subMenuItems.add(new ProcessSubMenuItem());
-    }
+  private static SubMenuItem toHomepageSubMenuItem(PortalMenuItemDefinition definition,
+      Map<String, SubMenuItem> customItems, String currentLanguage) {
+    return switch (definition.getSource()) {
+      case STANDARD -> toStandardSubMenuItem((StandardMenuItemDefinition) definition);
+      case DASHBOARD -> toMainDashboardSubMenuItem((DashboardMenuItemDefinition) definition, currentLanguage);
+      case CALLABLE, CUSTOM_MENU_CONFIGURATION -> customItems.get(definition.getId());
+      default -> null;
+    };
+  }
+
+  private static SubMenuItem toStandardSubMenuItem(StandardMenuItemDefinition definition) {
+    return switch (definition.getStandardType()) {
+      case PROCESS -> PermissionUtils.checkAccessFullProcessListPermission() ? new ProcessSubMenuItem() : null;
+      case DASHBOARD -> defaultDashboardSubMenuItem();
+      default -> null;
+    };
+  }
+
+  private static SubMenuItem defaultDashboardSubMenuItem() {
+    SubMenuItem item = new SubMenuItem();
+    item.setId(HomepageType.DASHBOARD.name());
+    item.menuKind = MenuKind.DASHBOARD;
+    item.name = HomepageType.DASHBOARD.name();
+    item.label = Ivy.cms().co("/ch.ivy.addon.portalkit.ui.jsf/common/dashboard");
+    item.link = PortalNavigator.getPortalStartUrl();
+    return item;
+  }
+
+  private static SubMenuItem toMainDashboardSubMenuItem(DashboardMenuItemDefinition definition,
+      String currentLanguage) {
+    Dashboard dashboard = definition.getDashboard();
+    return dashboard != null && DashboardUtils.canSessionUserAccessDashboard(dashboard)
+        ? convertDashboardToSubMenuItem(dashboard, currentLanguage)
+        : null;
   }
 
   private static SubMenuItem convertDashboardToSubMenuItem(Dashboard dashboard, String currentLanguage) {
