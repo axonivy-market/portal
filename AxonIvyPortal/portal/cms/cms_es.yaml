@@ -771,7 +771,7 @@ ch.ivy.addon.portalkit.ui.jsf:
     requiredFieldMessage: este campo es obligatorio
     reserve: Reservar
     reset: Reiniciar
-    resetFilters: Restablecer todo
+    resetFilters: Restablecer filtros
     resetSettingHeaderText: ¿Resetear la configuración?
     resetTaskHeaderText: ¿Reiniciar esta tarea?
     resetToDefaultMessage: Esta operación no se puede deshacer. ¿Estás seguro de
@@ -1011,7 +1011,7 @@ ch.ivy.addon.portalkit.ui.jsf:
     DashboardConfiguration:
       AddItem: Agregar elemento
       CreateFromScratch: Crear desde cero
-      CreateFromScratchDescription: Cree su propio panel de control
+      CreateFromScratchDescription: Cree su propio panel de control desde cero
       NewPrivateDashboard: Nuevo tablero privado
       CreateNewPublicDashboard: Crear un dashboard público
       Dashboard: Panel de control
@@ -1125,7 +1125,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       SubMenuDashboards: Paneles del submenú
       SubMenuDashboardsDescription: Aparecen agrupados bajo el icono de Panel en
         la barra lateral.
-      Target: Enlaza a
+      Target: Destino
       Templates: Plantillas
       Title: Configuración del portal
       Visibility: Visibilidad
@@ -1867,16 +1867,23 @@ ch.ivy.addon.portalkit.ui.jsf:
     showFullTaskList: Mostrar lista de tareas completa
     sort: Ordenar
   taskWarning:
-    createdTaskLeave: Esta tarea está en curso. Si sale ahora, perderá lo que ha
-      hecho.
-    createdTaskLogout: Esta tarea está en curso. Si cierra la sesión ahora, 
-      perderá lo que ha hecho.
+    createdTaskLeave: '<div>Va a salir de esta página. Por favor selecione una de
+      las siguientes opciones:</div><UL><LI>Salir: No guardará sus cambios y navegará
+      a la página seleccionada<LI>Cancelar: Continue trabajando en esta tarea.</UL>'
+    createdTaskLogout: '<div>Va a salir de esta página.<br/> Por favor selecione una
+      de las siguientes opciones:</div><UL><LI> Cerrar sesión: No guardará sus cambios
+      y se cerrará la sesión.<LI>Cancelar: Continue trabajando en esta tarea.</UL>'
     leaveTaskTitle: ¿Salir de esta tarea?
-    resetParkTaskBeforeLeave: Esta tarea está en curso. Si sale ahora, perderá 
-      lo que ha hecho. Si la reserva, volverá a aparecer en su lista de tareas.
-    resetParkTaskBeforeLogout: Esta tarea está en curso. Si cierra la sesión 
-      ahora, perderá lo que ha hecho. Si la reserva, volverá a aparecer en su 
-      lista de tareas.
+    resetParkTaskBeforeLeave: '<div>Va a salir de esta página.<br/>Por favor selecione
+      una de las siguientes opciones:</div><UL><LI>Salir: No guardará sus cambios
+      y navegará a la página seleccionada<LI>Reservar: No guardará sus cambios y esta
+      tarea quedara reservada para usted.<LI>Cancelar: Continue trabajando en esta
+      tarea.</UL>'
+    resetParkTaskBeforeLogout: '<div>Va a salir de esta página.</br> Por favor selecione
+      una de las siguientes opciones:</div><UL><LI>Salir: no guardará sus cambios
+      y volverá a la página anterior.<LI>Reservar: No guardará sus cambios, volverá
+      a la página anterior pero la tarea quedara reservada para usted.<LI>Cancelar:
+      Continue trabajando en esta tarea.</UL>'
     taskNotFound: La tarea no existe o no los tiene derechos suficientes para 
       ver esta tarea.
   userProfile:
@@ -2020,7 +2027,7 @@ Dialogs:
           Responsibles:
             Multiple: Múltiple
           ShareLinkDialog:
-            CopyLink: Copiar
+            CopyLink: Copiar enlace
             Link: Enlace
             LinkCopied: ¡Enlace copiado
           ToolList:
