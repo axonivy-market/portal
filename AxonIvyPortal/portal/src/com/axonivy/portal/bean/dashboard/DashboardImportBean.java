@@ -2,9 +2,12 @@ package com.axonivy.portal.bean.dashboard;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.CollectionUtils;
@@ -24,6 +27,7 @@ import ch.ivy.addon.portalkit.dto.dashboard.Dashboard;
 import ch.ivy.addon.portalkit.dto.dashboard.DashboardWidget;
 import ch.ivy.addon.portalkit.dto.dashboard.WelcomeDashboardWidget;
 import ch.ivy.addon.portalkit.enums.DashboardDisplayType;
+import ch.ivy.addon.portalkit.service.DashboardService;
 import ch.ivy.addon.portalkit.util.DashboardUtils;
 import ch.ivy.addon.portalkit.util.NavigationWidgetUtils;
 import ch.ivy.addon.portalkit.util.RoleUtils;
@@ -48,6 +52,7 @@ public class DashboardImportBean extends DashboardModificationBean {
   private int index = 0;
   private int activeIndex;
   private Map<String, String> oldToNewIdMap = new HashMap<>();
+  private Set<String> preExistingDashboardIds = new HashSet<>();
 
   @Override
   @PostConstruct
@@ -116,6 +121,7 @@ public class DashboardImportBean extends DashboardModificationBean {
     });
 
     Map<String, String> portalOldIdToCurrentIdMap = buildPortalOldIdToCurrentIdMap();
+    preExistingDashboardIds = new HashSet<>(portalOldIdToCurrentIdMap.keySet());
     importedDashboards
         .forEach(dashboard -> remapNavigationWidgetTargetIds(dashboard, oldToNewIdMap, portalOldIdToCurrentIdMap));
 
@@ -240,8 +246,10 @@ public class DashboardImportBean extends DashboardModificationBean {
       if (d.getId() != null) {
         map.put(d.getId(), d.getId());
       }
+    }
+    for (Dashboard d : allDashboards) {
       if (StringUtils.isNotBlank(d.getOldId())) {
-        map.put(d.getOldId(), d.getId());
+        map.putIfAbsent(d.getOldId(), d.getId());
       }
     }
     return map;
@@ -268,6 +276,7 @@ public class DashboardImportBean extends DashboardModificationBean {
     index = 0;
     activeIndex = 0;
     oldToNewIdMap = new HashMap<>();
+    preExistingDashboardIds = new HashSet<>();
   }
 
   public boolean isLoaded() {
@@ -321,44 +330,51 @@ public class DashboardImportBean extends DashboardModificationBean {
   /**
    * After all imported dashboards are saved, re-scan every portal dashboard's
    * navigation widgets and remap any targetDashboardId that matches an oldId
-   * from this import. This fixes the case where the navigation widget dashboard
-   * was imported before the target dashboard.
+   * from this import and does not already exist in the portal. This fixes the
+   * case where the navigation widget dashboard was imported before the target
+   * dashboard without hijacking links to existing dashboards.
    */
   private void fixExistingNavigationWidgetReferences() {
     if (oldToNewIdMap.isEmpty()) {
       return;
     }
     List<Dashboard> publicDashboards = DashboardUtils.getPublicDashboards();
-    if (fixNavigationWidgets(publicDashboards)) {
-      boolean prev = isPublicDashboard;
-      isPublicDashboard = true;
-      saveDashboards(publicDashboards);
-      isPublicDashboard = prev;
-    }
     List<Dashboard> privateDashboards = DashboardUtils.getPrivateDashboards();
-    if (fixNavigationWidgets(privateDashboards)) {
-      boolean prev = isPublicDashboard;
-      isPublicDashboard = false;
-      saveDashboards(privateDashboards);
-      isPublicDashboard = prev;
+    Set<String> existingDashboardIds = new HashSet<>(preExistingDashboardIds);
+    publicDashboards.stream().map(Dashboard::getId).filter(Objects::nonNull).forEach(existingDashboardIds::add);
+    privateDashboards.stream().map(Dashboard::getId).filter(Objects::nonNull).forEach(existingDashboardIds::add);
+
+    boolean changed = false;
+    if (fixNavigationWidgets(publicDashboards, existingDashboardIds)) {
+      DashboardService.getInstance().saveAllPublicConfig(publicDashboards);
+      changed = true;
+    }
+    if (fixNavigationWidgets(privateDashboards, existingDashboardIds)) {
+      DashboardService.getInstance().setPrivateConfig(privateDashboards);
+      changed = true;
+    }
+    if (changed) {
+      DashboardUtils.updateDashboardCache();
     }
   }
 
-  private boolean fixNavigationWidgets(List<Dashboard> dashboards) {
+  private boolean fixNavigationWidgets(List<Dashboard> dashboards, Set<String> existingDashboardIds) {
     boolean anyFixed = false;
     for (Dashboard dashboard : dashboards) {
       if (CollectionUtils.isEmpty(dashboard.getWidgets())) {
         continue;
       }
       for (DashboardWidget widget : dashboard.getWidgets()) {
-        if (!(widget instanceof NavigationDashboardWidget)) {
+        if (!(widget instanceof NavigationDashboardWidget navWidget)) {
           continue;
         }
-        NavigationDashboardWidget navWidget = (NavigationDashboardWidget) widget;
         String targetId = navWidget.getTargetDashboardId();
-        if (StringUtils.isNotBlank(targetId) && oldToNewIdMap.containsKey(targetId)) {
-          navWidget.setTargetDashboardId(oldToNewIdMap.get(targetId));
-          anyFixed = true;
+        if (StringUtils.isNotBlank(targetId) && !existingDashboardIds.contains(targetId)) {
+          String newId = oldToNewIdMap.get(targetId);
+          if (newId != null && !newId.equals(targetId)) {
+            navWidget.setTargetDashboardId(newId);
+            anyFixed = true;
+          }
         }
       }
     }
