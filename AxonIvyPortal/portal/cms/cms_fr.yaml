@@ -55,7 +55,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       removedAbsences: Absence supprimée pour {0}
       saveAbsenceSetting: Les paramètres d'absence ont été sauvegardés avec 
         succès.
-      updateAbsence: Absence mise à jour avec succès
+      updateAbsence: Mise à jour des absences réussie
     SearchSubstitutes: Rechercher des remplaçants
     absenceAndDeputy: Absences et remplacements
     activeAbsence: Absence active
@@ -782,7 +782,7 @@ ch.ivy.addon.portalkit.ui.jsf:
     requiredFieldMessage: Ce champ est obligatoire
     reserve: Enregistrer
     reset: Réinitialiser
-    resetFilters: Tout réinitialiser
+    resetFilters: Réinitialiser les filtres
     resetSettingHeaderText: Rétablir le réglage ?
     resetTaskHeaderText: Réinitialiser cette tâche ?
     resetToDefaultMessage: Cette opération ne peut pas être annulée. Êtes-vous 
@@ -1029,7 +1029,8 @@ ch.ivy.addon.portalkit.ui.jsf:
     DashboardConfiguration:
       AddItem: Ajouter un élément
       CreateFromScratch: Créer à partir de rien
-      CreateFromScratchDescription: Créez votre propre tableau de bord
+      CreateFromScratchDescription: Créez votre propre tableau de bord à partir 
+        de zéro
       NewPrivateDashboard: Nouveau tableau de bord privé
       CreateNewPublicDashboard: Créer un nouveau tableau de bord public
       Dashboard: Tableau de bord
@@ -1152,7 +1153,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       SubMenuDashboards: Tableaux de bord du sous-menu
       SubMenuDashboardsDescription: Apparaissent groupés sous l'icône Tableau de
         bord dans la barre latérale.
-      Target: Lien vers
+      Target: Cible
       Templates: Modèles
       Title: Configuration du portail
       Visibility: Visibilité
@@ -1908,17 +1909,27 @@ ch.ivy.addon.portalkit.ui.jsf:
     showFullTaskList: Voir la liste complète des tâches
     sort: Trier
   taskWarning:
-    createdTaskLeave: Cette tâche est en cours. Si vous la quittez maintenant, 
-      vous perdrez votre travail.
-    createdTaskLogout: Cette tâche est en cours. Si vous vous déconnectez 
-      maintenant, vous perdrez votre travail.
+    createdTaskLeave: '<div>Vous êtes sur le point de quitter cette page.<br/>  Choisissez
+      l&apos;&apos;une des options suivantes :</div> <UL><LI>Quitter : abandonnez
+      vos modifications et allez à la page choisie. <LI>Annuler : continuez à travailler
+      sur cette tâche. </UL>'
+    createdTaskLogout: '<div>Vous êtes sur le point de quitter cette page.<br/> Choisissez
+      l&apos;&apos;une des options suivantes :</div> <UL> <LI>Déconnecter : abandonnez
+      vos modifications et déconnectez-vous. <LI>Annuler : continuez à travailler
+      sur cette tâche. </UL>'
     leaveTaskTitle: Quitter cette tâche ?
-    resetParkTaskBeforeLeave: Cette tâche est en cours. Si vous la quittez 
-      maintenant, vous perdrez votre travail. Si vous la réservez, elle 
-      réapparaîtra dans votre liste de tâches.
-    resetParkTaskBeforeLogout: Cette tâche est en cours. Si vous vous 
-      déconnectez maintenant, vous perdrez votre travail. Si vous la réservez, 
-      elle réapparaîtra dans votre liste de tâches.
+    resetParkTaskBeforeLeave: '<div>Vous êtes sur le point de laisser une tâche en
+      cours.<br/>Choisissez l&apos;&apos;une des options suivantes :</div><UL> <LI>
+      Quitter : abandonnez vos modifications et allez à la page choisie. <LI> Enregistrer
+      : abandonnez vos modifications et conservez la tâche dans votre liste de tâches
+      personnelles. Ensuite déconnectez-vous. <LI> Annuler : continuez à travailler
+      sur cette tâche. </UL>'
+    resetParkTaskBeforeLogout: '<div>Vous êtes sur le point de laisser une tâche en
+      cours.</br> Choisissez l&apos;&apos;une des options suivantes : </div><UL> <LI>Déconnecter
+      : abandonnez vos modifications et déconnectez-vous. <LI>Enregistrer : annulez
+      vos modifications et conservez la tâche dans votre liste de tâches personnelles.
+      Ensuite, déconnectez-vous. <LI> Annuler : continuez à travailler sur cette tâche.
+      </UL>'
     taskNotFound: cette tâche n'existe pas ou vous n'avez pas l'autorisation de 
       la voir.
   userProfile:
@@ -2063,7 +2074,7 @@ Dialogs:
           Responsibles:
             Multiple: Multiple
           ShareLinkDialog:
-            CopyLink: Copier
+            CopyLink: Copier le lien
             Link: Lien
             LinkCopied: Lien copié
           ToolList:
