@@ -777,7 +777,7 @@ ch.ivy.addon.portalkit.ui.jsf:
     requiredFieldMessage: Dies ist ein Pflichtfeld
     reserve: Reservieren
     reset: Zurücksetzen
-    resetFilters: Alle zurücksetzen
+    resetFilters: Filter zurücksetzen
     resetSettingHeaderText: Einstellung zurücksetzen?
     resetTaskHeaderText: Diese Aufgabe zurücksetzen?
     resetToDefaultMessage: Dieser Vorgang kann nicht rückgängig gemacht werden. 
@@ -1030,7 +1030,8 @@ ch.ivy.addon.portalkit.ui.jsf:
     DashboardConfiguration:
       AddItem: Eintrag hinzufügen
       CreateFromScratch: Von Grund auf neu erstellen
-      CreateFromScratchDescription: Erstellen Sie Ihr eigenes Dashboard
+      CreateFromScratchDescription: Erstellen Sie Ihr eigenes Dashboard von 
+        Grund auf
       NewPrivateDashboard: Neues privates Dashboard
       CreateNewPublicDashboard: Neues öffentliches Dashboard erstellen
       Dashboard: Dashboard
@@ -1148,7 +1149,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       SubMenuDashboards: Untermenü-Dashboards
       SubMenuDashboardsDescription: Erscheinen gruppiert unter dem 
         Dashboard-Symbol in der Seitenleiste.
-      Target: Link zu
+      Target: Ziel
       Templates: Vorlagen
       Title: Portal-Konfiguration
       Visibility: Sichtbarkeit
@@ -1902,17 +1903,24 @@ ch.ivy.addon.portalkit.ui.jsf:
     showFullTaskList: Komplette Aufgabenliste anzeigen
     sort: Sortieren
   taskWarning:
-    createdTaskLeave: Diese Aufgabe wird gerade bearbeitet. Wenn Sie sie jetzt 
-      verlassen, geht Ihre bisherige Arbeit verloren.
-    createdTaskLogout: Diese Aufgabe wird gerade bearbeitet. Wenn Sie sich jetzt
-      abmelden, geht Ihre bisherige Arbeit verloren.
+    createdTaskLeave: '<div>Sie verlassen die aktuelle Seite.<br/>  Bitte wählen Sie
+      eine der folgenden Optionen:</div><UL><LI>Verlassen: Ihre Änderungen verwerfen
+      und zur ausgewählten Seite gehen.<LI>Abbrechen: Die Bearbeitung dieser Aufgabe
+      fortsetzen.</UL>'
+    createdTaskLogout: '<div>Sie verlassen die aktuelle Seite.<br/> Bitte wählen Sie
+      eine der folgenden Optionen:</div><UL><LI>Abmelden: Ihre Änderungen verwerfen
+      und abmelden.<LI>Abbrechen: Die Bearbeitung dieser Aufgabe fortsetzen.</UL>'
     leaveTaskTitle: Diese Aufgabe verlassen?
-    resetParkTaskBeforeLeave: Diese Aufgabe wird gerade bearbeitet. Wenn Sie sie
-      jetzt verlassen, geht Ihre bisherige Arbeit verloren. Wenn Sie sie 
-      reservieren, erscheint sie wieder in Ihrer Aufgabenliste.
-    resetParkTaskBeforeLogout: Diese Aufgabe wird gerade bearbeitet. Wenn Sie 
-      sich jetzt abmelden, geht Ihre bisherige Arbeit verloren. Wenn Sie sie 
-      reservieren, erscheint sie wieder in Ihrer Aufgabenliste.
+    resetParkTaskBeforeLeave: '<div>Sie verlassen die aktuelle Aufgabe.<br/>Bitte
+      wählen Sie eine der folgenden Optionen:</div><UL><LI>Verlassen: Ihre Änderungen
+      verwerfen und zur ausgewählten Seite gehen.<LI>Reservieren: Ihre Änderungen
+      verwerfen und die Aufgabe in Ihre Aufgabenliste verschieben<LI>Abbrechen: Die
+      Bearbeitung dieser Aufgabe fortsetzen.</UL>'
+    resetParkTaskBeforeLogout: '<div>Sie verlassen die aktuelle Aufgabe.</br> Bitte
+      wählen Sie eine der folgenden Optionen:</div><UL><LI>Abmelden: Ihre Änderungen
+      verwerfen und abmelden.<LI>Reservieren: Ihre Änderungen verwerfen und die Aufgabe
+      in Ihre persönliche Aufgabenliste verschieben. Dann abmelden.<LI>Abbrechen:
+      Die Bearbeitung dieser Aufgabe fortsetzen.</UL>'
     taskNotFound: Die Aufgabe existiert nicht oder Sie haben ungenügende Rechte,
       um diese Aufgabe zu sehen.
   userProfile:
@@ -2060,7 +2068,7 @@ Dialogs:
           Responsibles:
             Multiple: Mehrere
           ShareLinkDialog:
-            CopyLink: Kopieren
+            CopyLink: Link kopieren
             Link: Link
             LinkCopied: Link kopiert
           ToolList:
