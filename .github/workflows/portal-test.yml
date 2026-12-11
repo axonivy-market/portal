@@ -521,11 +521,10 @@ jobs:
                 .write();
             }
 
-      - name: Report
+      - name: Report unit test results from workspace reports
         uses: dorny/test-reporter@v3.2.0
         with:
-          artifact: artifacts
           name: Portal unit tests
-          path: 'surefire-reports/*.xml'
+          path: 'AxonIvyPortal/portal-test/target/surefire-reports/TEST-*.xml'
           reporter: java-junit
           only-summary: 'false'
