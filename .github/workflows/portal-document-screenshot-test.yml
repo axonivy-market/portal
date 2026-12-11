@@ -147,10 +147,20 @@ jobs:
     if: ${{ !cancelled() && (needs.portal-document-screenshot.result == 'success' || needs.portal-document-screenshot.outputs.test-report-artifact-id != '') }}
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Download test reports
+        if: ${{ needs.portal-document-screenshot.outputs.test-report-artifact-id != '' }}
+        uses: actions/download-artifact@v7
+        with:
+          artifact-ids: ${{ needs.portal-document-screenshot.outputs.test-report-artifact-id }}
+          github-token: ${{ github.token }}
+          path: AxonIvyPortal/portal-selenium-test/target/surefire-reports
+
       - name: Report
         uses: dorny/test-reporter@v3
         with:
-          artifact: screenshot-test-reports
           name: Screenshot Tests
-          path: '*.xml'
+          path: 'AxonIvyPortal/portal-selenium-test/target/surefire-reports/TEST-*.xml'
           reporter: java-junit
