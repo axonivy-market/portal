@@ -524,8 +524,7 @@ jobs:
       - name: Report
         uses: dorny/test-reporter@v3.2.0
         with:
-          artifact: artifacts
           name: Portal unit tests
-          path: 'surefire-reports/*.xml'
+          path: 'AxonIvyPortal/portal-test/target/surefire-reports/TEST-*.xml'
           reporter: java-junit
           only-summary: 'false'
