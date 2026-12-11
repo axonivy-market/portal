@@ -1719,14 +1719,14 @@ Labels:
       CURRENT_USER_CAN_WORK_ON: Aktueller Benutzer kann arbeiten an
       EMPTY: Ist leer
       END_WITH: Endet mit
-      EQUAL: Gleichberechtigt
-      GREATER: Greater
+      EQUAL: Gleich
+      GREATER: Größer
       GREATER_OR_EQUAL: Größer oder gleich
       IN: Enthält
       IS: Ist
       IS_NOT: Ist nicht
       LAST: In den letzten
-      LESS: Less
+      LESS: Kleiner
       LESS_OR_EQUAL: Kleiner oder gleich
       NEXT: Innerhalb der nächsten
       NOT_BETWEEN: Nicht zwischen
