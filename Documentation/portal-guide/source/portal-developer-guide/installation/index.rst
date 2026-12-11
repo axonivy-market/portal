@@ -32,7 +32,7 @@ Basic Installation
 Prerequisites
 -------------
 
-- Axon Ivy Designer or Engine
+- Visual Studio Code with plugin ``Axon Ivy PRO Designer 14`` or Engine
 - Understanding of :ref:`Portal architecture <architecture>`
 - For production: Valid Axon Ivy Engine license
 
@@ -59,10 +59,12 @@ For project deployment procedures, see :doc-url:`project deployment </engine-gui
 Installation by Environment
 ---------------------------
 
-Designer
-^^^^^^^^
+Visual Studio Code
+^^^^^^^^^^^^^^^^^^
 
-Import Portal modules (portal and portal-components) or download from The Axon Ivy Marketplace to your Axon Ivy Designer.
+Import Portal modules (portal and portal-components) or download from The Axon Ivy Marketplace to your Visual Studio Code.
+
+To importal Portal modules, open all commands in Visual Studio Code (Ctrl+Shift+P or Cmd+Shift+P) and search for ``Axon Ivy: Install Market Product``. Follow the prompt to install Portal by selecting ``Axon Ivy Portal`` from the product list.
 
 Demo Mode (Engine Without License)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

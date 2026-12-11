@@ -375,6 +375,6 @@ Image Mode Properties
    **Recommended image mode size:** Width 3-5 columns, Height 4-7 rows for optimal process image and info display.
 
 .. note::
-   The process image is configured in the process properties within the Axon Ivy Designer.
+   The process image is configured in the process properties within the Visutal Studio Code.
 
 .. |dashboard-process-sort-index| image:: images/new-dashboard-process-widget/process-sort-index.png
