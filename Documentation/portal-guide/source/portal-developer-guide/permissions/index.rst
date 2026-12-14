@@ -642,6 +642,25 @@ Portal Case Permissions
        | **Granted by default** | No                                                          |
        +------------------------+-------------------------------------------------------------+
 
+.. _CaseReadAllOwnRoleInvolved:
+
+   :ref:`🔑CaseReadAllOwnRoleInvolved <CaseReadAllOwnRoleInvolved>`
+       +------------------------+-------------------------------------------------------------+
+       | Field                  | Description                                                 |
+       +========================+=============================================================+
+       | **Type**               | Engine Permission                                           |
+       +------------------------+-------------------------------------------------------------+
+       | **Category**           | Case Action                                                 |
+       +------------------------+-------------------------------------------------------------+
+       | **Description**        | Allows a user to **view cases involving their roles**,      |
+       |                        | even if they never worked on the case personally.           |
+       +------------------------+-------------------------------------------------------------+
+       | **Use case**           | Department supervisors can see cases with tasks assigned    |
+       |                        | to their roles.                                             |
+       +------------------------+-------------------------------------------------------------+
+       | **Granted by default** | Yes - Role ``Everybody``                                    |
+       +------------------------+-------------------------------------------------------------+
+
 .. _CaseDestroy:
 
    :ref:`🔑CaseDestroy <CaseDestroy>`
@@ -1536,6 +1555,7 @@ Portal uses the following Axon Ivy Engine Permissions. These are documented here
 **Case Permissions:**
 
 #. :ref:`🔑CaseReadAll <CaseReadAll>`
+#. :ref:`🔑CaseReadAllOwnRoleInvolved <CaseReadAllOwnRoleInvolved>`
 #. :ref:`🔑CaseDestroy <CaseDestroy>`
 #. :ref:`🔑CaseWriteDescription <CaseWriteDescription>`
 
