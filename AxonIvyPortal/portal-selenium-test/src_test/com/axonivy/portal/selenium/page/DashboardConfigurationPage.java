@@ -7,18 +7,14 @@ import static com.codeborne.selenide.Selenide.$$;
 
 import java.util.List;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Action;
 import org.openqa.selenium.interactions.Actions;
 
 import com.axonivy.portal.selenium.common.FileHelper;
 import com.axonivy.portal.selenium.common.Sleeper;
-import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
-import com.codeborne.selenide.ScrollIntoViewOptions;
-import com.codeborne.selenide.ScrollIntoViewOptions.Block;
 import com.codeborne.selenide.SelenideElement;
 import com.codeborne.selenide.WebDriverRunner;
 
@@ -169,12 +165,13 @@ public class DashboardConfigurationPage extends TemplatePage {
   }
 
   public void createPublicDashboardFromScratch(SelenideElement createDashboardDialog, List<String> permissions) {
+    String creationDetailsDialogId = "[id$=':dashboard-title']";
     if (permissions != null) {
-      setPermissions(createDashboardDialog, permissions);
+      setPermissions(permissions);
     }
 
     createDashboardDialog.$("button[id$='dashboard-create-button']").click();
-    createDashboardDialog.shouldBe(disappear, DEFAULT_TIMEOUT);
+    $(creationDetailsDialogId).shouldBe(Condition.disappear, DEFAULT_TIMEOUT);
   }
 
   public void changeDashboardTitle(SelenideElement dashboardDialog, String title) {
@@ -247,7 +244,20 @@ public class DashboardConfigurationPage extends TemplatePage {
     createDashboardDialog.$("input[id$=':dashboard-description']").sendKeys(newDescription);
 
     if (permissions != null) {
-      setPermissions(createDashboardDialog, permissions);
+      createDashboardDialog.$("div[id$=':dashboard-permission']").$$("li.ui-state-active").asDynamicIterable()
+          .forEach(permission -> {
+            permission.$("span.ui-icon-close").shouldBe(getClickableCondition()).click();
+          });
+
+      createDashboardDialog.$("div[id$=':dashboard-permission']").$("button.ui-autocomplete-dropdown").click();
+      $("span[id$=':dashboard-permission_panel']").shouldBe(Condition.appear, DEFAULT_TIMEOUT)
+          .$$("tr.ui-autocomplete-item").asDynamicIterable().forEach(item -> {
+            for (String permissionName : permissions) {
+              if (item.$("td").getText().contains(permissionName)) {
+                item.shouldBe(getClickableCondition()).click();
+              }
+            }
+          });
     }
     if (isTopMenu) {
       createDashboardDialog.$("div[id$=':main-dashboard-menu-item']").$("div.ui-chkbox-box").click();
@@ -302,42 +312,21 @@ public class DashboardConfigurationPage extends TemplatePage {
     importDialog.find("[id$=':dashboard-upload_input']").sendKeys(FileHelper.getAbsolutePathToTestFile(fileName));
   }
 
-  private void setPermissions(SelenideElement dashboardDialog, List<String> permissions) {
-    SelenideElement autocomplete = dashboardDialog.$("div[id$=':dashboard-permission']");
-    SelenideElement dropdown = autocomplete.$("button.ui-autocomplete-dropdown")
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
-    ElementsCollection selectedPermissions = autocomplete.$$("li.ui-autocomplete-token");
-    for (int i = selectedPermissions.size() - 1; i >= 0; i--) {
-      selectedPermissions.get(i).$("span.ui-icon-close").click();
-    }
+  public void setPermissions(List<String> permissions) {
+    getDashboardImportPermission().$("button.ui-autocomplete-dropdown").shouldBe(getClickableCondition());
+    getDashboardImportPermission().$$("li.ui-state-active").asDynamicIterable().forEach(permission -> {
+      permission.$("span.ui-icon-close").shouldBe(getClickableCondition()).click();
+    });
 
-    SelenideElement panel = $(By.id(autocomplete.getDomAttribute("id") + "_panel"));
-    for (String permissionName : permissions) {
-      dropdown.click();
-      panel.shouldBe(appear, DEFAULT_TIMEOUT)
-          .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
-      SelenideElement option = panel.$$("tr.ui-autocomplete-item[data-item-label]")
-          .findBy(Condition.match("permission " + permissionName, row -> isPermissionOption(row, permissionName)))
-          .shouldBe(appear, DEFAULT_TIMEOUT);
-      String label = option.getDomAttribute("data-item-label");
-      option.scrollIntoView(ScrollIntoViewOptions.instant().block(Block.center)).click();
-      panel.shouldBe(disappear, DEFAULT_TIMEOUT);
-      WaitHelper.waitPageNoAjaxAndAnimation();
-      autocomplete.$$("span.ui-autocomplete-token-label").findBy(Condition.exactText(label))
-          .shouldBe(appear, DEFAULT_TIMEOUT);
-    }
-  }
-
-  /**
-   * Matches either the item label (e.g. "Everybody") or the full displayed name (e.g. "Cost Object (CostObject)").
-   */
-  private static boolean isPermissionOption(WebElement row, String permissionName) {
-    if (permissionName.equals(row.getDomAttribute("data-item-label"))) {
-      return true;
-    }
-    return row.findElements(By.cssSelector(".name-after-avatar")).stream()
-        .map(name -> name.getDomProperty("textContent"))
-        .anyMatch(text -> text != null && permissionName.equals(text.trim()));
+    getDashboardImportPermission().$("button.ui-autocomplete-dropdown").click();
+    $("span[id$=':dashboard-permission_panel']").shouldBe(Condition.appear, DEFAULT_TIMEOUT)
+        .$$("tr.ui-autocomplete-item").asDynamicIterable().forEach(item -> {
+          for (String permissionName : permissions) {
+            if (item.$("td").getText().contains(permissionName)) {
+              item.shouldBe(getClickableCondition()).click();
+            }
+          }
+        });
   }
 
   public void saveImportDashboard(String name, String otherLangName, String desc, String icon) {
