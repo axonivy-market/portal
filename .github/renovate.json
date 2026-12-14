@@ -9,14 +9,22 @@
         "release/12.0"
     ],
     "maven": {
-        "fileMatch": [
-            "(^|/|\\\\)pom\.xml$",
-            "(^|/|\\\\)customized_pom\.xml$",
-            "(^|/|\\\\)document_screenshot_pom\.xml$",
-            "(^|/|\\\\)deployment-pom\.xml$"
+        "managerFilePatterns": [
+            "/(^|/|\\\\)pom\\.xml$/",
+            "/(^|/|\\\\)customized_pom\\.xml$/",
+            "/(^|/|\\\\)document_screenshot_pom\\.xml$/",
+            "/(^|/|\\\\)deployment-pom\\.xml$/"
         ]
     },
     "packageRules": [
+        {
+            "description": "Keep Apache Maven on 3.9 for Axon Ivy Core compatibility",
+            "matchPackageNames": [
+                "maven",
+                "apache/maven"
+            ],
+            "allowedVersions": "/^3\\.9\\.[0-9]+($|-)/"
+        },
         {
             "description": "Disable major and replacement upgrades for release/14.0 and release/12.0",
             "matchBaseBranches": [
