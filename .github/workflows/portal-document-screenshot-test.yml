@@ -138,9 +138,8 @@ jobs:
       - name: Report
         uses: dorny/test-reporter@v3
         with:
-          artifact: screenshot-test-reports
           name: Screenshot Tests
-          path: '*.xml'
+          path: 'AxonIvyPortal/portal-selenium-test/target/surefire-reports/TEST-*.xml'
           reporter: java-junit
       
 
