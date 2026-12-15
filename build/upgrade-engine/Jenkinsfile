@@ -25,8 +25,6 @@ pipeline {
           databaseName = config[params.engine]['systemDatabase']
           databaseContainer = config[params.engine]['databaseContainer']
           dbBackupFile = databaseBackupDir + databaseName + '-' + today + '.dump'
-          // Set SystemDb Autoconvert: true - migrate System DB automatically when upgrading ivy
-          updateConfigFile(' true')
           
           if (params.engine == 'performanceTest') {
             sh """
@@ -63,24 +61,11 @@ pipeline {
               docker compose stop
               docker compose pull
               docker compose up -d
-              # Wait engine starting so that Autoconvert: true takes affect
-              sleep 100
             """
           }
           
-          // Set SystemDb Autoconvert: false - avoid migrating SystemDB automatically when upgrading ivy manually
-          updateConfigFile(' false')
         }
       }
     }
   }
-}
-
-def updateConfigFile(value) {
-  sh """
-    awk -F':' -v OFS=':' -v newval='${value}' '/^  Autoconvert:/{\$2=newval;print;next}1' ${engineDir}/ivy.yaml > ${engineDir}/tmp.yaml
-    awk -F':' -v OFS=':' -v newval='${value}' '/^  Autoconvert:/{\$2=newval;print;next}1' ${engineDir}/tmp.yaml > ${engineDir}/ivy.yaml
-    awk -F':' -v OFS=':' -v newval='${value}' '/^  Autoconvert:/{\$2=newval;print;next}1' ${engineDir}/configuration/ivy.yaml > ${engineDir}/configuration/tmp.yaml
-    awk -F':' -v OFS=':' -v newval='${value}' '/^  Autoconvert:/{\$2=newval;print;next}1' ${engineDir}/configuration/tmp.yaml > ${engineDir}/configuration/ivy.yaml
-  """
 }
