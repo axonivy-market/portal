@@ -3,9 +3,9 @@ package ch.ivy.addon.portalkit.bean;
 import static org.apache.commons.lang3.StringUtils.SPACE;
 
 import java.io.Serializable;
-import java.util.Base64;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -87,13 +87,13 @@ public class DashboardWelcomeWidgetBean implements Serializable {
     if (Optional.ofNullable(widget).map(WelcomeDashboardWidget::getImageLocation).isEmpty()) {
       return null;
     }
-    if (WelcomeWidgetUtils.isObsoleteImageData(widget.getImageLocation(), widget.getId())) {
-      WelcomeWidgetUtils.migrateWelcomeWidget(widget.getId(), widget.getImageType(), widget.getImageLocation());
+    if (WelcomeWidgetUtils.isObsoleteImageData(widget.getImageLocation(), widget.getId())
+        && !WelcomeWidgetUtils.migrateWelcomeWidget(widget.getId(), widget.getImageType(), widget.getImageLocation())) {
+      rejectImage(null, false);
+      return null;
     }
     ContentObject imageContent = WelcomeWidgetUtils.getImageContentObject(widget.getImageLocation(), widget.getImageType());
-    removeImageContentOfWidget(imageContent, false);
-    
-    return imageContent;
+    return removeImageContentOfWidget(imageContent, false) ? imageContent : null;
   }
 
   public ContentObject renderImageDarkMode() {
@@ -101,32 +101,64 @@ public class DashboardWelcomeWidgetBean implements Serializable {
       return null;
     }
     ContentObject imageContent = WelcomeWidgetUtils.getImageContentObject(widget.getImageLocationDarkMode(), widget.getImageTypeDarkMode());
-    removeImageContentOfWidget(imageContent, true);
-    
-    return imageContent;
+    return removeImageContentOfWidget(imageContent, true) ? imageContent : null;
   }
 
-  private void removeImageContentOfWidget(ContentObject content, boolean isDarkMode) {
+  private boolean removeImageContentOfWidget(ContentObject content, boolean isDarkMode) {
     String imageContent = isDarkMode ? widget.getImageContentDarkMode() : widget.getImageContent();
+    String imageType = isDarkMode ? widget.getImageTypeDarkMode() : widget.getImageType();
+    String fileExtension = WelcomeWidgetUtils.toImageExtension(imageType);
     if (StringUtils.isNotBlank(imageContent)) {
-      WelcomeWidgetUtils.readObjectValueOfDefaultLocale(content).write().bytes(Base64.getDecoder().decode(imageContent));
-      List<Dashboard> dashboards = DashboardUtils.getPublicDashboards();
-      for (Dashboard dashboard : dashboards) {
-        dashboard.getWidgets().stream()
-            .filter(item -> widget.getId().equals(item.getId()) && item.getType() == DashboardWidgetType.WELCOME)
-            .findFirst().ifPresent(item -> {
-              if (isDarkMode) {
-                ((WelcomeDashboardWidget) item).setImageContentDarkMode(null);
-              } else {
-                ((WelcomeDashboardWidget) item).setImageContent(null);
-              }
-            });
+      byte[] bytes = WelcomeWidgetUtils.decodeBase64(imageContent);
+      if (content == null || !WelcomeWidgetUtils.isSafeImage(fileExtension, bytes)) {
+        rejectImage(content, isDarkMode);
+        return false;
       }
-      String dashboardJson = BusinessEntityConverter.entityToJsonValue(dashboards);
-      Ivy.var().set(PortalVariable.DASHBOARD.key, dashboardJson);
+      WelcomeWidgetUtils.readObjectValueOfDefaultLocale(content).write().bytes(bytes);
+      updatePublicDashboardWidget(item -> {
+        if (isDarkMode) {
+          item.setImageContentDarkMode(null);
+        } else {
+          item.setImageContent(null);
+        }
+      });
+    }
+    return true;
+  }
 
-      MenuView menuView = (MenuView) ManagedBeans.get("menuView");
-      menuView.updateDashboardCache(DashboardUtils.collectDashboards());
+  private void updatePublicDashboardWidget(Consumer<WelcomeDashboardWidget> update) {
+    List<Dashboard> dashboards = DashboardUtils.getPublicDashboards();
+    for (Dashboard dashboard : dashboards) {
+      dashboard.getWidgets().stream()
+          .filter(item -> widget.getId().equals(item.getId()) && item.getType() == DashboardWidgetType.WELCOME)
+          .findFirst().ifPresent(item -> update.accept((WelcomeDashboardWidget) item));
+    }
+    String dashboardJson = BusinessEntityConverter.entityToJsonValue(dashboards);
+    Ivy.var().set(PortalVariable.DASHBOARD.key, dashboardJson);
+
+    MenuView menuView = (MenuView) ManagedBeans.get("menuView");
+    menuView.updateDashboardCache(DashboardUtils.collectDashboards());
+  }
+
+  private void rejectImage(ContentObject content, boolean isDarkMode) {
+    if (content != null && content.exists()) {
+      content.delete();
+    }
+    updateWidget(item -> clearImageOfWidget(item, isDarkMode));
+  }
+
+  private void updateWidget(Consumer<WelcomeDashboardWidget> update) {
+    update.accept(widget);
+    updatePublicDashboardWidget(update);
+  }
+
+  private static void clearImageOfWidget(WelcomeDashboardWidget target, boolean isDarkMode) {
+    if (isDarkMode) {
+      target.setImageContentDarkMode(null);
+      target.setImageLocationDarkMode(null);
+    } else {
+      target.setImageContent(null);
+      target.setImageLocation(null);
     }
   }
 
