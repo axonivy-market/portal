@@ -17,12 +17,13 @@ pipeline {
         script {
           currentBuild.description = "On ${env.NODE_NAME}"
           today = new Date().format('dd-MM-yyyy_HH-mm')
-          config = [master:[engine: 'master', systemDatabase: 'AxonIvySystemDatabase-master'], 
-          performanceTest:[engine:'performance-master', systemDatabase: 'AxonIvySystemDatabase-performance-master']]
+          config = [master:[engine: 'master', systemDatabase: 'AxonIvySystemDatabase-master', databaseContainer: 'postgres'],
+          performanceTest:[engine:'performance-master', systemDatabase: 'PerfData', databaseContainer: 'postgres-performance-master-new']]
           engineParentDir = '/var/tools/ivy/'
           engineDir = engineParentDir + config[params.engine]['engine']
           databaseBackupDir = '/var/database-backups/'
           databaseName = config[params.engine]['systemDatabase']
+          databaseContainer = config[params.engine]['databaseContainer']
           dbBackupFile = databaseBackupDir + databaseName + '-' + today + '.dump'
           // Set SystemDb Autoconvert: true - migrate System DB automatically when upgrading ivy
           updateConfigFile(' true')
@@ -38,7 +39,7 @@ pipeline {
             echo ====================Backup database====================
             cd ${engineDir}
             [ -d ${databaseBackupDir} ] ||  mkdir -p ${databaseBackupDir}
-            docker exec -u postgres postgres pg_dump -Fc ${databaseName} > ${dbBackupFile}
+            docker exec -u postgres ${databaseContainer} pg_dump -Fc ${databaseName} > ${dbBackupFile}
           """
         }
       }
