@@ -13,6 +13,9 @@ import com.axonivy.portal.selenium.common.FileHelper;
 import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
+import com.codeborne.selenide.ScrollIntoViewOptions;
+import com.codeborne.selenide.ScrollIntoViewOptions.Block;
+import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 
 public class ProcessWidgetPage extends TemplatePage {
@@ -325,14 +328,32 @@ public class ProcessWidgetPage extends TemplatePage {
         "span[id='process-widget:edit-process-form:role-permissions-editor-for-external-link_display'] a.si.si-graphic-tablet-drawing-pen"));
     WebElement rolePermissionInput = findDisplayedElementByCssSelector(
         "[id$='process-widget:edit-process-form:role-autocomplete-for-editing-external-link_input']");
-    rolePermissionInput.sendKeys(rolePermission);
-    waitForElementDisplayed(By.cssSelector(
-        "span[id$='process-widget:edit-process-form:role-autocomplete-for-editing-external-link_panel']"), true);
-    rolePermissionInput.sendKeys(Keys.DOWN);
-    rolePermissionInput.sendKeys(Keys.ENTER);
+    typeIntoAutoComplete(rolePermissionInput, rolePermission);
+    SelenideElement panel =
+        $("span[id$='process-widget:edit-process-form:role-autocomplete-for-editing-external-link_panel']")
+            .shouldBe(appear, DEFAULT_TIMEOUT)
+            .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
+    panel.$$("tr.ui-autocomplete-item[data-item-label]")
+        .findBy(Condition.attribute("data-item-label", rolePermission))
+        .shouldBe(appear, DEFAULT_TIMEOUT)
+        .scrollIntoView(ScrollIntoViewOptions.instant().block(Block.center))
+        .click();
+    panel.shouldBe(disappear, DEFAULT_TIMEOUT);
+    WaitHelper.waitPageNoAjaxAndAnimation();
+    $("[id$='process-widget:edit-process-form:role-autocomplete-for-editing-external-link']")
+        .$$("span.ui-autocomplete-token-label").findBy(Condition.exactText(rolePermission))
+        .shouldBe(appear, DEFAULT_TIMEOUT);
     WebElement savePermissionButton = findDisplayedElementByCssSelector(
         "span[id='process-widget:edit-process-form:role-permissions-editor-for-external-link_editor'] button.ui-button-icon-only.ui-inplace-save");
     savePermissionButton.click();
+  }
+
+  private void typeIntoAutoComplete(WebElement input, String text) {
+    Selenide.executeJavaScript(
+        "var kd=new KeyboardEvent('keydown',{key:'a',bubbles:true});arguments[0].dispatchEvent(kd);"
+            + "arguments[0].value=arguments[1];"
+            + "arguments[0].dispatchEvent(new Event('input',{bubbles:true}));",
+        input, text);
   }
 
   public void saveEditProcessDialog() {

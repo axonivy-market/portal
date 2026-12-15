@@ -14,6 +14,7 @@ import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
+import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 
 public class RoleManagementPage extends TemplatePage {
@@ -194,7 +195,7 @@ public class RoleManagementPage extends TemplatePage {
           .shouldBe(Condition.appear, DEFAULT_TIMEOUT);
       usersAssignmentInput.click();
       usersAssignmentInput.clear();
-      usersAssignmentInput.sendKeys(userName);
+      typeIntoAutoComplete(usersAssignmentInput, userName);
       waitForElementDisplayed(
           By.cssSelector("[id$=':manage-role-details-form:user-assignment-selection:user-selection_panel"), true);
       var userSelectionPanel = $("[id$=':manage-role-details-form:user-assignment-selection:user-selection_panel")
@@ -210,9 +211,18 @@ public class RoleManagementPage extends TemplatePage {
     }
   }
 
+  private void typeIntoAutoComplete(SelenideElement input, String text) {
+    Selenide.executeJavaScript(
+        "var kd=new KeyboardEvent('keydown',{key:'a',bubbles:true});arguments[0].dispatchEvent(kd);"
+            + "arguments[0].value=arguments[1];"
+            + "arguments[0].dispatchEvent(new Event('input',{bubbles:true}));",
+        input, text);
+  }
+
   public void clickOnCloseAssignUsersButton() {
     waitForElementClickableThenClick($("button[id$=':role-management-component:cancel-update-users']"));
     waitForElementDisplayed(getRoleDetailsDialog(), false);
+    WaitHelper.waitPageNoAjaxAndAnimation();
   }
 
   public void filterRoleTreeTableByRoleName(String roleName) {
@@ -236,6 +246,7 @@ public class RoleManagementPage extends TemplatePage {
     waitForElementDisplayed(By.cssSelector("[id$=':manage-role-details-form:users-of-role-table_data']"), true);
     if ($(By.cssSelector("a[id$=':delete-user-link']")).exists() && $$("a[id$=':delete-user-link']").size() > 0) {
       waitForElementClickableThenClick($$("a[id$=':delete-user-link']").get(index));
+      WaitHelper.waitPageNoAjaxAndAnimation();
       removeUserOfRole(0);
     }
   }
