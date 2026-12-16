@@ -120,7 +120,8 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: screenshots
+          # Only a successful run of the default suite supplies screenshots for Documentation.
+          name: ${{ steps.run-test.outcome == 'success' && inputs.testPatternToRun == 'com.axonivy.portal.selenium.document.screenshot.*Test' && 'screenshots-full' || 'screenshots' }}
           retention-days: 5
           path: |
             AxonIvyPortal/portal-selenium-test/target/*.zip

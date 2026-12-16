@@ -78,11 +78,12 @@ jobs:
         continue-on-error: true
         with:
           workflow: portal-document-screenshot-test.yml
-          name: screenshots
+          name: screenshots-full
           commit: ${{ github.event.pull_request.head.sha || github.sha }}
+          search_artifacts: true
           path: Documentation/portal-guide/source/screenshots
 
-      - name: Find latest screenshot run
+      - name: Find latest full screenshot run
         id: get_latest_screenshots_run
         if: steps.get_screenshots_commit.outcome != 'success'
         env:
@@ -90,13 +91,18 @@ jobs:
           HEAD_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           # The API's branch filter can return stale runs, so filter the unfiltered list here instead
-          RUN_ID=$(gh api "repos/${{ github.repository }}/actions/workflows/portal-document-screenshot-test.yml/runs?per_page=100" --jq '
-            [.workflow_runs[] | select(.conclusion == "success" and .head_branch == env.HEAD_BRANCH)][0].id // empty')
-          if [ -z "$RUN_ID" ]; then
-            echo "::error::No successful screenshot run found for $HEAD_BRANCH"
-            exit 1
-          fi
-          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+          RUN_IDS=$(gh api "repos/${{ github.repository }}/actions/workflows/portal-document-screenshot-test.yml/runs?per_page=100" --jq '
+            .workflow_runs[] | select(.conclusion == "success" and .head_branch == env.HEAD_BRANCH) | .id')
+          for RUN_ID in $RUN_IDS; do
+            HAS_FULL_ARTIFACT=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN_ID/artifacts?name=screenshots-full" --jq '
+              .artifacts | any(.expired == false)')
+            if [ "$HAS_FULL_ARTIFACT" = true ]; then
+              echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "::error::No successful screenshot run with an available full archive found for $HEAD_BRANCH"
+          exit 1
 
       - name: Download latest screenshot artifacts
         id: get_latest_screenshots
@@ -104,7 +110,7 @@ jobs:
         uses: dawidd6/action-download-artifact@v21
         with:
           workflow: portal-document-screenshot-test.yml
-          name: screenshots
+          name: screenshots-full
           run_id: ${{ steps.get_latest_screenshots_run.outputs.run_id }}
           path: Documentation/portal-guide/source/screenshots
 
@@ -124,7 +130,7 @@ jobs:
             export SOURCE="screenshot run of this commit"
             ARTIFACTS=${COMMIT_ARTIFACTS:-[]}
           else
-            export SOURCE="latest successful screenshot run of $BUILD_BRANCH"
+            export SOURCE="latest successful full screenshot run of $BUILD_BRANCH"
             ARTIFACTS=${LATEST_ARTIFACTS:-[]}
           fi
           RUN_ID=$(echo "$ARTIFACTS" | jq -r '.[0].workflow_run.id // empty')
@@ -133,13 +139,13 @@ jobs:
             echo "### Screenshot source"
             echo "- Documentation: \`$BUILD_BRANCH\` @ \`$BUILD_SHA\`"
             if [ -z "$RUN_ID" ]; then
-              echo "- Screenshots: no successful screenshot run found"
+              echo "- Screenshots: no usable full screenshot run found"
             else
               RUN_LINE=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN_ID" \
                 --jq '"- Screenshots: \(env.SOURCE), [#\(.run_number)](\(.html_url)) on `\(.head_branch)` @ `\(.head_sha)`"' 2>/dev/null) \
                 || RUN_LINE="- Screenshots: $SOURCE, run $RUN_ID (details unavailable)"
               echo "$RUN_LINE"
-              echo "$ARTIFACTS" | jq -r 'if length == 0 then "- Artifact: `screenshots` not found in that run"
+              echo "$ARTIFACTS" | jq -r 'if length == 0 then "- Artifact: `screenshots-full` not found in that run"
                 else .[0] | "- Artifact: `\(.name)` (id \(.id)), created \(.created_at), expires \(.expires_at)\(if .expired then " (expired)" else "" end)" end'
             fi
           } | tee -a "$GITHUB_STEP_SUMMARY"
