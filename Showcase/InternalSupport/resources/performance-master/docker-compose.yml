@@ -1,7 +1,7 @@
 version: '3.7'
 services:
   ivy:
-    image: axonivy/axonivy-engine:nightly
+    image: axonivy/axonivy-engine:nightly-14.0
     container_name: ivy-performance-master
     ports:
      - 9000:8080
