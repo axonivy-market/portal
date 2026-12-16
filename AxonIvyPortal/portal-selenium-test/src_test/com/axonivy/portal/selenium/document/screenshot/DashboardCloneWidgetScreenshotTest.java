@@ -45,6 +45,7 @@ public class DashboardCloneWidgetScreenshotTest extends ScreenshotBaseTest {
         .clickButtonOnDashboardConfigurationActionMenu("Edit Layout", 0);
 
     NewDashboardDetailsEditPage detailsEditPage = new NewDashboardDetailsEditPage();
+    detailsEditPage.waitDocumentReady();
 
     detailsEditPage.openWelcomeWidgetActionMenu("welcome_1");
     ScreenshotUtils.executeDecorateJs("highlightWelcomeWidgetCloneMenu()");
