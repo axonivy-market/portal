@@ -49,6 +49,12 @@ pipeline {
     stage('test') {
       steps {
         script {
+          echo 'Workaround: restart engine before test to bypass classloader errors'
+          sh """
+            docker compose -f ${ivyDir}/performance-master/docker-compose.yml down
+            docker compose -f ${ivyDir}/performance-master/docker-compose.yml up -d
+            sleep 100
+          """
           today = new Date().format('dd-MM-yyyy_HH-mm')
           resultDir = "/var/tools/performance-result/${env.engineVersion}/${today}"
           fileOperations([folderCreateOperation(folderPath: "${resultDir}")])
