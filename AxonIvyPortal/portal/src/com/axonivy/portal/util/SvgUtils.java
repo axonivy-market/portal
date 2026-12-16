@@ -46,10 +46,6 @@ public class SvgUtils {
     if (ext == null) {
       return EMPTY;
     }
-    String lower = ext.toLowerCase();
-    if (lower.startsWith("svg")) {
-        return "svg";
-    }
-    return ext;
+    return "svg+xml".equalsIgnoreCase(ext) ? "svg" : ext;
   }
 }

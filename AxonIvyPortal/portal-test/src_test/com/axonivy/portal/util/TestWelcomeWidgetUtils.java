@@ -7,8 +7,12 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Optional;
 
+import org.apache.commons.io.FileUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.ivy.addon.portalkit.dto.dashboard.WelcomeDashboardWidget;
 import ch.ivyteam.ivy.application.app.Application;
@@ -24,6 +28,12 @@ class TestWelcomeWidgetUtils {
   private static final String IMAGE_LOCATION = WIDGET_ID + "_en.png";
   private static final String IMAGE_TYPE = "png";
   private static final byte[] IMAGE_CONTENT = "junit-image".getBytes(StandardCharsets.UTF_8);
+  private static final byte[] VALID_PNG = new byte[] {
+      (byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A,
+      0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52
+  };
+  private static final byte[] VALID_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>".getBytes(StandardCharsets.UTF_8);
+  private static final byte[] UNSAFE_SVG = "<svg><script>alert(1)</script></svg>".getBytes(StandardCharsets.UTF_8);
 
   @AfterEach
   void removeTestImage() {
@@ -63,6 +73,23 @@ class TestWelcomeWidgetUtils {
   void getFileTypeOfImage_blankType_returnsEmpty() {
     assertThat(WelcomeWidgetUtils.getFileTypeOfImage(null)).isEmpty();
     assertThat(WelcomeWidgetUtils.getFileTypeOfImage("")).isEmpty();
+    assertThat(WelcomeWidgetUtils.getFileTypeOfImage("image/")).isEmpty();
+    assertThat(WelcomeWidgetUtils.getFileTypeOfImage("image")).isEmpty();
+  }
+
+  @Test
+  void toImageExtension_svgMimeType_isNormalisedToSvg() {
+    assertThat(WelcomeWidgetUtils.toImageExtension("image/svg+xml")).isEqualTo("svg");
+  }
+
+  @Test
+  void toImageExtension_unknownSvgVariant_isNotNormalised() {
+    assertThat(WelcomeWidgetUtils.toImageExtension("image/svg-malicious")).isEqualTo("svg-malicious");
+  }
+
+  @Test
+  void decodeBase64_invalidContent_returnsNull() {
+    assertThat(WelcomeWidgetUtils.decodeBase64("not base64!")).isNull();
   }
 
   @Test
@@ -218,6 +245,92 @@ class TestWelcomeWidgetUtils {
     }
   }
 
+  @ParameterizedTest
+  @NullSource
+  @ValueSource(strings = {"", "   "})
+  void writeWelcomeWidgetImage_blankType_clearsLocationAndWritesNothing(String blankType) {
+    WelcomeDashboardWidget widget = new WelcomeDashboardWidget();
+    widget.setId(WIDGET_ID);
+    widget.setImageType(blankType);
+    widget.setImageLocation("some/path/image.png");
+    widget.setImageContent(Base64.getEncoder().encodeToString(VALID_PNG));
+    widget.setImageTypeDarkMode(blankType);
+    widget.setImageLocationDarkMode("some/path/image_dark.png");
+
+    WelcomeWidgetUtils.writeWelcomeWidgetImage(widget);
+
+    assertThat(widget.getImageLocation()).isNull();
+    assertThat(widget.getImageContent()).isNull();
+    assertThat(widget.getImageLocationDarkMode()).isNull();
+  }
+
+  @Test
+  void writeWelcomeWidgetImage_noImage_succeeds() {
+    WelcomeDashboardWidget widget = new WelcomeDashboardWidget();
+    widget.setId(WIDGET_ID);
+
+    WelcomeWidgetUtils.writeWelcomeWidgetImage(widget);
+
+    assertThat(widget.getImageLocation()).isNull();
+    assertThat(widget.getImageLocationDarkMode()).isNull();
+  }
+
+  @Test
+  void writeWelcomeWidgetImage_svgMimeType_storesNormalisedTypeThatFindsTheImage() {
+    WelcomeDashboardWidget widget = new WelcomeDashboardWidget();
+    widget.setId(WIDGET_ID);
+    widget.setImageType("image/svg+xml");
+    widget.setImageContent(Base64.getEncoder().encodeToString(VALID_SVG));
+    widget.setImageTypeDarkMode("image/svg+xml");
+    widget.setImageContentDarkMode(Base64.getEncoder().encodeToString(VALID_SVG));
+
+    WelcomeWidgetUtils.writeWelcomeWidgetImage(widget);
+
+    try {
+      assertThat(widget.getImageLocation()).endsWith("_en.svg");
+      assertThat(widget.getImageType()).isEqualTo("svg");
+      assertThat(widget.getImageTypeDarkMode()).isEqualTo("svg");
+      assertThat(WelcomeWidgetUtils.encodeImage(widget.getImageLocation(), widget.getImageType()))
+          .isEqualTo(Base64.getEncoder().encodeToString(VALID_SVG));
+      assertThat(WelcomeWidgetUtils.encodeImage(widget.getImageLocationDarkMode(), widget.getImageTypeDarkMode()))
+          .isEqualTo(Base64.getEncoder().encodeToString(VALID_SVG));
+    } finally {
+      WelcomeWidgetUtils.removeWelcomeImage(widget.getImageLocation(), "svg");
+      WelcomeWidgetUtils.removeWelcomeImage(widget.getImageLocationDarkMode(), "svg");
+    }
+  }
+
+  @ParameterizedTest
+  @NullSource
+  @ValueSource(strings = {"", "exe", "image/"})
+  void migrateWelcomeWidget_badExtension_writesNothing(String imageType) throws IOException {
+    assertThat(migrate(imageType, VALID_PNG)).isFalse();
+
+    assertThat(WelcomeWidgetUtils.findImage(IMAGE_LOCATION, IMAGE_TYPE)).isEmpty();
+  }
+
+  @Test
+  void migrateWelcomeWidget_unsafeContent_writesNothing() throws IOException {
+    assertThat(migrate("image/svg+xml", UNSAFE_SVG)).isFalse();
+
+    assertThat(WelcomeWidgetUtils.findImage(IMAGE_LOCATION, IMAGE_TYPE)).isEmpty();
+  }
+
+  @Test
+  void migrateWelcomeWidget_validPng_isWritten() throws IOException {
+    assertThat(migrate("image/png", VALID_PNG)).isTrue();
+
+    assertThat(WelcomeWidgetUtils.findImage(IMAGE_LOCATION, IMAGE_TYPE)).isPresent();
+  }
+
+  @Test
+  void migrateWelcomeWidget_svgMimeType_isReadableWithTheUnchangedType() throws IOException {
+    assertThat(migrate("image/svg+xml", VALID_SVG)).isTrue();
+
+    assertThat(WelcomeWidgetUtils.encodeImage(IMAGE_LOCATION, "image/svg+xml"))
+        .isEqualTo(Base64.getEncoder().encodeToString(VALID_SVG));
+  }
+
   @Test
   void cloneImage_invalidExtension_clearsLocationAndType() throws IOException {
     WelcomeDashboardWidget widget = new WelcomeDashboardWidget();
@@ -242,6 +355,18 @@ class TestWelcomeWidgetUtils {
 
     assertThat(widget.getImageLocationDarkMode()).isNull();
     assertThat(widget.getImageTypeDarkMode()).isNull();
+  }
+
+  private static boolean migrate(String imageType, byte[] content) throws IOException {
+    File oldImage = new File("welcome_migration_junittest/old_image");
+    try {
+      FileUtils.writeByteArrayToFile(oldImage.getJavaFile(), content);
+      return WelcomeWidgetUtils.migrateWelcomeWidget(WIDGET_ID, imageType, oldImage.getPath());
+    } finally {
+      if (oldImage.getParentFile().exists()) {
+        oldImage.getParentFile().forceDelete();
+      }
+    }
   }
 
   private static void writeTestImageToCms() {
