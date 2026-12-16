@@ -31,9 +31,14 @@ public class ComplexFilterHelper {
   public static void selectFilterColumnName(String columnName, int filterIndex) {
     var filterElement = getNewFilter(filterIndex);
     filterElement.$("div[id$=':filter-component:field-selection']").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    String columnSelection = String.format("div[id$=':%s:filter-component:field-selection_panel'][style*='display: block']", filterIndex);
-    $(columnSelection).$$("ul li").filter(text(columnName)).first().click();
+    String columnSelection = String.format("div[id$=':%s:filter-component:field-selection_panel']", filterIndex);
+    SelenideElement selectionPanel = $(columnSelection).shouldBe(appear, DEFAULT_TIMEOUT)
+        .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
+    selectionPanel.$$("li.ui-selectonemenu-item").filter(text(columnName)).first()
+        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    selectionPanel.shouldBe(disappear, DEFAULT_TIMEOUT);
+    getNewFilter(filterIndex).$("span[id$=':field-selection_label']")
+        .shouldHave(text(columnName), DEFAULT_TIMEOUT);
   }
 
   public static void selectFilterOperator(FilterOperator operator, int filterIndex) {
