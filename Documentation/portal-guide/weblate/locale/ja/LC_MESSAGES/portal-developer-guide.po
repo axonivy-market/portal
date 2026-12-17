@@ -1118,17 +1118,16 @@ msgid "Chat operates within application boundaries. For multi-application deploy
 msgstr "チャットはアプリケーション境界内で動作します。複数アプリケーション展開の場合、各アプリケーションは独自のチャットコンテキストを維持します。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:4
-#, fuzzy
 msgid "Add a New Language"
-msgstr "手順: Portalに新しい言語を追加する"
+msgstr "新しい言語の追加"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:6
 msgid "Portal ships with English (``en``), German (``de``), French (``fr``), Spanish (``es``) and Japanese (``ja``). To add another language, for example Italian (``it``), add a CMS file for it to a customization project."
-msgstr ""
+msgstr "Portal には英語（``en``）、ドイツ語（``de``）、フランス語（``fr``）、スペイン語（``es``）、日本語（``ja``）が含まれています。たとえばイタリア語（``it``）などの言語を追加するには、カスタマイズプロジェクトにその言語用の CMS ファイルを追加します。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:10
 msgid "Do not edit the delivered Portal projects. Your changes would be lost on every Portal update."
-msgstr ""
+msgstr "提供されている Portal プロジェクトは編集しないでください。変更内容は Portal の更新時に失われます。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:13
 msgid "HowTo: Add a New Language to Portal"
@@ -1136,65 +1135,64 @@ msgstr "手順: Portalに新しい言語を追加する"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:15
 msgid "Prepare the YAML file ``cms_it.yaml`` (pattern: ``cms_<language code>.yaml``). Use the following two files as templates and merge all their sections into this one file:"
-msgstr ""
+msgstr "YAML ファイル ``cms_it.yaml``（形式: ``cms_<language code>.yaml``）を用意します。次の 2 つのファイルをテンプレートとして使用し、すべてのセクションをこの 1 つのファイルに統合します。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:18
 msgid "``AxonIvyPortal/portal/cms/cms_en.yaml``"
-msgstr ""
+msgstr "``AxonIvyPortal/portal/cms/cms_en.yaml``"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:19
-#, fuzzy
 msgid "``AxonIvyPortal/portal-components/cms/cms_en.yaml``"
-msgstr "``portal-components.iar``"
+msgstr "``AxonIvyPortal/portal-components/cms/cms_en.yaml``"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:21
 msgid "Both files contain the top-level sections ``Dialogs`` and ``Labels``. Do not paste the files one after the other, because YAML does not allow duplicate keys and the second block would overwrite the first. Instead, keep each top-level key only once and put the child entries of both files under it."
-msgstr ""
+msgstr "両方のファイルには、トップレベルのセクション ``Dialogs`` と ``Labels`` が含まれています。YAML ではキーの重複が許可されず、後のブロックが前のブロックを上書きするため、ファイルを続けて貼り付けないでください。代わりに、各トップレベルキーは 1 回だけ記述し、両方のファイルの子エントリーをその下に配置します。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:26
 msgid "Keep all keys and the structure, and translate only the values."
-msgstr ""
+msgstr "すべてのキーと構造を維持し、値だけを翻訳します。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:42
 msgid "Copy the file manually into the ``cms`` folder of the application in your engine:"
-msgstr ""
+msgstr "ファイルを手動で、エンジン内のアプリケーションの ``cms`` フォルダーにコピーします。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:44
 msgid "``<engine>/data/<security system>/apps/<app>/cms``"
-msgstr ""
+msgstr "``<engine>/data/<security system>/apps/<app>/cms``"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:46
 msgid "See :dev-url:`Writing CMS Texts </doc/12.0/designer-guide/cms/writing.html>` for more information."
-msgstr ""
+msgstr "詳しくは :dev-url:`CMS テキストの作成 </doc/12.0/designer-guide/cms/writing.html>` を参照してください。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:48
 #, python-brace-format
 msgid "Override the following variables of the Portal project. In each of them, add an entry for the new locale, for example ``{ \"locale\": \"it\", \"value\": \"...\" }``, to every ``locale``/``value`` list (such as ``titles``, ``names`` and ``descriptions``):"
-msgstr ""
+msgstr "Portal プロジェクトの次の変数をオーバーライドします。それぞれの変数で、``titles``、``names``、``descriptions`` などの ``locale``/``value`` リストに、新しいロケールのエントリー（例: ``{ \"locale\": \"it\", \"value\": \"...\" }``）を追加します。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:52
 msgid "``Portal.Dashboard`` (``config/variables/Portal/Dashboard.json``)"
-msgstr ""
+msgstr "``Portal.Dashboard`` (``config/variables/Portal/Dashboard.json``)"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:53
 msgid "``Portal.DashboardTemplates`` (``config/variables/Portal/DashboardTemplates.json``)"
-msgstr ""
+msgstr "``Portal.DashboardTemplates`` (``config/variables/Portal/DashboardTemplates.json``)"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:54
 msgid "``Portal.ClientStatistic`` (``config/variables/Portal/ClientStatistic.json``)"
-msgstr ""
+msgstr "``Portal.ClientStatistic`` (``config/variables/Portal/ClientStatistic.json``)"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:56
 msgid "Rename the modified files to ``Portal.Dashboard.json``, ``Portal.DashboardTemplates.json`` and ``Portal.ClientStatistic.json`` and place them directly in the ``config/variables`` folder of the application ``.zip``. See :dev-url:`Application Configuration </doc/12.0/engine-guide/deployment/prepare/application-configuration/index.html>`."
-msgstr ""
+msgstr "変更したファイルの名前を ``Portal.Dashboard.json``、``Portal.DashboardTemplates.json``、``Portal.ClientStatistic.json`` に変更し、アプリケーションの ``.zip`` 内にある ``config/variables`` フォルダーに直接配置します。:dev-url:`アプリケーション構成 </doc/12.0/engine-guide/deployment/prepare/application-configuration/index.html>` を参照してください。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:61
 msgid "If you want to change the default language of the security system, reach the :dev-url:`Engine Cockpit Security System detail </doc/12.0/engine-guide/reference/engine-cockpit/security.html#security-system-detail>` from here."
-msgstr ""
+msgstr "セキュリティシステムのデフォルト言語を変更する場合は、ここから :dev-url:`Engine Cockpit のセキュリティシステム詳細 </doc/12.0/engine-guide/reference/engine-cockpit/security.html#security-system-detail>` に移動します。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:64
 msgid "Entries without a value in the new language are displayed in the default language."
-msgstr ""
+msgstr "新しい言語で値が設定されていないエントリーは、デフォルト言語で表示されます。"
 
 #: ../../source/portal-developer-guide/customization/business-details-page.rst:4
 msgid "Business Details Page"
@@ -11100,17 +11098,16 @@ msgstr "すべてのケースを表示する権限を付与"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:615
 #: ../../source/portal-developer-guide/permissions/index.rst:1524
-#, fuzzy
 msgid ":ref:`🔑CaseReadAllOwnRoleInvolved <CaseReadAllOwnRoleInvolved>`"
-msgstr ":ref:`🔑CaseReadAll <CaseReadAll>`"
+msgstr ":ref:`🔑CaseReadAllOwnRoleInvolved <CaseReadAllOwnRoleInvolved>`"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:623
 msgid "Allows a user to **view cases involving their roles**, even if they never worked on the case personally."
-msgstr ""
+msgstr "ユーザーは、自身が担当したことのないケースでも、**自身のロールが関与するケースを表示**できます。"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:626
 msgid "Department supervisors can see cases with tasks assigned to their roles."
-msgstr ""
+msgstr "部門の監督者は、自身のロールに割り当てられたタスクを含むケースを確認できます。"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:634
 #: ../../source/portal-developer-guide/permissions/index.rst:1525
