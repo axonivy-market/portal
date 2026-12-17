@@ -4367,7 +4367,7 @@ msgstr "Axon Ivy Portal ダッシュボードは、中央の作業スペース�
 
 #: ../../source/portal-user-guide/new-dashboard/index.rst:14
 msgid "Hiding the built-in **Dashboard** entry in the sidebar does not revoke dashboard permissions. It also does not hide public or private dashboard data. See :ref:`portal-configuration` for sidebar visibility."
-msgstr ""
+msgstr "サイドバーの組み込み **ダッシュボード** 項目を非表示にしても、ダッシュボードの権限は取り消されません。また、公開またはプライベートのダッシュボードデータも非表示になりません。サイドバーの表示設定については、:ref:`portal-configuration` をご覧ください。"
 
 #: ../../source/portal-user-guide/new-dashboard/index.rst:16
 msgid "**Accessing Your Dashboard:**"
@@ -6198,20 +6198,19 @@ msgstr "**ソース** ：項目が作成された場所（組み込み、ダッ�
 
 #: ../../source/portal-user-guide/portal-configuration/index.rst:336
 msgid "**Status**: Shows **Visible** or **Hidden** for every row, based on the entry's sidebar visibility"
-msgstr ""
+msgstr "**状態**：各行のサイドバー表示設定に基づいて、**表示** または **非表示** を示します。"
 
 #: ../../source/portal-user-guide/portal-configuration/index.rst:337
 msgid "**Actions**: Every row offers **Hide** (when visible) or **Show** (when hidden). Edit and Delete are available for custom rows only"
-msgstr ""
+msgstr "**アクション**：各行で、表示中の場合は **非表示**、非表示の場合は **表示** を選択できます。編集と削除はカスタム行のみ使用できます。"
 
 #: ../../source/portal-user-guide/portal-configuration/index.rst:338
 msgid "**Reorder**: Drag handle (|reorder-dashboard-icon|) to reorder items"
 msgstr "**Reorder**: ドラッグハンドル(|reorder-dashboard-icon|)をリオーダーする"
 
 #: ../../source/portal-user-guide/portal-configuration/index.rst:341
-#, fuzzy
 msgid "Built-in items such as **Dashboard** and **Processes** are Standard items and cannot be edited or deleted."
-msgstr "**、Dashboard** 、**、Processes** などの組み込み項目は標準項目であり、編集や削除はできません。これらの項目では、[Actions] メニューは利用できません。"
+msgstr "**ダッシュボード** や **プロセス** などの組み込み項目は標準項目であり、編集または削除できません。"
 
 #: ../../source/portal-user-guide/portal-configuration/index.rst:344
 msgid "HowTo: add a sidebar menu item"
@@ -7333,7 +7332,7 @@ msgstr "ポータルは、多くのカスタマイズ機能を備え、ユーザ
 
 #: ../../source/portal-user-guide/statistic-chart/index.rst:13
 msgid "Access Requirement: Only users with the :ref:`🔑StatisticWritePublic <StatisticWritePublic>` permission can create statistic charts on the dashboard."
-msgstr ""
+msgstr "アクセス要件：:ref:`🔑StatisticWritePublic <StatisticWritePublic>` 権限を持つユーザーのみ、ダッシュボードに統計チャートを作成できます。"
 
 #: ../../source/portal-user-guide/statistic-chart/index.rst:18
 msgid "To utilize the Statistic feature on the Dashboard Configuration, follow these steps:"

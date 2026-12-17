@@ -1129,85 +1129,84 @@ msgstr "チャットはアプリケーションの境界内で動作します。
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:4
 msgid "Add a New Language"
-msgstr ""
+msgstr "新しい言語の追加"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:6
 msgid "Portal ships with English (``en``), German (``de``), French (``fr``), Spanish (``es``) and Japanese (``ja``). To add another language, for example Italian (``it``), add a CMS file for it to a customization project."
-msgstr ""
+msgstr "Portal には英語（``en``）、ドイツ語（``de``）、フランス語（``fr``）、スペイン語（``es``）、日本語（``ja``）が含まれています。イタリア語（``it``）など、別の言語を追加するには、カスタマイズプロジェクトにその言語の CMS ファイルを追加します。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:10
 msgid "Do not edit the delivered Portal projects. Your changes would be lost on every Portal update."
-msgstr ""
+msgstr "提供されている Portal プロジェクトは編集しないでください。変更内容は Portal の更新ごとに失われます。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:13
 msgid "HowTo: Add a New Language to Portal"
-msgstr ""
+msgstr "手順：Portal に新しい言語を追加する"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:15
 msgid "Prepare the YAML file ``cms_it.yaml`` (pattern: ``cms_<language code>.yaml``). Use the following two files as templates and merge all their sections into this one file:"
-msgstr ""
+msgstr "YAML ファイル ``cms_it.yaml``（パターン：``cms_<language code>.yaml``）を用意します。以下の2つのファイルをテンプレートとして使用し、すべてのセクションをこの1つのファイルにまとめます。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:18
 msgid "``AxonIvyPortal/portal/cms/cms_en.yaml``"
-msgstr ""
+msgstr "``AxonIvyPortal/portal/cms/cms_en.yaml``"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:19
-#, fuzzy
 msgid "``AxonIvyPortal/portal-components/cms/cms_en.yaml``"
-msgstr "``portal-components.iar``"
+msgstr "``AxonIvyPortal/portal-components/cms/cms_en.yaml``"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:21
 msgid "Both files contain the top-level sections ``Dialogs`` and ``Labels``. Do not paste the files one after the other, because YAML does not allow duplicate keys and the second block would overwrite the first. Instead, keep each top-level key only once and put the child entries of both files under it."
-msgstr ""
+msgstr "どちらのファイルにも、トップレベルのセクション ``Dialogs`` と ``Labels`` が含まれています。YAML ではキーの重複が許可されず、後のブロックが先のブロックを上書きするため、ファイルを続けて貼り付けないでください。代わりに、各トップレベルキーを1回だけ記述し、両方のファイルの子エントリーをその下に配置します。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:26
 msgid "Keep all keys and the structure, and translate only the values."
-msgstr ""
+msgstr "すべてのキーと構造を維持し、値のみを翻訳してください。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:43
 msgid "Since Axon Ivy 14, you can also add the language and edit the CMS entries in the :doc-url:`CMS Editor </reference/cms/cms-editor.html>` instead of writing the YAML file by hand."
-msgstr ""
+msgstr "Axon Ivy 14 以降では、YAML ファイルを手動で作成する代わりに、:doc-url:`CMS エディター </reference/cms/cms-editor.html>` で言語を追加し、CMS エントリーを編集することもできます。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:46
 msgid "Copy the file manually into the ``cms`` folder of the application in your engine:"
-msgstr ""
+msgstr "ファイルを手動で、Engine 内のアプリケーションの ``cms`` フォルダーにコピーします。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:48
 msgid "``<engine>/data/<security system>/apps/<app>/cms``"
-msgstr ""
+msgstr "``<engine>/data/<security system>/apps/<app>/cms``"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:50
 msgid "See :doc-url:`Writing CMS Texts </reference/cms/writing.html>` for more information."
-msgstr ""
+msgstr "詳しくは :doc-url:`CMS テキストの作成 </reference/cms/writing.html>` をご覧ください。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:52
 #, python-brace-format
 msgid "Override the following variables of the Portal project. In each of them, add an entry for the new locale, for example ``{ \"locale\": \"it\", \"value\": \"...\" }``, to every ``locale``/``value`` list (such as ``titles``, ``names`` and ``descriptions``):"
-msgstr ""
+msgstr "Portal プロジェクトの以下の変数をオーバーライドします。それぞれの ``locale``/``value`` リスト（``titles``、``names``、``descriptions`` など）に、新しいロケールのエントリー（例：``{ \"locale\": \"it\", \"value\": \"...\" }``）を追加します。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:56
 msgid "``Portal.Dashboard`` (``config/variables/Portal/Dashboard.json``)"
-msgstr ""
+msgstr "``Portal.Dashboard``（``config/variables/Portal/Dashboard.json``）"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:57
 msgid "``Portal.DashboardTemplates`` (``config/variables/Portal/DashboardTemplates.json``)"
-msgstr ""
+msgstr "``Portal.DashboardTemplates``（``config/variables/Portal/DashboardTemplates.json``）"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:58
 msgid "``Portal.Statistic`` (``config/variables/Portal/Statistic.json``)"
-msgstr ""
+msgstr "``Portal.Statistic``（``config/variables/Portal/Statistic.json``）"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:60
 msgid "Rename the modified files to ``Portal.Dashboard.json``, ``Portal.DashboardTemplates.json`` and ``Portal.Statistic.json`` and place them directly in the ``config/variables`` folder of the application ``.zip``. See :doc-url:`Application Configuration </engine-guide/deployment/prepare/application-configuration/index.html>`."
-msgstr ""
+msgstr "変更したファイルの名前を ``Portal.Dashboard.json``、``Portal.DashboardTemplates.json``、``Portal.Statistic.json`` に変更し、アプリケーションの ``.zip`` 内の ``config/variables`` フォルダー直下に配置します。:doc-url:`アプリケーションの設定 </engine-guide/deployment/prepare/application-configuration/index.html>` をご覧ください。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:66
 msgid "If you want to change the default language of the security system, reach the :doc-url:`Engine Cockpit Security System detail </engine-guide/reference/engine-cockpit/security.html#security-system-detail>` from here."
-msgstr ""
+msgstr "セキュリティシステムのデフォルト言語を変更する場合は、こちらから :doc-url:`Engine Cockpit のセキュリティシステム詳細 </engine-guide/reference/engine-cockpit/security.html#security-system-detail>` に移動します。"
 
 #: ../../source/portal-developer-guide/customization/add-new-language.rst:69
 msgid "Entries without a value in the new language are displayed in the default language."
-msgstr ""
+msgstr "新しい言語の値がないエントリーは、デフォルト言語で表示されます。"
 
 #: ../../source/portal-developer-guide/customization/business-details-page.rst:4
 msgid "Business Details Page"
@@ -6899,9 +6898,8 @@ msgid "**Recommended image mode size:** Width 3-5 columns, Height 4-7 rows for o
 msgstr "**推奨画像モードサイズ：** 幅3～5列、高さ4～7行が、画像と情報の表示に最適です。"
 
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-process-widget.rst:378
-#, fuzzy
 msgid "The process image is configured in the process properties within the Visutal Studio Code."
-msgstr "プロセス画像は、Axon Ivy Designer内のプロセスのプロパティで設定されます。"
+msgstr "プロセス画像は、Visual Studio Code 内のプロセスプロパティで設定します。"
 
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-statistic-widget.rst:4
 msgid "Configure Statistic Widget"
@@ -9130,7 +9128,7 @@ msgstr "基本インストール"
 
 #: ../../source/portal-developer-guide/installation/index.rst:35
 msgid "Visual Studio Code with plugin ``Axon Ivy PRO Designer 14`` or Engine"
-msgstr ""
+msgstr "``Axon Ivy PRO Designer 14`` プラグインを備えた Visual Studio Code、または Engine"
 
 #: ../../source/portal-developer-guide/installation/index.rst:36
 msgid "Understanding of :ref:`Portal architecture <architecture>`"
@@ -9170,16 +9168,15 @@ msgstr "環境別のインストール方法"
 
 #: ../../source/portal-developer-guide/installation/index.rst:63
 msgid "Visual Studio Code"
-msgstr ""
+msgstr "Visual Studio Code"
 
 #: ../../source/portal-developer-guide/installation/index.rst:65
-#, fuzzy
 msgid "Import Portal modules (portal and portal-components) or download from The Axon Ivy Marketplace to your Visual Studio Code."
-msgstr "ポータルモジュール（portal および portal-components）をインポートするか、Axon Ivy Marketplace から Axon Ivy Designer へダウンロードしてください。"
+msgstr "Portal モジュール（portal および portal-components）をインポートするか、Axon Ivy Marketplace から Visual Studio Code にダウンロードします。"
 
 #: ../../source/portal-developer-guide/installation/index.rst:67
 msgid "To importal Portal modules, open all commands in Visual Studio Code (Ctrl+Shift+P or Cmd+Shift+P) and search for ``Axon Ivy: Install Market Product``. Follow the prompt to install Portal by selecting ``Axon Ivy Portal`` from the product list."
-msgstr ""
+msgstr "Portal モジュールをインポートするには、Visual Studio Code ですべてのコマンドを開き（Ctrl+Shift+P または Cmd+Shift+P）、``Axon Ivy: Install Market Product`` を検索します。プロンプトに従い、製品リストから ``Axon Ivy Portal`` を選択して Portal をインストールします。"
 
 #: ../../source/portal-developer-guide/installation/index.rst:70
 msgid "Demo Mode (Engine Without License)"
@@ -10778,13 +10775,12 @@ msgid "Dashboard, document, process list, and role access"
 msgstr "ダッシュボード、ドキュメント、プロセス一覧、およびロールアクセス"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:98
-#, fuzzy
 msgid ":ref:`permission-statistic-permissions`"
-msgstr ":ref:`permission-task-permissions`"
+msgstr ":ref:`permission-statistic-permissions`"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:98
 msgid "Creating and managing custom statistics on public dashboards"
-msgstr ""
+msgstr "公開ダッシュボードでのカスタム統計の作成と管理"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:101
 msgid ":ref:`permission-absence-substitute`"
@@ -11673,17 +11669,16 @@ msgstr "すべてのケースを表示する権限を付与"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:650
 #: ../../source/portal-developer-guide/permissions/index.rst:1586
-#, fuzzy
 msgid ":ref:`🔑CaseReadAllOwnRoleInvolved <CaseReadAllOwnRoleInvolved>`"
-msgstr ":ref:`🔑CaseReadAll <CaseReadAll>`"
+msgstr ":ref:`🔑CaseReadAllOwnRoleInvolved <CaseReadAllOwnRoleInvolved>`"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:658
 msgid "Allows a user to **view cases involving their roles**, even if they never worked on the case personally."
-msgstr ""
+msgstr "ユーザーは、本人がそのケースを担当したことがなくても、**自分のロールが関与するケースを表示**できます。"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:661
 msgid "Department supervisors can see cases with tasks assigned to their roles."
-msgstr ""
+msgstr "部門の管理者は、自分のロールに割り当てられたタスクを含むケースを確認できます。"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:669
 #: ../../source/portal-developer-guide/permissions/index.rst:1587
@@ -12131,27 +12126,24 @@ msgid "Grant to **selected administrators** who are responsible for **maintainin
 msgstr "**サイドバーのナビゲーションメニューの維持管理** を担当する **選定された管理者** に対し、完全な管理者権限を必要とせずに権限を付与します。"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:1355
-#, fuzzy
 msgid "Portal Statistic Permissions"
-msgstr "ポータルのタスクの権限"
+msgstr "ポータルの統計権限"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:1359
-#, fuzzy
 msgid ":ref:`🔑StatisticWritePublic <StatisticWritePublic>`"
-msgstr ":ref:`🔑DashboardWritePublic <DashboardWritePublic>`"
+msgstr ":ref:`🔑StatisticWritePublic <StatisticWritePublic>`"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:1365
-#, fuzzy
 msgid "Statistic Permissions"
-msgstr "タスクの権限"
+msgstr "統計権限"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:1367
 msgid "Allows a user to **create, edit, and delete custom statistic widgets** on **public dashboards**."
-msgstr ""
+msgstr "ユーザーが **カスタム統計ウィジェットを作成、編集、削除** できるようにします（**公開ダッシュボード** 上）。"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:1370
 msgid "Grant it to users responsible for managing **custom statistics on public dashboards**, such as dashboard administrators."
-msgstr ""
+msgstr "ダッシュボード管理者など、**公開ダッシュボードのカスタム統計** を管理するユーザーに付与します。"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:1380
 msgid "Portal Absence And Substitute Permissions"
