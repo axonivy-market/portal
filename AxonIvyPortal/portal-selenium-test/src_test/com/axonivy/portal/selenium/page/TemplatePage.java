@@ -57,6 +57,16 @@ public abstract class TemplatePage extends AbstractPage {
     return driver.getTitle();
   }
 
+  protected String getWindowOpenUrl(SelenideElement element) {
+    String onclick = element.getAttribute("onclick");
+    int start = onclick.indexOf('\'');
+    int end = onclick.indexOf('\'', start + 1);
+    if (start < 0 || end < 0) {
+      throw new IllegalStateException("Expected a single-quoted URL in the onclick handler.");
+    }
+    return onclick.substring(start + 1, end).replace("\\", "");
+  }
+
   public void assertPageTitle(String titleExpect) {
     webdriver().shouldHave(WebDriverConditions.title(titleExpect));
   }
@@ -233,6 +243,9 @@ public abstract class TemplatePage extends AbstractPage {
   }
 
   public LoginPage clickOnLogout() {
+    ((JavascriptExecutor) WebDriverRunner.getWebDriver()).executeScript(
+        "if (window.PF && PF('changePasswordDialog')) PF('changePasswordDialog').hide();");
+    $("[id='change-password-dialog_modal']").shouldBe(disappear, DEFAULT_TIMEOUT);
     openUserSettingMenu();
     $("[id='logout-setting:logout-menu-item']").shouldBe(appear, DEFAULT_TIMEOUT);
     WaitHelper.waitForNavigation(

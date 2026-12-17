@@ -12,6 +12,7 @@ import com.axonivy.portal.selenium.common.BaseTest;
 import com.axonivy.portal.selenium.common.ScreenshotUtils;
 import com.axonivy.portal.selenium.common.TestAccount;
 import com.axonivy.portal.selenium.common.Variable;
+import com.axonivy.portal.selenium.common.WaitHelper;
 import com.axonivy.portal.selenium.page.CaseDetailsPage;
 import com.axonivy.portal.selenium.page.CaseWidgetNewDashBoardPage;
 import com.axonivy.portal.selenium.page.MainMenuPage;
@@ -51,12 +52,10 @@ public class SystemNoteVisibilityTest extends BaseTest {
 
     CaseDetailsPage caseDetailsPage = openCaseDetails();
     String caseId = caseDetailsPage.getCaseUuid();
-    List<String> caseNoteAuthors = caseDetailsPage.getCaseNoteAuthors();
-    assertTrue(caseNoteAuthors.contains(SYSTEM_USER_NAME));
+    WaitHelper.assertTrueWithWait(() -> caseDetailsPage.getCaseNoteAuthors().contains(SYSTEM_USER_NAME));
 
     NoteHistoryPage caseNoteHistoryPage = openCaseNoteHistory(caseId);
-    caseNoteAuthors = caseNoteHistoryPage.getNoteAuthors();
-    assertTrue(caseNoteAuthors.contains(SYSTEM_USER_NAME));
+    WaitHelper.assertTrueWithWait(() -> caseNoteHistoryPage.getNoteAuthors().contains(SYSTEM_USER_NAME));
   }
 
   @Test

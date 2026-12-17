@@ -12,9 +12,6 @@ import ch.ivy.addon.portalkit.enums.PortalPermission;
 import ch.ivy.addon.portalkit.enums.PortalPermissionGroup;
 import ch.ivy.addon.portalkit.security.PortalSecurity;
 import ch.ivy.addon.portalkit.util.SecuritySystemUtils;
-import ch.ivyteam.ivy.process.eventstart.AbstractProcessStartEventBean;
-import ch.ivyteam.ivy.process.eventstart.IProcessStartEventBeanRuntime;
-import ch.ivyteam.ivy.process.extension.ProgramConfig;
 import ch.ivyteam.ivy.security.AccessState;
 import ch.ivyteam.ivy.security.IPermission;
 import ch.ivyteam.ivy.security.IPermissionAccess;
@@ -25,19 +22,16 @@ import ch.ivyteam.ivy.security.ISecurityMember;
 import ch.ivyteam.ivy.security.restricted.permission.IPermissionGroupRepository;
 import ch.ivyteam.ivy.security.restricted.permission.IPermissionRepository;
 import ch.ivyteam.ivy.server.restricted.EngineMode;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.Initialized;
+import jakarta.enterprise.event.Observes;
 
-public class PortalPermissionInitBean extends AbstractProcessStartEventBean {
+@ApplicationScoped
+public class PortalPermissionInitBean {
 
   private List<IPermissionAccess> everyBodyPermisisonAccesses;
 
-  public PortalPermissionInitBean() {
-    super("Init Portal Permissions", "Create Portal permissions if missing");
-  }
-
-  @Override
-  public void initialize(IProcessStartEventBeanRuntime eventRuntime, ProgramConfig configuration) {
-    super.initialize(eventRuntime, configuration);
-    getEventBeanRuntime().poll().disable();
+  public void init(@Observes @Initialized(ApplicationScoped.class) Object event) {
     initEveryBodyPermissionAccessList();
     initPermissions();
   }

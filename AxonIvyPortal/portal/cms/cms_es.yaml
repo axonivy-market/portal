@@ -182,6 +182,8 @@ ch.ivy.addon.portalkit.ui.jsf:
     FormattingLanguage: Lenguaje de formato
     General: Generales
     Homepage: Página web
+    HomepageExternalLinkHint: Los enlaces externos no se pueden establecer como página de inicio predeterminada.
+    NoHomepageAvailable: No hay ninguna página de inicio disponible
     KeyboardShorcutsNavigationInfor: Alternar para habilitar o deshabilitar los atajos de teclado para la navegación.
     KeyboardShortcutsNavigation: Atajos de teclado para la navegación
     KeyboardShortcutsTooltip: Este botón no está disponible actualmente y no se puede usar debido a la configuración.
@@ -848,7 +850,6 @@ ch.ivy.addon.portalkit.ui.jsf:
       HiddenDashboardsDescription: No se muestra en la barra lateral. Se puede seguir usando como destino de enlace directo.
       Label: Etiqueta
       MenuDashboards: Elementos de la barra lateral
-      MenuDashboardsDescription: Estos paneles aparecen como elementos principales en la barra lateral. Gestione su orden en la pestaña Navegación de la barra lateral.
       MenuManagement: Gestión de menús
       MenuManagementTabInfo: Gestione los elementos de navegación de la barra lateral. Puede:<ul><li>Agregar nuevas entradas de menú (paneles, enlaces externos, procesos Ivy)</li><li>Reordenar elementos arrastrando y soltando</li><li>Editar o eliminar entradas de menú existentes</li></ul>
       MenuManagementTabInfoPanel: '<p><b>¿Qué puedo hacer aquí?</b></p><p>Configure todo lo visible en la barra lateral: elementos, su orden y el comportamiento global de la barra lateral.</p><p><b>Añadir nuevos elementos</b></p><p>Use Añadir elemento para crear una nueva entrada. Puede elegir entre:
@@ -879,7 +880,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       SidebarSettings: Configuración de la barra lateral
       SidebarSettingsReloadWarning: Configuración de la barra lateral guardada. Recargue la página para aplicar los cambios.
       SidebarTopLevelDashboards: Paneles principales de la barra lateral
-      SidebarTopLevelDashboardsDescription: Aparecen como elementos principales en la barra lateral.
+      SidebarTopLevelDashboardsDescription: Se muestran como elementos principales en la barra lateral. Use la pestaña «Barra lateral» para reordenarlos, ocultarlos o mostrarlos.
       SomeThingWentWrong: Algo salió mal
       Source: Origen
       Start: Inicio
@@ -1780,6 +1781,12 @@ Dialogs:
             TaskIFrameTitle: Marco de tareas
         page:
           MenuManagement:
+            Hide: Ocultar
+            Hidden: Oculto
+            Show: Mostrar
+            Visible: Visible
+            AtLeastOneMenuVisible: Debe permanecer visible al menos un elemento del menú que no sea un enlace externo.
+            Status: Estado
             AddNewMenu: Agrega un nuevo menú
             CallableMenuMessage: Este menú se genera mediante un proceso invocable y no se puede editar.
             CallableSourceHint: Este elemento se genera mediante un proceso invocable. Contacta a tu desarrollador para modificarlo.
@@ -1793,6 +1800,7 @@ Dialogs:
             MenuType: Tipo de menú
             NoAvailableSubDashboard: No hay ningún panel del submenú disponible para añadir como panel de control principal.
             OpenInNewTab: Abrir en una nueva pestaña
+            ProcessListStatusHint: Los usuarios sin el permiso AccessFullProcessList no pueden ver la opción de menú «Procesos», aunque su estado sea «Visible».
             ProcessPermissionHint: La visibilidad depende de los permisos de inicio del proceso.
             StaticPagePath: Ruta de página estática
           StatisticConfiguration:

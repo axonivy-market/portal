@@ -62,14 +62,13 @@ public class DashboardProcessStartFilterTest extends BaseTest {
     newDashboardPage.applyCompactModeProcessFilterPanel();
     newDashboardPage.getCompactModeProcessElementList().shouldHave(size(2));
     login(TestAccount.DEMO_USER);
-    newDashboardPage.getWidgetNoti().shouldBe(Condition.disappear, DEFAULT_TIMEOUT);
+    newDashboardPage.getCompactModeProcessFilterBadge().shouldBe(Condition.disappear, DEFAULT_TIMEOUT);
     login(TestAccount.ADMIN_USER);
-    newDashboardPage.getWidgetNoti().shouldBe(Condition.disappear, DEFAULT_TIMEOUT);
-    newDashboardPage.closeWidgetNotiActionsMenu();
+    newDashboardPage.getCompactModeProcessFilterBadge().shouldBe(Condition.disappear, DEFAULT_TIMEOUT);
     newDashboardPage.openCompactModeProcessFilterPanel();
     newDashboardPage.selectCompactModeProcessSavedFilter(CUSTOMIZE_FILTER);
     newDashboardPage.applyCompactModeProcessFilterPanel();
-    newDashboardPage.getWidgetNoti().shouldBe(Condition.appear, DEFAULT_TIMEOUT);
+    newDashboardPage.getCompactModeProcessFilterBadge().shouldBe(Condition.appear, DEFAULT_TIMEOUT);
     newDashboardPage.getCompactModeProcessElementList().shouldHave(size(2));
   }
 

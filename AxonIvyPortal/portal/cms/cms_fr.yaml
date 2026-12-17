@@ -182,6 +182,8 @@ ch.ivy.addon.portalkit.ui.jsf:
     FormattingLanguage: Langue de mise en forme
     General: Général
     Homepage: Page d'accueil
+    HomepageExternalLinkHint: Les liens externes ne peuvent pas être définis comme page d’accueil par défaut.
+    NoHomepageAvailable: Aucune page d’accueil disponible
     KeyboardShorcutsNavigationInfor: Basculer pour activer ou désactiver les raccourcis clavier de navigation.
     KeyboardShortcutsNavigation: Raccourcis clavier pour la navigation
     KeyboardShortcutsTooltip: Ce bouton est actuellement indisponible et ne peut pas être utilisé en raison des paramètres.
@@ -850,7 +852,6 @@ ch.ivy.addon.portalkit.ui.jsf:
       HiddenDashboardsDescription: Non affiché dans la barre latérale. Peut toujours être utilisé comme cible de lien direct.
       Label: Libellé
       MenuDashboards: Éléments de la barre latérale
-      MenuDashboardsDescription: Ces tableaux de bord apparaissent comme éléments principaux dans la barre latérale. Gérez leur ordre dans l'onglet Navigation de la barre latérale.
       MenuManagement: Gestion des menus
       MenuManagementTabInfo: Gérez les éléments de navigation de la barre latérale. Vous pouvez:<ul><li>Ajouter de nouveaux éléments de menu (tableaux de bord, liens externes, processus Ivy)</li><li>Réorganiser les éléments par glisser-déposer</li><li>Modifier ou supprimer des éléments de menu existants</li></ul>
       MenuManagementTabInfoPanel: '<p><b>Que puis-je faire ici ?</b></p><p>Configurez tout ce qui est visible dans la barre latérale : les éléments, leur ordre et le comportement global de la barre latérale.</p><p><b>Ajouter de nouveaux éléments</b></p><p>Utilisez Ajouter un élément pour créer une nouvelle
@@ -881,7 +882,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       SidebarSettings: Paramètres de la barre latérale
       SidebarSettingsReloadWarning: Paramètres de la barre latérale enregistrés. Rechargez la page pour appliquer les modifications.
       SidebarTopLevelDashboards: Tableaux de bord principaux de la barre latérale
-      SidebarTopLevelDashboardsDescription: Apparaissent comme éléments principaux dans la barre latérale.
+      SidebarTopLevelDashboardsDescription: S’affichent comme éléments principaux dans la barre latérale. Utilisez l’onglet « Barre latérale » pour les réorganiser, les masquer ou les afficher.
       SomeThingWentWrong: Quelque chose n'a pas fonctionné
       Source: Source
       Start: Démarrage
@@ -1779,6 +1780,12 @@ Dialogs:
             TaskIFrameTitle: Cadre de travail
         page:
           MenuManagement:
+            Hide: Masquer
+            Hidden: Masqué
+            Show: Afficher
+            Visible: Visible
+            AtLeastOneMenuVisible: Au moins un élément de menu autre qu’un lien externe doit rester visible.
+            Status: Statut
             AddNewMenu: Ajouter un nouveau menu
             CallableMenuMessage: Ce menu est généré automatiquement par un processus appelable et ne peut pas être modifié.
             CallableSourceHint: Cet élément est généré par un processus appelable. Contactez votre développeur pour le modifier.
@@ -1792,6 +1799,7 @@ Dialogs:
             MenuType: Type de menu
             NoAvailableSubDashboard: Aucun tableau de bord du sous-menu n'est disponible pour être ajouté comme tableau de bord principal.
             OpenInNewTab: Ouvrir dans un nouvel onglet
+            ProcessListStatusHint: Les utilisateurs qui ne disposent pas de l’autorisation AccessFullProcessList ne voient pas l’entrée de menu « Processus », même si son statut est « Visible ».
             ProcessPermissionHint: La visibilité dépend des autorisations de démarrage du processus.
             StaticPagePath: Chemin de page statique
           StatisticConfiguration:

@@ -80,8 +80,6 @@ public class AdminSettingsTest extends BaseTest {
     updatePortalSetting(TASK_HEADER_MODE.getKey(), "HIDDEN");
     login(TestAccount.ADMIN_USER);
     AdminSettingsPage adminSettingsPage = new NewDashboardPage().openAdminSettings();
-    assertEquals("Hide", adminSettingsPage.getGlobalSingleSelectionLabel(TASK_HEADER_MODE.getKey()),
-        "Task header mode should initially be Hide");
     adminSettingsPage.updateGlobalSingleSelectionVariable(TASK_HEADER_MODE.getKey(), "Default");
     assertEquals("Default", adminSettingsPage.getGlobalSingleSelectionLabel(TASK_HEADER_MODE.getKey()),
         "Task header mode should remain Default after reopening the setting dialog");

@@ -1,13 +1,11 @@
-AxonIvyPortal/AxonIvyExpress/src_dataClasses/
-AxonIvyPortal/PortalKitTestHelper/src_dataClasses/
-Showcase/InternalSupport/src_dataClasses/
-Showcase/InternalSupport/target/
-**/.flattened-pom.xml
+**/src_dataClasses/
+**/src_generated/dataclass/
+**/classes/
 **/target/
 **/logs/
 **/mvn-deps/
+**/.flattened-pom.xml
 .vscode
-AxonIvyPortal/portal/bin/src_dataClasses/
 .copilot/**
 .claude
 

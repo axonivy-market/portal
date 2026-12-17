@@ -274,7 +274,7 @@ public class TaskTemplatePage extends TemplatePage {
 
   public void openFinishedTaskInHistoryArea() {
     SelenideElement element = $("[id$=':case-histories:show-more-note-link']").scrollTo();
-    String url = element.getAttribute("href");
+    String url = getWindowOpenUrl(element);
     ((JavascriptExecutor) driver).executeScript("window.open('" + url + "','_blank');");
   }
 

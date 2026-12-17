@@ -3,7 +3,7 @@
   xmlns:pe="primefaces.extensions" xmlns:jsf="jakarta.faces">
 <!-- widget: ch.ivy.addon.portalkit.dto.dashboard.CompactProcessDashboardWidget -->
 <p:tab id="type-tab">
-  <p:remoteCommand id="build-statistic-process-type-#{widget.id}" name="buildStatisticProcessTypes#{widget.id}"
+  <p:remoteCommand id="build-statistic-process-type-#{widget.id}" name="buildStatisticProcessTypes#{widget.safeId}"
     async="true" actionListener="#{widget.buildProcessByTypeStatistic()}"
     update="process-type-statistic-#{widget.id}"
     process="@this" partialSubmit="true" immediate="true" global="false"

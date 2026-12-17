@@ -210,7 +210,8 @@ public class StatisticConfigurationPage extends TemplatePage {
   public void configureThreshold(int index, String operator, String value, String color) {
     String thresholdPrefix = String.format("div[id$='config-form:condition-background-color-list:%d:threshold-component:threshold-panel']", index);
     
-    $(thresholdPrefix).$(".threshold-operator-value div.ui-selectonemenu-trigger").shouldBe(getClickableCondition()).click();
+    $(thresholdPrefix).$(".threshold-operator-value div.ui-selectonemenu-trigger")
+        .shouldBe(getClickableCondition()).scrollIntoCenter().click();
     WaitHelper.waitPageNoAnimation();
     $$("li").filter(text(operator)).first().shouldBe(getClickableCondition()).click();
     WaitHelper.waitPageNoAnimation();
@@ -221,7 +222,8 @@ public class StatisticConfigurationPage extends TemplatePage {
   }
   public void configureThresholdWithCategory(int index, String operator, String value, String color, String category) {
     String thresholdPrefix = String.format("div[id$='config-form:condition-background-color-list:%d:threshold-component:threshold-panel']", index);
-    $(thresholdPrefix).$(".threshold-category-data div.ui-selectonemenu-trigger").shouldBe(getClickableCondition()).click();
+    $(thresholdPrefix).$(".threshold-category-data div.ui-selectonemenu-trigger")
+        .shouldBe(getClickableCondition()).scrollIntoCenter().click();
     WaitHelper.waitPageNoAnimation();
     $$("li").filter(text(category)).first().shouldBe(getClickableCondition()).click();
     WaitHelper.waitPageNoAnimation();

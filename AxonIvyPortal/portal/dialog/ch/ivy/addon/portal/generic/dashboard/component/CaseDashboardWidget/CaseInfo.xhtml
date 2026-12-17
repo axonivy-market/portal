@@ -4,7 +4,7 @@
   xmlns:pc="jakarta.faces.composite/components">
 <!-- widget: ch.ivy.addon.portalkit.dto.dashboard.CaseDashboardWidget -->
 <p:tab id="state-tab">
-  <p:remoteCommand id="build-statistic-case-states-#{widget.id}" name="buildStatisticCaseStates#{widget.id}"
+  <p:remoteCommand id="build-statistic-case-states-#{widget.id}" name="buildStatisticCaseStates#{widget.safeId}"
     async="true" process="@this" partialSubmit="true" immediate="true" global="false"
     actionListener="#{widget.buildCaseByStateStatistic()}"
     update="case-states-statistic-#{widget.id}"
@@ -42,7 +42,7 @@
 </p:tab>
 
 <p:tab id="category-tab">
-  <p:remoteCommand id="build-statistic-case-category-#{widget.id}" name="buildStatisticCaseCategory#{widget.id}"
+  <p:remoteCommand id="build-statistic-case-category-#{widget.id}" name="buildStatisticCaseCategory#{widget.safeId}"
     async="true" process="@this" partialSubmit="true" immediate="true" global="false"
     actionListener="#{widget.buildCaseByCategoryStatistic()}"
     update="case-category-statistic-#{widget.id}"

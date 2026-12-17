@@ -1,5 +1,6 @@
 package com.axonivy.portal.selenium.page;
 
+import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Condition.appear;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
@@ -56,11 +57,23 @@ public class ProcessWidgetNewDashBoardPage extends TemplatePage {
 
   public boolean isQuickSearchInputShow() {
     waitPageLoaded();
-    return getQuickSearchForm().exists();
+    return getProcessWidgetHeader().$("div[class*='widget-header-quick-search']").isDisplayed();
+  }
+
+  public void openQuickSearchInputIfHidden() {
+    SelenideElement quickSearchPanel =
+        getProcessWidgetHeader().$("div[class*='widget-header-quick-search']");
+    if (!quickSearchPanel.isDisplayed()) {
+      getProcessWidgetHeader().$("button[id*='quick-search-icon']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT)
+          .click();
+      quickSearchPanel.shouldBe(appear, DEFAULT_TIMEOUT);
+    }
   }
 
   public void setQuickSearchKeyword(String keyword) {
-    getQuickSearchForm().$("input").setValue(keyword);
+    openQuickSearchInputIfHidden();
+    getQuickSearchForm().$("input").sendKeys(keyword);
+    waitPageLoaded();
   }
 
   public SelenideElement getQuickSearchForm() {
@@ -68,7 +81,7 @@ public class ProcessWidgetNewDashBoardPage extends TemplatePage {
   }
 
   private SelenideElement getProcessWidgetHeader() {
-    return $$("div.table-widget-panel").filter(text(processWidgetName)).first();
+    return $("div.table-widget-panel[aria-label='" + processWidgetName + "']");
   }
 
   public int getNumberOfProcessListInWidget() {
@@ -77,12 +90,20 @@ public class ProcessWidgetNewDashBoardPage extends TemplatePage {
         .size();
   }
 
+  public void waitForNumberOfProcessListInWidget(int number) {
+    getProcessWidgetHeader().$("div[id*='widget-content']")
+        .$("div[id*='process-list']").$$("span.process-start-list-item")
+        .shouldHave(size(number), DEFAULT_TIMEOUT);
+  }
+
   public void clearQuickSearchInput() {
+    openQuickSearchInputIfHidden();
     getQuickSearchForm().$("input").clear();
     waitForPageLoad();
   }
 
   public void copyAndPasteOnQuickSearchInput() {
+    openQuickSearchInputIfHidden();
     SelenideElement searchInput = getQuickSearchForm().$("input");
     searchInput.click();
     searchInput.sendKeys(Keys.HOME);
@@ -95,6 +116,7 @@ public class ProcessWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void shiftAndArrowKeyOnQuickSearchInput() {
+    openQuickSearchInputIfHidden();
     SelenideElement searchInput = getQuickSearchForm().$("input");
     searchInput.click();
     searchInput.sendKeys(Keys.HOME);

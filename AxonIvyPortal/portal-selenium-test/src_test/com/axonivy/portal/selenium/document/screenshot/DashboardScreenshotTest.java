@@ -315,6 +315,23 @@ public class DashboardScreenshotTest extends ScreenshotBaseTest {
                                 ScreenshotUtils.NEW_DASHBOARD_FOLDER + "case-list-widget", new ScreenshotMargin(20));
                 caseConfigurationPage.closeConfigurationDialog();
 
+        }
+
+        @Test
+        public void screenshotProcessWidgetMode() throws IOException {
+                redirectToRelativeLink(createTechnicalStateUrl);
+                redirectToRelativeLink(createTestingTasksUrl);
+                redirectToRelativeLink(createDataForStatisticWidget);
+                redirectToRelativeLink(createTestingCaseUrlForDefaultAdditionalCaseDetails);
+                redirectToRelativeLink(businessCaseUrl);
+                redirectToRelativeLink(complexPaymentUrl);
+                redirectToDashboardConfiguration();
+                DashboardConfigurationPage configPage = new DashboardConfigurationPage();
+                configPage.selectPublicDashboardType();
+                DashboardModificationPage editPage = new DashboardModificationPage();
+                NewDashboardDetailsEditPage detailsEditPage = editPage.navigateToEditDashboardDetailsByName("Dashboard");
+                detailsEditPage.waitForCaseWidgetLoaded();
+
                 // Take screenshot of Process widget configuration dialog
                 detailsEditPage.addWidget();
                 ProcessEditWidgetNewDashBoardPage processConfigurationPage = detailsEditPage.addNewProcessWidget();

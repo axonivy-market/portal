@@ -11,10 +11,10 @@
 
 SystemDb:
   #  Url: jdbc:postgresql://10.123.1.30:5432/ivy-performance-trunk
-  Url: jdbc:postgresql://postgres_all:5432/AxonIvySystemDatabase-performance-master
+  Url: jdbc:postgresql://postgres-performance-master-new:5432/PerfData
   UserName: postgres
   Password: <password>
-  autoConvert: true
+BaseUrl: http://portal01:9000/
 Connector:
   #  HTTP:
   #    Port: '8000'

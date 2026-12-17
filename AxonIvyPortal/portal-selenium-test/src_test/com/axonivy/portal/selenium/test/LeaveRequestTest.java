@@ -23,9 +23,9 @@ import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
 @IvyWebTest
 public class LeaveRequestTest extends BaseTest {
   private static final String LEAVE_REQUEST_START_LINK = "portal-user-examples/170321BD7F5539D6/start.ivp";
-  private static final String APPROVAL_RESULT_TITLE = "Approval Result - Axon Ivy";
-  private static final String APPROVAL_TITLE = "Approval - Axon Ivy";
-  private static final String CREATE_LEAVE_REQUEST_TITLE = "Create leave request - Axon Ivy";
+  private static final String APPROVAL_RESULT_TITLE = "Approval Result";
+  private static final String APPROVAL_TITLE = "Approval";
+  private static final String CREATE_LEAVE_REQUEST_TITLE = "Create leave request";
   
   private LeaveRequestPage leaveRequestPage;
 

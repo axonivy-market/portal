@@ -56,8 +56,8 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
     return "[id$='dashboard-tasks-container']";
   }
 
-  private SelenideElement getColumnOfTaskHasActionIndex(int index, String columnName) {
-    return getCellByRowAndColumnName(index, columnName).$("button.dashboard-side-steps-menu-button");
+  private SelenideElement getTaskRow(int rowIndex) {
+    return $(taskWidgetId).$("tbody[id$='dashboard-tasks_data']").$("tr[data-ri='" + rowIndex + "']");
   }
 
   public ElementsCollection expand() {
@@ -67,8 +67,7 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
 
   public SelenideElement getCellByRowAndColumnName(int rowIndex, String columnName) {
     int columnIndex = getColumnIndexByName(columnName);
-    return $(taskWidgetId).$("tbody[id$='dashboard-tasks_data']").$("tr[data-ri='" + rowIndex + "']")
-        .$$("td").get(columnIndex);
+    return getTaskRow(rowIndex).$$("td").get(columnIndex);
   }
 
   private int getColumnIndexByName(String columnName) {
@@ -296,7 +295,8 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
 
   public void clickOnTaskActionLink(int taskIndex) {
     waitForGrowlMessageDisappear();
-    getColumnOfTaskHasActionIndex(taskIndex, "Actions").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    getTaskRow(taskIndex).$("button.dashboard-side-steps-menu-button")
+        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
   }
 
   public SelenideElement getSelectedTaskAction(int taskIndex) {
