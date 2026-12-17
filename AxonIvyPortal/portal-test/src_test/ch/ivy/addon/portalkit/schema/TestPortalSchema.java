@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.beans.IntrospectionException;
 import java.beans.Introspector;
 import java.beans.PropertyDescriptor;
+import java.io.IOException;
+import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Arrays;
@@ -17,8 +19,6 @@ import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.Test;
 
-import ch.ivy.addon.portalkit.dto.dashboard.ColumnModel;
-
 import com.axonivy.portal.dto.jsondefinition.PortalCustomStatistic;
 import com.axonivy.portal.dto.jsondefinition.PortalDashboard;
 import com.axonivy.portal.dto.jsondefinition.PortalDashboardTemplate;
@@ -27,7 +27,9 @@ import com.axonivy.portal.schema.module.PortalJacksonSchemaModule;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.github.victools.jsonschema.generator.SchemaVersion;
 
+import ch.ivy.addon.portalkit.dto.dashboard.ColumnModel;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
 
 class TestPortalSchema {
@@ -116,6 +118,49 @@ class TestPortalSchema {
     assertThat(enumValues(typeSchema))
         .as("allowed values of statistic aggregation 'type'")
         .containsExactlyInAnyOrder("standard", "custom");
+  }
+
+  @Test
+  void dashboardExample_coversAllGeneratedItemProperties() throws IOException {
+    assertExampleCoversItemProperties(PortalDashboard.class, "examples/dashboard.json");
+  }
+
+  @Test
+  void dashboardTemplateExample_coversAllGeneratedItemProperties() throws IOException {
+    assertExampleCoversItemProperties(PortalDashboardTemplate.class, "examples/dashboard-template.json");
+  }
+
+  private static void assertExampleCoversItemProperties(Class<?> definition, String examplePath) throws IOException {
+    ObjectNode schema = new PortalSchemaGenerator().generateSchema(definition);
+    JsonNode itemSchema = resolveRef(schema, schema.path("properties").path("items").path("items"));
+
+    Set<String> generatedFields = propertyNames(itemSchema.path("properties"));
+    Set<String> exampleFields = propertyNames(readExample(examplePath).path("items").path(0));
+    assertThat(generatedFields)
+        .as("New field in the schema. To include it, add it to the example. To ignore it, annotate with @JsonIgnore")
+        .isSubsetOf(exampleFields);
+  }
+
+  private static Set<String> propertyNames(JsonNode node) {
+    Set<String> names = new HashSet<>();
+    for (String name : node.propertyNames()) {
+      names.add(name);
+    }
+    return names;
+  }
+
+  private static JsonNode resolveRef(ObjectNode root, JsonNode node) {
+    String ref = node.path("$ref").asString();
+    if (ref.isEmpty()) {
+      return node;
+    }
+    return root.path("$defs").path(ref.substring(ref.lastIndexOf('/') + 1));
+  }
+
+  private static JsonNode readExample(String examplePath) throws IOException {
+    try (InputStream in = TestPortalSchema.class.getResourceAsStream(examplePath)) {
+      return JsonMapper.builder().build().readTree(in);
+    }
   }
 
   private static Set<String> requiredNames(ObjectNode schema) {
