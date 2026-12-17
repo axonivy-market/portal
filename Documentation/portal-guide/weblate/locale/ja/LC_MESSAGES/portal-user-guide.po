@@ -40,7 +40,7 @@ msgstr "ショートカット"
 #: ../../source/portal-user-guide/case-widget/index.rst:124
 #: ../../source/portal-user-guide/case-widget/index.rst:465
 #: ../../source/portal-user-guide/full-process-list/index.rst:204
-#: ../../source/portal-user-guide/portal-configuration/index.rst:490
+#: ../../source/portal-user-guide/portal-configuration/index.rst:491
 #: ../../source/portal-user-guide/portal-header/index.rst:244
 #: ../../source/portal-user-guide/task-widget/index.rst:145
 #: ../../source/portal-user-guide/task-widget/index.rst:409
@@ -652,7 +652,7 @@ msgstr "インターフェースは、さまざまな管理機能ごとにタブ
 
 #: ../../source/portal-user-guide/admin-settings/index.rst:26
 #: ../../source/portal-user-guide/admin-settings/index.rst:142
-#: ../../source/portal-user-guide/new-dashboard/index.rst:28
+#: ../../source/portal-user-guide/new-dashboard/index.rst:31
 #: ../../source/portal-user-guide/portal-configuration/index.rst:23
 #: ../../source/portal-user-guide/qr-code/index.rst:17
 msgid "Purpose"
@@ -1779,9 +1779,9 @@ msgstr "機能"
 #: ../../source/portal-user-guide/case-widget/index.rst:383
 #: ../../source/portal-user-guide/full-process-list/index.rst:42
 #: ../../source/portal-user-guide/portal-configuration/index.rst:311
-#: ../../source/portal-user-guide/portal-configuration/index.rst:419
+#: ../../source/portal-user-guide/portal-configuration/index.rst:420
 #: ../../source/portal-user-guide/portal-header/index.rst:33
-#: ../../source/portal-user-guide/statistic-chart/index.rst:170
+#: ../../source/portal-user-guide/statistic-chart/index.rst:174
 #: ../../source/portal-user-guide/task-widget/index.rst:40
 #: ../../source/portal-user-guide/task-widget/index.rst:145
 msgid "Description"
@@ -2266,7 +2266,7 @@ msgid "View case custom fields"
 msgstr "ケースのカスタムフィールドを表示する"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:137
-#: ../../source/portal-user-guide/new-dashboard/index.rst:36
+#: ../../source/portal-user-guide/new-dashboard/index.rst:39
 #: ../../source/portal-user-guide/task-widget/index.rst:164
 msgid "**Process Viewer**"
 msgstr "**プロセス ビューアー**"
@@ -2702,7 +2702,7 @@ msgstr "優先度"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:335
 #: ../../source/portal-user-guide/case-widget/index.rst:381
-#: ../../source/portal-user-guide/statistic-chart/index.rst:168
+#: ../../source/portal-user-guide/statistic-chart/index.rst:172
 msgid "Name"
 msgstr "名前"
 
@@ -2876,7 +2876,7 @@ msgstr "ケース詳細：カスタムフィールドダイアログ"
 
 #: ../../source/portal-user-guide/case-widget/index.rst:457
 #: ../../source/portal-user-guide/full-process-list/index.rst:196
-#: ../../source/portal-user-guide/portal-configuration/index.rst:482
+#: ../../source/portal-user-guide/portal-configuration/index.rst:483
 #: ../../source/portal-user-guide/portal-header/index.rst:236
 #: ../../source/portal-user-guide/task-widget/index.rst:401
 msgid "Permission Reference"
@@ -2889,7 +2889,7 @@ msgstr "異なる大文字小文字の操作には、特定の権限が必要と
 #: ../../source/portal-user-guide/case-widget/index.rst:465
 #: ../../source/portal-user-guide/full-process-list/index.rst:204
 #: ../../source/portal-user-guide/portal-configuration/index.rst:23
-#: ../../source/portal-user-guide/portal-configuration/index.rst:490
+#: ../../source/portal-user-guide/portal-configuration/index.rst:491
 #: ../../source/portal-user-guide/portal-header/index.rst:244
 #: ../../source/portal-user-guide/task-widget/index.rst:409
 msgid "Required Permission"
@@ -2979,12 +2979,12 @@ msgid "It is possible to further restrict which fields and operators are availab
 msgstr "「列管理」ダイアログでは、フィルタリング可能な各列で利用可能なフィールドや演算子をさらに制限することができます。このダイアログの開き方については、 :ref:`（タスクリストの列管理） <task-widget-column-management>` および :ref:`（ケースリストの列管理） <case-widget-column-management>` を参照してください。"
 
 #: ../../source/portal-user-guide/complex-filter/filter-management.rst:30
-#: ../../source/portal-user-guide/new-dashboard/index.rst:166
+#: ../../source/portal-user-guide/new-dashboard/index.rst:169
 msgid "|task-list-widget-table-configuration|"
 msgstr "|task-list-widget-table-configuration|"
 
 #: ../../source/portal-user-guide/complex-filter/filter-management.rst:44
-#: ../../source/portal-user-guide/new-dashboard/index.rst:513
+#: ../../source/portal-user-guide/new-dashboard/index.rst:516
 msgid "Dashboard task widget's table configuration"
 msgstr "ダッシュボードのタスクウィジェットの表の設定"
 
@@ -3023,7 +3023,7 @@ msgid "For easier viewing, Portal offers an intuitive and robust filtering syste
 msgstr "ポータルには、見やすいように、直感的で分かりやすい、強力なフィルタリングシステムが備わっており、特定の基準に従って表示をカスタマイズできます。この機能は、ダッシュボードのケースウィジェットとタスクウィジェットで利用可能です。"
 
 #: ../../source/portal-user-guide/complex-filter/index.rst:20
-#: ../../source/portal-user-guide/statistic-chart/index.rst:12
+#: ../../source/portal-user-guide/statistic-chart/index.rst:16
 msgid "How to use"
 msgstr "使用方法"
 
@@ -3168,7 +3168,7 @@ msgid "**Filter**"
 msgstr "**フィルター**"
 
 #: ../../source/portal-user-guide/complex-filter/index.rst:90
-#: ../../source/portal-user-guide/statistic-chart/index.rst:167
+#: ../../source/portal-user-guide/statistic-chart/index.rst:171
 msgid "**Usage Guideline**"
 msgstr "**利用ガイドライン**"
 
@@ -4365,806 +4365,810 @@ msgstr "これを行うには、:doc-url:`エンジン コックピット </engi
 msgid "The Axon Ivy Portal Dashboard is your central workspace and the first page you see after successful login. It provides an at-a-glance view of your work with customizable widgets showing tasks, cases, processes, and statistics."
 msgstr "Axon Ivy Portal ダッシュボードは、中央の作業スペースであり、ログイン成功後に最初に表示されるページです。タスク、ケース、プロセス、統計情報を表示するカスタマイズ可能なウィジェットにより、作業状況を一目で把握できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:13
+#: ../../source/portal-user-guide/new-dashboard/index.rst:14
+msgid "Hiding the built-in **Dashboard** entry in the sidebar does not revoke dashboard permissions. It also does not hide public or private dashboard data. See :ref:`portal-configuration` for sidebar visibility."
+msgstr ""
+
+#: ../../source/portal-user-guide/new-dashboard/index.rst:16
 msgid "**Accessing Your Dashboard:**"
 msgstr "**ダッシュボードへのアクセス方法：**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:15
+#: ../../source/portal-user-guide/new-dashboard/index.rst:18
 msgid "Click **Dashboard** in the Portal navigation menu"
 msgstr "ポータルナビゲーションメニューの **ダッシュボード** をクリックしてください。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:16
+#: ../../source/portal-user-guide/new-dashboard/index.rst:19
 msgid "Click the logo image at the top left of the header"
 msgstr "ヘッダーの左上にあるロゴ画像をクリックしてください。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:19
+#: ../../source/portal-user-guide/new-dashboard/index.rst:22
 msgid "Available Widgets"
 msgstr "利用可能なウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:21
+#: ../../source/portal-user-guide/new-dashboard/index.rst:24
 msgid "The dashboard contains a set of widgets you can arrange and configure to match your workflow. Your company may have defined standard layouts and available widgets."
 msgstr "ダッシュボードには、ワークフローに合わせて配置や設定が可能な一連のウィジェットが含まれています。御社では標準レイアウトや利用可能なウィジェットが定義されている場合があります。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:28
+#: ../../source/portal-user-guide/new-dashboard/index.rst:31
 msgid "Widget"
 msgstr "ウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:30
+#: ../../source/portal-user-guide/new-dashboard/index.rst:33
 msgid "**Task List**"
 msgstr "**タスクリスト**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:30
+#: ../../source/portal-user-guide/new-dashboard/index.rst:33
 msgid "Display and manage tasks assigned to you or your roles"
 msgstr "ご自身またはご担当の役割に割り当てられたタスクを表示し、管理します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:32
+#: ../../source/portal-user-guide/new-dashboard/index.rst:35
 msgid "**Case List**"
 msgstr "**大文字小文字の区別に関するリスト**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:32
+#: ../../source/portal-user-guide/new-dashboard/index.rst:35
 msgid "Track and monitor case progress and details"
 msgstr "案件の進捗状況と詳細を追跡・監視します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:34
+#: ../../source/portal-user-guide/new-dashboard/index.rst:37
 msgid "**Process List**"
 msgstr "**処理リスト**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:34
+#: ../../source/portal-user-guide/new-dashboard/index.rst:37
 msgid "Access and start available processes"
 msgstr "利用可能なプロセスへのアクセスと起動"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:36
+#: ../../source/portal-user-guide/new-dashboard/index.rst:39
 msgid "Visual representation of process flows"
 msgstr "プロセスフローの視覚的表現"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:38
+#: ../../source/portal-user-guide/new-dashboard/index.rst:41
 msgid "**Statistic Chart**"
 msgstr "**統計チャート**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:38
+#: ../../source/portal-user-guide/new-dashboard/index.rst:41
 msgid "Graphical display of client statistical data"
 msgstr "クライアント統計データのグラフィカル表示"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:40
+#: ../../source/portal-user-guide/new-dashboard/index.rst:43
 msgid "**Welcome**"
 msgstr "**ようこそ**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:40
+#: ../../source/portal-user-guide/new-dashboard/index.rst:43
 msgid "Personalized greeting based on local time"
 msgstr "現地時間に基づいたパーソナライズされた挨拶"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:42
+#: ../../source/portal-user-guide/new-dashboard/index.rst:45
 msgid "**News Feed**"
 msgstr "**ニュースフィード**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:42
+#: ../../source/portal-user-guide/new-dashboard/index.rst:45
 msgid "Display relevant information and announcements"
 msgstr "関連する情報とお知らせを表示してください。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:44
+#: ../../source/portal-user-guide/new-dashboard/index.rst:47
 msgid "**External Page**"
 msgstr "**外部ページ**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:44
+#: ../../source/portal-user-guide/new-dashboard/index.rst:47
 msgid "Embed external webpages in your dashboard"
 msgstr "ダッシュボードに外部ウェブページを埋め込みます"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:46
+#: ../../source/portal-user-guide/new-dashboard/index.rst:49
 msgid "**Notifications**"
 msgstr "**通知**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:46
+#: ../../source/portal-user-guide/new-dashboard/index.rst:49
 msgid "View all notifications based on your settings"
 msgstr "設定に基づいてすべての通知を表示します"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:48
+#: ../../source/portal-user-guide/new-dashboard/index.rst:51
 msgid "**Custom Widgets**"
 msgstr "**カスタムウィジェット**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:48
+#: ../../source/portal-user-guide/new-dashboard/index.rst:51
 msgid "Project-specific widgets provided by developers"
 msgstr "開発者によって提供されるプロジェクト固有のウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:51
+#: ../../source/portal-user-guide/new-dashboard/index.rst:54
 msgid "|dash-board|"
 msgstr "|dash-board|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:497
+#: ../../source/portal-user-guide/new-dashboard/index.rst:500
 msgid "Dashboard screen"
 msgstr "ダッシュボード画面"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:54
+#: ../../source/portal-user-guide/new-dashboard/index.rst:57
 msgid "Standard Widget Features"
 msgstr "標準ウィジェット機能"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:56
+#: ../../source/portal-user-guide/new-dashboard/index.rst:59
 msgid "**Task List, Case List, and Process List (compact mode)** widgets share these standard features:"
 msgstr "**タスクリスト、ケースリスト、プロセスリスト（コンパクトモード）** ウィジェットは、以下の標準機能を共有します："
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:58
+#: ../../source/portal-user-guide/new-dashboard/index.rst:61
 msgid "**Actions menu**: Click the actions button in the widget header to access additional features."
 msgstr "**アクションメニュー**: ウィジェットヘッダーのアクションボタンをクリックすると、その他の機能にアクセスできます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:60
+#: ../../source/portal-user-guide/new-dashboard/index.rst:63
 #: ../../source/portal-user-guide/task-widget/index.rst:72
 msgid "|widget-actions-menu|"
 msgstr "|widget-actions-menu|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:499
+#: ../../source/portal-user-guide/new-dashboard/index.rst:502
 #: ../../source/portal-user-guide/task-widget/index.rst:491
 msgid "Dashboard widget's actions menu panel"
 msgstr "ダッシュボードウィジェットのアクションメニューパネル"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:62
+#: ../../source/portal-user-guide/new-dashboard/index.rst:65
 msgid "**Saved filters and filter options**: Narrow down the displayed tasks, cases, or processes by criteria such as status, category, or date, and save filter sets for quick reuse later (see :ref:`complex-filter`)"
 msgstr "**保存済みフィルターとフィルターオプション**: ステータス、カテゴリー、日付などの条件で表示するタスク、ケース、プロセスを絞り込み、フィルターセットを保存して後で素早く再利用できます（:ref:`complex-filter` を参照）"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:66
+#: ../../source/portal-user-guide/new-dashboard/index.rst:69
 msgid "|widget-filter|"
 msgstr "|widget-filter|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:501
+#: ../../source/portal-user-guide/new-dashboard/index.rst:504
 msgid "Dashboard widget's filters panel"
 msgstr "ダッシュボードウィジェットのフィルターパネル"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:68
+#: ../../source/portal-user-guide/new-dashboard/index.rst:71
 msgid "**Widget information**: Access additional details and settings"
 msgstr "**ウィジェット情報**: 詳細情報と設定にアクセスしてください"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:70
+#: ../../source/portal-user-guide/new-dashboard/index.rst:73
 #: ../../source/portal-user-guide/task-widget/index.rst:128
 msgid "|widget-info|"
 msgstr "|widget-info|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:503
+#: ../../source/portal-user-guide/new-dashboard/index.rst:506
 #: ../../source/portal-user-guide/task-widget/index.rst:493
 msgid "Dashboard widget's info panel"
 msgstr "ダッシュボードウィジェットの情報パネル"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:73
+#: ../../source/portal-user-guide/new-dashboard/index.rst:76
 msgid "Customizing Your Dashboard"
 msgstr "ダッシュボードのカスタマイズ"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:76
+#: ../../source/portal-user-guide/new-dashboard/index.rst:79
 msgid "**Required Permissions**: Only users with the :ref:`🔑DashboardWriteOwn <DashboardWriteOwn>` or :ref:`🔑DashboardWritePublic <DashboardWritePublic>` permission can see and access the :ref:`Portal Configuration <dashboard-configuration>` entry in the sidebar. These permissions allow you to add, edit, reorder, show, and hide private or public dashboards."
 msgstr "**必要な権限**: :ref:`🔑DashboardWriteOwn <DashboardWriteOwn>` または :ref:`🔑DashboardWritePublic <DashboardWritePublic>` の権限を持つユーザーのみが、サイドバー内の :ref:`ポータル設定 <dashboard-configuration>` 項目を表示およびアクセスできます。これらの権限により、プライベートまたはパブリックのダッシュボードを追加、編集、並べ替え、表示、非表示にできます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:82
+#: ../../source/portal-user-guide/new-dashboard/index.rst:85
 msgid "If you have the required permissions, you can personalize your dashboard layout by:"
 msgstr "必要な権限をお持ちの場合、ダッシュボードのレイアウトを以下のようにカスタマイズできます："
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:84
+#: ../../source/portal-user-guide/new-dashboard/index.rst:87
 msgid "Accessing :ref:`Portal Configuration <portal-configuration>` from the side menu. Depending on your assigned permissions, you can access the :ref:`private dashboards <dashboard-configuration>` tab, the :ref:`public dashboards <public-dashboard-configuration>` tab, or both."
 msgstr "サイドメニューから :ref:`ポータル設定 <portal-configuration>` にアクセスします。割り当てられた権限に応じて、:ref:`プライベートダッシュボード <dashboard-configuration>` タブ、:ref:`パブリックダッシュボード <public-dashboard-configuration>` タブ、またはその両方にアクセスできます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:86
+#: ../../source/portal-user-guide/new-dashboard/index.rst:89
 msgid "|edit-widget|"
 msgstr "|edit-widget|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:505
+#: ../../source/portal-user-guide/new-dashboard/index.rst:508
 msgid "Dashboard configuration screen"
 msgstr "ダッシュボード設定画面"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:88
+#: ../../source/portal-user-guide/new-dashboard/index.rst:91
 msgid "In configuration mode, you can:"
 msgstr "設定モードでは、以下の操作が可能です："
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:90
+#: ../../source/portal-user-guide/new-dashboard/index.rst:93
 msgid "**Move widgets**: Drag and drop widgets to new positions (helper lines assist placement)"
 msgstr "**ウィジェットの移動**: ウィジェットを新しい位置へドラッグ＆ドロップします（補助線による配置支援機能付き）"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:91
+#: ../../source/portal-user-guide/new-dashboard/index.rst:94
 msgid "**Edit widgets**: Click :guilabel:`Edit` to open the configuration panel"
 msgstr "**編集ウィジェット**: 設定パネルを開くには :guilabel:`編集` をクリックしてください"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:92
+#: ../../source/portal-user-guide/new-dashboard/index.rst:95
 msgid "**Delete widgets**: Remove widgets you don't need"
 msgstr "**不要なウィジェットを削除してください：**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:93
+#: ../../source/portal-user-guide/new-dashboard/index.rst:96
 msgid "**Add new widgets**: Use the wizard to create and add new widgets"
 msgstr "**新しいウィジェットの追加**: ウィザードを使用して新しいウィジェットを作成し追加してください"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:94
+#: ../../source/portal-user-guide/new-dashboard/index.rst:97
 msgid "**Reset dashboard**: Undo all changes and return to the standard layout"
 msgstr "**ダッシュボードをリセット**: すべての変更を元に戻し、標準レイアウトに戻ります"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:95
+#: ../../source/portal-user-guide/new-dashboard/index.rst:98
 msgid "**Resize columns**: Adjust column widths in Task List/Case List widgets by dragging gridlines"
 msgstr "**列のサイズ変更**: タスクリスト/ケースリストウィジェット内の列幅を、グリッド線をドラッグして調整します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:100
+#: ../../source/portal-user-guide/new-dashboard/index.rst:103
 msgid "Add a new widget"
 msgstr "新しいウィジェットの追加"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:102
+#: ../../source/portal-user-guide/new-dashboard/index.rst:105
 msgid "To add a widget to your dashboard:"
 msgstr "ダッシュボードにウィジェットを追加するには："
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:104
+#: ../../source/portal-user-guide/new-dashboard/index.rst:107
 msgid "Enter configuration mode of your desired dashboard."
 msgstr "ご希望のダッシュボードの設定モードに入ってください。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:105
+#: ../../source/portal-user-guide/new-dashboard/index.rst:108
 msgid "Click the :guilabel:`+ Add widget` button"
 msgstr ":guilabel:`+ ウィジェットの追加` ボタンをクリックしてください。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:106
+#: ../../source/portal-user-guide/new-dashboard/index.rst:109
 msgid "A widget selection dialog appears showing all available widgets with their names and descriptions"
 msgstr "利用可能なすべてのウィジェットとその名前および説明を表示するウィジェット選択ダイアログが表示されます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:107
+#: ../../source/portal-user-guide/new-dashboard/index.rst:110
 msgid "Select the widget type you want to add"
 msgstr "追加したいウィジェットの種類をお選びください。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:109
+#: ../../source/portal-user-guide/new-dashboard/index.rst:112
 msgid "|add-widget|"
 msgstr "|add-widget|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:507
+#: ../../source/portal-user-guide/new-dashboard/index.rst:510
 msgid "Add new widget dialog"
 msgstr "新しいウィジェットの追加ダイアログ"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:111
+#: ../../source/portal-user-guide/new-dashboard/index.rst:114
 msgid "A configuration wizard will guide you through setting up your chosen widget. After completing the setup, click the save icon to add the new widget to your dashboard."
 msgstr "設定ウィザードが、選択されたウィジェットの設定手順をご案内いたします。設定完了後、保存アイコンをクリックして新しいウィジェットをダッシュボードに追加してください。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:114
+#: ../../source/portal-user-guide/new-dashboard/index.rst:117
 msgid "Widget Details"
 msgstr "ウィジェットの詳細"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:116
+#: ../../source/portal-user-guide/new-dashboard/index.rst:119
 msgid "The following sections describe each widget type and its configuration options in detail."
 msgstr "以下のセクションでは、各ウィジェットの種類とその設定オプションについて詳しく説明します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:121
+#: ../../source/portal-user-guide/new-dashboard/index.rst:124
 msgid "Task list widget"
 msgstr "タスクリストウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:123
+#: ../../source/portal-user-guide/new-dashboard/index.rst:126
 msgid "Adding a task list widget will give you total flexibility about what you want to see and how."
 msgstr "タスクリストウィジェットを追加すると、知りたい情報を好きな方法で確認できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:126
+#: ../../source/portal-user-guide/new-dashboard/index.rst:129
 msgid "|task-list-widget|"
 msgstr "|task-list-widget|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:509
+#: ../../source/portal-user-guide/new-dashboard/index.rst:512
 msgid "Dashboard task widget's configuration dialog"
 msgstr "ダッシュボードのタスクウィジェットの設定ダイアログ"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:130
-#: ../../source/portal-user-guide/new-dashboard/index.rst:224
+#: ../../source/portal-user-guide/new-dashboard/index.rst:133
+#: ../../source/portal-user-guide/new-dashboard/index.rst:227
 msgid "**Configuration panel**"
 msgstr "**設定パネル**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:132
-#: ../../source/portal-user-guide/new-dashboard/index.rst:226
+#: ../../source/portal-user-guide/new-dashboard/index.rst:135
+#: ../../source/portal-user-guide/new-dashboard/index.rst:229
 msgid "By clicking on the :guilabel:`Configuration` button at the top right of the dialog, you can access additional widget settings:"
 msgstr "ダイアログの右上にある「:guilabel:`Configuration` 」ボタンをクリックすると、ウィジェットの追加設定にアクセスできます："
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:134
+#: ../../source/portal-user-guide/new-dashboard/index.rst:137
 msgid "|task-widget-configuration-panel|"
 msgstr "|task-widget-configuration-panel|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:515
+#: ../../source/portal-user-guide/new-dashboard/index.rst:518
 msgid "Dashboard task widget's configuration options panel"
 msgstr "ダッシュボードのタスクウィジェットの設定オプションパネル"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:136
-#: ../../source/portal-user-guide/new-dashboard/index.rst:230
+#: ../../source/portal-user-guide/new-dashboard/index.rst:139
+#: ../../source/portal-user-guide/new-dashboard/index.rst:233
 msgid "The configuration panel offers the following options:"
 msgstr "設定パネルでは、以下のオプションが利用可能です："
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:138
-#: ../../source/portal-user-guide/new-dashboard/index.rst:232
+#: ../../source/portal-user-guide/new-dashboard/index.rst:141
+#: ../../source/portal-user-guide/new-dashboard/index.rst:235
 msgid "**Quick Search**: Enable or disable the quick search functionality for the widget. When enabled, users can quickly search and filter data using a search box in the widget header."
 msgstr "**クイック検索**: ウィジェットのクイック検索機能を有効または無効にします。有効にすると、ユーザーはウィジェットヘッダーの検索ボックスを使用して、データをすばやく検索およびフィルタリングできます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:140
-#: ../../source/portal-user-guide/new-dashboard/index.rst:234
+#: ../../source/portal-user-guide/new-dashboard/index.rst:143
+#: ../../source/portal-user-guide/new-dashboard/index.rst:237
 msgid "**Widget Info Icon**: Show or hide the widget information icon. When visible, users can click this icon to view additional widget details, statistics, and export options."
 msgstr "**ウィジェット情報アイコン**: ウィジェット情報アイコンを表示または非表示にします。表示されている場合、ユーザーはこのアイコンをクリックして、ウィジェットの詳細情報、統計情報、およびエクスポートオプションを確認できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:142
-#: ../../source/portal-user-guide/new-dashboard/index.rst:236
+#: ../../source/portal-user-guide/new-dashboard/index.rst:145
+#: ../../source/portal-user-guide/new-dashboard/index.rst:239
 msgid "**Fullscreen Mode**: Show or hide the fullscreen mode icon. When visible, users can expand the widget to fill the entire screen for better data viewing."
 msgstr "**全画面モード**: 全画面モードのアイコンを表示または非表示にします。表示されている場合、ユーザーはウィジェットを画面全体に拡大して、データをより見やすく表示できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:144
+#: ../../source/portal-user-guide/new-dashboard/index.rst:147
 msgid "**Show pinned items toggle**: Show or hide the pinned items toggle. When enabled, users can filter the widget to get only the pinned tasks."
 msgstr "**「ピン留めされた項目」のトグルを表示**: 「ピン留めされた項目」のトグルを表示または非表示にします。有効にすると、ユーザーはウィジェットをフィルタリングして、ピン留めされたタスクのみを表示できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:146
+#: ../../source/portal-user-guide/new-dashboard/index.rst:149
 msgid "**Show Bulk Delegate toggle**: Show or hide the bulk delegate toggle. When enabled, users can select multiple tasks and delegate them in bulk."
 msgstr "**一括委任トグルを表示**: 一括委任トグルを表示または非表示にします。 有効にすると、複数のタスクを選択し、それらを一括で委任することができます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:148
-#: ../../source/portal-user-guide/new-dashboard/index.rst:242
+#: ../../source/portal-user-guide/new-dashboard/index.rst:151
+#: ../../source/portal-user-guide/new-dashboard/index.rst:245
 msgid "**Filters dialog**"
 msgstr "**フィルターダイアログ**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:150
-#: ../../source/portal-user-guide/new-dashboard/index.rst:244
+#: ../../source/portal-user-guide/new-dashboard/index.rst:153
+#: ../../source/portal-user-guide/new-dashboard/index.rst:247
 msgid "By clicking on the :guilabel:`Filter` button, you can configure the complex filter for your widget and get a preview of it by clicking on the :guilabel:`Apply` button. Please refer to :ref:`Complex Filter <complex-filter>` for more details."
 msgstr ":guilabel:`フィルター` ボタンをクリックして、ウィジェットの複合フィルターを設定し、:guilabel:`適用` ボタンをクリックしてプレビューできます。詳細については、:ref:`複合フィルター <complex-filter>` を参照してください。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:154
+#: ../../source/portal-user-guide/new-dashboard/index.rst:157
 msgid "|task-list-widget-configuration|"
 msgstr "|task-list-widget-configuration|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:511
+#: ../../source/portal-user-guide/new-dashboard/index.rst:514
 msgid "Dashboard task widget's configuration panel"
 msgstr "ダッシュボードのタスクウィジェットの設定パネル"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:158
+#: ../../source/portal-user-guide/new-dashboard/index.rst:161
 msgid "``Filter tasks by current case owner`` filter is hidden by default. To make it visible, you need to set the ``Portal.Cases.EnableOwner`` setting to ``true`` in the :ref:`Admin Settings <update-portal-settings>`."
 msgstr "``Filter tasks by current case owner`` フィルターはデフォルトで非表示です。表示するには、:ref:`ハウツー：ポータル設定を更新する <update-portal-settings>` で ``Portal.Cases.EnableOwner`` 設定を ``true`` に設定する必要があります。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:162
-#: ../../source/portal-user-guide/new-dashboard/index.rst:252
+#: ../../source/portal-user-guide/new-dashboard/index.rst:165
+#: ../../source/portal-user-guide/new-dashboard/index.rst:255
 msgid "**Column Management**"
 msgstr "**列の管理**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:164
-#: ../../source/portal-user-guide/new-dashboard/index.rst:254
+#: ../../source/portal-user-guide/new-dashboard/index.rst:167
+#: ../../source/portal-user-guide/new-dashboard/index.rst:257
 msgid "By clicking on the :guilabel:`Manage Columns` button at the top right of the dialog. You get the following dialog:"
 msgstr "ダイアログの右上にある :guilabel:`列の管理` ボタンをクリックすると、以下のダイアログが表示されます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:168
-#: ../../source/portal-user-guide/new-dashboard/index.rst:258
+#: ../../source/portal-user-guide/new-dashboard/index.rst:171
+#: ../../source/portal-user-guide/new-dashboard/index.rst:261
 msgid "In the column management dialog, you find two sections to configure the table columns:"
 msgstr "列の管理ダイアログにある 2 つのセクションで表の列を設定します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:170
+#: ../../source/portal-user-guide/new-dashboard/index.rst:173
 msgid "Add field section: add any available fields to your widget table"
 msgstr "フィールドの追加セクション：利用可能なフィールドをウィジェットの表に追加します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:171
-#: ../../source/portal-user-guide/new-dashboard/index.rst:261
+#: ../../source/portal-user-guide/new-dashboard/index.rst:174
+#: ../../source/portal-user-guide/new-dashboard/index.rst:264
 msgid "Columns section: configure the widget table itself as follows:"
 msgstr "列セクション：以下のとおり、ウィジェットの表を設定します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:173
-#: ../../source/portal-user-guide/new-dashboard/index.rst:263
+#: ../../source/portal-user-guide/new-dashboard/index.rst:176
+#: ../../source/portal-user-guide/new-dashboard/index.rst:266
 msgid "Reorder the columns by drag and drop using the button"
 msgstr "ボタンを使用したドラッグ＆ドロップにより、列を並べ替えます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:174
-#: ../../source/portal-user-guide/new-dashboard/index.rst:264
+#: ../../source/portal-user-guide/new-dashboard/index.rst:177
+#: ../../source/portal-user-guide/new-dashboard/index.rst:267
 msgid "Enable visibility"
 msgstr "表示を有効にします。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:175
-#: ../../source/portal-user-guide/new-dashboard/index.rst:265
+#: ../../source/portal-user-guide/new-dashboard/index.rst:178
+#: ../../source/portal-user-guide/new-dashboard/index.rst:268
 msgid "Use the filter checkbox to include or exclude a field from the complex filter options"
 msgstr "フィルターチェックボックスを使用して、複合フィルターオプションにフィールドを含めるか除外するかを選択します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:176
-#: ../../source/portal-user-guide/new-dashboard/index.rst:266
+#: ../../source/portal-user-guide/new-dashboard/index.rst:179
+#: ../../source/portal-user-guide/new-dashboard/index.rst:269
 msgid "Select which operators (e.g. equals, contains) are available for a field's filter conditions"
 msgstr "フィールドのフィルター条件で使用できる演算子（等しい、含むなど）を選択します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:177
+#: ../../source/portal-user-guide/new-dashboard/index.rst:180
 msgid "Enable the quick search by selecting the quick search checkbox"
 msgstr "クイック検索チェックボックスを選択して、クイック検索を有効にします。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:178
-#: ../../source/portal-user-guide/new-dashboard/index.rst:268
+#: ../../source/portal-user-guide/new-dashboard/index.rst:181
+#: ../../source/portal-user-guide/new-dashboard/index.rst:271
 msgid "Remove columns"
 msgstr "列を削除します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:182
-#: ../../source/portal-user-guide/new-dashboard/index.rst:272
+#: ../../source/portal-user-guide/new-dashboard/index.rst:185
+#: ../../source/portal-user-guide/new-dashboard/index.rst:275
 msgid "Newly added fields are filter-enabled by default."
 msgstr "新しく追加されたフィールドは、デフォルトでフィルタ対応となっています。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:183
-#: ../../source/portal-user-guide/new-dashboard/index.rst:273
+#: ../../source/portal-user-guide/new-dashboard/index.rst:186
+#: ../../source/portal-user-guide/new-dashboard/index.rst:276
 msgid "If existing filters use a field that you disable, these filter conditions are removed after saving."
 msgstr "既存のフィルターで、無効化したフィールドが使用されている場合、保存後にそれらのフィルター条件は削除されます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:187
-#: ../../source/portal-user-guide/new-dashboard/index.rst:277
+#: ../../source/portal-user-guide/new-dashboard/index.rst:190
+#: ../../source/portal-user-guide/new-dashboard/index.rst:280
 msgid "Quick search feature is supporting these fields:"
 msgstr "クイック検索は以下のフィールドで使用できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:189
+#: ../../source/portal-user-guide/new-dashboard/index.rst:192
 msgid "Standard fields: Id, name, description, category, responsible (display name), working user (display name), and application."
 msgstr "標準的な分野: id、名前、説明、カテゴリ、責任(表示名)、作業ユーザー(表示名)、およびアプリケーション."
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:190
+#: ../../source/portal-user-guide/new-dashboard/index.rst:193
 msgid "Task custom fields: fields that have type ``STRING`` or ``TEXT``."
 msgstr "カスタムタスクフィールド： ``STRING`` または ``TEXT`` タイプのフィールド"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:191
+#: ../../source/portal-user-guide/new-dashboard/index.rst:194
 msgid "Case custom fields: fields that have type ``STRING`` or ``TEXT``."
 msgstr "カスタムケースフィールド： ``STRING`` または ``TEXT`` タイプのフィールド"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:192
+#: ../../source/portal-user-guide/new-dashboard/index.rst:195
 msgid "Business case custom fields: fields that have type ``STRING`` or ``TEXT``."
 msgstr "ビジネスケースのカスタムフィールド： ``STRING`` または ``TEXT`` タイプのフィールド"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:194
-#: ../../source/portal-user-guide/new-dashboard/index.rst:282
+#: ../../source/portal-user-guide/new-dashboard/index.rst:197
+#: ../../source/portal-user-guide/new-dashboard/index.rst:285
 msgid "Quick search is enabled for the standard field name and description by default."
 msgstr "クイック検索は、標準的なフィールドの名前と説明に対して自動的に有効になります。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:196
+#: ../../source/portal-user-guide/new-dashboard/index.rst:199
 msgid "Portal supports to display **custom case fields** and **business custom case** within the task list."
 msgstr "ポータルは、タスクリストでの **カスタムケースフィールド** と **カスタムビジネスケース** の表示をサポートします。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:198
+#: ../../source/portal-user-guide/new-dashboard/index.rst:201
 msgid "|task-column-field-type-configuration|"
 msgstr "|task-column-field-type-configuration|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:517
+#: ../../source/portal-user-guide/new-dashboard/index.rst:520
 msgid "Dashboard task widget's column management"
 msgstr "ダッシュボードのタスクウィジェットの列の管理"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:200
-#: ../../source/portal-user-guide/new-dashboard/index.rst:284
+#: ../../source/portal-user-guide/new-dashboard/index.rst:203
+#: ../../source/portal-user-guide/new-dashboard/index.rst:287
 msgid "**Adjust column width**"
 msgstr "**列の幅の調整**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:202
-#: ../../source/portal-user-guide/new-dashboard/index.rst:286
+#: ../../source/portal-user-guide/new-dashboard/index.rst:205
+#: ../../source/portal-user-guide/new-dashboard/index.rst:289
 msgid "In edit mode, you can adjust the width of each column directly within the widget table."
 msgstr "編集モードでは、ウィジェットの表で直接、各列の幅を調整できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:204
+#: ../../source/portal-user-guide/new-dashboard/index.rst:207
 msgid "|task-list-widget-edit-mode|"
 msgstr "|task-list-widget-edit-mode|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:561
+#: ../../source/portal-user-guide/new-dashboard/index.rst:564
 msgid "Dashboard task widget in the Edit mode"
 msgstr "編集モードのダッシュボードのタスクウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:206
-#: ../../source/portal-user-guide/new-dashboard/index.rst:290
+#: ../../source/portal-user-guide/new-dashboard/index.rst:209
+#: ../../source/portal-user-guide/new-dashboard/index.rst:293
 msgid "You may also notice gridlines on the table which implemented by Portal to help you adjust the column widths more efficiently."
 msgstr "また、表には、より効率的に列の幅を調整できるグリッド線がポータルにより表示されます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:210
-#: ../../source/portal-user-guide/new-dashboard/index.rst:294
+#: ../../source/portal-user-guide/new-dashboard/index.rst:213
+#: ../../source/portal-user-guide/new-dashboard/index.rst:297
 msgid "If the total width of the columns is less than the widget’s width, the Portal will automatically adjust the column widths to match the widget’s width."
 msgstr "列の全幅がウィジェットの幅よりも狭い場合、ポータルは自動的に列の幅をウィジェットの幅に合わせて調整します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:215
+#: ../../source/portal-user-guide/new-dashboard/index.rst:218
 msgid "Case list widget"
 msgstr "ケースリストウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:217
+#: ../../source/portal-user-guide/new-dashboard/index.rst:220
 msgid "Adding a case list widget will give you total flexibility about what you want to see and how."
 msgstr "ケースリストウィジェットを追加すると、知りたい情報を好きな方法で確認できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:220
+#: ../../source/portal-user-guide/new-dashboard/index.rst:223
 msgid "|case-list-widget|"
 msgstr "|case-list-widget|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:521
+#: ../../source/portal-user-guide/new-dashboard/index.rst:524
 msgid "Dashboard case widget's configuration dialog"
 msgstr "ダッシュボードのケースウィジェットの設定ダイアログ"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:228
+#: ../../source/portal-user-guide/new-dashboard/index.rst:231
 msgid "|case-widget-configuration-panel|"
 msgstr "|case-widget-configuration-panel|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:523
-#: ../../source/portal-user-guide/new-dashboard/index.rst:527
+#: ../../source/portal-user-guide/new-dashboard/index.rst:526
+#: ../../source/portal-user-guide/new-dashboard/index.rst:530
 msgid "Dashboard case widget's configuration panel"
 msgstr "ダッシュボードのケースウィジェットの設定パネル"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:238
+#: ../../source/portal-user-guide/new-dashboard/index.rst:241
 msgid "**Show pinned items toggle**: Show or hide the pinned items toggle. When enabled, users can filter the widget to get only the pinned cases."
 msgstr "**「ピン留めされた項目」のトグルを表示**: 「ピン留めされた項目」のトグルを表示または非表示にします。有効にすると、ユーザーはウィジェットをフィルタリングして、ピン留めされたケースのみを表示できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:240
+#: ../../source/portal-user-guide/new-dashboard/index.rst:243
 msgid "**Case Type**: Select which level of cases the widget displays. Available options: **Business Case** shows only top-level cases, **Sub Case** shows only sub-cases (children of a business case), **All** shows both business cases and sub-cases. By default, the widget queries by **Business Case**."
 msgstr "**ケースの種類**: ウィジェットに表示するケースのレベルを選択します。利用可能なオプション：**ビジネスケース** はトップレベルのケースのみを表示します。**サブケース** はサブケース（ビジネスケースの子要素）のみを表示します。**すべて** はビジネスケースとサブケースの両方を表示します。デフォルトでは、ウィジェットは **ビジネスケース** をクエリします。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:248
+#: ../../source/portal-user-guide/new-dashboard/index.rst:251
 msgid "|case-list-widget-configuration|"
 msgstr "|case-list-widget-configuration|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:256
+#: ../../source/portal-user-guide/new-dashboard/index.rst:259
 msgid "|case-list-widget-table-configuration|"
 msgstr "|case-list-widget-table-configuration|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:525
+#: ../../source/portal-user-guide/new-dashboard/index.rst:528
 msgid "Dashboard case widget's table configuration"
 msgstr "ダッシュボードのケースウィジェットの表の設定"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:260
+#: ../../source/portal-user-guide/new-dashboard/index.rst:263
 msgid "Add field section: add any available field to your widget table"
 msgstr "フィールドの追加セクション：利用可能なフィールドをウィジェットの表に追加します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:267
+#: ../../source/portal-user-guide/new-dashboard/index.rst:270
 msgid "Enable quick search by selecting the quick search checkbox"
 msgstr "クイック検索チェックボックスを選択して、クイック検索を有効にします。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:279
+#: ../../source/portal-user-guide/new-dashboard/index.rst:282
 msgid "Standard fields: Id, name, description, category, creator (display name), and application."
 msgstr "標準的なフィールド：ID、名前、説明、カテゴリー、作成者（表示名）、アプリケーション"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:280
+#: ../../source/portal-user-guide/new-dashboard/index.rst:283
 msgid "Custom fields: fields that have type ``STRING`` or ``TEXT``."
 msgstr "カスタムフィールド： ``STRING`` または ``TEXT`` タイプのフィールド"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:288
+#: ../../source/portal-user-guide/new-dashboard/index.rst:291
 msgid "|case-list-widget-edit-mode|"
 msgstr "|case-list-widget-edit-mode|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:563
+#: ../../source/portal-user-guide/new-dashboard/index.rst:566
 msgid "Dashboard case widget in the Edit mode"
 msgstr "編集モードのダッシュボードのケースウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:299
+#: ../../source/portal-user-guide/new-dashboard/index.rst:302
 msgid "Process list widget"
 msgstr "プロセスリストウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:301
+#: ../../source/portal-user-guide/new-dashboard/index.rst:304
 msgid "There are four process widget modes available:"
 msgstr "以下の 4 つのプロセスウィジェットモードを使用できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:303
+#: ../../source/portal-user-guide/new-dashboard/index.rst:306
 msgid "Combined mode"
 msgstr "複合モード"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:304
+#: ../../source/portal-user-guide/new-dashboard/index.rst:307
 msgid "Compact mode"
 msgstr "コンパクト モード"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:305
+#: ../../source/portal-user-guide/new-dashboard/index.rst:308
 msgid "Full mode"
 msgstr "フル モード"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:306
+#: ../../source/portal-user-guide/new-dashboard/index.rst:309
 msgid "Image mode"
 msgstr "イメージ モード"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:308
+#: ../../source/portal-user-guide/new-dashboard/index.rst:311
 msgid "In the widget configuration, you can choose the display mode, show or hide widget information and fullscreen mode icons."
 msgstr "ウィジェット設定で表示モードを選択し、ウィジェット情報と全画面モードのアイコンの表示／非表示を切り替えることができます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:310
+#: ../../source/portal-user-guide/new-dashboard/index.rst:313
 msgid "|process-widget-modes|"
 msgstr "|process-widget-modes|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:529
+#: ../../source/portal-user-guide/new-dashboard/index.rst:532
 msgid "Dashboard process widget mode selection"
 msgstr "ダッシュボードのプロセスウィジェットのモードの選択"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:312
+#: ../../source/portal-user-guide/new-dashboard/index.rst:315
 msgid "**Combined mode**"
 msgstr "**複合モード**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:314
+#: ../../source/portal-user-guide/new-dashboard/index.rst:317
 msgid "This widget displays the selected process start and all related cases and tasks combined in one single widget. This widget configuration will help you find tasks specifically to a particular process:"
 msgstr "このウィジェットは、選択したプロセスの開始と関連するすべてのケース、タスクを 1 つのウィジェットに表示します。このウィジェット設定では、特定のプロセスのタスクが特に見つけやすくなります。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:318
+#: ../../source/portal-user-guide/new-dashboard/index.rst:321
 msgid "|process-widget-combined-mode|"
 msgstr "|process-widget-combined-mode|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:531
+#: ../../source/portal-user-guide/new-dashboard/index.rst:534
 msgid "Dashboard process widget's combined mode"
 msgstr "ダッシュボードのプロセスウィジェットの複合モード"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:320
+#: ../../source/portal-user-guide/new-dashboard/index.rst:323
 msgid "**Compact mode**"
 msgstr "**コンパクトモード**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:322
+#: ../../source/portal-user-guide/new-dashboard/index.rst:325
 msgid "This widget displays a list of all selected process starts. You can sort your processes by index, alphabetical order, most used or custom order. You can change your custom order by drag and drop the processes and enable quick search by selecting the quick search checkbox."
 msgstr "このウィジェットには、選択したすべてのプロセスの開始のリストが表示されます。インデックス、アルファベット順、使用頻度順、ユーザー設定順序でプロセスを並べ替えることができます。プロセスをドラッグ＆ドロップしてユーザー設定順序を変更し、クイック検索チェックボックスを選択して、クイック検索を有効にすることができます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:325
+#: ../../source/portal-user-guide/new-dashboard/index.rst:328
 msgid "|process-widget-compact-mode|"
 msgstr "|process-widget-compact-mode|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:533
+#: ../../source/portal-user-guide/new-dashboard/index.rst:536
 msgid "Dashboard process widget's compact mode"
 msgstr "ダッシュボードのプロセスウィジェットのコンパクトモード"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:327
+#: ../../source/portal-user-guide/new-dashboard/index.rst:330
 msgid "In view mode, when quick search function is enabled, a text box will appear to allow you to search."
 msgstr "表示モードでは、クイック検索機能が有効な場合、検索が可能なテキストボックスが表示されます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:330
+#: ../../source/portal-user-guide/new-dashboard/index.rst:333
 msgid "Quick search function can only be used when process widget mode is ``Compact Mode``."
 msgstr "クイック検索機能は、プロセスウィジェットが ``コンパクトモード`` の場合のみ使用できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:331
+#: ../../source/portal-user-guide/new-dashboard/index.rst:334
 msgid "Quick search function supports searching by ``process name``."
 msgstr "クイック検索機能は、 ``プロセス名`` による検索をサポートします。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:333
+#: ../../source/portal-user-guide/new-dashboard/index.rst:336
 msgid "|process-quick-search-textbox|"
 msgstr "|process-quick-search-textbox|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:543
+#: ../../source/portal-user-guide/new-dashboard/index.rst:546
 msgid "Quick search feature of dashboard process widget"
 msgstr "ダッシュボードのプロセスウィジェットのクイック検索機能"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:335
+#: ../../source/portal-user-guide/new-dashboard/index.rst:338
 msgid "**Full mode**"
 msgstr "**フルモード**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:337
+#: ../../source/portal-user-guide/new-dashboard/index.rst:340
 msgid "You can create a widget with a card layout including an icon for a single process."
 msgstr "1 つのプロセスのアイコンを含むカードレイアウトでウィジェットを作成できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:339
+#: ../../source/portal-user-guide/new-dashboard/index.rst:342
 msgid "|process-widget-full-mode|"
 msgstr "|process-widget-full-mode|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:535
+#: ../../source/portal-user-guide/new-dashboard/index.rst:538
 msgid "Dashboard process widget's full mode"
 msgstr "ダッシュボードのプロセスウィジェットのフルモード"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:341
+#: ../../source/portal-user-guide/new-dashboard/index.rst:344
 msgid "**Image mode**"
 msgstr "**イメージモード**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:343
+#: ../../source/portal-user-guide/new-dashboard/index.rst:346
 msgid "You can create a widget with a card layout, including a nice picture for a single process."
 msgstr "1 つのプロセスの写真を含むカードレイアウトでウィジェットを作成できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:345
+#: ../../source/portal-user-guide/new-dashboard/index.rst:348
 msgid "|process-widget-image-mode|"
 msgstr "|process-widget-image-mode|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:537
+#: ../../source/portal-user-guide/new-dashboard/index.rst:540
 msgid "Dashboard process widget's image mode"
 msgstr "ダッシュボードのプロセスウィジェットのイメージモード"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:348
+#: ../../source/portal-user-guide/new-dashboard/index.rst:351
 msgid "Process viewer widget"
 msgstr "プロセスビューアーウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:350
+#: ../../source/portal-user-guide/new-dashboard/index.rst:353
 msgid "You can define the widget name and process to be displayed."
 msgstr "表示するウィジェット名とプロセスを定義できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:352
+#: ../../source/portal-user-guide/new-dashboard/index.rst:355
 msgid "Configuration of a process viewer widget:"
 msgstr "プロセスビューアーウィジェットの設定："
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:354
+#: ../../source/portal-user-guide/new-dashboard/index.rst:357
 msgid "|process-viewer-widget-configuration|"
 msgstr "|process-viewer-widget-configuration|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:541
+#: ../../source/portal-user-guide/new-dashboard/index.rst:544
 msgid "Dashboard process viewer widget's configuration dialog"
 msgstr "ダッシュボードのプロセスビューアーウィジェットの設定ダイアログ"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:356
-#: ../../source/portal-user-guide/new-dashboard/index.rst:394
+#: ../../source/portal-user-guide/new-dashboard/index.rst:359
+#: ../../source/portal-user-guide/new-dashboard/index.rst:397
 msgid "This is sample output of the widget configured above:"
 msgstr "以下は、上記で設定したウィジェットの出力例です。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:358
+#: ../../source/portal-user-guide/new-dashboard/index.rst:361
 msgid "|process-viewer-widget|"
 msgstr "|process-viewer-widget|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:539
+#: ../../source/portal-user-guide/new-dashboard/index.rst:542
 msgid "Dashboard process viewer widget"
 msgstr "ダッシュボードのプロセスビューアーウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:361
+#: ../../source/portal-user-guide/new-dashboard/index.rst:364
 msgid "Statistic chart widget"
 msgstr "統計チャートウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:363
+#: ../../source/portal-user-guide/new-dashboard/index.rst:366
 msgid "Portal has deprecated the legacy statistic chart widget and now offers a wide range of new standard statistical charts. For more information, please refer to the :ref:`statistic-chart` section."
 msgstr "ポータルでは、レガシー統計チャートウィジェットが非推奨になりました。代わりに新しい標準的な統計チャートが多数用意されています。詳細については、 :ref:`statistic-chart` のセクションを参照してください。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:367
+#: ../../source/portal-user-guide/new-dashboard/index.rst:370
 msgid "Welcome widget"
 msgstr "ウェルカムウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:369
+#: ../../source/portal-user-guide/new-dashboard/index.rst:372
 msgid "You can define a welcome widget with background images for both light and dark mode and a welcome text."
 msgstr "ライトモードとダークモードの背景画像とウェルカムテキストを使用してウェルカムウィジェットを定義できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:371
+#: ../../source/portal-user-guide/new-dashboard/index.rst:374
 msgid "**Choose which mode you want to configure**: switch between ``Light`` and ``Dark`` to configure the image."
 msgstr "**設定するモードを選択**：``Light`` と ``Dark`` を切り替えて画像を設定します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:372
+#: ../../source/portal-user-guide/new-dashboard/index.rst:375
 msgid "**Image preview**: shows how the background image will look with the current settings."
 msgstr "**画像プレビュー**：現在の設定で背景画像がどのように表示されるかを確認できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:373
+#: ../../source/portal-user-guide/new-dashboard/index.rst:376
 msgid "**Change image**: upload a new background image for the selected mode."
 msgstr "**画像を変更**：選択したモード用の新しい背景画像をアップロードします。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:374
+#: ../../source/portal-user-guide/new-dashboard/index.rst:377
 msgid "**Choose a fit**: select how the image should fit the widget, for example ``Cover``."
 msgstr "**フィット方法を選択**：``Cover`` など、画像をウィジェットにどのように合わせるかを選択します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:375
+#: ../../source/portal-user-guide/new-dashboard/index.rst:378
 msgid "**Show greeting**: enable or disable the greeting text shown before the welcome text."
 msgstr "**挨拶を表示**：ウェルカムテキストの前に表示される挨拶文の表示・非表示を切り替えます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:376
+#: ../../source/portal-user-guide/new-dashboard/index.rst:379
 msgid "**Display text**: define the welcome text to be displayed, with support for multiple languages."
 msgstr "**表示テキスト**：表示するウェルカムテキストを定義します。複数言語に対応しています。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:377
+#: ../../source/portal-user-guide/new-dashboard/index.rst:380
 msgid "**Text color for light mode** and **Text color for dark mode**: set the text color used in each mode."
 msgstr "**ライトモードのテキスト色** と **ダークモードのテキスト色**：それぞれのモードで使用するテキストの色を設定します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:378
+#: ../../source/portal-user-guide/new-dashboard/index.rst:381
 msgid "**Text position**: choose where the text is placed on the image, for example ``Top-left corner``."
 msgstr "**テキストの位置**：``Top-left corner`` など、画像上のテキストの配置場所を選択します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:379
+#: ../../source/portal-user-guide/new-dashboard/index.rst:382
 msgid "**Text size**: choose the text size, for example ``Heading 3``."
 msgstr "**テキストサイズ**：``Heading 3`` など、テキストのサイズを選択します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:380
+#: ../../source/portal-user-guide/new-dashboard/index.rst:383
 msgid "**Advanced settings**: expand this section for additional configuration options."
 msgstr "**詳細設定**：このセクションを展開すると、追加の設定オプションが表示されます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:382
+#: ../../source/portal-user-guide/new-dashboard/index.rst:385
 msgid "|welcome-widget-configuration|"
 msgstr "|welcome-widget-configuration|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:545
+#: ../../source/portal-user-guide/new-dashboard/index.rst:548
 msgid "Dashboard welcome widget's configuration dialog"
 msgstr "ダッシュボードのウェルカムウィジェットの設定ダイアログ"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:386
+#: ../../source/portal-user-guide/new-dashboard/index.rst:389
 msgid "News feed widget"
 msgstr "ニュースフィードウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:388
+#: ../../source/portal-user-guide/new-dashboard/index.rst:391
 msgid "You can define a news feed widget to display all news entries to the user"
 msgstr "ユーザーにすべてのニュースエントリを表示するニュースフィードウィジェットを定義できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:390
+#: ../../source/portal-user-guide/new-dashboard/index.rst:393
 msgid "Configuration of the news feed widget:"
 msgstr "ニュースフィードウィジェットの設定："
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:392
+#: ../../source/portal-user-guide/new-dashboard/index.rst:395
 msgid "|news-feed-widget-configuration|"
 msgstr "|news-feed-widget-configuration|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:547
+#: ../../source/portal-user-guide/new-dashboard/index.rst:550
 msgid "Dashboard news feed widget's configuration dialog"
 msgstr "ダッシュボードのニュースフィードウィジェットの設定ダイアログ"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:396
+#: ../../source/portal-user-guide/new-dashboard/index.rst:399
 msgid "|news-feed-widget|"
 msgstr "|news-feed-widget|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:549
+#: ../../source/portal-user-guide/new-dashboard/index.rst:552
 msgid "Dashboard news feed widget"
 msgstr "ダッシュボードのニュースフィードウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:398
+#: ../../source/portal-user-guide/new-dashboard/index.rst:401
 msgid "**Manage news feed content**"
 msgstr "**ニュースフィードのコンテンツの管理**"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:400
+#: ../../source/portal-user-guide/new-dashboard/index.rst:403
 msgid "Grant permission :ref:`🔑NewsManagement <NewsManagement>` to allow a user to manage the content of the news feed."
 msgstr ":ref:`🔑NewsManagement <NewsManagement>` 権限を付与し、ユーザーがニュースフィードのコンテンツを管理できるようにする。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:402
+#: ../../source/portal-user-guide/new-dashboard/index.rst:405
 msgid "If the user has permission, then the user can:"
 msgstr "ユーザーに権限がある場合は、以下を行うことができます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:404
+#: ../../source/portal-user-guide/new-dashboard/index.rst:407
 msgid "**Add news message**: add a new entry for the news feed by clicking :guilabel:`Add News` button."
 msgstr "**ニュースメッセージの追加**: ニュースフィードに新規エントリーを追加するには、:guilabel:`ニュースを追加` ボタンをクリックしてください。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:406
+#: ../../source/portal-user-guide/new-dashboard/index.rst:409
 msgid "**Edit news message**: edit an existing entry for the list by clicking on the |edit-icon| icon in the lower right corner of each entry."
 msgstr "**ニュースメッセージの編集** ：各エントリの右下隅にある |edit-icon| アイコンをクリックして、リストの既存のエントリを編集します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:408
+#: ../../source/portal-user-guide/new-dashboard/index.rst:411
 msgid "**Delete news message**: delete entry directly from the list, by clicking on the |trash-icon| icon in the lower right corner of each entry."
 msgstr "**ニュースメッセージの削除** ：各エントリの右下隅にある |trash-icon| アイコンをクリックして、エントリをリストから直接削除します。"
 
@@ -5172,27 +5176,27 @@ msgstr "**ニュースメッセージの削除** ：各エントリの右下隅�
 msgid "trash-icon"
 msgstr "trash-icon"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:410
+#: ../../source/portal-user-guide/new-dashboard/index.rst:413
 msgid "The :guilabel:`Manage News` dialog."
 msgstr ":guilabel:`ニュースの管理` ダイアログ"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:412
+#: ../../source/portal-user-guide/new-dashboard/index.rst:415
 msgid "|news-feed-widget-manage-content|"
 msgstr "|news-feed-widget-manage-content|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:551
+#: ../../source/portal-user-guide/new-dashboard/index.rst:554
 msgid "Dashboard news feed widget's Manage news dialog"
 msgstr "ダッシュボードのニュースフィードウィジェットのニュースの管理ダイアログ"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:414
+#: ../../source/portal-user-guide/new-dashboard/index.rst:417
 msgid "In manage news, the user can:"
 msgstr "ニュースの管理では、以下を行うことができます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:416
+#: ../../source/portal-user-guide/new-dashboard/index.rst:419
 msgid "Create one entry in multiple languages. When creating the entry, the user can switch between the available languages with a click on the tab view header."
 msgstr "1 つのエントリを複数の言語で作成する。エントリを作成するときに、タブビューのヘッダーをクリックして、言語を切り替えることができます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:418
+#: ../../source/portal-user-guide/new-dashboard/index.rst:421
 msgid "Translate the title by clicking on the input label. Translate the content by clicking on the |translate-icon| icon. To enable the translation, please prefer to :ref:`enable-translation`"
 msgstr "入力ラベルをクリックしてタイトルを翻訳します。 |translate-icon| アイコンをクリックして内容を翻訳してください。翻訳を有効にするには :ref:`enable-translation`"
 
@@ -5200,168 +5204,168 @@ msgstr "入力ラベルをクリックしてタイトルを翻訳します。 |t
 msgid "translate-icon"
 msgstr "translate-icon"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:420
+#: ../../source/portal-user-guide/new-dashboard/index.rst:423
 msgid "Choose an icon for the news by clicking directly on the icon, the :guilabel:`Icon browser` browser will be shown."
 msgstr "アイコンを直接クリックして、ニュースのアイコンを選択する。 :guilabel:`アイコンブラウザ` ブラウザが表示されます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:422
+#: ../../source/portal-user-guide/new-dashboard/index.rst:425
 msgid "Define the news title. Its length is limited to 200 characters."
 msgstr "ニュースのタイトルを定義する。長さは 200 文字に制限されています。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:424
+#: ../../source/portal-user-guide/new-dashboard/index.rst:427
 msgid "Provide news content, i.e., the main information for the news feed. The content is limited to a maximum of 1,000 characters."
 msgstr "ニュースコンテンツ、すなわちニュースフィードの主な情報を提供する。コンテンツは最大1,000 文字に制限されています。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:426
+#: ../../source/portal-user-guide/new-dashboard/index.rst:429
 msgid "After setting up everything, simply click on the :guilabel:`Share this dashboard` link at the bottom of your dashboard to share it with colleagues."
 msgstr "すべて設定した後、ダッシュボードの下部にある :guilabel:`このダッシュボードを共有` リンクをクリックして、同僚と共有します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:429
+#: ../../source/portal-user-guide/new-dashboard/index.rst:432
 msgid "External page widget"
 msgstr "外部ページウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:431
+#: ../../source/portal-user-guide/new-dashboard/index.rst:434
 msgid "You enter an URL to embed an external webpage into the Portal dashboard."
 msgstr "URL を入力して、外部ウェブページをポータルダッシュボードに埋め込みます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:433
+#: ../../source/portal-user-guide/new-dashboard/index.rst:436
 msgid "|external-page-widget-configuration|"
 msgstr "|external-page-widget-configuration|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:553
+#: ../../source/portal-user-guide/new-dashboard/index.rst:556
 msgid "Dashboard external page widget's configuration dialog"
 msgstr "ダッシュボードの外部ページウィジェットの設定ダイアログ"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:438
+#: ../../source/portal-user-guide/new-dashboard/index.rst:441
 msgid "Notifications widget"
 msgstr "通知ウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:440
+#: ../../source/portal-user-guide/new-dashboard/index.rst:443
 msgid "You can define a Notifications widget to display all Notifications based on your notification settings."
 msgstr "通知ウィジェットを定義して、通知設定に基づいてすべての通知を表示できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:442
+#: ../../source/portal-user-guide/new-dashboard/index.rst:445
 msgid "|notification-widget-configuration|"
 msgstr "|notification-widget-configuration|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:557
+#: ../../source/portal-user-guide/new-dashboard/index.rst:560
 msgid "Dashboard notification widget's configuration dialog"
 msgstr "ダッシュボードの通知ウィジェットの設定ダイアログ"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:444
-#: ../../source/portal-user-guide/new-dashboard/index.rst:455
+#: ../../source/portal-user-guide/new-dashboard/index.rst:447
+#: ../../source/portal-user-guide/new-dashboard/index.rst:458
 msgid "This is the sample output of the widget configured above:"
 msgstr "以下は、上記で設定したウィジェットの出力例です。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:446
+#: ../../source/portal-user-guide/new-dashboard/index.rst:449
 msgid "|notification-widget|"
 msgstr "|notification-widget|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:559
+#: ../../source/portal-user-guide/new-dashboard/index.rst:562
 msgid "Dashboard notification widget"
 msgstr "ダッシュボードの通知ウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:449
+#: ../../source/portal-user-guide/new-dashboard/index.rst:452
 msgid "Navigation dashboard widget"
 msgstr "ナビゲーション・ダッシュボード・ウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:451
+#: ../../source/portal-user-guide/new-dashboard/index.rst:454
 msgid "You can configure a navigation dashboard widget that lets users quickly access a target dashboard with a click."
 msgstr "ナビゲーション・ダッシュボード・ウィジェットを構成して、ユーザがクリックするだけで目的のダッシュボードにすばやくアクセスできるようにすることができます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:453
+#: ../../source/portal-user-guide/new-dashboard/index.rst:456
 msgid "|navigation-dashboard-widget-configuration|"
 msgstr "|navigation-dashboard-widget-configuration|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:575
+#: ../../source/portal-user-guide/new-dashboard/index.rst:578
 msgid "Navigation dashboard widget configuration"
 msgstr "Navigation dashboard widget configuration"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:457
+#: ../../source/portal-user-guide/new-dashboard/index.rst:460
 msgid "|navigation-dashboard-widget|"
 msgstr "|navigation-dashboard-widget|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:577
+#: ../../source/portal-user-guide/new-dashboard/index.rst:580
 msgid "navigation-dashboard-widget"
 msgstr "ナビゲーション・ダッシュボード・ウィジェット"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:461
+#: ../../source/portal-user-guide/new-dashboard/index.rst:464
 msgid "If the user does not have the permission to access the dashboard, the button is disabled."
 msgstr "ユーザーがダッシュボードにアクセスする権限を持っていない場合、ボタンは無効になります。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:465
+#: ../../source/portal-user-guide/new-dashboard/index.rst:468
 msgid "Clone a widget"
 msgstr "ウィジェット複製"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:468
+#: ../../source/portal-user-guide/new-dashboard/index.rst:471
 msgid "Clone a widget from existing dashboard"
 msgstr "既存のダッシュボードからのウィジェット複製"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:470
+#: ../../source/portal-user-guide/new-dashboard/index.rst:473
 msgid "When editing a dashboard, you can clone a widget from another dashboard by clicking the :guilabel:`Clone widget` button at the top of the page."
 msgstr "ダッシュボードを編集する際、ページ上部の「:guilabel:`Clone widget` 」ボタンをクリックすることで、別のダッシュボードからウィジェットを複製できます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:472
+#: ../../source/portal-user-guide/new-dashboard/index.rst:475
 msgid "|clone-widget-from-button|"
 msgstr "|clone-widget-from-button|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:571
+#: ../../source/portal-user-guide/new-dashboard/index.rst:574
 msgid "\"Clone widget from\" button placed inside the \"Add new widget\" dialog. The \"Clone widget from\" dialog will appear after clicking this button."
 msgstr "「新しいウィジェットの追加」ダイアログに配置された「ウィジェット複製」ボタン。このボタンをクリックすると、「ウィジェット複製」ダイアログが表示されます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:474
+#: ../../source/portal-user-guide/new-dashboard/index.rst:477
 msgid "This will open the :guilabel:`Clone widget from` dialog. Select the dashboard that contains the widget you want to clone, then choose the specific widget."
 msgstr ":guilabel:`ウィジェット複製` ダイアログが開きます。複製したいウィジェットを含むダッシュボードを選択し、ウィジェットを選択します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:476
+#: ../../source/portal-user-guide/new-dashboard/index.rst:479
 msgid "|clone-widget-from-dialog|"
 msgstr "|clone-widget-from-dialog|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:573
+#: ../../source/portal-user-guide/new-dashboard/index.rst:576
 msgid "\"Clone widget from\" dialog."
 msgstr "「ウィジェット複製」ダイアログ"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:478
+#: ../../source/portal-user-guide/new-dashboard/index.rst:481
 msgid "After selecting the widget, click the :guilabel:`Clone` button to add it to the current dashboard."
 msgstr "ウィジェットを選択した後、 :guilabel:`複製` ボタンをクリックして現在のダッシュボードに追加します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:481
+#: ../../source/portal-user-guide/new-dashboard/index.rst:484
 msgid "Clone a widget to another dashboard"
 msgstr "別のダッシュボードへのウィジェットの複製"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:483
+#: ../../source/portal-user-guide/new-dashboard/index.rst:486
 msgid "The Portal provides another convenient way to clone widgets between dashboards. To clone a specific widget, click the :guilabel:`Copy` icon on the widget header."
 msgstr "ポータルには、ダッシュボード間でウィジェットを複製するもう 1 つの便利な方法が用意されています。ウィジェットを複製するには、ウィジェットのヘッダーにある :guilabel:`コピー` アイコンをクリックします。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:485
+#: ../../source/portal-user-guide/new-dashboard/index.rst:488
 msgid "|clone-widget-button|"
 msgstr "|clone-widget-button|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:565
+#: ../../source/portal-user-guide/new-dashboard/index.rst:568
 msgid "Clone widget button placed on the header of a widget in Edit mode. After clicking this button, the Clone widget dialog will appear."
 msgstr "編集モードのウィジェットのヘッダーに配置されたウィジェット複製ボタン。このボタンをクリックすると、ウィジェット複製ダイアログが表示されます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:487
+#: ../../source/portal-user-guide/new-dashboard/index.rst:490
 msgid "For certain widget types, such as the Welcome widget, you can find the :guilabel:`Clone` option in the context menu."
 msgstr "ウェルカムウィジェットなど、ウィジェットタイプによっては、コンテキストメニューに :guilabel:`複製` オプションが表示されます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:489
+#: ../../source/portal-user-guide/new-dashboard/index.rst:492
 msgid "|clone-widget-menu-option|"
 msgstr "|clone-widget-menu-option|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:567
+#: ../../source/portal-user-guide/new-dashboard/index.rst:570
 msgid "Clone widget menu a widget in Edit mode. After clicking this menu, the Clone widget dialog will appear."
 msgstr "編集モードのウィジェットのウィジェット複製メニュー。このメニューをクリックすると、ウィジェット複製ダイアログが表示されます。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:491
+#: ../../source/portal-user-guide/new-dashboard/index.rst:494
 msgid "After selecting the :guilabel:`Clone` option, the :guilabel:`Clone widget` dialog will appear. Choose the target dashboard where you want to copy the widget, then click the :guilabel:`Clone` button to complete the process."
 msgstr ":guilabel:`複製` オプションを選択すると、 :guilabel:`ウィジェット複製` ダイアログが表示されます。ウィジェットをコピーしたいダッシュボードを選択し、:guilabel:`複製` ボタンをクリックしてプロセスを完了します。"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:493
+#: ../../source/portal-user-guide/new-dashboard/index.rst:496
 msgid "|clone-widget-dialog|"
 msgstr "|clone-widget-dialog|"
 
-#: ../../source/portal-user-guide/new-dashboard/index.rst:569
+#: ../../source/portal-user-guide/new-dashboard/index.rst:572
 msgid "Clone widget dialog in Edit mode."
 msgstr "編集モードのウィジェットのウィジェット複製ダイアログ"
 
@@ -5551,7 +5555,7 @@ msgstr "「ポータル設定」では、個人および組織全体のダッシ
 msgid "|portal-configuration|"
 msgstr "|portal-configuration|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:509
+#: ../../source/portal-user-guide/portal-configuration/index.rst:510
 msgid "Portal Configuration entry pinned to the bottom of the left sidebar"
 msgstr "左サイドバーの下部に固定されたポータル設定項目"
 
@@ -5588,7 +5592,7 @@ msgid "**Sidebar**"
 msgstr "**サイドバー**"
 
 #: ../../source/portal-user-guide/portal-configuration/index.rst:31
-#: ../../source/portal-user-guide/portal-configuration/index.rst:502
+#: ../../source/portal-user-guide/portal-configuration/index.rst:503
 msgid ":ref:`🔑PortalSidebarConfiguration <PortalSidebarConfiguration>`"
 msgstr ":ref:`🔑PortalSidebarConfiguration <PortalSidebarConfiguration>`"
 
@@ -5601,7 +5605,7 @@ msgid "**Package Management**"
 msgstr "**パッケージ管理**"
 
 #: ../../source/portal-user-guide/portal-configuration/index.rst:34
-#: ../../source/portal-user-guide/portal-configuration/index.rst:504
+#: ../../source/portal-user-guide/portal-configuration/index.rst:505
 msgid ":ref:`🔑PortalPackageManagement <PortalPackageManagement>`"
 msgstr ":ref:`🔑PortalPackageManagement <PortalPackageManagement>`"
 
@@ -5617,7 +5621,7 @@ msgstr "個人用ダッシュボードの設定"
 msgid "|private-dashboard-configuration|"
 msgstr "|private-dashboard-configuration|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:511
+#: ../../source/portal-user-guide/portal-configuration/index.rst:512
 msgid "Private dashboard configuration"
 msgstr "個人用ダッシュボードの設定"
 
@@ -5650,7 +5654,7 @@ msgstr "以下のオプションを含む :guilabel:`アクション` メニュ�
 msgid "|private-dashboard-actions-menu|"
 msgstr "|private-dashboard-actions-menu|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:513
+#: ../../source/portal-user-guide/portal-configuration/index.rst:514
 msgid "Private dashboard actions menu"
 msgstr "個人用ダッシュボードのアクションメニュー"
 
@@ -5712,7 +5716,7 @@ msgstr "ダッシュボードリストに戻ると、新しい個人用ダッシ
 msgid "|create-private-dashboard-dialog|"
 msgstr "|create-private-dashboard-dialog|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:515
+#: ../../source/portal-user-guide/portal-configuration/index.rst:516
 #: ../../source/portal-user-guide/portal-multi-language/index.rst:55
 msgid "Create private dashboard dialog"
 msgstr "個人用ダッシュボードの作成ダイアログ"
@@ -5737,7 +5741,7 @@ msgstr ":guilabel:`Default Template`、:guilabel:`Two Task list dashboard` テ�
 msgid "|dashboard-templates|"
 msgstr "|dashboard-templates|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:529
+#: ../../source/portal-user-guide/portal-configuration/index.rst:530
 msgid "Dashboard template selection dialog"
 msgstr "ダッシュボードのテンプレートの選択ダイアログ"
 
@@ -5796,7 +5800,7 @@ msgstr "ダッシュボードリストに戻ると、新しい個人用ダッシ
 msgid "|import-private-dashboard-dialog|"
 msgstr "|import-private-dashboard-dialog|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:533
+#: ../../source/portal-user-guide/portal-configuration/index.rst:534
 msgid "Import private dashboard dialog"
 msgstr "個人用ダッシュボードのインポートダイアログ"
 
@@ -5828,7 +5832,7 @@ msgstr ":guilabel:`保存` をクリックして、変更を適用してくだ�
 msgid "|edit-private-dashboards|"
 msgstr "|edit-private-dashboards|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:517
+#: ../../source/portal-user-guide/portal-configuration/index.rst:518
 msgid "Edit private dashboard dialog"
 msgstr "個人用ダッシュボードの編集ダイアログ"
 
@@ -5848,7 +5852,7 @@ msgstr "reorder-dashboard-icon"
 msgid "|reorder-your-dashboards|"
 msgstr "|reorder-your-dashboards|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:519
+#: ../../source/portal-user-guide/portal-configuration/index.rst:520
 msgid "Reorder private dashboards"
 msgstr "個人用ダッシュボードを並べ替える"
 
@@ -5908,7 +5912,7 @@ msgstr "以下のオプションを含む :guilabel:`アクション` メニュ�
 msgid "|public-dashboard-actions-menu|"
 msgstr "|public-dashboard-actions-menu|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:523
+#: ../../source/portal-user-guide/portal-configuration/index.rst:524
 msgid "Public dashboard actions menu"
 msgstr "公開用ダッシュボードのアクションメニュー"
 
@@ -5936,7 +5940,7 @@ msgstr "**並べ替え**: ドラッグハンドル |reorder-dashboard-icon| を�
 msgid "|public-dashboard-configuration|"
 msgstr "|public-dashboard-configuration|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:521
+#: ../../source/portal-user-guide/portal-configuration/index.rst:522
 msgid "Public dashboard configuration"
 msgstr "公開用ダッシュボードの設定"
 
@@ -5992,7 +5996,7 @@ msgstr "ダッシュボードリストに戻り、新しい公開用ダッシュ
 msgid "|create-public-dashboard-dialog|"
 msgstr "|create-public-dashboard-dialog|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:525
+#: ../../source/portal-user-guide/portal-configuration/index.rst:526
 msgid "Create public dashboard dialog"
 msgstr "公開用ダッシュボードの作成ダイアログ"
 
@@ -6028,7 +6032,7 @@ msgstr "ダッシュボードリストに戻り、新しい公開用ダッシュ
 msgid "|import-public-dashboard-dialog|"
 msgstr "|import-public-dashboard-dialog|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:531
+#: ../../source/portal-user-guide/portal-configuration/index.rst:532
 msgid "Import public dashboard dialog"
 msgstr "公開用ダッシュボードのインポートダイアログ"
 
@@ -6040,7 +6044,7 @@ msgstr "ハウツー：公開ダッシュボードの編集方法"
 msgid "|edit-public-dashboards|"
 msgstr "|edit-public-dashboards|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:527
+#: ../../source/portal-user-guide/portal-configuration/index.rst:528
 msgid "Edit public dashboard dialog"
 msgstr "公開用ダッシュボードの編集ダイアログ"
 
@@ -6072,7 +6076,7 @@ msgstr "公開用ダッシュボードのリンクを生成するには、ダッ
 msgid "|share-public-dashboards|"
 msgstr "|share-public-dashboards|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:535
+#: ../../source/portal-user-guide/portal-configuration/index.rst:536
 msgid "Share dashboard panel"
 msgstr "ダッシュボードの共有パネル"
 
@@ -6108,7 +6112,7 @@ msgstr "「:guilabel:`」タブの「` 」では、ポータル管理者がサ�
 msgid "|sidebar-navigation-configuration|"
 msgstr "|sidebar-navigation-configuration|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:537
+#: ../../source/portal-user-guide/portal-configuration/index.rst:538
 msgid "Sidebar navigation configuration tab"
 msgstr "サイドバーナビゲーションの設定タブ"
 
@@ -6124,7 +6128,7 @@ msgstr "**サイドバー設定** カードには、すべてのユーザーの�
 msgid "|sidebar-settings-panel|"
 msgstr "|sidebar-settings-panel|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:541
+#: ../../source/portal-user-guide/portal-configuration/index.rst:542
 msgid "Sidebar settings panel"
 msgstr "サイドバーの設定パネル"
 
@@ -6193,351 +6197,356 @@ msgid "**Source**: Where the item was created (Built-in, Dashboard configuration
 msgstr "**ソース** ：項目が作成された場所（組み込み、ダッシュボード設定、呼び出し可能なプロセス、コンフィグレーションなど）"
 
 #: ../../source/portal-user-guide/portal-configuration/index.rst:336
-msgid "**Actions**: Edit and Delete operations accessible via the overflow menu"
-msgstr "**操作**: オーバーフローメニューからアクセス可能な編集および削除操作"
+msgid "**Status**: Shows **Visible** or **Hidden** for every row, based on the entry's sidebar visibility"
+msgstr ""
 
 #: ../../source/portal-user-guide/portal-configuration/index.rst:337
+msgid "**Actions**: Every row offers **Hide** (when visible) or **Show** (when hidden). Edit and Delete are available for custom rows only"
+msgstr ""
+
+#: ../../source/portal-user-guide/portal-configuration/index.rst:338
 msgid "**Reorder**: Drag handle (|reorder-dashboard-icon|) to reorder items"
 msgstr "**Reorder**: ドラッグハンドル(|reorder-dashboard-icon|)をリオーダーする"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:340
-msgid "Built-in items such as **Dashboard** and **Processes** are Standard items and cannot be edited or deleted. The Actions menu is not available for these items."
+#: ../../source/portal-user-guide/portal-configuration/index.rst:341
+#, fuzzy
+msgid "Built-in items such as **Dashboard** and **Processes** are Standard items and cannot be edited or deleted."
 msgstr "**、Dashboard** 、**、Processes** などの組み込み項目は標準項目であり、編集や削除はできません。これらの項目では、[Actions] メニューは利用できません。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:343
+#: ../../source/portal-user-guide/portal-configuration/index.rst:344
 msgid "HowTo: add a sidebar menu item"
 msgstr "ハウツー：サイドバーメニュー項目を追加する"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:345
+#: ../../source/portal-user-guide/portal-configuration/index.rst:346
 msgid "Click :guilabel:`Add Item` to open the :guilabel:`Add Menu Item` dialog."
 msgstr ":guilabel:`の「Add Item」` をクリックして、「:guilabel:`Add Menu Item」` ダイアログを開きます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:347
+#: ../../source/portal-user-guide/portal-configuration/index.rst:348
 msgid "|add-menu-item-dialog|"
 msgstr "|add-menu-item-dialog|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:539
+#: ../../source/portal-user-guide/portal-configuration/index.rst:540
 msgid "Add menu item dialog"
 msgstr "メニュー項目の追加ダイアログ"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:349
+#: ../../source/portal-user-guide/portal-configuration/index.rst:350
 msgid "Select the menu type:"
 msgstr "メニュータイプを選択します："
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:351
+#: ../../source/portal-user-guide/portal-configuration/index.rst:352
 msgid "**Process** — links to an Ivy process"
 msgstr "**プロセス** — Ivy プロセスへのリンク"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:352
+#: ../../source/portal-user-guide/portal-configuration/index.rst:353
 msgid "**Main Dashboard** — links to a portal dashboard"
 msgstr "**メインダッシュボード** — ポータルダッシュボードへのリンク"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:353
+#: ../../source/portal-user-guide/portal-configuration/index.rst:354
 msgid "**External Link** — links to any URL; can be configured to open in a new tab"
 msgstr "**外部リンク** — 任意の URL へのリンク。新しいタブで開くように設定可能です。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:354
+#: ../../source/portal-user-guide/portal-configuration/index.rst:355
 msgid "**Static Page** — links to a static portal page"
 msgstr "**静的ページ** — 静的ポータルページへのリンク"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:357
+#: ../../source/portal-user-guide/portal-configuration/index.rst:358
 msgid "The item type cannot be changed after the menu item has been created."
 msgstr "メニュー項目を作成した後、その項目タイプを変更することはできません。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:359
+#: ../../source/portal-user-guide/portal-configuration/index.rst:360
 msgid "Depending on the selected menu type, select the corresponding value (e.g. the process, dashboard, URL, or static page to link to)."
 msgstr "選択したメニュータイプに応じて、対応する値（リンク先のプロセス、ダッシュボード、URL、または静的ページなど）を選択してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:361
+#: ../../source/portal-user-guide/portal-configuration/index.rst:362
 msgid "For a static page, enter its link, e.g. ``Portal/faces/view/my-project/help.xhtml``. The link differs between Engine and Designer, see :ref:`static-page-link-format`."
 msgstr "静的ページの場合は、リンク（例：``Portal/faces/view/my-project/help.xhtml``）を入力します。リンクはEngineとDesignerで異なります。:ref:`static-page-link-format` を参照してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:364
+#: ../../source/portal-user-guide/portal-configuration/index.rst:365
 msgid "Enter a title for the item. To provide translations, use the multi-language input (see :ref:`portal-multi-language`)."
 msgstr "項目のタイトルを入力してください。翻訳を提供するには、多言語入力機能を使用してください（:ref:`portal-multi-language` を参照）。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:366
+#: ../../source/portal-user-guide/portal-configuration/index.rst:367
 msgid "Select an icon to represent the item in the sidebar."
 msgstr "サイドバーで項目を表すアイコンを選択してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:368
+#: ../../source/portal-user-guide/portal-configuration/index.rst:369
 msgid "Click :guilabel:`Save` to add the item to the sidebar."
 msgstr ":guilabel:`をクリックし、` を保存して、サイドバーに項目を追加してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:371
+#: ../../source/portal-user-guide/portal-configuration/index.rst:372
 msgid "HowTo: edit a sidebar menu item"
 msgstr "ハウツー：サイドバーメニュー項目の編集"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:373
+#: ../../source/portal-user-guide/portal-configuration/index.rst:374
 msgid "In the menu items table, click |actions-menu-icon| next to the item you want to edit."
 msgstr "メニュー項目一覧で、編集したい項目の横にある「|actions-menu-icon| 」をクリックしてください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:375
+#: ../../source/portal-user-guide/portal-configuration/index.rst:376
 msgid "Select |edit-icon| **Edit**."
 msgstr "|edit-icon| **を選択し、** を編集してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:377
+#: ../../source/portal-user-guide/portal-configuration/index.rst:378
 msgid "Update the title, icon, link target, or permissions as needed."
 msgstr "必要に応じて、タイトル、アイコン、リンク先、または権限を更新してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:379
+#: ../../source/portal-user-guide/portal-configuration/index.rst:380
 msgid "Click :guilabel:`Save` to apply the changes."
 msgstr ":guilabel:`をクリックし、` を保存して変更を適用してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:382
+#: ../../source/portal-user-guide/portal-configuration/index.rst:383
 msgid "HowTo: delete a sidebar menu item"
 msgstr "ハウツー：サイドバーメニュー項目を削除する"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:384
+#: ../../source/portal-user-guide/portal-configuration/index.rst:385
 msgid "In the menu items table, click |actions-menu-icon| next to the item you want to remove."
 msgstr "メニュー項目のテーブルで、削除したい項目の横にある「|actions-menu-icon| 」をクリックしてください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:386
+#: ../../source/portal-user-guide/portal-configuration/index.rst:387
 msgid "Select |trash-icon| **Delete**."
 msgstr "|trash-icon| **を選択し、** を削除してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:388
+#: ../../source/portal-user-guide/portal-configuration/index.rst:389
 msgid "Confirm the deletion in the confirmation dialog."
 msgstr "確認ダイアログで削除を確認してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:391
+#: ../../source/portal-user-guide/portal-configuration/index.rst:392
 msgid "Deletion is permanent. Standard (built-in) items cannot be deleted."
 msgstr "削除は取り消せません。標準（組み込み）の項目は削除できません。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:394
+#: ../../source/portal-user-guide/portal-configuration/index.rst:395
 msgid "HowTo: reorder sidebar menu items"
 msgstr "ハウツー：サイドバーメニュー項目の順序を変更する"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:396
+#: ../../source/portal-user-guide/portal-configuration/index.rst:397
 msgid "You can rearrange sidebar menu items by dragging and dropping |reorder-dashboard-icon| icon to the desired position."
 msgstr "サイドバーのメニュー項目は、|reorder-dashboard-icon| のアイコンを目的の位置にドラッグ＆ドロップすることで並べ替えることができます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:399
+#: ../../source/portal-user-guide/portal-configuration/index.rst:400
 msgid "Package Management configuration"
 msgstr "パッケージ管理の設定"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:402
+#: ../../source/portal-user-guide/portal-configuration/index.rst:403
 msgid "**Access Requirements**: The :guilabel:`Package Management` tab is only accessible to users with the :ref:`🔑PortalPackageManagement <PortalPackageManagement>` permission."
 msgstr "**アクセス要件**：:guilabel:`パッケージ管理` タブにアクセスできるのは、:ref:`🔑PortalPackageManagement <PortalPackageManagement>` 権限を持つユーザーのみです。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:404
+#: ../../source/portal-user-guide/portal-configuration/index.rst:405
 msgid "The tab :guilabel:`Package Management` allows you to export the current Portal configuration into a single zip package, or import a zip package to apply its configuration."
 msgstr ":guilabel:`」タブの「Package Management」` では、現在のポータル設定を単一の ZIP パッケージとしてエクスポートしたり、ZIP パッケージをインポートしてその設定を適用したりすることができます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:406
+#: ../../source/portal-user-guide/portal-configuration/index.rst:407
 msgid "|package-management-configuration|"
 msgstr "|package-management-configuration|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:543
+#: ../../source/portal-user-guide/portal-configuration/index.rst:544
 msgid "Package management configuration tab"
 msgstr "パッケージ管理の設定タブ"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:411
+#: ../../source/portal-user-guide/portal-configuration/index.rst:412
 msgid "Exportable configuration files"
 msgstr "エクスポート可能な設定ファイル"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:413
+#: ../../source/portal-user-guide/portal-configuration/index.rst:414
 msgid "A package contains the following JSON files. Only files with existing data are included in an export."
 msgstr "パッケージには以下の JSON ファイルが含まれています。エクスポートには、データが存在するファイルのみが含まれます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:419
+#: ../../source/portal-user-guide/portal-configuration/index.rst:420
 msgid "File"
 msgstr "ファイル"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:421
+#: ../../source/portal-user-guide/portal-configuration/index.rst:422
 msgid "``Portal_Dashboard.json``"
 msgstr "``Portal_Dashboard.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:421
+#: ../../source/portal-user-guide/portal-configuration/index.rst:422
 msgid "Dashboard widget layouts and configurations for all Portal dashboards"
 msgstr "すべてのポータルダッシュボードにおけるダッシュボードウィジェットのレイアウトと設定"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:423
+#: ../../source/portal-user-guide/portal-configuration/index.rst:424
 msgid "``Portal_CustomStatistic.json``"
 msgstr "``Portal_CustomStatistic.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:423
+#: ../../source/portal-user-guide/portal-configuration/index.rst:424
 msgid "Custom statistic chart definitions displayed on Portal dashboards"
 msgstr "ポータルのダッシュボードに表示されるカスタム統計チャートの定義"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:425
+#: ../../source/portal-user-guide/portal-configuration/index.rst:426
 msgid "``Portal_UserMenu.json``"
 msgstr "``Portal_UserMenu.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:425
+#: ../../source/portal-user-guide/portal-configuration/index.rst:426
 msgid "Custom items and links added to the default user menu"
 msgstr "デフォルトのユーザーメニューに追加されたカスタム項目およびリンク"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:427
+#: ../../source/portal-user-guide/portal-configuration/index.rst:428
 msgid "``Portal_CaseDetails.json``"
 msgstr "``Portal_CaseDetails.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:427
+#: ../../source/portal-user-guide/portal-configuration/index.rst:428
 msgid "Configuration of built-in widgets or custom panels on the case details page"
 msgstr "ケース詳細ページにおける組み込みウィジェットまたはカスタムパネルの設定"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:429
+#: ../../source/portal-user-guide/portal-configuration/index.rst:430
 msgid "``Portal_ThirdPartyApplications.json``"
 msgstr "``Portal_ThirdPartyApplications.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:429
+#: ../../source/portal-user-guide/portal-configuration/index.rst:430
 msgid "Third-party application links integrated into the Portal menu"
 msgstr "ポータルメニューに統合されたサードパーティ製アプリケーションへのリンク"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:431
+#: ../../source/portal-user-guide/portal-configuration/index.rst:432
 msgid "``Portal_CustomMenuItems.json``"
 msgstr "``Portal_CustomMenuItems.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:431
+#: ../../source/portal-user-guide/portal-configuration/index.rst:432
 msgid "Custom items added to the left-side navigation menu"
 msgstr "左側のナビゲーションメニューに追加されたカスタム項目"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:433
+#: ../../source/portal-user-guide/portal-configuration/index.rst:434
 msgid "``Portal_ExternalLinks.json``"
 msgstr "``Portal_ExternalLinks.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:433
+#: ../../source/portal-user-guide/portal-configuration/index.rst:434
 msgid "External link processes displayed in the left-side navigation or process list page"
 msgstr "左側のナビゲーションまたはプロセス一覧ページに表示される外部リンクの処理"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:435
+#: ../../source/portal-user-guide/portal-configuration/index.rst:436
 msgid "``Portal_MenuOrder.json``"
 msgstr "``Portal_MenuOrder.json``"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:435
+#: ../../source/portal-user-guide/portal-configuration/index.rst:436
 msgid "Custom ordering of the main navigation menu items in the sidebar"
 msgstr "サイドバーのメインナビゲーションメニュー項目の順序をカスタマイズする"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:439
+#: ../../source/portal-user-guide/portal-configuration/index.rst:440
 #, python-brace-format
 msgid "Except for ``Portal_MenuOrder.json`` (a single configuration object, not a list), each file's content is a wrapper object: ``{\"version\": \"...\", \"items\": [...]}``. The ``version`` field identifies the format of the file itself and is used to migrate older exports on import - individual entries in ``items`` do not carry their own ``version`` field."
 msgstr "``Portal_MenuOrder.json`` （リストではなく単一の設定オブジェクト）を除き、各ファイルの内容はラッパーオブジェクトです：``{\"version\": \"...\", \"items\": [...]}``。``version`` フィールドはファイル自体のフォーマットを識別するもので、インポート時に古いエクスポートを移行するために使用されます。``items`` 内の個々のエントリーは、それぞれ独自の ``version`` フィールドを持ちません。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:445
+#: ../../source/portal-user-guide/portal-configuration/index.rst:446
 msgid "HowTo: export a Portal package"
 msgstr "ハウツー：ポータルパッケージのエクスポート"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:447
+#: ../../source/portal-user-guide/portal-configuration/index.rst:448
 msgid "Select :guilabel:`Export` button."
 msgstr ":guilabel:`の「` 」エクスポートボタンを選択してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:449
+#: ../../source/portal-user-guide/portal-configuration/index.rst:450
 msgid "The package is downloaded as ``Portal_Package.zip``."
 msgstr "このパッケージは、``Portal_Package.zip`` からダウンロードできます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:452
+#: ../../source/portal-user-guide/portal-configuration/index.rst:453
 msgid "HowTo: import a Portal package"
 msgstr "ハウツー：ポータルパッケージのインポート"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:454
+#: ../../source/portal-user-guide/portal-configuration/index.rst:455
 msgid "Select :guilabel:`Import` button."
 msgstr ":guilabel:`の「` 」ボタンをクリックしてインポートしてください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:456
+#: ../../source/portal-user-guide/portal-configuration/index.rst:457
 msgid "The :guilabel:`Import Portal Package` dialog is opened."
 msgstr "「:guilabel:`」のインポートポータルパッケージ「` 」ダイアログが開きます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:458
+#: ../../source/portal-user-guide/portal-configuration/index.rst:459
 msgid "Drag and drop, or click :guilabel:`browse files` to select the zip file containing the Portal package you want to import."
 msgstr "ドラッグ＆ドロップするか、:guilabel:`をクリックしてファイルを参照し、` から、インポートしたい Portal パッケージを含む ZIP ファイルを選択してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:460
+#: ../../source/portal-user-guide/portal-configuration/index.rst:461
 msgid "|import-portal-package-dialog|"
 msgstr "|import-portal-package-dialog|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:545
+#: ../../source/portal-user-guide/portal-configuration/index.rst:546
 msgid "Import Portal package dialog"
 msgstr "Portal パッケージのインポートダイアログ"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:462
+#: ../../source/portal-user-guide/portal-configuration/index.rst:463
 msgid "The dialog previews the recognized and unrecognized files found in the uploaded zip:"
 msgstr "このダイアログでは、アップロードされたzipファイル内に見つかった、認識されたファイルと認識されなかったファイルをプレビュー表示します："
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:464
+#: ../../source/portal-user-guide/portal-configuration/index.rst:465
 msgid "Recognized files are marked valid and will be imported."
 msgstr "認識されたファイルは有効とマークされ、インポートされます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:465
+#: ../../source/portal-user-guide/portal-configuration/index.rst:466
 msgid "Unrecognized files are skipped and will not be imported."
 msgstr "認識されないファイルはスキップされ、インポートされません。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:467
+#: ../../source/portal-user-guide/portal-configuration/index.rst:468
 msgid "|import-portal-package-preview|"
 msgstr "|import-portal-package-preview|"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:547
+#: ../../source/portal-user-guide/portal-configuration/index.rst:548
 msgid "Import Portal package preview with valid and invalid files"
 msgstr "有効なファイルと無効なファイルを含む Portal パッケージのプレビューをインポートする"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:469
+#: ../../source/portal-user-guide/portal-configuration/index.rst:470
 msgid "Select :guilabel:`Import` button to apply the package."
 msgstr "「:guilabel:`」を選択し、「` 」ボタンをクリックしてパッケージを適用してください。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:471
+#: ../../source/portal-user-guide/portal-configuration/index.rst:472
 msgid "The dialog shows the result for each file: imported successfully, skipped (unrecognized), or failed."
 msgstr "ダイアログには、各ファイルの結果（インポート成功、スキップ（認識不可）、失敗）が表示されます。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:475
+#: ../../source/portal-user-guide/portal-configuration/index.rst:476
 msgid "Importing a package **replaces** the existing configuration for each recognized file type. This action cannot be undone."
 msgstr "**パッケージをインポートすると、** 各認識されたファイルタイプに対する既存の設定が置き換えられます。この操作は元に戻すことができません。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:476
+#: ../../source/portal-user-guide/portal-configuration/index.rst:477
 msgid "File names must match exactly as :ref:`listed above <exportable-configuration-files>` for a file to be recognized on import."
 msgstr "インポート時にファイルが認識されるためには、ファイル名が :ref:`上記に記載されているもの <exportable-configuration-files>` と完全に一致している必要があります。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:479
+#: ../../source/portal-user-guide/portal-configuration/index.rst:480
 msgid "Only ``.zip`` files are accepted. If the uploaded file cannot be read, or contains no recognized Portal configuration files, an error message is shown and nothing is imported."
 msgstr "``.zip`` 形式のファイルのみ受け付けます。アップロードされたファイルが読み取れない場合、または認識可能なポータル設定ファイルが含まれていない場合は、エラーメッセージが表示され、何もインポートされません。"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:484
+#: ../../source/portal-user-guide/portal-configuration/index.rst:485
 msgid "Different Portal Configuration actions require specific permissions:"
 msgstr "ポータルの各種設定操作には、それぞれ特定の権限が必要です："
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:492
+#: ../../source/portal-user-guide/portal-configuration/index.rst:493
 msgid "**Import private dashboard**"
 msgstr "**プライベートダッシュボードをインポート**"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:492
+#: ../../source/portal-user-guide/portal-configuration/index.rst:493
 msgid ":ref:`🔑DashboardImportOwn <DashboardImportOwn>`"
 msgstr ":ref:`🔑DashboardImportOwn <DashboardImportOwn>`"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:494
+#: ../../source/portal-user-guide/portal-configuration/index.rst:495
 msgid "**Export private dashboard**"
 msgstr "**非公開ダッシュボードのエクスポート**"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:494
+#: ../../source/portal-user-guide/portal-configuration/index.rst:495
 msgid ":ref:`🔑DashboardExportOwn <DashboardExportOwn>`"
 msgstr ":ref:`🔑DashboardExportOwn <DashboardExportOwn>`"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:496
+#: ../../source/portal-user-guide/portal-configuration/index.rst:497
 msgid "**Import public dashboard**"
 msgstr "**公開ダッシュボードのインポート**"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:496
+#: ../../source/portal-user-guide/portal-configuration/index.rst:497
 msgid ":ref:`🔑DashboardImportPublic <DashboardImportPublic>`"
 msgstr ":ref:`🔑DashboardImportPublic <DashboardImportPublic>`"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:498
+#: ../../source/portal-user-guide/portal-configuration/index.rst:499
 msgid "**Export public dashboard**"
 msgstr "**公開ダッシュボードのエクスポート**"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:498
+#: ../../source/portal-user-guide/portal-configuration/index.rst:499
 msgid ":ref:`🔑DashboardExportPublic <DashboardExportPublic>`"
 msgstr ":ref:`🔑DashboardExportPublic <DashboardExportPublic>`"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:500
+#: ../../source/portal-user-guide/portal-configuration/index.rst:501
 msgid "**Share public dashboard link**"
 msgstr "**公開ダッシュボードのリンクを共有する**"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:500
+#: ../../source/portal-user-guide/portal-configuration/index.rst:501
 msgid ":ref:`🔑ShareDashboardLink <ShareDashboardLink>`"
 msgstr ":ref:`🔑ShareDashboardLink <ShareDashboardLink>`"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:502
+#: ../../source/portal-user-guide/portal-configuration/index.rst:503
 msgid "**Manage sidebar navigation**"
 msgstr "**サイドバーのナビゲーションを管理する**"
 
-#: ../../source/portal-user-guide/portal-configuration/index.rst:504
+#: ../../source/portal-user-guide/portal-configuration/index.rst:505
 msgid "**Export/import Portal package**"
 msgstr "**Portal パッケージのエクスポート/インポート**"
 
@@ -7322,589 +7331,593 @@ msgstr "統計チャート"
 msgid "Portal offers an all-new statistic charts widget, designed to empower users with deeper insights into their tasks, cases, overall productivity and more customization capabilities."
 msgstr "ポータルは、多くのカスタマイズ機能を備え、ユーザーのタスク、ケース、全体的な生産性の理解を深める新しい統計チャートウィジェットを提供します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:14
+#: ../../source/portal-user-guide/statistic-chart/index.rst:13
+msgid "Access Requirement: Only users with the :ref:`🔑StatisticWritePublic <StatisticWritePublic>` permission can create statistic charts on the dashboard."
+msgstr ""
+
+#: ../../source/portal-user-guide/statistic-chart/index.rst:18
 msgid "To utilize the Statistic feature on the Dashboard Configuration, follow these steps:"
 msgstr "ダッシュボード設定で統計機能を使用するには、以下の手順に従ってください。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:16
+#: ../../source/portal-user-guide/statistic-chart/index.rst:20
 msgid "Navigate to Dashboard Configuration of the dashboard where you want to add the widget and click :guilabel:`Add Widget` button to open :guilabel:`Add a widget` dialog."
 msgstr "ウィジェットを追加したいダッシュボードの設定画面に移動し、「:guilabel:`Add Widget` 」ボタンをクリックして、「:guilabel:`Add a widget` 」ダイアログを開きます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:18
+#: ../../source/portal-user-guide/statistic-chart/index.rst:22
 msgid "Select a predefined Standard Chart from the **Statistic Widgets** section, or click :guilabel:`Create custom statistic widget` to configure a new statistic chart."
 msgstr "**の「Statistic Widgets」セクション（** ）から定義済みの標準チャートを選択するか、:guilabel:`Create custom statistic widget` をクリックして新しい統計チャートを設定してください。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:20
+#: ../../source/portal-user-guide/statistic-chart/index.rst:24
 msgid "|statistic-widget-list-page|"
 msgstr "|statistic-widget-list-page|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:267
+#: ../../source/portal-user-guide/statistic-chart/index.rst:271
 msgid "Statistic widget list"
 msgstr "統計ウィジェットのリスト"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:23
+#: ../../source/portal-user-guide/statistic-chart/index.rst:27
 msgid "Available Standard Charts"
 msgstr "標準チャート"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:25
-#: ../../source/portal-user-guide/statistic-chart/index.rst:39
-#: ../../source/portal-user-guide/statistic-chart/index.rst:81
+#: ../../source/portal-user-guide/statistic-chart/index.rst:29
+#: ../../source/portal-user-guide/statistic-chart/index.rst:43
+#: ../../source/portal-user-guide/statistic-chart/index.rst:85
 msgid "Tasks By Priority"
 msgstr "優先度別タスク"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:27
+#: ../../source/portal-user-guide/statistic-chart/index.rst:31
 msgid "|tasks-by-prior-pie-chart|"
 msgstr "|tasks-by-prior-pie-chart|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:271
+#: ../../source/portal-user-guide/statistic-chart/index.rst:275
 msgid "Task by priority pie chart"
 msgstr "優先度別タスクの円グラフ"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:29
+#: ../../source/portal-user-guide/statistic-chart/index.rst:33
 msgid "This pie chart displays all tasks by priority."
 msgstr "この円グラフは、すべてのタスクの数を優先度別に表示します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:30
+#: ../../source/portal-user-guide/statistic-chart/index.rst:34
 msgid "Chart type: ``Pie``"
 msgstr "チャートタイプ:``Pie``"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:32
+#: ../../source/portal-user-guide/statistic-chart/index.rst:36
 msgid "Top Priority: 3 Days"
 msgstr "3 日以内に期限切れ"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:34
+#: ../../source/portal-user-guide/statistic-chart/index.rst:38
 msgid "|top-prior-chart|"
 msgstr "|top-prior-chart|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:289
+#: ../../source/portal-user-guide/statistic-chart/index.rst:293
 msgid "Top priority tasks chart"
 msgstr "期限切れが近いタスクのグラフ"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:36
+#: ../../source/portal-user-guide/statistic-chart/index.rst:40
 msgid "This chart displays all tasks that the user can work on, grouped by expiry within the next 3 days."
 msgstr "この棒グラフは、ユーザーが作業できるすべてのタスクの内、今後 3 日以内に期限が切れるものの数を、優先度別にグループ化して表示します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:37
-#: ../../source/portal-user-guide/statistic-chart/index.rst:44
-#: ../../source/portal-user-guide/statistic-chart/index.rst:51
+#: ../../source/portal-user-guide/statistic-chart/index.rst:41
+#: ../../source/portal-user-guide/statistic-chart/index.rst:48
+#: ../../source/portal-user-guide/statistic-chart/index.rst:55
 msgid "Chart type: ``Bar``"
 msgstr "チャートタイプ:``Bar``"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:41
+#: ../../source/portal-user-guide/statistic-chart/index.rst:45
 msgid "|tasks-by-prior-bar-chart|"
 msgstr "|tasks-by-prior-bar-chart|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:273
+#: ../../source/portal-user-guide/statistic-chart/index.rst:277
 msgid "Task by priority bar chart"
 msgstr "優先度別タスクの棒グラフ"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:43
+#: ../../source/portal-user-guide/statistic-chart/index.rst:47
 msgid "This bar chart displays all tasks that the user can work on grouped by priority."
 msgstr "この棒グラフは、ユーザーが作業できるすべてのタスクの数を、優先度別にグループ化して表示します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:46
+#: ../../source/portal-user-guide/statistic-chart/index.rst:50
 msgid "Case Category Avg. Runtime"
 msgstr "ケースカテゴリー平均実行時間"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:48
+#: ../../source/portal-user-guide/statistic-chart/index.rst:52
 msgid "|avg-runtime-chart|"
 msgstr "|avg-runtime-chart|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:277
+#: ../../source/portal-user-guide/statistic-chart/index.rst:281
 msgid "Average runtime chart"
 msgstr "平均実行時間のグラフ"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:50
+#: ../../source/portal-user-guide/statistic-chart/index.rst:54
 msgid "This chart shows the average processing time of cases by category."
 msgstr "このグラフは、カテゴリ別のケース平均処理時間を表示します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:53
+#: ../../source/portal-user-guide/statistic-chart/index.rst:57
 msgid "New Cases Per Day"
 msgstr "1 日あたりの新規ケース数"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:55
+#: ../../source/portal-user-guide/statistic-chart/index.rst:59
 msgid "|new-cases-chart|"
 msgstr "|new-cases-chart|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:283
+#: ../../source/portal-user-guide/statistic-chart/index.rst:287
 msgid "Number of new cases chart"
 msgstr "新規ケース数のグラフ"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:57
+#: ../../source/portal-user-guide/statistic-chart/index.rst:61
 msgid "This chart shows the number of cases started per day for the last 5 days."
 msgstr "このグラフは、1 日あたりの開始ケース数（過去 5 日間）を表示します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:58
-#: ../../source/portal-user-guide/statistic-chart/index.rst:65
+#: ../../source/portal-user-guide/statistic-chart/index.rst:62
+#: ../../source/portal-user-guide/statistic-chart/index.rst:69
 msgid "Chart type: ``Line``"
 msgstr "チャートタイプ:``Line``"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:60
+#: ../../source/portal-user-guide/statistic-chart/index.rst:64
 msgid "Completed Cases Per Day"
 msgstr "1 日あたりの完了ケース数"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:62
+#: ../../source/portal-user-guide/statistic-chart/index.rst:66
 msgid "|completed-cases-chart|"
 msgstr "|completed-cases-chart|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:279
+#: ../../source/portal-user-guide/statistic-chart/index.rst:283
 msgid "Completed cases chart"
 msgstr "完了ケースのグラフ"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:64
+#: ../../source/portal-user-guide/statistic-chart/index.rst:68
 msgid "This chart shows the number of cases finished per day for the last 5 days."
 msgstr "このグラフは、1 日あたりの完了ケース数（過去 5 日間）を表示します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:67
+#: ../../source/portal-user-guide/statistic-chart/index.rst:71
 msgid "Running Cases"
 msgstr "実行中のケース"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:69
+#: ../../source/portal-user-guide/statistic-chart/index.rst:73
 msgid "|running-cases-chart|"
 msgstr "|running-cases-chart|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:291
+#: ../../source/portal-user-guide/statistic-chart/index.rst:295
 msgid "Running cases chart"
 msgstr "実行中のケースの表"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:71
+#: ../../source/portal-user-guide/statistic-chart/index.rst:75
 msgid "This chart shows all running cases in which the user is involved."
 msgstr "これは、ユーザーが関与しているすべての実行中のケースの数を表示します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:72
-#: ../../source/portal-user-guide/statistic-chart/index.rst:79
-#: ../../source/portal-user-guide/statistic-chart/index.rst:86
-#: ../../source/portal-user-guide/statistic-chart/index.rst:93
-#: ../../source/portal-user-guide/statistic-chart/index.rst:100
+#: ../../source/portal-user-guide/statistic-chart/index.rst:76
+#: ../../source/portal-user-guide/statistic-chart/index.rst:83
+#: ../../source/portal-user-guide/statistic-chart/index.rst:90
+#: ../../source/portal-user-guide/statistic-chart/index.rst:97
+#: ../../source/portal-user-guide/statistic-chart/index.rst:104
 msgid "Chart type: ``Number``"
 msgstr "チャートタイプ:``Number``"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:74
+#: ../../source/portal-user-guide/statistic-chart/index.rst:78
 msgid "Tasks that expire by the end of the week"
 msgstr "今週末までに期限が切れるタスク"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:76
+#: ../../source/portal-user-guide/statistic-chart/index.rst:80
 msgid "|tasks-expire-end-week-chart|"
 msgstr "|tasks-expire-end-week-chart|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:287
+#: ../../source/portal-user-guide/statistic-chart/index.rst:291
 msgid "Number of tasks expire this week chart"
 msgstr "今週期限切れのタスク数の表"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:78
+#: ../../source/portal-user-guide/statistic-chart/index.rst:82
 msgid "This chart shows all tasks that expire by the end of the week."
 msgstr "これは、今週末までに期限が切れるすべてのタスクの数を表示します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:83
+#: ../../source/portal-user-guide/statistic-chart/index.rst:87
 msgid "|tasks-by-prior-number-chart|"
 msgstr "|tasks-by-prior-number-chart|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:275
+#: ../../source/portal-user-guide/statistic-chart/index.rst:279
 msgid "Task by priority number chart"
 msgstr "優先度別タスクの数値表"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:85
+#: ../../source/portal-user-guide/statistic-chart/index.rst:89
 msgid "This chart shows all tasks the user can work on by priority."
 msgstr "これは、ユーザーが作業できるすべてのタスクの数を優先度別に表示します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:88
+#: ../../source/portal-user-guide/statistic-chart/index.rst:92
 msgid "Open Tasks"
 msgstr "オープンなタスク"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:90
+#: ../../source/portal-user-guide/statistic-chart/index.rst:94
 msgid "|open-tasks-chart|"
 msgstr "|open-tasks-chart|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:285
+#: ../../source/portal-user-guide/statistic-chart/index.rst:289
 msgid "Number of opening tasks chart"
 msgstr "オープニング・タスク表"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:92
+#: ../../source/portal-user-guide/statistic-chart/index.rst:96
 msgid "This chart shows all tasks the user can work on."
 msgstr "これは、ユーザーが作業できるすべてのオープンタスクの数を表示します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:95
+#: ../../source/portal-user-guide/statistic-chart/index.rst:99
 msgid "Tasks Due Today"
 msgstr "本日納期のタスク"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:97
+#: ../../source/portal-user-guide/statistic-chart/index.rst:101
 msgid "|due-today-chart|"
 msgstr "|due-today-chart|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:281
+#: ../../source/portal-user-guide/statistic-chart/index.rst:285
 msgid "Number of tasks expire today"
 msgstr "今日期限切れのタスクの数"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:99
+#: ../../source/portal-user-guide/statistic-chart/index.rst:103
 msgid "This chart shows all tasks that are due today."
 msgstr "これは、今日納期のタスクの数を表示します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:103
+#: ../../source/portal-user-guide/statistic-chart/index.rst:107
 msgid "How to configure new statistic chart"
 msgstr "新しい統計チャートの設定方法"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:105
+#: ../../source/portal-user-guide/statistic-chart/index.rst:109
 msgid "Navigate to Dashboard Configuration of the dashboard and select :guilabel:`Create custom statistic widget`."
 msgstr "ダッシュボードのダッシュボード構成に移動し、:guilabel:`カスタム統計ウィジェットを作成する` を選択する。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:107
+#: ../../source/portal-user-guide/statistic-chart/index.rst:111
 msgid "|create-new-custom-statistic-widget|"
 msgstr "|create-new-custom-statistic-widget|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:293
+#: ../../source/portal-user-guide/statistic-chart/index.rst:297
 msgid "Create new custom statistic widget"
 msgstr "新しいカスタム統計ウィジェットを作成する"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:109
+#: ../../source/portal-user-guide/statistic-chart/index.rst:113
 msgid "From the configuration for statistic chart, fill in the form to create new statistic chart."
 msgstr "統計図表の設定から、新しい統計図表を作成するためのフォームに記入する。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:111
+#: ../../source/portal-user-guide/statistic-chart/index.rst:115
 msgid "|custom-statistic-widget-configuration-page|"
 msgstr "|custom-statistic-widget-configuration-page|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:295
+#: ../../source/portal-user-guide/statistic-chart/index.rst:299
 msgid "Custom statistic widget configuration page"
 msgstr "カスタム統計ウィジェット設定ページ"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:113
+#: ../../source/portal-user-guide/statistic-chart/index.rst:117
 msgid "In the **Filters** section, click :guilabel:`Add condition` to filter the data used for the chart."
 msgstr "**フィルター** セクションで :guilabel:`条件を追加` をクリックすると、図表に使用するデータをフィルタリングできます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:116
+#: ../../source/portal-user-guide/statistic-chart/index.rst:120
 msgid "Advanced Configuration"
 msgstr "詳細設定"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:118
+#: ../../source/portal-user-guide/statistic-chart/index.rst:122
 msgid "The advanced configuration options allow you to customize your statistic charts with enhanced features for better data visualization and user interaction."
 msgstr "高度な設定オプションにより、統計チャートをカスタマイズすることが可能で、強化された機能を通じてデータ可視化とユーザーインタラクションを向上させることができます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:120
+#: ../../source/portal-user-guide/statistic-chart/index.rst:124
 msgid "|advanced-settings|"
 msgstr "|advanced-settings|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:297
+#: ../../source/portal-user-guide/statistic-chart/index.rst:301
 msgid "Custom statistic widget advanced settings"
 msgstr "カスタム統計ウィジェットの詳細設定"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:123
+#: ../../source/portal-user-guide/statistic-chart/index.rst:127
 msgid "Chart Drill-down Enabled"
 msgstr "チャートドリルダウン機能有効"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:125
+#: ../../source/portal-user-guide/statistic-chart/index.rst:129
 msgid "Enable drill-down functionality for interactive data exploration. Users can click chart elements to view detailed lists of the underlying tasks or cases."
 msgstr "インタラクティブなデータ探索のためのドリルダウン機能を有効にしてください。ユーザーはチャート要素をクリックすることで、基盤となるタスクやケースの詳細なリストを表示できます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:127
+#: ../../source/portal-user-guide/statistic-chart/index.rst:131
 msgid "**Chart drill-down enabled**: When activated, users can click on chart elements to navigate to a detailed view of the underlying data."
 msgstr "**チャートドリルダウン機能有効化**: 有効化時、ユーザーはチャート要素をクリックして、基礎となるデータの詳細ビューへ移動できます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:129
+#: ../../source/portal-user-guide/statistic-chart/index.rst:133
 msgid "All chart types support the drill-down feature."
 msgstr "すべてのチャートタイプでドリルダウン機能をご利用いただけます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:131
+#: ../../source/portal-user-guide/statistic-chart/index.rst:135
 msgid "|drill-down dashboard|"
 msgstr "|drill-down dashboard|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:299
+#: ../../source/portal-user-guide/statistic-chart/index.rst:303
 msgid "Drill-down dashboard"
 msgstr "ドリルダウンダッシュボード"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:133
+#: ../../source/portal-user-guide/statistic-chart/index.rst:137
 msgid "When users click a chart element, the Portal navigates to the drill-down dashboard containing a widget that shows the detailed list filtered by the selected value. Features that the user can use on the widget are the same as those on a standard widget, including sorting, complex filtering, quick search, etc."
 msgstr "ユーザーがチャート要素をクリックすると、ポータルは選択された値でフィルタリングされた詳細リストを表示するウィジェットを含むドリルダウンダッシュボードに移動します。ウィジェットで利用可能な機能は、並べ替え、複雑なフィルタリング、クイック検索などを含む標準ウィジェットと同様です。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:135
+#: ../../source/portal-user-guide/statistic-chart/index.rst:139
 msgid "There is a back button on the top left corner to return to the main dashboard. When going back, all configured filters, quick search inputs and sorts on the detailed list widget are reset."
 msgstr "左上隅に戻るボタンがございますので、メインダッシュボードへ戻ることができます。戻る操作を行うと、詳細リストウィジェットで設定されたすべてのフィルター、クイック検索入力、並び替えがリセットされます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:139
+#: ../../source/portal-user-guide/statistic-chart/index.rst:143
 msgid "Users must have the necessary permissions **TaskReadAll** for task and **CaseReadAll** for case to view the detailed data when using the drill-down feature."
 msgstr "ドリルダウン機能をご利用の際、詳細データをご覧いただくには、タスクに対して **TaskReadAll** 、ケースに対して **CaseReadAll** の必要な権限が必要です。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:142
+#: ../../source/portal-user-guide/statistic-chart/index.rst:146
 msgid "Condition-based Coloring Enabled"
 msgstr "条件に基づくカラーリングを有効にします"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:144
+#: ../../source/portal-user-guide/statistic-chart/index.rst:148
 msgid "Apply dynamic coloring rules to your charts based on data conditions:"
 msgstr "データ条件に基づいて、チャートに動的な色付けルールを適用してください："
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:146
+#: ../../source/portal-user-guide/statistic-chart/index.rst:150
 msgid "When deactivated, all chart elements will use the default color scheme."
 msgstr "無効化されている場合、すべてのチャート要素はデフォルトのカラースキームを使用します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:147
+#: ../../source/portal-user-guide/statistic-chart/index.rst:151
 msgid "**Condition-based coloring enabled**: When enabled, you can define rules that automatically apply different colors to chart elements based on specific conditions."
 msgstr "**条件に基づくカラーリングを有効化しました**: 有効化すると、特定の条件に基づいてチャート要素に自動的に異なる色を適用するルールを定義できます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:148
+#: ../../source/portal-user-guide/statistic-chart/index.rst:152
 msgid "Condition-based coloring is available for **Bar**, **Line**, and **Pie** charts only."
 msgstr "条件付きカラーリングは、**の棒グラフ** 、**の折れ線グラフ** 、および **の円グラフ** のみご利用いただけます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:150
+#: ../../source/portal-user-guide/statistic-chart/index.rst:154
 msgid "There are two scopes for applying condition-based coloring:"
 msgstr "条件に基づくカラーリングを適用する範囲は、以下の2つです："
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:152
+#: ../../source/portal-user-guide/statistic-chart/index.rst:156
 msgid "**All values**: The coloring rules apply to all values in the chart."
 msgstr "**すべての値**: カラーリング規則は、チャート内のすべての値に適用されます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:153
+#: ../../source/portal-user-guide/statistic-chart/index.rst:157
 msgid "**Specific value**: The coloring rules apply only to specific values defined in the conditions."
 msgstr "**特定の値** ：カラーリングルールは、条件で定義された特定の値にのみ適用されます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:155
+#: ../../source/portal-user-guide/statistic-chart/index.rst:159
 msgid "To make it work effectively, you need to:"
 msgstr "効果的に機能させるためには、以下の点にご注意ください："
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:157
+#: ../../source/portal-user-guide/statistic-chart/index.rst:161
 msgid "Define clear conditions."
 msgstr "明確な条件を定義してください。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:158
+#: ../../source/portal-user-guide/statistic-chart/index.rst:162
 msgid "When multiple conditions are satisfied, the first condition defined wins."
 msgstr "複数の条件が満たされる場合、最初に定義された条件が優先されます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:159
+#: ../../source/portal-user-guide/statistic-chart/index.rst:163
 msgid "Keep it simple."
 msgstr "簡潔に翻訳してください。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:162
+#: ../../source/portal-user-guide/statistic-chart/index.rst:166
 msgid "Available values for configuring statistic chart"
 msgstr "統計グラフの設定に使用可能な値"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:166
+#: ../../source/portal-user-guide/statistic-chart/index.rst:170
 msgid "**Value**"
 msgstr "**価値**"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:169
+#: ../../source/portal-user-guide/statistic-chart/index.rst:173
 msgid "Name of the statistic chart."
 msgstr "統計グラフの名前。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:171
+#: ../../source/portal-user-guide/statistic-chart/index.rst:175
 msgid "Description for the statistic chart."
 msgstr "統計図表の説明。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:172
+#: ../../source/portal-user-guide/statistic-chart/index.rst:176
 msgid "Icon"
 msgstr "アイコン"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:173
+#: ../../source/portal-user-guide/statistic-chart/index.rst:177
 msgid "Icon for custom statistic chart."
 msgstr "カスタム統計チャートのアイコン。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:174
+#: ../../source/portal-user-guide/statistic-chart/index.rst:178
 msgid "Click on the plus icon at the end of the line to see full list of icons."
 msgstr "行末のプラスアイコンをクリックすると、アイコンの全リストが表示されます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:175
+#: ../../source/portal-user-guide/statistic-chart/index.rst:179
 msgid "Chart type"
 msgstr "チャートタイプ"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:176
+#: ../../source/portal-user-guide/statistic-chart/index.rst:180
 msgid "Type of the chart (Bar, Line, Pie, Number)."
 msgstr "チャートの種類（棒グラフ、折れ線グラフ、円グラフ、数値グラフ）。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:177
+#: ../../source/portal-user-guide/statistic-chart/index.rst:181
 msgid "For"
 msgstr "ために"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:178
+#: ../../source/portal-user-guide/statistic-chart/index.rst:182
 msgid "Chart target (Task, Case)."
 msgstr "チャートターゲット（タスク、ケース）。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:179
+#: ../../source/portal-user-guide/statistic-chart/index.rst:183
 msgid "KPI"
 msgstr "KPI"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:180
+#: ../../source/portal-user-guide/statistic-chart/index.rst:184
 msgid "List of numeric custom fields is shown alongside with `Counting`."
 msgstr "数値カスタムフィールドのリストは `Counting` と共に表示される。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:181
+#: ../../source/portal-user-guide/statistic-chart/index.rst:185
 msgid "The calculation using below aggregation method will be performed on selected KPI."
 msgstr "選択された KPI に対して、以下の集計方法による計算が行われる。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:182
+#: ../../source/portal-user-guide/statistic-chart/index.rst:186
 msgid "If `Counting` is selected to count numbers of tasks or cases, the aggregation method"
 msgstr "タスクまたはケースの数をカウントするために `Counting` を選択した場合、集計方法"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:183
+#: ../../source/portal-user-guide/statistic-chart/index.rst:187
 msgid "selection will be disabled."
 msgstr "の選択は無効になる。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:184
+#: ../../source/portal-user-guide/statistic-chart/index.rst:188
 msgid "Aggregation method"
 msgstr "集計方法"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:185
+#: ../../source/portal-user-guide/statistic-chart/index.rst:189
 msgid "List of 4 aggregation methods: `Sum`, `Average`, `Max`, `Min`."
 msgstr "4つの集約メソッドのリスト: `Sum`、`Average`、`Max`、`Min`。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:186
+#: ../../source/portal-user-guide/statistic-chart/index.rst:190
 msgid "Group by"
 msgstr "グループ化"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:187
+#: ../../source/portal-user-guide/statistic-chart/index.rst:191
 msgid "Aggregation to group all the results, the drop down values depend on the chart target."
 msgstr "すべての結果をグループ化する集計、ドロップダウンの値はチャートのターゲットに依存します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:188
+#: ../../source/portal-user-guide/statistic-chart/index.rst:192
 msgid "Currently we don't support aggregations have type number."
 msgstr "現在のところ、型番号を持つ集約はサポートしていない。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:189
+#: ../../source/portal-user-guide/statistic-chart/index.rst:193
 msgid "Filters"
 msgstr "フィルター"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:190
+#: ../../source/portal-user-guide/statistic-chart/index.rst:194
 msgid "Works like complex filter of Portal."
 msgstr "ポータルの複雑なフィルターのように機能する。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:191
+#: ../../source/portal-user-guide/statistic-chart/index.rst:195
 msgid "Please refer to :ref:`complex-filter` for more details."
 msgstr "詳細は :ref:`complex-filter` 。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:192
+#: ../../source/portal-user-guide/statistic-chart/index.rst:196
 msgid "Permissions"
 msgstr "権限"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:193
+#: ../../source/portal-user-guide/statistic-chart/index.rst:197
 msgid "Permission for the current statistic chart."
 msgstr "現在の統計チャートの許可。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:194
+#: ../../source/portal-user-guide/statistic-chart/index.rst:198
 msgid "Auto-refresh enabled"
 msgstr "自動更新が有効です"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:195
+#: ../../source/portal-user-guide/statistic-chart/index.rst:199
 msgid "The statistic can be auto-refreshed after a certain prediod."
 msgstr "この統計は一定時間経過後に自動更新される。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:196
+#: ../../source/portal-user-guide/statistic-chart/index.rst:200
 msgid "Click on this button to turn on/off the feature."
 msgstr "このボタンをクリックすると、機能のオン/オフが切り替わります。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:197
+#: ../../source/portal-user-guide/statistic-chart/index.rst:201
 msgid "Auto-refresh interval (seconds)"
 msgstr "自動更新間隔（秒）"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:198
+#: ../../source/portal-user-guide/statistic-chart/index.rst:202
 msgid "The time for statistic chart to be auto-refreshed in second."
 msgstr "統計チャートが自動更新されるまでの時間を秒単位で指定する。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:199
+#: ../../source/portal-user-guide/statistic-chart/index.rst:203
 msgid "Minimum number is 60."
 msgstr "最低人数は60人。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:200
+#: ../../source/portal-user-guide/statistic-chart/index.rst:204
 msgid "X axis title"
 msgstr "X軸のラベル"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:201
+#: ../../source/portal-user-guide/statistic-chart/index.rst:205
 msgid "X title for the statistic chart."
 msgstr "統計チャートのタイトル。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:202
+#: ../../source/portal-user-guide/statistic-chart/index.rst:206
 msgid "Y axis title"
 msgstr "Y軸のラベル"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:203
+#: ../../source/portal-user-guide/statistic-chart/index.rst:207
 msgid "Y title for the statistic chart."
 msgstr "統計チャートのYタイトル。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:204
+#: ../../source/portal-user-guide/statistic-chart/index.rst:208
 msgid "Chart drill-down enabled"
 msgstr "チャートドリルダウン機能は有効です"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:205
+#: ../../source/portal-user-guide/statistic-chart/index.rst:209
 msgid "Toggle to enable/disable chart drill-down feature."
 msgstr "チャートドリルダウン機能の有効化/無効化を切り替えます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:206
+#: ../../source/portal-user-guide/statistic-chart/index.rst:210
 msgid "Condition-based coloring enabled"
 msgstr "条件に基づくカラーリングを有効にします。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:207
+#: ../../source/portal-user-guide/statistic-chart/index.rst:211
 msgid "Toggle to enable/disable condition-based coloring feature."
 msgstr "条件付きカラーリング機能を有効/無効にするトグルです。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:208
+#: ../../source/portal-user-guide/statistic-chart/index.rst:212
 msgid "Color 1-8"
 msgstr "カラー1～8"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:209
+#: ../../source/portal-user-guide/statistic-chart/index.rst:213
 msgid "Colors for data in the chart."
 msgstr "チャートのデータの色。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:210
+#: ../../source/portal-user-guide/statistic-chart/index.rst:214
 msgid "Hide label"
 msgstr "ラベルを非表示にする"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:211
+#: ../../source/portal-user-guide/statistic-chart/index.rst:215
 msgid "Toggle to show label of number chart."
 msgstr "数値チャートのラベル表示を切り替える。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:216
+#: ../../source/portal-user-guide/statistic-chart/index.rst:220
 msgid "Sample: KPI Procurement Overview"
 msgstr "サンプル：KPI調達概要"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:218
+#: ../../source/portal-user-guide/statistic-chart/index.rst:222
 msgid "The dashboards shown in the images below demonstrate the capabilities of Custom Statistics Widgets, which are available starting from version 13.2 of the Axon Ivy Portal. These widgets enable you to visualize KPIs and other information in a fully customizable way."
 msgstr "下記の画像に示されているダッシュボードは、カスタム統計ウィジェットの機能を示しています。これらのウィジェットはAxon Ivy Portalバージョン13.2以降で利用可能となり、KPIやその他の情報を完全にカスタマイズ可能な方法で可視化することを可能にします。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:221
+#: ../../source/portal-user-guide/statistic-chart/index.rst:225
 msgid "Specifically, this example is designed for procurement processes, these dashboards provide insights into various aspects of procurement activities."
 msgstr "具体的には、この例は調達プロセス向けに設計されており、これらのダッシュボードは調達活動の様々な側面に関する洞察を提供します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:223
+#: ../../source/portal-user-guide/statistic-chart/index.rst:227
 msgid "You can access this statistic demonstration in Axon Ivy Engine Demo Mode. If you are working with Axon Ivy Designer, run the process :guilabel:`Init sample dashboard (UPDATE PORTAL DASHBOARD AND STATISTIC VARIABLES)` by yourself to set up the sample dashboards, but please be aware that this action will update the sample's configuration to your **Portal.Dashboard** and **Portal.CustomStatistic** variables."
 msgstr "この統計デモはAxon Ivy Engineデモモードでご利用いただけます。Axon Ivy Designerをご利用の場合は、:guilabel:`初期サンプルダッシュボード（ポータルダッシュボードと統計変数の更新）` プロセスを実行してサンプルダッシュボードを設定してください。ただし、この操作によりサンプルの設定が **Portal.Dashboard** および **Portal.CustomStatistic** 変数に更新される点にご注意ください。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:227
+#: ../../source/portal-user-guide/statistic-chart/index.rst:231
 msgid "You will see the item :guilabel:`KPI Procurement Overview` in the left menu, and more data can be generated by starting the process :guilabel:`Procurement Data For Sample Statistic Dashboard`."
 msgstr "左メニューに項目 :guilabel:`KPI調達概要` が表示されます。さらに多くのデータは、プロセス :guilabel:`サンプル統計ダッシュボード向け調達データ` を開始することで生成できます。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:229
+#: ../../source/portal-user-guide/statistic-chart/index.rst:233
 msgid "|statistic-sample-dashboard|"
 msgstr "|statistic-sample-dashboard|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:301
+#: ../../source/portal-user-guide/statistic-chart/index.rst:305
 msgid "Statistic sample dashboard"
 msgstr "統計サンプルダッシュボード"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:231
+#: ../../source/portal-user-guide/statistic-chart/index.rst:235
 msgid "The sample charts aggregate on the custom fields declared in the ``custom-fields.yaml`` file of the ``portal-user-examples`` project, for example the :guilabel:`Group by` field ``Department`` and the :guilabel:`KPI` field ``SpendAmount``:"
 msgstr "サンプルチャートは、``portal-user-examples`` プロジェクトの ``custom-fields.yaml`` ファイルで宣言されたカスタムフィールドに基づいて集計されます。例えば、:guilabel:`Group by` フィールドの ``Department`` や :guilabel:`KPI` フィールドの ``SpendAmount`` です："
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:249
+#: ../../source/portal-user-guide/statistic-chart/index.rst:253
 #, python-brace-format
 msgid "``HasCmsValues: true`` lets the chart display the values of a custom field in the language of the user. The sample cases store the values ``DepA`` to ``DepD`` in the ``Department`` field, and the chart displays the labels defined in the CMS under ``/CustomFields/Cases/Department/Values/{value}``, for example ``Dep A`` in English and ``Abt A`` in German. Without this attribute, the chart displays the stored value ``DepA``."
 msgstr "``HasCmsValues: true`` を設定すると、チャートはカスタムフィールドの値をユーザーの言語で表示します。サンプルケースでは ``Department`` フィールドに ``DepA`` から ``DepD`` までの値が格納されており、チャートは CMS の ``/CustomFields/Cases/Department/Values/{value}`` の下で定義されたラベル、例えば英語では ``Dep A``、ドイツ語では ``Abt A`` を表示します。この属性がない場合、チャートは格納された値 ``DepA`` を表示します。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:255
+#: ../../source/portal-user-guide/statistic-chart/index.rst:259
 msgid "Refer to :doc-url:`Custom Fields </reference/configuration/custom-fields.html>` for more information about declaring custom fields, and to :doc-url:`Localize Label, Description, Category and Values </reference/configuration/custom-fields.html#localize-label-description-category-and-values>` for more information about the CMS values."
 msgstr "カスタムフィールドの宣言についての詳細は :doc-url:`カスタムフィールド </reference/configuration/custom-fields.html>` を、CMS値についての詳細は :doc-url:`ラベル、説明、カテゴリおよび値のローカライズ </reference/configuration/custom-fields.html#localize-label-description-category-and-values>` をご参照ください。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:260
+#: ../../source/portal-user-guide/statistic-chart/index.rst:264
 msgid "You can also view the configuration of these example statistic widgets in a similar way with other statistic widgets, follow these steps:"
 msgstr "また、他の統計ウィジェットと同様の方法で、これらの統計ウィジェットの例の設定を確認することも可能です。以下の手順に従ってください："
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:262
+#: ../../source/portal-user-guide/statistic-chart/index.rst:266
 msgid "In the dashboard configuration page, click the :guilabel:`Add widget` button."
 msgstr "ダッシュボード設定ページで、:guilabel:`ウィジェットの追加` ボタンをクリックします。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:263
+#: ../../source/portal-user-guide/statistic-chart/index.rst:267
 msgid "Select :guilabel:`Edit` to review their configurations."
 msgstr "設定を確認するには、:guilabel:`編集` を選択してください。"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:265
+#: ../../source/portal-user-guide/statistic-chart/index.rst:269
 msgid "|statistic-config|"
 msgstr "|statistic-config|"
 
-#: ../../source/portal-user-guide/statistic-chart/index.rst:303
+#: ../../source/portal-user-guide/statistic-chart/index.rst:307
 msgid "Statistic configuration example"
 msgstr "統計設定例"
 
@@ -9397,3 +9410,6 @@ msgstr ":ref:`🔑ShareTaskDetailsLink <ShareTaskDetailsLink>`"
 
 #~ msgid "|process-default-image-values|"
 #~ msgstr "|process-default-image-values|"
+
+#~ msgid "**Actions**: Edit and Delete operations accessible via the overflow menu"
+#~ msgstr "**操作**: オーバーフローメニューからアクセス可能な編集および削除操作"
