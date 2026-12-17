@@ -522,7 +522,7 @@ jobs:
             }
 
       - name: Report
-        uses: dorny/test-reporter@v3.2.0
+        uses: dorny/test-reporter@v3.3.1
         with:
           name: Portal unit tests
           path: 'AxonIvyPortal/portal-test/target/surefire-reports/TEST-*.xml'
