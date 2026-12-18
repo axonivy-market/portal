@@ -71,6 +71,13 @@
             <configuration>
               <artifactItems>
                 <artifactItem>
+                  <groupId>ch.ivyteam.ivy.project.portal</groupId>
+                  <artifactId>portal-guide</artifactId>
+                  <version>${portal10.version}</version>
+                  <type>zip</type>
+                  <outputDirectory>${pages.directory}/release/10.0</outputDirectory>
+                </artifactItem>
+                <artifactItem>
                   <groupId>com.axonivy.portal</groupId>
                   <artifactId>portal-guide</artifactId>
                   <version>${portal12.version}</version>
