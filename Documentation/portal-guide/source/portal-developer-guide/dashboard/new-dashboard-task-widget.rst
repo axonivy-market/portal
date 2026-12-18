@@ -219,8 +219,8 @@ Each column object in the ``columns`` array:
 ``headers`` (array, optional)
    Multilingual column headers: ``[{"locale": "en", "value": "Header"}]``
 
-``type`` (string, default: ``"STANDARD"``)
-   Column type: ``"STANDARD"``, ``"CUSTOM"``, ``"CUSTOM_CASE"`` or ``"CUSTOM_BUSINESS_CASE"``
+``type`` (string, default: ``"standard"``)
+   Column type: ``"standard"``, ``"custom"``, ``"custom_case"`` or ``"custom_business_case"``
 
 ``style`` (string, optional)
    Inline CSS for custom columns (e.g., ``"width: 110px"``)
@@ -263,7 +263,7 @@ You can predefine which column to show, and other attributes such as filter, for
 
       "columns": [
             {
-               "type": "CUSTOM",
+               "type": "custom",
                "field": "HIDE",
                "style": "width: 110px"
             }
@@ -275,7 +275,7 @@ You can predefine which column to show, and other attributes such as filter, for
 Besides attributes explained in the previous section, a custom column has two
 differences:
 
-   - ``type``: type of the widget column. There are two options: ``STANDARD`` and ``CUSTOM``.
+   - ``type``: type of the widget column. There are four options: ``standard``, ``custom`` (custom field of task), ``custom_case`` (custom field of subcase) and ``custom_business_case`` (custom field of business case).
 
    - ``field``: this attribute is the name of the task's custom field which will
      be used to get data for the column.
