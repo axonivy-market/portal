@@ -74,7 +74,7 @@ jobs:
 
       - name: Download screenshot artifacts of this commit
         id: get_screenshots_commit
-        uses: dawidd6/action-download-artifact@v21
+        uses: dawidd6/action-download-artifact@v28
         continue-on-error: true
         with:
           workflow: portal-document-screenshot-test.yml
@@ -101,7 +101,7 @@ jobs:
       - name: Download latest screenshot artifacts
         id: get_latest_screenshots
         if: steps.get_latest_screenshots_run.outputs.run_id != ''
-        uses: dawidd6/action-download-artifact@v21
+        uses: dawidd6/action-download-artifact@v28
         with:
           workflow: portal-document-screenshot-test.yml
           name: screenshots
