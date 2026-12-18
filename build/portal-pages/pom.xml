@@ -22,7 +22,7 @@
 
   <properties>
     <portal10.version>10.0.37</portal10.version>
-    <portal12.version>12.0.20</portal12.version>
+    <portal12.version>12.0.21</portal12.version>
     <portal14.version>14.0.3</portal14.version>
     <pages.directory>${project.build.directory}/portal</pages.directory>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
