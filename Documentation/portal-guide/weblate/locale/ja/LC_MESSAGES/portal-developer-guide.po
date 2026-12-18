@@ -11103,7 +11103,7 @@ msgstr ":ref:`🔑CaseReadAllOwnRoleInvolved <CaseReadAllOwnRoleInvolved>`"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:623
 msgid "Allows a user to **view cases involving their roles**, even if they never worked on the case personally."
-msgstr "ユーザーは、自身が担当したことのないケースでも、**自身のロールが関与するケースを表示**できます。"
+msgstr "ユーザーは、自身が担当したことのないケースでも、自身のロールが関与するケースを表示できます。"
 
 #: ../../source/portal-developer-guide/permissions/index.rst:626
 msgid "Department supervisors can see cases with tasks assigned to their roles."
