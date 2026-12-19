@@ -112,7 +112,7 @@ jobs:
         run: python3 build/schema/download_schema_packages.py
 
       - name: Upload complete site for preview or deployment
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: target/portal-pages/portal
           retention-days: 1
