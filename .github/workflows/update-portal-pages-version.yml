@@ -74,7 +74,7 @@ jobs:
 
       - name: Create or update release pin PR
         if: steps.update-pin.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ github.token }}
           base: master
