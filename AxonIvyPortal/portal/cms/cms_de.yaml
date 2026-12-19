@@ -1005,6 +1005,7 @@ ch.ivy.addon.portalkit.ui.jsf:
     uploadFileExists: Datei {0} ist bereits vorhanden
     uploadSucceed: Die Datei wurde erfolgreich hochgeladen
     uploadSucceedWithWarning: Die Datei wurde erfolgreich hochgeladen, aber das Skript-Scannen konnte nicht abgeschlossen werden, da die Datei verschlüsselt oder passwortgeschützt ist.
+    previewErrorMessage: ''
   emailSetting:
     dailySummary: Tägliche Zusammenfassung erhalten
     eMail: E-Mail
@@ -1790,6 +1791,7 @@ Labels:
   ToggleMenu: Menü umschalten
   ViewAllResults: Alle Ergebnisse anzeigen
   disabledUserPrefix: (inaktiv)
+  SelectProcess: ''
 patterns:
   datePattern: dd.MM.yyyy
   dateTimePattern: dd.MM.yyyy HH:mm
