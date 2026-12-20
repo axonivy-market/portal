@@ -134,7 +134,6 @@ public class CaseWidgetNewDashBoardPage extends TemplatePage {
     SelenideElement actionsMenuPanel = $("[id='" + menuId + "']").shouldBe(appear, DEFAULT_TIMEOUT);
     actionsMenuPanel.$$("a.ui-menuitem-link").filter(text("Filters")).first()
         .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
     $("[id$=':widget-saved-filters-items").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
@@ -308,7 +307,6 @@ public class CaseWidgetNewDashBoardPage extends TemplatePage {
         .$$("span[id$=':field-selection_label']").filter(text(filterLabel)).first().shouldBe(appear, DEFAULT_TIMEOUT);
 
     $(typeInput).shouldBe(getClickableCondition()).$("span[id$=':operator-selection_label']").click();
-    WaitHelper.waitPageNoAnimation();
 
     $$("li").filter(text(operator.getValue())).first().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
   }
@@ -469,18 +467,15 @@ public class CaseWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void waitTableLoaded() {
-    WaitHelper.waitPageNoAjaxAndAnimation();
     $(getLoadedLocator()).shouldNotHave(Condition.cssClass("hidden"), DEFAULT_TIMEOUT);
   }
 
   public boolean isExpandButtonAppear() {
-    WaitHelper.waitPageNoAjaxAndAnimation();
-    return getCaseWidgetHeader().$(".expand-link").isDisplayed();
+    return getCaseWidgetHeader().$(".expand-link").shouldBe(appear, DEFAULT_TIMEOUT).isDisplayed();
   }
 
   public boolean isWidgetInfomationIconAppear() {
-    WaitHelper.waitPageNoAjaxAndAnimation();
-    return getCaseWidgetHeader().$(".widget__info-sidebar-link").isDisplayed();
+    return getCaseWidgetHeader().$(".widget__info-sidebar-link").shouldBe(appear, DEFAULT_TIMEOUT).isDisplayed();
   }
 
   public int countSideStepItems(int caseIndex, String widgetId) {

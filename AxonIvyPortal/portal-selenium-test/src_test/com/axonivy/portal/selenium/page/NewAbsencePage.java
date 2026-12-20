@@ -14,7 +14,6 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 
 import com.axonivy.portal.selenium.common.DateTimePattern;
-import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
@@ -73,14 +72,12 @@ public class NewAbsencePage extends TemplatePage {
     openDeputyActionMenu(deputyIndex);
     $(String.format("[id$='absence-form:selected-deputy-panel:%d:change-deputy-type']", deputyIndex))
         .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAjaxAndAnimation();
   }
 
   public void removeDeputy(int deputyIndex) {
     openDeputyActionMenu(deputyIndex);
     $(String.format("[id$='absence-form:selected-deputy-panel:%d:delete-deputy']", deputyIndex))
         .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAjaxAndAnimation();
   }
 
   public List<String> getSelectedDeputyNames() {

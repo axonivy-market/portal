@@ -371,7 +371,6 @@ public class DashboardConfigurationPage extends TemplatePage {
       String label = option.getDomAttribute("data-item-label");
       option.scrollIntoView(ScrollIntoViewOptions.instant().block(Block.center)).click();
       panel.shouldBe(disappear, DEFAULT_TIMEOUT);
-      WaitHelper.waitPageNoAjaxAndAnimation();
       autocomplete.$$("span.ui-autocomplete-token-label").findBy(Condition.exactText(label))
           .shouldBe(appear, DEFAULT_TIMEOUT);
     }

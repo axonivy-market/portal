@@ -5,7 +5,6 @@ import org.openqa.selenium.WebElement;
 import com.axonivy.portal.selenium.common.ComplexFilterHelper;
 import com.axonivy.portal.selenium.common.FilterOperator;
 import com.axonivy.portal.selenium.common.FilterValueType;
-import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
 import static com.codeborne.selenide.Condition.appear;
@@ -236,7 +235,6 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
     getStandardFieldSelection().click();
     SelenideElement standardFieldPanel = $("div[id$='column-management-form:standard-field-selection_panel']");
     standardFieldPanel.shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAnimation();
     SelenideElement firstFieldElement = standardFieldPanel.$("li").shouldBe(getClickableCondition());
     String field = firstFieldElement.getText();
     firstFieldElement.click();
@@ -269,7 +267,6 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
     getCustomFieldSelection().click();
     SelenideElement customFieldPanel = $("span[id$='column-management-form:custom-field-selection_panel']");
     customFieldPanel.shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAnimation();
     return customFieldPanel.$("li[data-item-value='" + field + "']");
   }
 
@@ -292,7 +289,6 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
     getCustomFieldSelection().click();
     SelenideElement customFieldPanel = $("span[id$='column-management-form:custom-field-selection_panel']");
     customFieldPanel.shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAnimation();
     SelenideElement firstFieldElement = customFieldPanel.$("li").shouldBe(getClickableCondition());
     String field = firstFieldElement.getText();
     firstFieldElement.click();
@@ -322,7 +318,6 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
     getStandardFieldSelection().click();
     SelenideElement standardFieldPanel = $("div[id$='column-management-form:standard-field-selection_panel']");
     standardFieldPanel.shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAnimation();
     return standardFieldPanel.$("li[data-label='" + field + "']");
   }
   

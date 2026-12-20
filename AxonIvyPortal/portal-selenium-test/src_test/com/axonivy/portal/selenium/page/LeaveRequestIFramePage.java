@@ -10,7 +10,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 
-import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
@@ -64,27 +63,24 @@ public class LeaveRequestIFramePage extends TaskTemplateIFramePage {
 
   private void selectLeaveType(String leaveType) {
     waitForElementClickableThenClick("#leave-request\\:leave-type_label");
-    WaitHelper.waitPageNoAnimation();
     String leaveTypeSelector = "li[data-label='" + leaveType + "']";
-    waitForElementDisplayed(By.cssSelector(leaveTypeSelector), true);
-    waitForElementClickableThenClick(leaveTypeSelector);
+    $(leaveTypeSelector).shouldBe(Condition.appear, DEFAULT_TIMEOUT)
+        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
   }
 
   private void closePanelDatePicker(WebElement inputElement) {
-    WaitHelper.waitPageNoAnimation();
     inputElement.sendKeys(Keys.ESCAPE);
     By panel = By.id(inputElement.getDomAttribute("id").replace("_input", "_panel"));
     if ($(panel).exists()) {
-      waitForElementDisplayed(panel, false);
+      $(panel).shouldBe(Condition.disappear, DEFAULT_TIMEOUT);
     }
   }
 
   private void selectApprover(String approver) {
     findElementById("leave-request:approver_label").click();
-    WaitHelper.waitPageNoAnimation();
     String approverSelector = "li[data-label='" + approver + "']";
-    waitForElementDisplayed(By.cssSelector(approverSelector), true);
-    waitForElementClickableThenClick(approverSelector);
+    $(approverSelector).shouldBe(Condition.appear, DEFAULT_TIMEOUT)
+        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
   }
 
   public void enterApproverComment(String approverComment) {

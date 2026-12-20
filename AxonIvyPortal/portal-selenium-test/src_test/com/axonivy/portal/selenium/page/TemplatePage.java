@@ -515,7 +515,6 @@ public abstract class TemplatePage extends AbstractPage {
 
   public ChatPage getChat() {
     $(By.id("toggle-chat-panel-command")).shouldBe(appear, Duration.ofSeconds(5));
-    WaitHelper.waitPageNoAjaxAndAnimation();
     waitForElementClickableThenClick("[id$='toggle-chat-panel-command']");
     return new ChatPage();
   }

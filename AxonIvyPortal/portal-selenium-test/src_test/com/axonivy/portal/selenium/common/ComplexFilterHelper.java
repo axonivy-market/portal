@@ -43,11 +43,11 @@ public class ComplexFilterHelper {
 
   public static void selectFilterOperator(FilterOperator operator, int filterIndex) {
     var filterElement = getNewFilter(filterIndex);
-    filterElement.$("div[id$=':operator-selection']").shouldBe(appear, DEFAULT_TIMEOUT).shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    WaitHelper.waitForActionComplete(".dashboard-widget-filter__main-panel",
-        () -> $("div[id$=':operator-selection_panel'] [id$=':operator-selection_items']").$$("li")
-            .filter(text(operator.getValue())).first().click());
+    filterElement.$("div[id$=':operator-selection']").shouldBe(appear, DEFAULT_TIMEOUT)
+        .shouldBe(getClickableCondition()).click();
+    $("div[id$=':operator-selection_panel'] [id$=':operator-selection_items']").$$("li")
+        .filter(text(operator.getValue())).first().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    filterElement.$("span[id$=':operator-selection_label']").shouldHave(text(operator.getValue()), DEFAULT_TIMEOUT);
   }
 
   public static void inputValueOnLatestFilter(FilterValueType type, Object... values) {
@@ -118,13 +118,11 @@ public class ComplexFilterHelper {
 
   private static void handleFilterState(SelenideElement filterElement, Object... values) {
     filterElement.$("div[id$=':states']").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
     for (int i = 0; i < values.length; i++) {
       getValueOfCheckBox(String.valueOf(values[i])).shouldBe(getClickableCondition()).click();
-      WaitHelper.waitPageNoAjaxAndAnimation();
     }
     getCloseCheckBox().shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAjaxAndAnimation();
+    $("div.ui-selectcheckboxmenu-panel").shouldBe(Condition.hidden, DEFAULT_TIMEOUT);
   }
 
   private static void handleFilterText(SelenideElement filterElement, Object... values) {
@@ -132,12 +130,10 @@ public class ComplexFilterHelper {
         .shouldBe(Condition.editable);
     for (int i = 0; i < values.length; i++) {
       textField.clear();
-      String textFieldIdSelector = "[id=\"" + textField.getAttribute("id")
-          + "\"]";
-      textField.sendKeys(String.valueOf(values[i]));
-      WaitHelper.waitForActionComplete(textFieldIdSelector, () -> {
-        textField.pressEnter();
-      });
+      String value = String.valueOf(values[i]);
+      textField.sendKeys(value);
+      textField.pressEnter();
+      textField.shouldBe(Condition.empty, DEFAULT_TIMEOUT);
     }
   }
   
@@ -158,7 +154,6 @@ public class ComplexFilterHelper {
 
     var periodTypeSelection = $("div[id$=':period-type-panel']").shouldBe(getClickableCondition());
     periodTypeSelection.click();
-    WaitHelper.waitPageNoAnimation();
 
     $$("li").filter(text(String.valueOf(values[1]))).first().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT)
         .click();
@@ -169,7 +164,6 @@ public class ComplexFilterHelper {
   private static void handleFilterDateCurrent(SelenideElement filterElement, Object... values) {
     var date_current = filterElement.$("[id$=':current-period-selection']").shouldBe(getClickableCondition());
     date_current.click();
-    WaitHelper.waitPageNoAnimation();
     var selectPanel = $("div[id$=':current-period-selection_panel']").shouldBe(appear);
     selectPanel.$$("ul li").filter(text(String.valueOf(values[0]))).first().shouldBe(getClickableCondition())
         .click();
@@ -297,7 +291,6 @@ public class ComplexFilterHelper {
 
   private static void filterCategories(SelenideElement filterEl, String... categories) {
     filterEl.$("[id$=':widget-filter-category']").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
     var categoriesPanel = $("[id$=':widget-filter-category-panel']").shouldBe(appear, DEFAULT_TIMEOUT);
     categoriesPanel.$("[id$=':widget-category-filter-tree']").$$(".ui-chkbox").first().shouldBe(getClickableCondition())
         .click();

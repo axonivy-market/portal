@@ -380,7 +380,7 @@ public class TaskDetailsPage extends TemplatePage {
     waitForElementDisplayed(By.cssSelector("[id$=':priority-form:priority-select-menu_label']"),
         true);
     findElementByCssSelector("[id$=':priority-form:priority-select-menu_label']").click();
-    WaitHelper.waitPageNoAnimation();
+    $("[id$=':priority-form:priority-select-menu_panel']").shouldBe(appear, DEFAULT_TIMEOUT);
     SelenideElement prioritySelectElement = findElementByCssSelector(
         String.format("[id$=':priority-form:priority-select-menu_%d']", priorityValue));
     waitForElementDisplayed(prioritySelectElement, true);

@@ -299,7 +299,7 @@ public class TaskTemplatePage extends TemplatePage {
 
   public void inputSideStepInfoTaskLevel() {
     $("div[id='side-step-process-form:side-step-process-select']").click();
-    WaitHelper.waitPageNoAnimation();
+    $("[id='side-step-process-form:side-step-process-select_items']").shouldBe(appear, DEFAULT_TIMEOUT);
     clickByJavaScript($("[id='side-step-process-form:side-step-process-select_items']").$$("li").filter(Condition.text("Side step: Ask for more details")).first());
     // Wait for this panel's own closing transition to finish before touching the next field -
     // otherwise its still-closing overlay can intercept the next dropdown's open-click, which is
@@ -315,7 +315,7 @@ public class TaskTemplatePage extends TemplatePage {
     selectionItems.get(0).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
 
     $("div[id='side-step-process-form:step-type']").click();
-    WaitHelper.waitPageNoAnimation();
+    $("[id='side-step-process-form:step-type_panel']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
     SelenideElement stepTypePanel = $("[id='side-step-process-form:step-type_panel']")
         .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
     stepTypePanel.$$("li").filter(Condition.text("Start a background task (parallel)")).first()
@@ -327,7 +327,7 @@ public class TaskTemplatePage extends TemplatePage {
 
   public void inputSideStepInfoCaseLevel(int numberOfConfig) {
     $("div[id='side-step-process-form:side-step-process-select']").click();
-    WaitHelper.waitPageNoAnimation();
+    $("[id='side-step-process-form:side-step-process-select_items']").shouldBe(appear, DEFAULT_TIMEOUT);
     assertEquals($("[id='side-step-process-form:side-step-process-select_items']").$$("li").size(), numberOfConfig);
 
     clickByJavaScript($("[id='side-step-process-form:side-step-process-select_items']").$$("li").filter(Condition.text("Side step: CEO Approval")).first());
@@ -342,7 +342,7 @@ public class TaskTemplatePage extends TemplatePage {
     selectionItems.get(0).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
 
     $("div[id='side-step-process-form:step-type']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
+    $("[id='side-step-process-form:step-type_panel']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
     SelenideElement stepTypePanel = $("[id='side-step-process-form:step-type_panel']")
         .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
     stepTypePanel.$$("li").filter(Condition.text("Custom parallel title")).first()
@@ -365,7 +365,7 @@ public class TaskTemplatePage extends TemplatePage {
 
   public int getNumberOfConfigForSideStep() {
     $("div[id='side-step-process-form:side-step-process-select']").click();
-    WaitHelper.waitPageNoAnimation();
+    $("[id='side-step-process-form:side-step-process-select_items']").shouldBe(appear, DEFAULT_TIMEOUT);
     return $("[id='side-step-process-form:side-step-process-select_items']").$$("li").size();
   }
 
@@ -373,7 +373,7 @@ public class TaskTemplatePage extends TemplatePage {
     driver.switchTo().frame("iFrame");
 
     $("div[id='leave-request:approver']").shouldBe(clickable(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
+    $("[id='leave-request:approver_items']").shouldBe(appear, DEFAULT_TIMEOUT);
     $("[id='leave-request:approver_items']").$$("li").filter(Condition.text("Portal Admin User")).first().click();
     // Wait for this panel's own closing transition to finish before touching the next field -
     // otherwise its still-closing overlay can intercept the next dropdown's open-click, which is
@@ -381,7 +381,7 @@ public class TaskTemplatePage extends TemplatePage {
     waitForElementDisplayed($("[id='leave-request:approver_panel']"), false);
 
     $("div[id='leave-request:leave-type']").shouldBe(clickable(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
+    $("[id='leave-request:leave-type_items']").shouldBe(appear, DEFAULT_TIMEOUT);
     $("[id='leave-request:leave-type_items']").$$("li").filter(Condition.text("Maternity Leave")).first().click();
     waitForElementDisplayed($("[id='leave-request:leave-type_panel']"), false);
 

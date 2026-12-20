@@ -1,6 +1,5 @@
 package com.axonivy.portal.selenium.page;
 
-import static com.codeborne.selenide.Condition.disappear;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 
@@ -11,7 +10,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 
-import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
@@ -75,40 +73,30 @@ public class LeaveRequestPage extends TaskTemplateIFramePage {
   }
 
   private void selectLeaveType(String leaveType) {
-    boolean isPanelDisplayed = false;
-    while(!isPanelDisplayed) {
-      waitForElementClickableThenClick("[id='leave-request:leave-type']");
-      isPanelDisplayed = $("[id='leave-request:leave-type_panel']").isDisplayed();
-    }
-    WaitHelper.waitPageNoAnimation();
-
+    $("[id='leave-request:leave-type']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    $("[id='leave-request:leave-type_panel']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
     String leaveTypeSelector = "li[data-label='" + leaveType + "']";
-    waitForElementDisplayed(By.cssSelector(leaveTypeSelector), true);
-    waitForElementClickableThenClick(leaveTypeSelector);
-    waitForElementDisplayed($("[id='leave-request:leave-type_panel']"), false);
+    $(leaveTypeSelector).shouldBe(Condition.appear, DEFAULT_TIMEOUT)
+        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    $("[id='leave-request:leave-type_label']").shouldHave(Condition.text(leaveType), DEFAULT_TIMEOUT);
   }
 
   private void closePanelDatePicker(WebElement inputElement) {
-    WaitHelper.waitPageNoAnimation();
-    inputElement.sendKeys(Keys.ESCAPE);
+    inputElement.sendKeys(Keys.ENTER);
     By panel = By.id(inputElement.getDomAttribute("id").replace("_input", "_panel"));
     if ($(panel).exists()) {
-      waitForElementDisplayed(panel, false);
+      $(panel).shouldBe(Condition.disappear, DEFAULT_TIMEOUT);
     }
   }
 
-  private void selectApprover(String approver) {
-    boolean isPanelDisplayed = false;
-    while(!isPanelDisplayed) {
-      waitForElementClickableThenClick("[id='leave-request:approver']");
-      isPanelDisplayed = $("[id='leave-request:approver_panel']").isDisplayed();
-    }
-    WaitHelper.waitPageNoAnimation();
 
+  private void selectApprover(String approver) {
+    $("[id='leave-request:approver']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    $("[id='leave-request:approver_panel']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
     String approverSelector = "li[data-label='" + approver + "']";
-    waitForElementDisplayed(By.cssSelector(approverSelector), true);
-    waitForElementClickableThenClick(approverSelector);
-    waitForElementDisplayed($("[id='leave-request:approver_panel']"), false);
+    $(approverSelector).shouldBe(Condition.appear, DEFAULT_TIMEOUT)
+        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    $("[id='leave-request:approver_label']").shouldHave(Condition.text(approver), DEFAULT_TIMEOUT);
   }
 
   public void enterApproverComment(String approverComment) {

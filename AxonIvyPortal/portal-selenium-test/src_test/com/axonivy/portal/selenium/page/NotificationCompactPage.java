@@ -2,7 +2,6 @@ package com.axonivy.portal.selenium.page;
 
 import static com.codeborne.selenide.Selenide.$;
 
-import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.Condition;
 
 public class NotificationCompactPage extends TemplatePage {
@@ -19,7 +18,6 @@ public class NotificationCompactPage extends TemplatePage {
 
   public void openNotificationMoreActionsMenu() {
     $("button[id$=':notification-more-option_button']").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
   }
   
   public void clickNotificationSettingMenuItem() {

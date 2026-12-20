@@ -34,7 +34,6 @@ public class UserProfilePage extends TemplatePage {
 
   public void selectLanguage(int newLanguage) {
     $(LANGUAGE_SELECTION_SELECTOR).shouldBe(Condition.appear, DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
     $("li[id$='language-selection_" + newLanguage + "']").shouldBe(Condition.appear, DEFAULT_TIMEOUT).click();
     $(LANGUAGE_SELECTION_SELECTOR).shouldBe(Condition.appear);
   }
@@ -95,7 +94,6 @@ public class UserProfilePage extends TemplatePage {
   public void changeNewDashboardPageToCase() {
     String newdashboardpageLabel = "my-profile-form:homepage_label";
     $("[id='" + newdashboardpageLabel + "']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
     String caseItemCssSelector = "li.ui-selectonemenu-item[data-label='Cases']";
     $(caseItemCssSelector).shouldBe(appear, DEFAULT_TIMEOUT).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
     $("[id='" + newdashboardpageLabel + "']").shouldBe(appear, DEFAULT_TIMEOUT).shouldHave(Condition.text("Cases"),
@@ -114,7 +112,6 @@ public class UserProfilePage extends TemplatePage {
   public void restoreDefaultNotificationSettings() {
     $("[id='my-profile-form:restore-to-default-button']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
     clickByJavaScript($("[id='my-profile-form:restore-to-default-button']"));
-    WaitHelper.waitPageNoAjaxAndAnimation();
   }
 
   public void unsubscribeAllChannels() {
@@ -127,7 +124,7 @@ public class UserProfilePage extends TemplatePage {
         isUnsubcribed = checkboxElem.$("span.ui-chkbox-icon").has(Condition.cssClass("ui-icon-closethick"));
         if (!isUnsubcribed) {
           checkboxElem.click();
-          WaitHelper.waitPageNoAjaxAndAnimation();
+          checkboxElem.$("span.ui-chkbox-icon").shouldHave(Condition.cssClass("ui-icon-closethick"), DEFAULT_TIMEOUT);
         }
       }
     });
@@ -143,7 +140,7 @@ public class UserProfilePage extends TemplatePage {
         isSubcribed = checkboxElem.$("span.ui-chkbox-icon").has(Condition.cssClass("ui-icon-check"));
         if (!isSubcribed) {
           checkboxElem.click();
-          WaitHelper.waitPageNoAjaxAndAnimation();
+          checkboxElem.$("span.ui-chkbox-icon").shouldHave(Condition.cssClass("ui-icon-check"), DEFAULT_TIMEOUT);
         }
       }
     });
