@@ -320,7 +320,7 @@ public class TopMenuTaskWidgetPage extends TaskWidgetNewDashBoardPage {
   public void pinTaskByIndex(int taskIndex) {
     clickOnTaskActionLink(taskIndex);
     clickTaskAction(taskIndex, "Pin");
-    WaitHelper.waitPageNoAjaxAndAnimation();
+    $(taskWidgetId).$("tr[data-ri='" + taskIndex + "'] .si-pin-bold").shouldBe(appear, DEFAULT_TIMEOUT);
   }
   
   public void verifyTaskNumber(int number) {

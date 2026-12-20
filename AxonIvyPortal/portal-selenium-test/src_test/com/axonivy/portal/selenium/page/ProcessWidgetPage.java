@@ -339,7 +339,6 @@ public class ProcessWidgetPage extends TemplatePage {
         .scrollIntoView(ScrollIntoViewOptions.instant().block(Block.center))
         .click();
     panel.shouldBe(disappear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAjaxAndAnimation();
     $("[id$='process-widget:edit-process-form:role-autocomplete-for-editing-external-link']")
         .$$("span.ui-autocomplete-token-label").findBy(Condition.exactText(rolePermission))
         .shouldBe(appear, DEFAULT_TIMEOUT);

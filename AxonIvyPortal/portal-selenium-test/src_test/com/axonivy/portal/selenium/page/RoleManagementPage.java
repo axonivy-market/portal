@@ -222,7 +222,6 @@ public class RoleManagementPage extends TemplatePage {
   public void clickOnCloseAssignUsersButton() {
     waitForElementClickableThenClick($("button[id$=':role-management-component:cancel-update-users']"));
     waitForElementDisplayed(getRoleDetailsDialog(), false);
-    WaitHelper.waitPageNoAjaxAndAnimation();
   }
 
   public void filterRoleTreeTableByRoleName(String roleName) {
@@ -238,16 +237,15 @@ public class RoleManagementPage extends TemplatePage {
 
   public void removeAllUsersOfRole(String roleName) {
     clickOnAssignUsersToRole(roleName);
-    waitForElementDisplayed(By.cssSelector("[id$=':manage-role-details-form:users-of-role-table']"), true);
-    removeUserOfRole(0);
-  }
-
-  private void removeUserOfRole(int index) {
-    waitForElementDisplayed(By.cssSelector("[id$=':manage-role-details-form:users-of-role-table_data']"), true);
-    if ($(By.cssSelector("a[id$=':delete-user-link']")).exists() && $$("a[id$=':delete-user-link']").size() > 0) {
-      waitForElementClickableThenClick($$("a[id$=':delete-user-link']").get(index));
-      WaitHelper.waitPageNoAjaxAndAnimation();
-      removeUserOfRole(0);
+    SelenideElement users = $("[id$=':manage-role-details-form:users-of-role-table_data']")
+        .shouldBe(Condition.appear, DEFAULT_TIMEOUT);
+    ElementsCollection deleteLinks = users.$$("a[id$=':delete-user-link']:not(.ui-state-disabled)");
+    while (!deleteLinks.isEmpty()) {
+      SelenideElement deleteLink = deleteLinks.first();
+      String userName = deleteLink.closest("tr").$("span[id$=':username']").getText();
+      waitForElementClickableThenClick(deleteLink);
+      users.$$("span[id$=':username']").filter(Condition.exactText(userName))
+          .shouldHave(CollectionCondition.size(0), DEFAULT_TIMEOUT);
     }
   }
 

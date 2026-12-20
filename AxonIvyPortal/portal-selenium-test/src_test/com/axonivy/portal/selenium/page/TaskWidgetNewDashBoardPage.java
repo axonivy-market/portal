@@ -738,6 +738,7 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
   
   public void clickSaveButton() {
     $("button[id$='column-management-save-btn']").shouldBe(appear, DEFAULT_TIMEOUT).click();
+    $("div[id$=':column-management-dialog']").shouldBe(disappear, DEFAULT_TIMEOUT);
   }
 
   public void saveWidgetConfiguration() {

@@ -14,7 +14,6 @@ import org.openqa.selenium.interactions.Actions;
 
 import com.axonivy.portal.selenium.common.FileHelper;
 import com.axonivy.portal.selenium.common.Sleeper;
-import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.ScrollIntoViewOptions;
@@ -322,7 +321,6 @@ public class DashboardConfigurationPage extends TemplatePage {
       String label = option.getDomAttribute("data-item-label");
       option.scrollIntoView(ScrollIntoViewOptions.instant().block(Block.center)).click();
       panel.shouldBe(disappear, DEFAULT_TIMEOUT);
-      WaitHelper.waitPageNoAjaxAndAnimation();
       autocomplete.$$("span.ui-autocomplete-token-label").findBy(Condition.exactText(label))
           .shouldBe(appear, DEFAULT_TIMEOUT);
     }
