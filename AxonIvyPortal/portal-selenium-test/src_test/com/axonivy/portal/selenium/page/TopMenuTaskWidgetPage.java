@@ -320,7 +320,8 @@ public class TopMenuTaskWidgetPage extends TaskWidgetNewDashBoardPage {
   public void pinTaskByIndex(int taskIndex) {
     clickOnTaskActionLink(taskIndex);
     clickTaskAction(taskIndex, "Pin");
-    WaitHelper.waitPageNoAjaxAndAnimation();
+    getAllTaskActions(taskIndex).filter(Condition.exactText("Unpin"))
+        .shouldHave(CollectionCondition.size(1), DEFAULT_TIMEOUT);
   }
   
   public void verifyTaskNumber(int number) {
