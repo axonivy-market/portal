@@ -16,7 +16,6 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.axonivy.portal.selenium.common.Sleeper;
-import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
@@ -51,7 +50,6 @@ public class AbsencePage extends TemplatePage {
     SelenideElement tabHeader = $(ABSENCES_TAB_HEADER);
     if (tabHeader.exists() && !isTabActive(tabHeader)) {
       tabHeader.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-      WaitHelper.waitPageNoAjaxAndAnimation();
     }
     assertAbsencesTabActive();
   }
@@ -130,8 +128,7 @@ public class AbsencePage extends TemplatePage {
     SelenideElement searchInput = $(".substitute-table input[id$='globalFilter']").shouldBe(appear, DEFAULT_TIMEOUT);
     searchInput.click();
     searchInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-    Sleeper.sleep(500);
-    WaitHelper.waitPageNoAjaxAndAnimation();
+    searchInput.shouldBe(Condition.empty, DEFAULT_TIMEOUT);
   }
 
   public void pressEnterInMySubstitutesSearch() {
@@ -146,8 +143,7 @@ public class AbsencePage extends TemplatePage {
     SelenideElement searchInput = $(".substitution-table input[id$='globalFilter']").shouldBe(appear, DEFAULT_TIMEOUT);
     searchInput.click();
     searchInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-    Sleeper.sleep(500);
-    WaitHelper.waitPageNoAjaxAndAnimation();
+    searchInput.shouldBe(Condition.empty, DEFAULT_TIMEOUT);
   }
 
   public void pressEnterInSubstitutionSearch() {
@@ -308,7 +304,6 @@ public class AbsencePage extends TemplatePage {
     panel.$$("li.ui-selectonemenu-item").findBy(Condition.attribute("data-label", displayName))
         .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
     panel.shouldBe(disappear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAjaxAndAnimation();
     selectTrigger.$(".ui-selectonemenu-label").shouldHave(Condition.exactText(displayName), DEFAULT_TIMEOUT);
   }
 

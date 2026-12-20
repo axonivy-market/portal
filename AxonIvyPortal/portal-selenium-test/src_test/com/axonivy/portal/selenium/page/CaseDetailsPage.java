@@ -951,9 +951,7 @@ public class CaseDetailsPage extends TemplatePage {
   public void uploadDocumentWithoutError(String pathToFile) {
     openAddDocumentDialogAndUploadDocument(pathToFile);
     $("span[class$='ui-messages-info-summary']").shouldBe(appear, DEFAULT_TIMEOUT);
-    $("button[id$='document:document-upload-close-command']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT)
-        .click();
-    WaitHelper.waitPageNoAjaxAndAnimation();
+    closeUploadDocumentDialog();
   }
 
   public void uploadDocument(String pathToFile) {
@@ -985,7 +983,6 @@ public class CaseDetailsPage extends TemplatePage {
   public void closeUploadDocumentDialog() {
     $("button[id$='document-upload-close-command']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
     $("[id$='document:document-upload-dialog']").shouldBe(disappear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAjaxAndAnimation();
   }
 
   public ElementsCollection findDocumentItemInCaseDetailsDocumentTable() {

@@ -878,7 +878,6 @@ public class NewDashboardPage extends TemplatePage {
     SelenideElement actionsMenuPanel = openWidgetActionsMenu(index);
     actionsMenuPanel.$$("a.ui-menuitem-link").filter(Condition.text("Filters")).first()
         .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
     $("[id$=':widget-saved-filters-items']").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 

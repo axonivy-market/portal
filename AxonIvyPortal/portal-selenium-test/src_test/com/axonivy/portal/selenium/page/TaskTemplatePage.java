@@ -4,7 +4,6 @@ import static com.codeborne.selenide.Condition.appear;
 import static com.codeborne.selenide.Condition.disappear;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.stream.IntStream;
 
@@ -13,6 +12,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 
 import com.axonivy.portal.selenium.common.NavigationHelper;
+import com.axonivy.portal.selenium.common.SelectOneMenu;
 import com.axonivy.portal.selenium.common.Sleeper;
 import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.CollectionCondition;
@@ -298,13 +298,12 @@ public class TaskTemplatePage extends TemplatePage {
   }
 
   public void inputSideStepInfoTaskLevel() {
-    $("div[id='side-step-process-form:side-step-process-select']").click();
-    WaitHelper.waitPageNoAnimation();
-    clickByJavaScript($("[id='side-step-process-form:side-step-process-select_items']").$$("li").filter(Condition.text("Side step: Ask for more details")).first());
-    // Wait for this panel's own closing transition to finish before touching the next field -
-    // otherwise its still-closing overlay can intercept the next dropdown's open-click, which is
-    // a silent no-op (the item-click handler only binds once a panel is genuinely open).
-    waitForElementDisplayed($("[id='side-step-process-form:side-step-process-select_panel']"), false);
+    var process = $(By.id("side-step-process-form:side-step-process-select"));
+    var panel = SelectOneMenu.open(process);
+    panel.$$("li").findBy(Condition.text("Side step: Ask for more details"))
+        .shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
+    panel.shouldBe(disappear, DEFAULT_TIMEOUT);
+    $(By.id("side-step-process-form:step-type")).shouldBe(appear, DEFAULT_TIMEOUT);
 
     $("input[id$=':assignee_input']").shouldBe(clickable(), DEFAULT_TIMEOUT).click();
     SelenideElement assigneeInput = $("input[id$=':assignee_input']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
@@ -314,24 +313,19 @@ public class TaskTemplatePage extends TemplatePage {
         .shouldBe(Condition.appear, DEFAULT_TIMEOUT).findAll(".ui-autocomplete-item");
     selectionItems.get(0).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
 
-    $("div[id='side-step-process-form:step-type']").click();
-    WaitHelper.waitPageNoAnimation();
-    SelenideElement stepTypePanel = $("[id='side-step-process-form:step-type_panel']")
-        .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
-    stepTypePanel.$$("li").filter(Condition.text("Start a background task (parallel)")).first()
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    waitForElementDisplayed(stepTypePanel, false);
+    SelectOneMenu.select($(By.id("side-step-process-form:step-type")), "Start a background task (parallel)");
 
     $("button[id='side-step-process-submit-button']").click();
   }
 
   public void inputSideStepInfoCaseLevel(int numberOfConfig) {
-    $("div[id='side-step-process-form:side-step-process-select']").click();
-    WaitHelper.waitPageNoAnimation();
-    assertEquals($("[id='side-step-process-form:side-step-process-select_items']").$$("li").size(), numberOfConfig);
-
-    clickByJavaScript($("[id='side-step-process-form:side-step-process-select_items']").$$("li").filter(Condition.text("Side step: CEO Approval")).first());
-    waitForElementDisplayed($("[id='side-step-process-form:side-step-process-select_panel']"), false);
+    var process = $(By.id("side-step-process-form:side-step-process-select"));
+    var panel = SelectOneMenu.open(process);
+    panel.$$("li").shouldHave(CollectionCondition.size(numberOfConfig), DEFAULT_TIMEOUT);
+    panel.$$("li").findBy(Condition.text("Side step: CEO Approval"))
+        .shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
+    panel.shouldBe(disappear, DEFAULT_TIMEOUT);
+    $(By.id("side-step-process-form:step-type")).shouldBe(appear, DEFAULT_TIMEOUT);
 
     $("input[id$=':assignee_input']").shouldBe(clickable(), DEFAULT_TIMEOUT).click();
     SelenideElement assigneeInput = $("input[id$=':assignee_input']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
@@ -341,13 +335,7 @@ public class TaskTemplatePage extends TemplatePage {
         .shouldBe(Condition.appear, DEFAULT_TIMEOUT).findAll(".ui-autocomplete-item");
     selectionItems.get(0).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
 
-    $("div[id='side-step-process-form:step-type']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    SelenideElement stepTypePanel = $("[id='side-step-process-form:step-type_panel']")
-        .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
-    stepTypePanel.$$("li").filter(Condition.text("Custom parallel title")).first()
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    waitForElementDisplayed(stepTypePanel, false);
+    SelectOneMenu.select($(By.id("side-step-process-form:step-type")), "Custom parallel title");
 
     $("button[id='side-step-process-submit-button']").click();
   }
@@ -364,26 +352,15 @@ public class TaskTemplatePage extends TemplatePage {
   }
 
   public int getNumberOfConfigForSideStep() {
-    $("div[id='side-step-process-form:side-step-process-select']").click();
-    WaitHelper.waitPageNoAnimation();
-    return $("[id='side-step-process-form:side-step-process-select_items']").$$("li").size();
+    var panel = SelectOneMenu.open($(By.id("side-step-process-form:side-step-process-select")));
+    return panel.$$("li").shouldHave(CollectionCondition.sizeGreaterThan(0), DEFAULT_TIMEOUT).size();
   }
 
   public void inputLeaveRequestInfo() {
     driver.switchTo().frame("iFrame");
 
-    $("div[id='leave-request:approver']").shouldBe(clickable(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    $("[id='leave-request:approver_items']").$$("li").filter(Condition.text("Portal Admin User")).first().click();
-    // Wait for this panel's own closing transition to finish before touching the next field -
-    // otherwise its still-closing overlay can intercept the next dropdown's open-click, which is
-    // a silent no-op (the item-click handler only binds once a panel is genuinely open).
-    waitForElementDisplayed($("[id='leave-request:approver_panel']"), false);
-
-    $("div[id='leave-request:leave-type']").shouldBe(clickable(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    $("[id='leave-request:leave-type_items']").$$("li").filter(Condition.text("Maternity Leave")).first().click();
-    waitForElementDisplayed($("[id='leave-request:leave-type_panel']"), false);
+    SelectOneMenu.select($(By.id("leave-request:approver")), "Portal Admin User");
+    SelectOneMenu.select($(By.id("leave-request:leave-type")), "Maternity Leave");
 
     $("textarea[id='leave-request:requester-comment']").sendKeys("Requester comment");
     $("button[id='leave-request:button-submit']").click();

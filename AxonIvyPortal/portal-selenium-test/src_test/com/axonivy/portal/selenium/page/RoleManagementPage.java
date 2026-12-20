@@ -238,15 +238,16 @@ public class RoleManagementPage extends TemplatePage {
   public void removeAllUsersOfRole(String roleName) {
     clickOnAssignUsersToRole(roleName);
     waitForElementDisplayed(By.cssSelector("[id$=':manage-role-details-form:users-of-role-table']"), true);
-    removeUserOfRole(0);
-  }
-
-  private void removeUserOfRole(int index) {
-    waitForElementDisplayed(By.cssSelector("[id$=':manage-role-details-form:users-of-role-table_data']"), true);
-    if ($(By.cssSelector("a[id$=':delete-user-link']")).exists() && $$("a[id$=':delete-user-link']").size() > 0) {
-      waitForElementClickableThenClick($$("a[id$=':delete-user-link']").get(index));
-      WaitHelper.waitPageNoAjaxAndAnimation();
-      removeUserOfRole(0);
+    var table = $("[id$=':manage-role-details-form:users-of-role-table_data']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
+    String deleteLink = "a[id$=':delete-user-link']:not(.ui-state-disabled)";
+    var links = table.$$(deleteLink);
+    while (!links.isEmpty()) {
+      var link = links.first();
+      String user = link.closest("tr").getDomAttribute("data-rk");
+      waitForElementClickableThenClick(link);
+      // A new row may fill the same position on a paginated table.
+      table.$$("tr").findBy(Condition.attribute("data-rk", user)).$(deleteLink)
+          .shouldNot(Condition.exist, DEFAULT_TIMEOUT);
     }
   }
 

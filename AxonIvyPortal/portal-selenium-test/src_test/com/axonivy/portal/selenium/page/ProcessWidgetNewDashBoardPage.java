@@ -8,7 +8,6 @@ import static com.codeborne.selenide.Selenide.$$;
 
 import org.openqa.selenium.Keys;
 
-import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 
@@ -126,12 +125,10 @@ public class ProcessWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public boolean isExpandButtonAppear() {
-    WaitHelper.waitPageNoAjaxAndAnimation();
-    return getProcessWidgetHeader().$("[id*=':toggle-fullscreen-item-']").exists();
+    return hasWidgetAction(getProcessWidgetHeader(), ".toggle-fullscreen-item");
   }
 
   public boolean isWidgetInfoIconAppear() {
-    WaitHelper.waitPageNoAjaxAndAnimation();
-    return getProcessWidgetHeader().$("[id*=':info-menu-item-']").exists();
+    return hasWidgetAction(getProcessWidgetHeader(), "[id*=':info-menu-item-']");
   }
 }

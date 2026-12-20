@@ -16,6 +16,7 @@ import org.openqa.selenium.WebElement;
 import com.axonivy.portal.selenium.common.ComplexFilterHelper;
 import com.axonivy.portal.selenium.common.FilterOperator;
 import com.axonivy.portal.selenium.common.FilterValueType;
+import com.axonivy.portal.selenium.common.SelectOneMenu;
 import com.axonivy.portal.selenium.common.Sleeper;
 import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.CollectionCondition;
@@ -109,8 +110,7 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
     SelenideElement actionsMenuPanel = openWidgetActionsMenu();
     actionsMenuPanel.$$("a.ui-menuitem-link").filter(text("Filters")).first()
         .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    $("[id$=':widget-saved-filters-items").shouldBe(appear, DEFAULT_TIMEOUT);
+    $("[id$=':widget-saved-filters-items']").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
   public SelenideElement openWidgetActionsMenu() {
@@ -475,7 +475,6 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
 
   public void pressEscapeKey() {
     Selenide.actions().sendKeys(Keys.ESCAPE).perform();
-    WaitHelper.waitPageNoAnimation();
   }
 
   public void waitForFilterDialogDisappear() {
@@ -724,29 +723,11 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public boolean isExpandButtonAppear() {
-    WaitHelper.waitPageNoAjaxAndAnimation();
-    SelenideElement actionsMenuButton = getTaskWidgetHeader().$("button[id$=':actions-menu-button_button']")
-        .shouldBe(appear, DEFAULT_TIMEOUT);
-    waitForElementClickableThenClick(actionsMenuButton);
-    String menuId = actionsMenuButton.getAttribute("id").replace("_button", "_menu");
-    SelenideElement actionsMenuPanel = $("[id='" + menuId + "']").shouldBe(appear, DEFAULT_TIMEOUT);
-    boolean isDisplayed = actionsMenuPanel.$(".toggle-fullscreen-item").exists();
-    actionsMenuButton.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    actionsMenuPanel.shouldBe(disappear, DEFAULT_TIMEOUT);
-    return isDisplayed;
+    return hasWidgetAction(getTaskWidgetHeader(), ".toggle-fullscreen-item");
   }
 
   public boolean isWidgetInfomationIconAppear() {
-    WaitHelper.waitPageNoAjaxAndAnimation();
-    SelenideElement actionsMenuButton = getTaskWidgetHeader().$("button[id$=':actions-menu-button_button']")
-        .shouldBe(appear, DEFAULT_TIMEOUT);
-    waitForElementClickableThenClick(actionsMenuButton);
-    String menuId = actionsMenuButton.getAttribute("id").replace("_button", "_menu");
-    SelenideElement actionsMenuPanel = $("[id='" + menuId + "']").shouldBe(appear, DEFAULT_TIMEOUT);
-    boolean isDisplayed = actionsMenuPanel.$$("a.ui-menuitem-link").filter(text("Widget information")).first().exists();
-    actionsMenuButton.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    actionsMenuPanel.shouldBe(disappear, DEFAULT_TIMEOUT);
-    return isDisplayed;
+    return hasWidgetAction(getTaskWidgetHeader(), "[id*=':info-menu-item-']");
   }
 
   public void clickOnWidgetFilterHeader() {
@@ -759,17 +740,15 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void selectCustomBusinessCaseFieldType() {
-    $("span[id$='column-management-form:field-type-selection_label']").shouldBe(appear, DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    $("li[data-label='" + CUSTOM_BUSINESS_CASE_FIELD + "']").shouldBe(appear, DEFAULT_TIMEOUT).click();
-    waitForPageLoad();
+    SelectOneMenu.select($("div[id$='column-management-form:field-type-selection']"), CUSTOM_BUSINESS_CASE_FIELD);
+    $("input[id$='custom-business-case-field-selection_input']").shouldBe(Condition.editable, DEFAULT_TIMEOUT);
   }
 
   public void selectCustomerNameField() {
     $("input[id$='custom-business-case-field-selection_input']").shouldBe(appear, DEFAULT_TIMEOUT).click();
     $("button[id$='custom-business-case-field-selection_button']").shouldBe(appear, DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    $("li[data-item-label='" + CUSTOMER_NAME + "']").shouldBe(appear, DEFAULT_TIMEOUT).click();
+    $("[id$='custom-business-case-field-selection_panel']").shouldBe(appear, DEFAULT_TIMEOUT)
+        .$("li[data-item-label='" + CUSTOMER_NAME + "']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
     $("input[value='" + "Customer name column for example" + "']").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
@@ -836,8 +815,8 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
 
   public ElementsCollection openBulkDelegateUserDropdownAndGetItems() {
     $("button[id$='user-activator-select_button']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    return $$("span[id$='user-activator-select_panel'] .ui-autocomplete-item");
+    return $("span[id$='user-activator-select_panel']").shouldBe(appear, DEFAULT_TIMEOUT)
+        .$$(".ui-autocomplete-item").shouldHave(CollectionCondition.sizeGreaterThan(0), DEFAULT_TIMEOUT);
   }
 
   public void selectUserFromBulkDelegateDropdown(ElementsCollection items, String userName) {
@@ -851,8 +830,8 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
 
   public ElementsCollection openBulkDelegateRoleDropdownAndGetItems() {
     $("button[id$='group-activator-select_button']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    return $$("span[id$='group-activator-select_panel'] .ui-autocomplete-item");
+    return $("span[id$='group-activator-select_panel']").shouldBe(appear, DEFAULT_TIMEOUT)
+        .$$(".ui-autocomplete-item").shouldHave(CollectionCondition.sizeGreaterThan(0), DEFAULT_TIMEOUT);
   }
 
   public void selectRoleFromBulkDelegateDropdown(ElementsCollection items, String roleName) {

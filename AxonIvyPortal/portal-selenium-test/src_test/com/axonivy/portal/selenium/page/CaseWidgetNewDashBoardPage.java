@@ -134,8 +134,7 @@ public class CaseWidgetNewDashBoardPage extends TemplatePage {
     SelenideElement actionsMenuPanel = $("[id='" + menuId + "']").shouldBe(appear, DEFAULT_TIMEOUT);
     actionsMenuPanel.$$("a.ui-menuitem-link").filter(text("Filters")).first()
         .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    $("[id$=':widget-saved-filters-items").shouldBe(appear, DEFAULT_TIMEOUT);
+    $("[id$=':widget-saved-filters-items']").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
   private SelenideElement getEditWidgetLink() {
@@ -265,6 +264,7 @@ public class CaseWidgetNewDashBoardPage extends TemplatePage {
   private void confirmDestroy() {
     $("div[id$='destroy-case-confirmation-dialog']").shouldBe(appear, DEFAULT_TIMEOUT)
         .$("button[id$='confirm-destruction-dashboard-cases']").shouldBe(getClickableCondition()).click();
+    $("div[id$='destroy-case-confirmation-dialog']").shouldBe(disappear, DEFAULT_TIMEOUT);
   }
 
   public SelenideElement getCreatorAvatar() {
@@ -303,14 +303,7 @@ public class CaseWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void changeOperator(String filterLabel, FilterOperator operator, String type) {
-    String typeInput = String.format("div[id$=':%s-filter-operator-panel']", type);
-    $("div[id$='widget-filter-content']").shouldBe(appear, DEFAULT_TIMEOUT).$("div[id$=':filter-container']")
-        .$$("span[id$=':field-selection_label']").filter(text(filterLabel)).first().shouldBe(appear, DEFAULT_TIMEOUT);
-
-    $(typeInput).shouldBe(getClickableCondition()).$("span[id$=':operator-selection_label']").click();
-    WaitHelper.waitPageNoAnimation();
-
-    $$("li").filter(text(operator.getValue())).first().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    ComplexFilterHelper.changeOperator(filterLabel, operator, type);
   }
 
   public void saveFilter(String widgetFilterName) {
@@ -469,18 +462,15 @@ public class CaseWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void waitTableLoaded() {
-    WaitHelper.waitPageNoAjaxAndAnimation();
-    $(getLoadedLocator()).shouldNotHave(Condition.cssClass("hidden"), DEFAULT_TIMEOUT);
+    $(caseWidgetId).shouldBe(appear, DEFAULT_TIMEOUT).shouldNotHave(Condition.cssClass("hidden"), DEFAULT_TIMEOUT);
   }
 
   public boolean isExpandButtonAppear() {
-    WaitHelper.waitPageNoAjaxAndAnimation();
-    return getCaseWidgetHeader().$(".expand-link").isDisplayed();
+    return hasWidgetAction(getCaseWidgetHeader(), ".toggle-fullscreen-item");
   }
 
   public boolean isWidgetInfomationIconAppear() {
-    WaitHelper.waitPageNoAjaxAndAnimation();
-    return getCaseWidgetHeader().$(".widget__info-sidebar-link").isDisplayed();
+    return hasWidgetAction(getCaseWidgetHeader(), "[id*=':info-menu-item-']");
   }
 
   public int countSideStepItems(int caseIndex, String widgetId) {

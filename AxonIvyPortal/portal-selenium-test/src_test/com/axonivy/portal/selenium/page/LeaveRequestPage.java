@@ -11,7 +11,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 
-import com.axonivy.portal.selenium.common.WaitHelper;
+import com.axonivy.portal.selenium.common.SelectOneMenu;
 import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
@@ -75,44 +75,22 @@ public class LeaveRequestPage extends TaskTemplateIFramePage {
   }
 
   private void selectLeaveType(String leaveType) {
-    boolean isPanelDisplayed = false;
-    while(!isPanelDisplayed) {
-      waitForElementClickableThenClick("[id='leave-request:leave-type']");
-      isPanelDisplayed = $("[id='leave-request:leave-type_panel']").isDisplayed();
-    }
-    WaitHelper.waitPageNoAnimation();
-
-    String leaveTypeSelector = "li[data-label='" + leaveType + "']";
-    waitForElementDisplayed(By.cssSelector(leaveTypeSelector), true);
-    waitForElementClickableThenClick(leaveTypeSelector);
-    waitForElementDisplayed($("[id='leave-request:leave-type_panel']"), false);
+    SelectOneMenu.select($(By.id("leave-request:leave-type")), leaveType);
   }
 
   private void closePanelDatePicker(WebElement inputElement) {
-    WaitHelper.waitPageNoAnimation();
-    inputElement.sendKeys(Keys.ESCAPE);
     By panel = By.id(inputElement.getDomAttribute("id").replace("_input", "_panel"));
-    if ($(panel).exists()) {
-      waitForElementDisplayed(panel, false);
-    }
+    inputElement.sendKeys(Keys.ESCAPE);
+    $(panel).shouldBe(Condition.hidden, DEFAULT_TIMEOUT);
   }
 
   private void selectApprover(String approver) {
-    boolean isPanelDisplayed = false;
-    while(!isPanelDisplayed) {
-      waitForElementClickableThenClick("[id='leave-request:approver']");
-      isPanelDisplayed = $("[id='leave-request:approver_panel']").isDisplayed();
-    }
-    WaitHelper.waitPageNoAnimation();
-
-    String approverSelector = "li[data-label='" + approver + "']";
-    waitForElementDisplayed(By.cssSelector(approverSelector), true);
-    waitForElementClickableThenClick(approverSelector);
-    waitForElementDisplayed($("[id='leave-request:approver_panel']"), false);
+    SelectOneMenu.select($(By.id("leave-request:approver")), approver);
   }
 
   public void enterApproverComment(String approverComment) {
-    findElementById("leave-request:approver-comment").setValue(approverComment)
+    findElementById("leave-request:approver-comment").shouldBe(Condition.editable, DEFAULT_TIMEOUT)
+        .setValue(approverComment)
         .shouldHave(Condition.value(approverComment), DEFAULT_TIMEOUT);
   }
 
