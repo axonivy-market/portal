@@ -30,11 +30,6 @@ on:
     - cron: '5 17 * * *'
     # schedule for Lighthouse Audit for release/12
     - cron: '20 17 * * *'
-    # LTS10 ***************************************
-    # schedule for document screenshot release/10
-    - cron: '30 16 * * *'
-    # schedule for document release/10
-    - cron: '10 17 * * *'
     # schedule for Selenium Test in master
     - cron: '30 17 * * *'
     # schedule for Portal Test in master
@@ -72,18 +67,6 @@ jobs:
               ref: 'release/12.0'
             })
 
-      - uses: actions/github-script@v9
-        name: Trigger build Portal Documentation Screenshot for release/10.0
-        if: github.event.schedule == '30 16 * * *'
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            await github.rest.actions.createWorkflowDispatch({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              workflow_id: 'portal-document-screenshot-test.yml',
-              ref: 'release/10.0'
-            })
             
   trigger-portal-document:
     runs-on: ubuntu-latest
@@ -114,18 +97,6 @@ jobs:
               ref: 'release/12.0'
             })
 
-      - uses: actions/github-script@v9
-        name: Trigger build Portal Documentation for release/10.0
-        if: github.event.schedule == '10 17 * * *'
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            await github.rest.actions.createWorkflowDispatch({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              workflow_id: 'portal-documentation.yml',
-              ref: 'release/10.0'
-            })
 
   trigger-a11y-report:
       runs-on: ubuntu-latest
