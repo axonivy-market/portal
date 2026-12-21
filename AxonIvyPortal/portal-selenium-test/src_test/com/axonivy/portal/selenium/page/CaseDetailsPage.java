@@ -607,6 +607,7 @@ public class CaseDetailsPage extends TemplatePage {
   public void saveAndSwitchToViewMode() {
     waitForElementDisplayed(By.cssSelector("[id$=':switch-to-view-mode-button']"), true);
     $(By.cssSelector("[id$=':switch-to-view-mode-button']")).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    waitForElementDisplayed(By.cssSelector("[id$=':switch-to-edit-mode-button']"), true);
   }
 
   public void waitForResetButtonDisplayed() {

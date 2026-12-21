@@ -4,18 +4,21 @@
   <parent>
     <groupId>com.axonivy.ivy.api</groupId>
     <artifactId>ivy-project-parent</artifactId>
-    <version>14.0.2</version>
+    <version>14.0.3</version>
     <relativePath />
   </parent>
   <groupId>com.axonivy.portal</groupId>
   <artifactId>portal-selenium-test</artifactId>
-  <version>14.0.3-SNAPSHOT</version>
+  <version>14.0.4-SNAPSHOT</version>
   <packaging>jar</packaging>
+  <properties>
+    <maven.test.failure.ignore>true</maven.test.failure.ignore>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>com.axonivy.portal</groupId>
       <artifactId>portal</artifactId>
-      <version>14.0.3-SNAPSHOT</version>
+      <version>14.0.4-SNAPSHOT</version>
       <type>iar</type>
     </dependency>
      <dependency>
@@ -26,7 +29,7 @@
     <dependency>
       <groupId>com.codeborne</groupId>
       <artifactId>selenide-proxy</artifactId>
-      <version>7.19.1</version>
+      <version>7.19.3</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -36,7 +39,7 @@
     <dependency>
       <groupId>com.deque.html.axe-core</groupId>
       <artifactId>selenium</artifactId>
-      <version>4.14.0</version>
+      <version>4.14.1</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
@@ -81,7 +84,7 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
-          <testFailureIgnore>true</testFailureIgnore>
+          <testFailureIgnore>${maven.test.failure.ignore}</testFailureIgnore>
           <rerunFailingTestsCount>2</rerunFailingTestsCount>
           <argLine>
             -Dtest.engine.url=${test.engine.url}

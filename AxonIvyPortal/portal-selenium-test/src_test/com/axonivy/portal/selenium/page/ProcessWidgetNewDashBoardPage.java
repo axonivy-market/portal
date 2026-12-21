@@ -1,8 +1,8 @@
 package com.axonivy.portal.selenium.page;
 
+import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Condition.appear;
 import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 
@@ -72,7 +72,8 @@ public class ProcessWidgetNewDashBoardPage extends TemplatePage {
 
   public void setQuickSearchKeyword(String keyword) {
     openQuickSearchInputIfHidden();
-    getQuickSearchForm().$("input").setValue(keyword);
+    getQuickSearchForm().$("input").sendKeys(keyword);
+    waitPageLoaded();
   }
 
   public SelenideElement getQuickSearchForm() {

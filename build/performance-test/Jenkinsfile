@@ -20,7 +20,7 @@ pipeline {
       steps {
         script {
           currentBuild.description = "On ${env.NODE_NAME}"
-          engineNames = ['master', '12', '10', 'performance-master-new', 'performance-12', 'performance-10']
+          engineNames = ['master', '12', '10', 'performance-master', 'performance-12', 'performance-10']
           for (engineName in engineNames) {
             sh "docker compose -f ${ivyDir}/${engineName}/docker-compose.yml down"
           }
@@ -49,6 +49,12 @@ pipeline {
     stage('test') {
       steps {
         script {
+          echo 'Workaround: restart engine before test to bypass classloader errors'
+          sh """
+            docker compose -f ${ivyDir}/performance-master/docker-compose.yml down
+            docker compose -f ${ivyDir}/performance-master/docker-compose.yml up -d
+            sleep 100
+          """
           today = new Date().format('dd-MM-yyyy_HH-mm')
           resultDir = "/var/tools/performance-result/${env.engineVersion}/${today}"
           fileOperations([folderCreateOperation(folderPath: "${resultDir}")])

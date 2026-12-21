@@ -1,13 +1,14 @@
 package ch.ivy.addon.portal.chat;
 
+import static ch.ivy.addon.portal.chat.ChatReferencesContainer.app;
 import static ch.ivy.addon.portal.chat.ChatReferencesContainer.getChatService;
 import static ch.ivy.addon.portal.chat.ChatReferencesContainer.wf;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 
-import ch.ivyteam.ivy.application.classloader.ClassLoaderService;
 import ch.ivyteam.ivy.persistence.IPersistentTransaction;
 import ch.ivyteam.ivy.persistence.PersistencyException;
 import ch.ivyteam.ivy.request.async.IvyAsyncExecutor;
@@ -18,6 +19,7 @@ import ch.ivyteam.ivy.security.exec.Sudo;
 import ch.ivyteam.log.Logger;
 
 public final class PortalSessionExtension implements ISessionExtension {
+  private static final String GENERATION_ID = UUID.randomUUID().toString();
   private static PortalSessionExtension instance;
   private IvyAsyncExecutor asyncExecutor;
 
@@ -33,6 +35,7 @@ public final class PortalSessionExtension implements ISessionExtension {
   }
 
   public static void install() {
+    System.setProperty(generationProperty(), GENERATION_ID);
     ISecurityManager.instance().addSessionExtension(getInstance());
   }
 
@@ -57,6 +60,9 @@ public final class PortalSessionExtension implements ISessionExtension {
     }
     try {
       executeWithIvyContext(() -> {
+        if (isSessionExtensionObsolete()) {
+          return null;
+        }
         if (chatService() != null && !session.getHttpSessionIdentifiers().isEmpty()
             && isLastSessionBoundToUser(session)) {
           chatService().handleUserOffline(session.getSessionUserName());
@@ -78,6 +84,9 @@ public final class PortalSessionExtension implements ISessionExtension {
     }
     try {
       executeWithIvyContext(() -> {
+        if (isSessionExtensionObsolete()) {
+          return null;
+        }
         if (chatService() != null && isLastSessionBoundToUser(session)) {
           chatService().handleUserOffline(session.getSessionUserName());
           ConcurrentChatUtils.removePortalChatResponseHistory(session.getSessionUserName());
@@ -90,10 +99,15 @@ public final class PortalSessionExtension implements ISessionExtension {
   }
 
   private boolean isSessionExtensionObsolete() {
-    if (ClassLoaderService.hasDeprecatedClassLoader(this)) {
-      return true;
-    }
-    return false;
+    return !isCurrentGeneration();
+  }
+
+  private static boolean isCurrentGeneration() {
+    return GENERATION_ID.equals(System.getProperty(generationProperty()));
+  }
+
+  private static String generationProperty() {
+    return "ch.ivy.addon.portal.chat.generation." + app().contextPath();
   }
 
   private boolean isLastSessionBoundToUser(ISession session) {

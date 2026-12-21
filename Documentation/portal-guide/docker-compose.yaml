@@ -6,4 +6,4 @@ services:
      - "8000:8000"
     volumes:
      - "./:/portal"
-    entrypoint: "make livehtml BASEDIR=/portal"
+    entrypoint: "make livehtml BASEDIR=/portal VERSION=nightly"

@@ -39,14 +39,14 @@ jobs:
         with:
           ref: master
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '25'
 
       - uses: stCarolas/setup-maven@v5.1
         with:
-          maven-version: 3.10.1
+          maven-version: 3.9.16
 
       - name: Validate release, locate artifact, and update the pin
         id: update-pin
@@ -74,7 +74,7 @@ jobs:
 
       - name: Create or update release pin PR
         if: steps.update-pin.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ github.token }}
           base: master

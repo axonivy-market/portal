@@ -98,4 +98,25 @@ class TestMenuOrderService {
             MenuSource.CALLABLE,
             MenuSource.THIRD_PARTY_APP_CONFIGURATION);
   }
+
+  @Test
+  void findAll_missingVisible_defaultsToTrue() {
+    Ivy.var().set(PortalVariable.MENU_ORDER.key,
+        "{\"version\":\"14.0.0\",\"menus\":[{\"id\":\"DASHBOARD\",\"source\":\"standard\"}]}");
+
+    List<MenuOrderEntry> loaded = service.findAll();
+
+    assertThat(loaded).extracting(MenuOrderEntry::isVisible).containsExactly(true);
+  }
+
+  @Test
+  void save_thenFindAll_roundTripsBooleanVisibility() {
+    service.save(List.of(
+        new MenuOrderEntry("DASHBOARD", MenuSource.STANDARD, false),
+        new MenuOrderEntry("PROCESS", MenuSource.STANDARD, true)));
+
+    assertThat(Ivy.var().get(PortalVariable.MENU_ORDER.key))
+        .contains("\"visible\":false", "\"visible\":true");
+    assertThat(service.findAll()).extracting(MenuOrderEntry::isVisible).containsExactly(false, true);
+  }
 }

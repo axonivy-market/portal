@@ -421,12 +421,12 @@ public class NewDashboardPage extends TemplatePage {
         .getAttribute("aria-controls");
     SelenideElement actionsMenuPanel = $("[id='" + menuId + "']");
 
-    // ArrowDown explicitly opens the menu instead of toggling its animation state.
-    if (!"true".equals(actionsMenuButton.getAttribute("aria-expanded"))) {
+    // Reuse the visible menu instead of toggling it between badge checks and filter actions.
+    if (!actionsMenuPanel.isDisplayed()) {
       actionsMenuButton.sendKeys(Keys.ARROW_DOWN);
     }
-    actionsMenuButton.shouldHave(Condition.attribute("aria-expanded", "true"), DEFAULT_TIMEOUT);
-    return actionsMenuPanel.shouldBe(Condition.appear, DEFAULT_TIMEOUT);
+    return actionsMenuPanel.shouldBe(appear, DEFAULT_TIMEOUT)
+        .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
   }
 
   public SelenideElement getCompactModeProcessActionsMenuButton() {
@@ -852,21 +852,8 @@ public class NewDashboardPage extends TemplatePage {
     return $("#user-settings-menu > .has-avatar >.ui-avatar").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
-  public SelenideElement getWidgetNoti() {
-    SelenideElement processWidget = $("div[gs-id$='process_1']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    processWidget.$("[id$=':actions-widget-form:actions-menu-button']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    return $("[id^='process-process_1:actions-widget-form:'].ui-tag").$("span.ui-tag-value");
-  }
-
-  // closes the actions menu opened by getWidgetNoti() so it doesn't block later clicks on the same button
-  public void closeWidgetNotiActionsMenu() {
-    SelenideElement actionsMenuButton =
-        getCompactModeProcessActionsMenuButton().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
-    String menuId = actionsMenuButton.shouldHave(Condition.attribute("aria-controls"), DEFAULT_TIMEOUT)
-        .getAttribute("aria-controls");
-    actionsMenuButton.sendKeys(Keys.ESCAPE);
-    $("[id='" + menuId + "']").shouldBe(disappear, DEFAULT_TIMEOUT);
-    actionsMenuButton.shouldHave(Condition.attribute("aria-expanded", "false"), DEFAULT_TIMEOUT);
+  public SelenideElement getCompactModeProcessFilterBadge() {
+    return openCompactModeProcessActionsMenu().$("span.ui-tag-value");
   }
 
   public DashboardNewsWidgetPage selectNewsFeedWidget(String newWidgetName) {

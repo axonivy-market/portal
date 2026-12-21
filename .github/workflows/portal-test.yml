@@ -269,7 +269,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up Java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '25'
@@ -277,7 +277,7 @@ jobs:
       - name: Set up Maven
         uses: stCarolas/setup-maven@v5.1
         with:
-          maven-version: 3.10.1
+          maven-version: 3.9.16
 
       - name: Export environment variables
         run: |
@@ -522,10 +522,9 @@ jobs:
             }
 
       - name: Report
-        uses: dorny/test-reporter@v3.2.0
+        uses: dorny/test-reporter@v3.3.1
         with:
-          artifact: artifacts
           name: Portal unit tests
-          path: 'surefire-reports/*.xml'
+          path: 'AxonIvyPortal/portal-test/target/surefire-reports/TEST-*.xml'
           reporter: java-junit
           only-summary: 'false'

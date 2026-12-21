@@ -1,5 +1,11 @@
 package com.axonivy.portal.selenium.test;
 
+import static com.codeborne.selenide.CollectionCondition.size;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+
+import java.util.List;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,7 +24,6 @@ import com.axonivy.portal.selenium.page.NewDashboardPage;
 import com.axonivy.portal.selenium.page.TaskDetailsPage;
 import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
 import com.axonivy.portal.selenium.page.UserProfilePage;
-import static com.codeborne.selenide.CollectionCondition.size;
 
 import ch.ivy.addon.portalkit.enums.PortalPermission;
 
@@ -123,20 +128,15 @@ public class PortalPermissionTest extends BaseTest {
     NavigationHelper.navigateToTaskList();
     TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
     taskWidget.waitPageLoaded();
-    assertTrue(taskWidget.isTaskResetNotDisplayed(0));
-    taskWidget.clickOnTaskActionLink(0);
-    assertTrue(taskWidget.isTaskDelegateNotDisplayed(0));
-    taskWidget.clickOnTaskActionLink(0);
-    assertTrue(taskWidget.isTaskReserverNotDisplayed(0));
+    var restrictedActions = List.of("Reset", "Delegate", "Reserve");
+    var deniedActions = taskWidget.getAllTaskActions(0);
+    restrictedActions.forEach(action -> deniedActions.filter(text(action)).shouldHave(size(0)));
 
     grantTaskActionsPermissions();
     NavigationHelper.navigateToTaskList();
     taskWidget = new TopMenuTaskWidgetPage();
-    assertFalse(taskWidget.isTaskResetNotDisplayed(0));
-    taskWidget.clickOnTaskActionLink(0);
-    assertFalse(taskWidget.isTaskDelegateNotDisplayed(0));
-    taskWidget.clickOnTaskActionLink(0);
-    assertFalse(taskWidget.isTaskReserverNotDisplayed(0));
+    var grantedActions = taskWidget.getAllTaskActions(0);
+    restrictedActions.forEach(action -> grantedActions.findBy(text(action)).shouldBe(visible));
   }
 
   @Test

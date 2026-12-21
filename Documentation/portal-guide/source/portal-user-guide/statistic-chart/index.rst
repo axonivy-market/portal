@@ -8,6 +8,10 @@ Introduction
 
 Portal offers an all-new statistic charts widget, designed to empower users with deeper insights into their tasks, cases, overall productivity and more customization capabilities.
 
+.. important::
+
+    - Access Requirement: Only users with the :ref:`🔑StatisticWritePublic <StatisticWritePublic>` permission can create statistic charts on the dashboard.
+
 How to use
 ----------
 

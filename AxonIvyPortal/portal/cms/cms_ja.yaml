@@ -183,6 +183,8 @@ ch.ivy.addon.portalkit.ui.jsf:
     FormattingLanguage: 書式設定言語
     General: 一般
     Homepage: ホームページ
+    HomepageExternalLinkHint: 外部リンクを既定のホームページに設定することはできません。
+    NoHomepageAvailable: 利用可能なホームページがありません
     KeyboardShorcutsNavigationInfor: キーボード操作ショートカットを有効または無効にするにはトグルを切り替えてください。
     KeyboardShortcutsNavigation: ナビゲーション用キーボードショートカット
     KeyboardShortcutsTooltip: このボタンは現在利用不可であり、設定により使用できません。
@@ -844,7 +846,6 @@ ch.ivy.addon.portalkit.ui.jsf:
       HiddenDashboardsDescription: サイドバーには表示されません。直接リンク先として引き続き使用できます（例：プロセスフロー内のランディングページ）。
       Label: ラベル
       MenuDashboards: サイドバー項目
-      MenuDashboardsDescription: これらのダッシュボードはサイドバーのトップレベル項目として表示されます。サイドバーナビゲーションタブで順序を管理できます。
       MenuManagement: メニュー管理
       MenuManagementTabInfo: サイドバーのナビゲーション項目を管理します。以下の操作が可能です:<ul><li>新しいメニュー項目の追加（ダッシュボード、外部リンク、Ivyプロセス）</li><li>ドラッグ＆ドロップで項目を並べ替え</li><li>既存のメニュー項目を編集・削除</li></ul>
       MenuManagementTabInfoPanel: <p><b>ここでできること</b></p><p>サイドバーに表示されるすべてのもの（項目・順序・サイドバーの動作）をグローバルに設定できます。</p><p><b>新しい項目の追加</b></p><p>項目を追加ボタンで新しいサイドバーエントリを作成できます。タイプはメインダッシュボード（ダッシュボードへのリンク）、プロセス（Ivyプロセスを開始）、外部リンク（任意のURL、新しいタブで開くオプション付き）、静的ページから選択できます。各項目には多言語対応タイトル、アイコン、権限を設定できます。タイプは作成後に変更できません。</p><p><b>テーブルの見方</b></p><p>リンク先は項目の移動先（URLまたはプロセスパス）を示します。権限は誰に表示されるかを示します。タイプはエントリの種類、ソースは定義元（組み込み、設定、ダッシュボード設定、呼び出し可能プロセス、サードパーティアプリケーション）を示します。</p><p><b>既存の項目の管理</b></p><p>編集でカスタム項目のタイトル・アイコン・リンク・権限を更新できます。削除で項目を削除できます。標準タイプの組み込み項目は編集・削除できません。呼び出し可能プロセスによって生成された項目は開発者のみが変更できます。行をドラッグしてすべてのサイドバー項目を並べ替えできます。</p><p><b>サイドバーの設定</b></p><p>サイドバーを無効にするで全ユーザーのサイドバーを完全に非表示にできます。サイドバーの動作で開き方を制御できます：ホバー（マウスオーバーで開く）、クリック（クリックが必要）、固定（常に表示）。</p>
@@ -868,7 +869,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       SidebarSettings: サイドバー設定
       SidebarSettingsReloadWarning: サイドバーの設定が保存されました。変更を反映するにはページをリロードしてください。
       SidebarTopLevelDashboards: サイドバートップレベルダッシュボード
-      SidebarTopLevelDashboardsDescription: サイドバーのトップレベル項目として表示されます。
+      SidebarTopLevelDashboardsDescription: サイドバーのトップレベル項目として表示されます。「サイドバー」タブで、並べ替えや表示・非表示の切り替えができます。
       SomeThingWentWrong: 問題が発生しました
       Source: ソース
       Start: 開始
@@ -1766,6 +1767,12 @@ Dialogs:
             TaskIFrameTitle: タスクフレーム
         page:
           MenuManagement:
+            Hide: 非表示にする
+            Hidden: 非表示
+            Show: 表示する
+            Visible: 表示
+            AtLeastOneMenuVisible: 外部リンク以外のメニュー項目を少なくとも1つ表示したままにする必要があります。
+            Status: ステータス
             AddNewMenu: 新しいメニューの追加
             CallableMenuMessage: このメニューは呼び出し可能プロセスによってプログラム的に生成されているため、編集できません。
             CallableSourceHint: この項目は呼び出し可能プロセスによって生成されています。変更するには開発者にお問い合わせください。
@@ -1779,6 +1786,7 @@ Dialogs:
             MenuType: メニュータイプ
             NoAvailableSubDashboard: メインダッシュボードとして追加できるサブメニューダッシュボードがありません。
             OpenInNewTab: 新しいタブで開く
+            ProcessListStatusHint: AccessFullProcessList 権限を持たないユーザーには、ステータスが「表示」であっても「プロセス」メニュー項目は表示されません。
             ProcessPermissionHint: 表示はプロセスの開始権限に従います。
             StaticPagePath: 静的ページのパス
           StatisticConfiguration:
