@@ -3,7 +3,6 @@
   "version": "14.0.0",
   "items": [
     {
-      "version": "14.0.0",
       "id": "default-portal-dashboard-template",
       "titles": [
         {
@@ -413,7 +412,6 @@
       }
     },
     {
-      "version": "14.0.0",
       "id": "two-task-widget-dashboard-template",
       "titles": [
         {
@@ -645,7 +643,6 @@
       }
     },
     {
-      "version": "14.0.0",
       "id": "accessibility-dashboard-template",
       "titles": [
         {
@@ -939,7 +936,6 @@
       }
     },
     {
-      "version": "14.0.0",
       "id": "full-task-list-dashboard-template",
       "titles": [
         {
@@ -1089,7 +1085,6 @@
       }
     },
     {
-      "version": "14.0.0",
       "id": "full-case-list-dashboard-template",
       "titles": [
         {

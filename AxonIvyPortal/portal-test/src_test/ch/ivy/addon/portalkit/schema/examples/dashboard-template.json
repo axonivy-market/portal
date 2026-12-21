@@ -1,0 +1,25 @@
+{
+  "$schema" : "https://axonivy-market.github.io/portal/schema/14.0.2/portal-dashboard-template-schema.json",
+  "version" : "14.0.0",
+  "items" : [ {
+    "id" : "exampletemplate000000000000000000001",
+    "titles" : [ {
+      "locale" : "en",
+      "value" : "Example Template"
+    } ],
+    "descriptions" : [ {
+      "locale" : "en",
+      "value" : "Example dashboard template used to validate the Portal dashboard template schema."
+    } ],
+    "icon" : "ti-dashboard",
+    "dashboard" : {
+      "id" : "exampledashboard0000000000000000001",
+      "title" : "Example Dashboard",
+      "description" : "Example dashboard used to validate the Portal dashboard template schema.",
+      "icon" : "ti-dashboard",
+      "dashboardDisplayType" : "sub_menu",
+      "permissions" : [ "Everybody" ],
+      "widgets" : [ ]
+    }
+  } ]
+}
