@@ -304,6 +304,7 @@ jobs:
       runs-on: ubuntu-latest
       needs: show-branch-info
       outputs:
+        test-outcome: ${{ steps.run-test.outcome }}
         test-report-artifact-id: ${{ steps.archive-test-reports.outputs.artifact-id }}
       steps:
         - name: Checkout code
@@ -416,7 +417,7 @@ jobs:
 
   report-selenium-tests:
       needs: portal-selenium-test
-      if: ${{ !cancelled() && (needs.portal-selenium-test.result == 'success' || needs.portal-selenium-test.outputs.test-report-artifact-id != '') }}
+      if: ${{ !cancelled() && needs.portal-selenium-test.result != 'skipped' }}
       runs-on: ubuntu-latest
       steps:
         - name: Checkout code
@@ -430,251 +431,68 @@ jobs:
             github-token: ${{ github.token }}
             path: AxonIvyPortal/portal-selenium-test/target/surefire-reports
 
-        - name: Parse and show failed tests
-          uses: actions/github-script@v8
-          with:
-            script: |
-              const fs = require('fs');                         // File system operations (read files, check existence)
-              const path = require('path');                     // Path manipulation utilities
+        - name: Summarize failed and flaky tests
+          if: ${{ !cancelled() }}
+          env:
+            TEST_OUTCOME: ${{ needs.portal-selenium-test.outputs.test-outcome }}
+          run: |
+            python3 - AxonIvyPortal/portal-selenium-test/target/surefire-reports >> "$GITHUB_STEP_SUMMARY" <<'PY'
+            import os
+            import sys
+            from itertools import groupby
+            from pathlib import Path
+            from xml.etree import ElementTree
 
-              try {
-                // === STEP 1: LOCATE TEST RESULT XML FILES ====================================
-                const reportsDir = 'AxonIvyPortal/portal-selenium-test/target/surefire-reports';
-                let testResultFiles = [];             // Array to store paths of found XML files
+            reports = sorted(Path(sys.argv[1]).glob('TEST-*.xml'))
+            failed, flaky = set(), set()
+            has_cases = incomplete = False
+            for report in reports:
+                try:
+                    root = ElementTree.parse(report).getroot()
+                    if root.tag not in ('testsuite', 'testsuites'):
+                        raise ValueError('expected a testsuite or testsuites root')
+                except (OSError, ElementTree.ParseError, ValueError) as error:
+                    print(f'Cannot read Surefire report {report}: {error}', file=sys.stderr)
+                    incomplete = True
+                    continue
 
-                // Check if the reports directory exists (tests may not have run)
-                if (fs.existsSync(reportsDir)) {
-                  // Read all files in the reports directory
-                  const files = fs.readdirSync(reportsDir);
-                  // Filter for JUnit XML files (pattern: TEST-*.xml)
-                  testResultFiles = files
-                    .filter(file => file.startsWith('TEST-') && file.endsWith('.xml')) // Only JUnit XML files
-                    .map(file => path.join(reportsDir, file));                         // Convert to full paths
-                } else {
-                  // Log warning if reports directory doesn't exist
-                  console.log(`Reports directory does not exist: ${reportsDir}`);
-                }
+                for suite in root.iter('testsuite'):
+                    for case in suite.findall('testcase'):
+                        has_cases = True
+                        test = (case.get('classname') or suite.get('name') or 'UnknownClass',
+                                case.get('name') or 'UnknownTest')
+                        tags = {child.tag for child in case}
+                        if tags & {'failure', 'error'}:
+                            failed.add(test)
+                        elif tags & {'flakyFailure', 'flakyError'}:
+                            flaky.add(test)
 
-                // === STEP 2: HANDLE CASE WHERE NO TEST FILES ARE FOUND ====================================
-                if (testResultFiles.length === 0) {
-                  // Display message indicating no test results were found
-                  await core.summary
-                    .addHeading('🔍 Test Results')                    // Add section heading
-                    .addRaw('No test result files found.')            // Add explanation message
-                    .write();                                         // Write to GitHub summary
-                  return;                                             // Exit early - nothing to process
-                }
+            flaky -= failed
+            print('## Test Results Summary\n')
+            if incomplete:
+                print('Some Surefire reports could not be read; results may be incomplete.\n')
+            if not reports:
+                print('No Surefire XML reports found; check the build log.')
+            elif not has_cases and not incomplete:
+                print('No test cases recorded; check the build log.')
+            elif not failed and os.environ['TEST_OUTCOME'] == 'failure' and has_cases:
+                print('No failed test cases recorded; check the build log.')
+            elif not failed and not incomplete:
+                print('Tests passed with flakes.' if flaky else 'All tests passed!')
 
-                // === STEP 3: INITIALIZE VARIABLES FOR TEST RESULT ANALYSIS ====================================
-                let totalFailures = 0;
-                let totalErrors = 0;
-                let failedTests = [];                       // Array to store detailed info about failed tests
-                let flakyTests = [];
+            for label, tests in (('Failed', failed), ('Flaky', flaky)):
+                if not tests:
+                    continue
+                ordered = sorted(tests)
+                print(f'\n**{label} Tests ({len(ordered)})**\n\n```')
+                for cls, cases in groupby(ordered, key=lambda test: test[0]):
+                    print(cls, *(f'- {method}' for _, method in cases), '', sep='\n')
+                selectors = ','.join(f'{cls}#{method}' for cls, method in ordered)
+                print(f'```\n\n**Test Methods for Re-running {label} Tests**\n\n```\n{selectors}\n```')
+            PY
 
-                // === HELPER FUNCTION to extract attribute value from XML tag ===
-                function extractAttribute(xmlContent, tagName, attributeName) {
-                  // Create regex to find the tag and extract the attribute value
-                  const regex = new RegExp(`<${tagName}[^>]*\\s${attributeName}=["']([^"']*)["']`, 'i');
-                  /*
-                  *  <${tagName} - Matches the opening of an XML tag with the specified tag name
-                  *  [^>]* - Matches any characters except > (other attributes or spaces)
-                  *  \\s - Matches whitespace (space, tab, newline) before the target attribute
-                  *  ${attributeName}= - Matches the attribute name followed by equals sign
-                  *  ["'] - Matches either a double quote " or single quote '
-                  *  ([^"']*) - Capture group that matches any characters except quotes
-                  *  ["'] - Matches the closing quote (either " or ')
-                  */
-                  const match = xmlContent.match(regex);
-                  return match ? match[1] : null;
-                }
-
-                // === HELPER FUNCTION to extract text content between XML tags ===
-                function extractTextContent(xmlContent, tagName) {
-                  const regex = new RegExp(`<${tagName}[^>]*>([\\s\\S]*?)<\\/${tagName}>`, 'i');
-                  /*
-                  * <${tagName} - Matches the opening of an XML tag with the specified tag name
-                  * [^>]* - Matches any characters except > (handles attributes in the opening tag)
-                  * > - Matches the closing > of the opening tag
-                  * ([\\s\\S]*?) - Capture group to extract text content inside the tag
-                  *
-                  *     ( and ) - Creates a capture group to extract the content
-                  *     \\s - Matches any whitespace character (space, tab, newline, etc.)
-                  *     \\S - Matches any non-whitespace character
-                  *     [\\s\\S] - Matches ANY character (whitespace OR non-whitespace = everything)
-                  *     * - Zero or more of the previous pattern
-                  *     ? - Makes it non-greedy (matches as little as possible)
-                  *
-                  * <\\/${tagName}> - Matches the closing tag
-                  */
-                  const match = xmlContent.match(regex);
-                  return match ? match[1].trim() : null;
-                }
-
-                // === STEP 4: PROCESS EACH TEST RESULT XML FILE ====================================
-                for (const file of testResultFiles) {
-                  try {
-                    const content = fs.readFileSync(file, 'utf8');
-
-                    // === Extract test suite information using regex ===
-                    // Get suite name from testsuite tag
-                    const suiteName = extractAttribute(content, 'testsuite', 'name') || 'Unknown Suite';
-                    
-                    // Get failure and error counts from testsuite tag
-                    const suiteFailures = parseInt(extractAttribute(content, 'testsuite', 'failures') || '0');
-                    const suiteErrors = parseInt(extractAttribute(content, 'testsuite', 'errors') || '0');
-                    
-                    // Add to global counters
-                    totalFailures += suiteFailures;
-                    totalErrors += suiteErrors;
-
-                    // === Find all testcase elements that have failures, errors, or flaky failures ===
-                    let testcaseMatches = [];
-                    const parts = content.split('<testcase');
-                    const closingTag = '</testcase>';
-                    for (let i = 1; i < parts.length; i++) {
-                      let testcaseContent = '<testcase' + parts[i];
-                      const selfClosingMatch = testcaseContent.match(/<testcase[^>]*\/>/);
-                      if (selfClosingMatch) {
-                        testcaseMatches.push(selfClosingMatch[0]);
-                        continue;
-                      }
-                      const closingIndex = testcaseContent.indexOf(closingTag);
-                      if (closingIndex !== -1) {
-                        testcaseMatches.push(testcaseContent.substring(0, closingIndex + closingTag.length));
-                      }
-                    }
-
-                    // Process each test case
-                    testcaseMatches.forEach(testcaseXml => {
-                      const className = extractAttribute(testcaseXml, 'testcase', 'classname') || 'UnknownClass';
-                      const testName = extractAttribute(testcaseXml, 'testcase', 'name') || 'UnknownTest';
-                      
-                      const isFailed = testcaseXml.includes('<failure') || testcaseXml.includes('<error');
-                      const isFlaky = testcaseXml.includes('<flakyFailure');
-                      
-                      if (isFailed) {
-                        let message = 'Test failed';
-                        const failureText = extractTextContent(testcaseXml, 'failure');
-                        const errorText = extractTextContent(testcaseXml, 'error');
-                        
-                        if (failureText) {
-                          message = failureText;
-                        } else if (errorText) {
-                          message = errorText;
-                        }
-                        
-                        // Truncate message if too long for display
-                        if (message.length > 200) {
-                          message = message.substring(0, 200) + '...';
-                        }
-
-                        // Store detailed information about the failed test
-                        failedTests.push({
-                          class: className,
-                          test: testName
-                        });
-                      }
-                      
-                      if (isFlaky) {
-                        flakyTests.push({
-                          class: className,
-                          test: testName
-                        });
-                      }
-                    });
-
-                  } catch (parseError) {
-                    // Log parsing errors but continue processing other files
-                    console.error(`Error parsing ${file}:`, parseError.message);
-                  }
-                }
-
-                // === STEP 5: BUILD SUMMARY TEXT FOR DISPLAY ==============================
-                let summaryText = `## 🧪 Test Results Summary\n\n`;       // Start with heading
-
-                // === Case A: All tests passed ===
-                if (totalFailures === 0 && totalErrors === 0) {
-                  summaryText += `🎉 **All tests passed!**`;               // Success message
-                } else {
-                  // === Case B: Some tests failed ===
-                  summaryText += `❌ **Failed Tests (${failedTests.length})**\n\n`;
-                  summaryText += formatTestsByClass(failedTests);
-
-                  if (flakyTests.length > 0) {
-                    summaryText += `\n⚠️ **Flaky Tests (${flakyTests.length})**\n\n`;
-                    summaryText += formatTestsByClass(flakyTests);
-                  }
-
-                  if (failedTests.length > 0) {
-                    summaryText += `\n📋 **Test Methods for Re-running Failed Tests**\n\n`;
-                    
-                    const mavenTestList = failedTests
-                      .map(test => {
-                        const simpleClassName = test.class.split('.').pop();
-                        return `${simpleClassName}#${test.test}`;
-                      })
-                      .join(',');
-                    
-                    summaryText += `\`\`\`\n${mavenTestList}\n\`\`\`\n`;
-                  }
-                  
-                  if (flakyTests.length > 0) {
-                    summaryText += `\n📋 **Test Methods for Re-running Flaky Tests**\n\n`;
-                    
-                    const flakyTestList = flakyTests
-                      .map(test => {
-                        const simpleClassName = test.class.split('.').pop();
-                        return `${simpleClassName}#${test.test}`;
-                      })
-                      .join(',');
-                    
-                    summaryText += `\`\`\`\n${flakyTestList}\n\`\`\`\n`;
-                  }
-                }
-
-                // === HELPER FUNCTION: group tests by class, sort by simple class name, and format as a markdown code block ===
-                function formatTestsByClass(tests) {
-                  const grouped = {};
-                  tests.forEach(test => {
-                    const key = test.class;
-                    if (!grouped[key]) {
-                      grouped[key] = [];
-                    }
-                    grouped[key].push(test);
-                  });
-                  
-                  const sorted = Object.entries(grouped).sort((a, b) => {
-                    const simpleA = a[0].split('.').pop();
-                    const simpleB = b[0].split('.').pop();
-                    return simpleA.localeCompare(simpleB);
-                  });
-                  
-                  let output = '```\n';
-                  for (const [className, classTests] of sorted) {
-                    const simpleClassName = className.split('.').pop();
-                    output += `${simpleClassName}\n`;
-                    output += classTests.map(t => `- ${t.test}`).join('\n');
-                    output += '\n\n';
-                  }
-                  output += '```\n';
-                  return output;
-                }
-
-                // === STEP 6: WRITE THE COMPLETE SUMMARY TO GITHUB =============================
-                await core.summary
-                  .addRaw(summaryText)                                    // Add the formatted summary text
-                  .write();                                               // Write to GitHub Actions summary
-
-              } catch (error) {
-                console.error('Error parsing test results:', error);     
-                // Display user-friendly error message in summary
-                await core.summary
-                  .addHeading('🔍 Test Results')                          // Error section heading
-                  .addRaw(`Error parsing test results: ${error.message}`) // Error details
-                  .write();                                               // Write error summary
-              }
-        
         - name: Report
+          if: ${{ hashFiles('AxonIvyPortal/portal-selenium-test/target/surefire-reports/TEST-*.xml') != '' }}
           uses: dorny/test-reporter@v3
           with:
             name: Selenium tests
