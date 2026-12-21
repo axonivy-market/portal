@@ -3,9 +3,9 @@ package com.axonivy.portal.selenium.page;
 import java.time.Duration;
 import java.util.List;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.interactions.Actions;
 
+import com.axonivy.portal.selenium.common.SelectOneMenu;
 import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
@@ -100,11 +100,7 @@ public class DashboardModificationPage extends TemplatePage {
     String label = displayTypeLabel(type);
     SelenideElement menu = $("div.create-public-dashboard-dialog").shouldBe(Condition.appear, DEFAULT_TIMEOUT)
         .$("div[id$=':dashboard-display-menu']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    menu.click();
-    SelenideElement panel = $(By.id(menu.getAttribute("id") + "_panel")).shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    panel.$$("li").filter(Condition.text(label)).first()
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    panel.shouldBe(Condition.disappear, DEFAULT_TIMEOUT);
+    SelectOneMenu.select(menu, label);
   }
 
   private static String displayTypeLabel(DashboardDisplayType type) {

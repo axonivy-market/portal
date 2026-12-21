@@ -96,13 +96,10 @@ public class RoleManagementPage extends TemplatePage {
         .stream().map(SelenideElement::getText).collect(Collectors.joining(";"));
   }
 
-  public String getTotalUsersOfRoleInRoleTreeTable(String roleName) {
-    for (var row : getRolesOnTheTreeTable()) {
-      if (row.$(By.cssSelector("span[id$=':role-username']")).getText().equalsIgnoreCase(roleName)) {
-        return row.$(By.cssSelector("span[id$=':role-assigned-users-text']")).getText();
-      }
-    }
-    return "";
+  public SelenideElement assignedUsersOfRole(String roleName) {
+    // Closing the assignment dialog replaces the tree, including its filtered rows.
+    return getRoleTreeTable().$$("tbody tr.role span[id$=':role-username']")
+        .findBy(Condition.exactText(roleName)).closest("tr").$("span[id$=':role-assigned-users-text']");
   }
 
   public SelenideElement getDeleteActionEnableForRole(String roleName) {
@@ -146,10 +143,6 @@ public class RoleManagementPage extends TemplatePage {
     return roles.filter(Condition.matchText(roleName + ".*")).get(0)
         .$(By.cssSelector("td.role-actions-column [id$=':" + actionId + "']"))
         .shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-  }
-
-  private ElementsCollection getRolesOnTheTreeTable() {
-    return getRoleTreeTable().$$(By.cssSelector("tbody tr.role"));
   }
 
   private SelenideElement getRoleTreeTable() {
@@ -196,15 +189,10 @@ public class RoleManagementPage extends TemplatePage {
       usersAssignmentInput.click();
       usersAssignmentInput.clear();
       typeIntoAutoComplete(usersAssignmentInput, userName);
-      waitForElementDisplayed(
-          By.cssSelector("[id$=':manage-role-details-form:user-assignment-selection:user-selection_panel"), true);
-      var userSelectionPanel = $("[id$=':manage-role-details-form:user-assignment-selection:user-selection_panel")
-          .shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-      var userOption = userSelectionPanel.$$(By.cssSelector(".ui-autocomplete-item.ui-autocomplete-row")).get(0);
-      userOption.shouldBe(clickable(), DEFAULT_TIMEOUT).click();
-
-      waitForElementDisplayed(
-          By.cssSelector("[id$=':manage-role-details-form:user-assignment-selection:user-selection_panel"), false);
+      var panel = $("[id$=':manage-role-details-form:user-assignment-selection:user-selection_panel']")
+          .shouldBe(Condition.visible, DEFAULT_TIMEOUT);
+      panel.$(".ui-autocomplete-item.ui-autocomplete-row").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
+      panel.shouldBe(Condition.hidden, DEFAULT_TIMEOUT);
       waitForElementClickableThenClick($(By.cssSelector("button[id$=':manage-role-details-form:add-new-user']")));
       $(By.cssSelector("button[id$=':manage-role-details-form:add-new-user']")).shouldBe(Condition.disabled,
           DEFAULT_TIMEOUT);
@@ -235,20 +223,13 @@ public class RoleManagementPage extends TemplatePage {
     });
   }
 
-  public void removeAllUsersOfRole(String roleName) {
+  public void removeOnlyUserOfRole(String roleName) {
     clickOnAssignUsersToRole(roleName);
-    waitForElementDisplayed(By.cssSelector("[id$=':manage-role-details-form:users-of-role-table']"), true);
-    var table = $("[id$=':manage-role-details-form:users-of-role-table_data']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    String deleteLink = "a[id$=':delete-user-link']:not(.ui-state-disabled)";
-    var links = table.$$(deleteLink);
-    while (!links.isEmpty()) {
-      var link = links.first();
-      String user = link.closest("tr").getDomAttribute("data-rk");
-      waitForElementClickableThenClick(link);
-      // A new row may fill the same position on a paginated table.
-      table.$$("tr").findBy(Condition.attribute("data-rk", user)).$(deleteLink)
-          .shouldNot(Condition.exist, DEFAULT_TIMEOUT);
-    }
+    var table = $("[id$=':manage-role-details-form:users-of-role-table_data']").shouldBe(Condition.visible, DEFAULT_TIMEOUT);
+    // This role is seeded with one direct member. Wait for the table's empty state, not a nullable data-rk.
+    var links = table.$$("a[id$=':delete-user-link']:not(.ui-state-disabled)");
+    waitForElementClickableThenClick(links.shouldHave(CollectionCondition.size(1), DEFAULT_TIMEOUT).first());
+    table.$("tr.ui-datatable-empty-message").shouldBe(Condition.visible, DEFAULT_TIMEOUT);
   }
 
   public SelenideElement getRoleCreationDialog() {

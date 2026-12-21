@@ -778,20 +778,23 @@ public class NewDashboardPage extends TemplatePage {
     return new DashboardConfigurationPage();
   }
 
-  public ElementsCollection getDashboardCollection() {
+  private SelenideElement getDashboardMenu() {
     if (!$(".js-layout-wrapper").shouldBe(appear, DEFAULT_TIMEOUT).attr("class").contains("layout-static")) {
       $(".layout-menu-container").shouldBe(appear, DEFAULT_TIMEOUT).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT)
           .contextClick();
       $("[id$=':main-navigator:main-menu']").shouldBe(appear, DEFAULT_TIMEOUT).hover();
       waitForElementClickableThenClick($(By.id("user-menu-required-login:toggle-menu")));
     }
-    return $(".layout-menu").shouldBe(appear, DEFAULT_TIMEOUT).$$("li.menu-item-dashboard a.DASHBOARD")
+    return $(".layout-menu").shouldBe(appear, DEFAULT_TIMEOUT);
+  }
+
+  public ElementsCollection getDashboardCollection() {
+    return getDashboardMenu().$$("li.menu-item-dashboard a.DASHBOARD")
         .shouldHave(CollectionCondition.sizeGreaterThan(0));
   }
 
   public SelenideElement getDashboardActive() {
-    return getDashboardCollection().asFixedIterable().stream()
-        .filter(menuItem -> menuItem.parent().has(Condition.cssClass("active-menuitem"))).findFirst().get();
+    return getDashboardMenu().$("li.menu-item-dashboard.active-menuitem a.DASHBOARD");
   }
 
   public void selectDashboard(int index) {

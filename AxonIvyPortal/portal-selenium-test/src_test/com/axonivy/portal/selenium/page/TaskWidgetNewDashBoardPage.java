@@ -117,9 +117,7 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
     waitForGlobalGrowlDisappear();
     SelenideElement actionsMenuButton = getTaskWidgetHeader().$("button[id$=':actions-menu-button_button']")
         .shouldBe(appear, DEFAULT_TIMEOUT);
-    waitForElementClickableThenClick(actionsMenuButton);
-    String menuId = actionsMenuButton.getAttribute("id").replace("_button", "_menu");
-    return $("[id='" + menuId + "']").shouldBe(appear, DEFAULT_TIMEOUT);
+    return openWidgetActions(actionsMenuButton);
   }
 
   public void filterTaskName(String input, FilterOperator operator) {
@@ -482,12 +480,10 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
   }
 
   private void clickOnToggleFullscreenMenuItem() {
-    SelenideElement actionsMenuButton = getTaskWidgetHeader().$("button[id$=':actions-menu-button_button']")
-        .shouldBe(appear, DEFAULT_TIMEOUT);
-    waitForElementClickableThenClick(actionsMenuButton);
-    String menuId = actionsMenuButton.getAttribute("id").replace("_button", "_menu");
-    SelenideElement actionsMenuPanel = $("[id='" + menuId + "']").shouldBe(appear, DEFAULT_TIMEOUT);
-    actionsMenuPanel.$(".toggle-fullscreen-item").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    var actionsMenuPanel = openWidgetActionsMenu();
+    actionsMenuPanel.$(".toggle-fullscreen-item").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
+    // Escape would dismiss the menu instead of collapsing the widget while the menu is still visible.
+    actionsMenuPanel.shouldBe(disappear, DEFAULT_TIMEOUT);
   }
 
   /*

@@ -212,14 +212,19 @@ public abstract class TemplatePage extends AbstractPage {
   }
 
   protected boolean hasWidgetAction(SelenideElement widget, String itemSelector) {
-    var button = widget.$("button[id$=':actions-menu-button_button']").shouldBe(clickable(), DEFAULT_TIMEOUT);
-    String menuId = button.getDomAttribute("id").replace("_button", "_menu");
-    button.click();
-    var menu = $(By.id(menuId)).shouldBe(appear, DEFAULT_TIMEOUT);
+    var button = widget.$("button[id$=':actions-menu-button_button']").shouldBe(appear, DEFAULT_TIMEOUT);
+    var menu = openWidgetActions(button);
     boolean present = menu.$(itemSelector).exists();
     button.click();
     menu.shouldBe(disappear, DEFAULT_TIMEOUT);
     return present;
+  }
+
+  protected SelenideElement openWidgetActions(SelenideElement button) {
+    String menuId = button.getDomAttribute("id").replace("_button", "_menu");
+    button.shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
+    button.shouldHave(Condition.attribute("aria-expanded", "true"), DEFAULT_TIMEOUT);
+    return $(By.id(menuId)).shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
   public void switchToIFrameOfTask() {

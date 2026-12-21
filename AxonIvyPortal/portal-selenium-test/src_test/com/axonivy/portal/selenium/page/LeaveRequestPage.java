@@ -66,10 +66,8 @@ public class LeaveRequestPage extends TaskTemplateIFramePage {
   public void enterLeaveRequestInformation(String leaveType, String from, String to, String approver,
       String requesterComment) {
     selectLeaveType(leaveType);
-    findElementById("leave-request:from_input").sendKeys(from);
-    closePanelDatePicker(findElementById("leave-request:from_input"));
-    findElementById("leave-request:to_input").sendKeys(to);
-    closePanelDatePicker(findElementById("leave-request:to_input"));
+    enterDate("leave-request:from", from);
+    enterDate("leave-request:to", to);
     findElementById("leave-request:requester-comment").sendKeys(requesterComment);
     selectApprover(approver);
   }
@@ -78,10 +76,14 @@ public class LeaveRequestPage extends TaskTemplateIFramePage {
     SelectOneMenu.select($(By.id("leave-request:leave-type")), leaveType);
   }
 
-  private void closePanelDatePicker(WebElement inputElement) {
-    By panel = By.id(inputElement.getDomAttribute("id").replace("_input", "_panel"));
-    inputElement.sendKeys(Keys.ESCAPE);
-    $(panel).shouldBe(Condition.hidden, DEFAULT_TIMEOUT);
+  private void enterDate(String id, String value) {
+    var input = findElementById(id + "_input").shouldBe(Condition.editable, DEFAULT_TIMEOUT);
+    input.sendKeys(value);
+    // PrimeFaces ignores Escape until the picker has opened and bound its dismiss handler.
+    input.shouldHave(Condition.attribute("aria-expanded", "true"), DEFAULT_TIMEOUT).sendKeys(Keys.ESCAPE);
+    input.shouldHave(Condition.attribute("aria-expanded", "false"), DEFAULT_TIMEOUT)
+        .shouldHave(Condition.exactValue(value), DEFAULT_TIMEOUT);
+    $(By.id(id + "_panel")).shouldBe(Condition.hidden, DEFAULT_TIMEOUT);
   }
 
   private void selectApprover(String approver) {

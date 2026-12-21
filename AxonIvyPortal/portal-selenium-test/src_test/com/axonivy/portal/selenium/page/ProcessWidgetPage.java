@@ -197,9 +197,8 @@ public class ProcessWidgetPage extends TemplatePage {
   }
 
   public void waitUntilProcessDisplayed(String name) {
-    $("[id='process-widget:process-list']").shouldBe(appear, DEFAULT_TIMEOUT).$$(".js-process-start-list-item-name")
-        .asFixedIterable().stream().filter(WebElement::isDisplayed)
-        .filter(process -> process.getText().contentEquals(name)).findFirst().get().shouldBe(appear, DEFAULT_TIMEOUT);
+    $(By.id(processWidgetId + ":process-list")).$$(".js-process-start-list-item-name")
+        .findBy(Condition.exactText(name)).shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
   public SelenideElement getFilterTextfield() {
@@ -239,7 +238,8 @@ public class ProcessWidgetPage extends TemplatePage {
 
   public void enterSearchKeyword(String keyword) {
     liveSearchTextField = $(By.id(processWidgetId + ":process-search:non-ajax-keyword-filter"));
-    liveSearchTextField.sendKeys(keyword);
+    liveSearchTextField.shouldBe(Condition.editable, DEFAULT_TIMEOUT).setValue(keyword)
+        .shouldHave(Condition.exactValue(keyword), DEFAULT_TIMEOUT);
   }
 
   public SelenideElement getStartImageProcess(String processName, SelenideElement processListElement) {
@@ -268,12 +268,8 @@ public class ProcessWidgetPage extends TemplatePage {
     return !findElements.isEmpty();
   }
 
-  public boolean isProcessDisplay(String processName) {
-    return getProcess(processName) != null;
-  }
-
-  public boolean isNoProcessFound() {
-    return $(By.xpath("//span[@id='process-widget:no-found-processes']")).isEnabled();
+  public void waitUntilNoProcessFound() {
+    $(By.id(processWidgetId + ":no-found-processes")).shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
   public boolean isProcessGroupDisplay(String processGroupCharacter) {
@@ -328,21 +324,18 @@ public class ProcessWidgetPage extends TemplatePage {
   }
 
   public void addNewRolePermission(String rolePermission) {
-    waitForElementDisplayed(By.cssSelector(
-        "span[id='process-widget:edit-process-form:role-permissions-editor-for-external-link_display'] a.ti.ti-pencil"),
-        true);
-    waitForElementClickableThenClick($(
-        "span[id='process-widget:edit-process-form:role-permissions-editor-for-external-link_display'] a.ti.ti-pencil"));
-    WebElement rolePermissionInput = findDisplayedElementByCssSelector(
-        "[id$='process-widget:edit-process-form:role-autocomplete-for-editing-external-link_input']");
-    typeIntoAutoComplete(rolePermissionInput, rolePermission);
-    waitForElementDisplayed(By.cssSelector(
-        "span[id$='process-widget:edit-process-form:role-autocomplete-for-editing-external-link_panel']"), true);
-    rolePermissionInput.sendKeys(Keys.DOWN);
-    rolePermissionInput.sendKeys(Keys.ENTER);
-    WebElement savePermissionButton = findDisplayedElementByCssSelector(
-        "span[id='process-widget:edit-process-form:role-permissions-editor-for-external-link_editor'] button.ui-button-icon-only.ui-inplace-save");
-    savePermissionButton.click();
+    String form = processWidgetId + ":edit-process-form:";
+    String editor = form + "role-permissions-editor-for-external-link";
+    String autocomplete = form + "role-autocomplete-for-editing-external-link";
+    var display = $(By.id(editor + "_display"));
+    waitForElementClickableThenClick(display.$("a.ti-pencil"));
+    typeIntoAutoComplete($(By.id(autocomplete + "_input")).shouldBe(Condition.editable, DEFAULT_TIMEOUT), rolePermission);
+    $(By.id(autocomplete + "_panel")).$$(".ui-autocomplete-item").findBy(Condition.text(rolePermission))
+        .shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
+    $(By.id(autocomplete)).$$(".ui-autocomplete-token").findBy(Condition.text(rolePermission))
+        .shouldBe(appear, DEFAULT_TIMEOUT);
+    waitForElementClickableThenClick($(By.id(editor + "_editor")).$("button.ui-inplace-save"));
+    display.shouldBe(appear, DEFAULT_TIMEOUT).shouldHave(Condition.text(rolePermission), DEFAULT_TIMEOUT);
   }
 
   public void saveEditProcessDialog() {

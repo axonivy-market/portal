@@ -89,13 +89,11 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void addNoteContent(String noteContent) {
-    $("div.ui-dialog[aria-hidden='false']").shouldBe(appear, DEFAULT_TIMEOUT);
-    SelenideElement addNoteDialog = $("div.ui-dialog[aria-hidden='false']").shouldBe(appear, DEFAULT_TIMEOUT);
-    SelenideElement textArea = addNoteDialog.$("textarea[id$='note-content']").shouldBe(appear, DEFAULT_TIMEOUT);
-    textArea.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    textArea.sendKeys(noteContent);
-    SelenideElement saveButton = addNoteDialog.$("button[id$='save-add-note-command']");
-    saveButton.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    var addNoteDialog = $("div[id$=':case-histories:add-note-dialog'][aria-hidden='false']")
+        .shouldBe(appear, DEFAULT_TIMEOUT);
+    addNoteDialog.$("textarea[id$=':note-content']").shouldBe(Condition.editable, DEFAULT_TIMEOUT)
+        .setValue(noteContent).shouldHave(Condition.exactValue(noteContent), DEFAULT_TIMEOUT);
+    addNoteDialog.$("button[id$=':save-add-note-command']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
     addNoteDialog.shouldBe(disappear, DEFAULT_TIMEOUT);
   }
 
