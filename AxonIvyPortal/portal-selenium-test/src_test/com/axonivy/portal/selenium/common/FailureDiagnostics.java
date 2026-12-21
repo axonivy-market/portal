@@ -22,18 +22,39 @@ final class FailureDiagnostics {
       const shown = selector => Array.from(document.querySelectorAll(selector)).filter(visible);
       const describe = e => ({tag: e.tagName, id: e.id, classes: e.className, expanded: e.getAttribute('aria-expanded')});
       const text = e => e.innerText.trim().slice(0, 100);
+      const exception = document.querySelector('body.exception-body');
+      const details = exception?.querySelector('.ui-dialog-content')?.textContent;
+      const history = shown('td.history-note a[id*=":case-histories:case-histories:"]');
       return JSON.stringify({
         capturedAt: new Date().toISOString(),
         inFrame: window !== window.top,
         viewport: [innerWidth, innerHeight],
+        ivyError: exception ? {
+          status: details?.match(/([45][0-9]{2}) - /)?.[1],
+          errorId: details?.match(/[0-9A-F]{16}/)?.[0],
+          missingDialogId: exception.querySelector('.exception-content > p')?.textContent
+              .match(/Dialog runtime '([0-9A-F]{16})' not found/)?.[1]
+        } : undefined,
         focus: document.activeElement && describe(document.activeElement),
         overlays: shown('.ui-dialog, .ui-datepicker, .ui-menu-dynamic, .ui-selectonemenu-panel, .ui-autocomplete-panel')
             .slice(0, 10).map(describe),
         dates: shown('[id="leave-request:from_input"], [id="leave-request:to_input"]')
             .map(e => ({...describe(e), value: e.value})),
         dashboards: shown('li.menu-item-dashboard.active-menuitem a.DASHBOARD').map(text),
+        dashboardVisible: shown('.js-dashboard__wrapper').length > 0,
+        fullTaskListVisible: shown('.js-dashboard-tasks-container-default_task_list_dashboard_task_1').length > 0,
         taskTables: shown('[id$=":dashboard-tasks-container"]').map(e => e.id),
         expandedWidgets: shown('.grid-stack-item.expand-fullscreen').map(e => e.getAttribute('gs-id')),
+        caseNote: {
+          dialogs: shown('[id$=":case-histories:add-note-dialog"]').map(e => ({
+            id: e.id, modal: e.getAttribute('aria-modal'), hidden: e.getAttribute('aria-hidden'),
+            maskVisible: shown('[id$=":case-histories:add-note-dialog_modal"]').length > 0,
+            saveDisabled: e.querySelector('button[id$=":save-add-note-command"]')?.disabled
+          })),
+          validationErrors: shown('[id$=":create-note-msg"] .ui-messages-error-summary').length,
+          historyRows: history.length,
+          recentNoteLengths: history.slice(0, 3).map(e => e.innerText.trim().length)
+        },
         noteLengths: shown('textarea[id$=":note-content"]').map(e => e.value.length),
         selections: shown('.ui-selectonemenu-label').slice(0, 10).map(e => ({id: e.id, label: text(e)})),
         roles: shown('tr.role').slice(0, 30).map(row => ({
@@ -52,8 +73,10 @@ final class FailureDiagnostics {
     if (!WebDriverRunner.hasWebDriverStarted() || Configuration.reportsFolder == null) {
       return;
     }
-    var folder = Path.of(Configuration.reportsFolder, context.getRequiredTestClass().getName(),
-        context.getRequiredTestMethod().getName());
+    var reports = Path.of(Configuration.reportsFolder);
+    var test = Path.of(context.getRequiredTestClass().getName(), context.getRequiredTestMethod().getName());
+    // IvyWebTest already scopes Selenide's reports folder to the current test.
+    var folder = reports.endsWith(test) ? reports : reports.resolve(test);
     String name = "failure-" + Instant.now().toEpochMilli();
     try {
       Files.createDirectories(folder);

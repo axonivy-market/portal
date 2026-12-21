@@ -89,12 +89,14 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void addNoteContent(String noteContent) {
-    var addNoteDialog = $("div[id$=':case-histories:add-note-dialog'][aria-hidden='false']")
-        .shouldBe(appear, DEFAULT_TIMEOUT);
-    addNoteDialog.$("textarea[id$=':note-content']").shouldBe(Condition.editable, DEFAULT_TIMEOUT)
+    var addNoteDialog = $("div[id$=':case-histories:add-note-dialog']").shouldBe(appear, DEFAULT_TIMEOUT);
+    // PrimeFaces sets aria-hidden=false when it adds the mask, but only focuses the input in postShow.
+    addNoteDialog.$("textarea[id$=':note-content']").shouldBe(Condition.focused, DEFAULT_TIMEOUT)
+        .shouldBe(Condition.editable, DEFAULT_TIMEOUT)
         .setValue(noteContent).shouldHave(Condition.exactValue(noteContent), DEFAULT_TIMEOUT);
     addNoteDialog.$("button[id$=':save-add-note-command']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
     addNoteDialog.shouldBe(disappear, DEFAULT_TIMEOUT);
+    $("[id$=':case-histories:add-note-dialog_modal']").shouldBe(disappear, DEFAULT_TIMEOUT);
   }
 
   public ElementsCollection getNotesWithContent(String content) {
