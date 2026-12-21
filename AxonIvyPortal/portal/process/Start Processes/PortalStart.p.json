@@ -1100,7 +1100,7 @@
       "type" : "Alternative",
       "config" : {
         "conditions" : {
-          "f20" : "(java.util.Objects.equals(ch.ivy.addon.portalkit.enums.PortalPage.HOME_PAGE, in.#portalPage) || java.util.Objects.equals(ch.ivy.addon.portalkit.enums.PortalPage.TASK_LIST, in.#portalPage)) && org.apache.commons.lang3.StringUtils.isBlank(in.#callbackUrl)"
+          "f20" : "java.util.Objects.equals(ch.ivy.addon.portalkit.enums.PortalPage.HOME_PAGE, in.#portalPage) && org.apache.commons.lang3.StringUtils.isBlank(in.#callbackUrl)"
         }
       },
       "visual" : {
@@ -2248,16 +2248,19 @@
             }
           },
           "visual" : {
-            "at" : { "x" : 616, "y" : 480 }
+            "at" : { "x" : 604, "y" : 479 },
+            "size" : { "width" : 168, "height" : 62 }
           }
         }, {
           "id" : "S10-f0",
           "type" : "Alternative",
+          "name" : "Choose task return page",
           "config" : {
             "conditions" : {
               "S10-f8" : "org.apache.commons.lang3.StringUtils.isNotBlank(in.#callbackUrl)",
               "S10-f2" : "in.isTaskStartedInDetails && !in.isTaskFinished && !in.backFromTaskDetails",
-              "S10-f3" : "java.util.Objects.equals(ch.ivy.addon.portalkit.enums.PortalPage.CASE_DETAIL_FROM_TASK, in.#portalPage)"
+              "S10-f3" : "java.util.Objects.equals(ch.ivy.addon.portalkit.enums.PortalPage.CASE_DETAIL_FROM_TASK, in.#portalPage)",
+              "S10-f4" : "java.util.Objects.equals(ch.ivy.addon.portalkit.enums.PortalPage.TASK_LIST, in.#portalPage)"
             }
           },
           "visual" : {
@@ -2267,8 +2270,33 @@
             { "id" : "S10-f8", "to" : "S10-f7" },
             { "id" : "S10-f2", "to" : "S10-f68", "via" : [ { "x" : 288, "y" : 192 } ] },
             { "id" : "S10-f3", "to" : "S10-f17", "via" : [ { "x" : 288, "y" : 288 } ] },
+            { "id" : "S10-f4", "to" : "S10-f19", "via" : [ { "x" : 288, "y" : 385 } ] },
             { "id" : "S10-f5", "to" : "S10-f52", "via" : [ { "x" : 224, "y" : 480 } ] }
           ]
+        }, {
+          "id" : "S10-f19",
+          "type" : "Script",
+          "name" : "Return to Tasks",
+          "config" : {
+            "output" : {
+              "code" : [
+                "import ch.ivy.addon.portal.generic.navigation.PortalNavigator;",
+                "import ch.ivy.addon.portalkit.util.DashboardUtils;",
+                "import com.axonivy.portal.components.publicapi.PortalNavigatorAPI;",
+                "",
+                "boolean tasksAvailable = DashboardUtils.collectDashboardIds().contains(DashboardUtils.DEFAULT_TASK_LIST_DASHBOARD);",
+                "if (tasksAvailable) {",
+                "  PortalNavigator.navigateToPortalTask();",
+                "} else {",
+                "  PortalNavigatorAPI.navigateToPortalHome();",
+                "}"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 408, "y" : 385 },
+            "size" : { "height" : 62 }
+          }
         }, {
           "id" : "S10-g0",
           "type" : "EmbeddedStart",
@@ -2295,8 +2323,8 @@
             }
           },
           "visual" : {
-            "at" : { "x" : 624, "y" : 288 },
-            "size" : { "width" : 160 }
+            "at" : { "x" : 604, "y" : 289 },
+            "size" : { "width" : 168, "height" : 62 }
           }
         }, {
           "id" : "S10-f6",
@@ -2330,7 +2358,7 @@
             }
           },
           "visual" : {
-            "at" : { "x" : 504, "y" : 96 }
+            "at" : { "x" : 408, "y" : 96 }
           }
         } ],
       "visual" : {
