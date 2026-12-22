@@ -20,13 +20,17 @@ public class NavigationWidgetUtils {
 
   private static void cloneImage(String extension, String oldImageLocation,
       NavigationDashboardWidget newWidget, boolean isDarkMode) throws IOException {
+    clearWidgetImage(newWidget, isDarkMode);
     if (StringUtils.isBlank(extension)
         || StringUtils.isBlank(oldImageLocation)) {
       return;
     }
 
     if (!ImageDocumentDetector.isAllowedImageExtension(extension)) {
-      clearWidgetImage(newWidget, isDarkMode);
+      return;
+    }
+
+    if (!ImageUploadUtils.isImageInDirectory(oldImageLocation, ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY)) {
       return;
     }
 
@@ -39,7 +43,6 @@ public class NavigationWidgetUtils {
     if (oldFileContent != null && oldFileContent.length > 0) {
       if (!ImageDocumentDetector.isImageSafe(oldFileContent)) {
         Ivy.log().warn("Navigation widget image clone rejected: unsafe content");
-        clearWidgetImage(newWidget, isDarkMode);
         return;
       }
       String newFileName = UUID.randomUUID().toString();
@@ -49,8 +52,10 @@ public class NavigationWidgetUtils {
       ImageUploadUtils.readObjectValueOfDefaultLocale(newImageCMSObject).write().bytes(oldFileContent);
       if (isDarkMode) {
         newWidget.setImageLocationDarkMode(newImageCMSObject.uri());
+        newWidget.setImageTypeDarkMode(extension);
       } else {
         newWidget.setImageLocation(newImageCMSObject.uri());
+        newWidget.setImageType(extension);
       }
     }
   }
@@ -99,11 +104,6 @@ public class NavigationWidgetUtils {
   }
   
   public static void writeNavigateWidgetImage(NavigationDashboardWidget widget) {
-    if (widget.getImageType() == null && widget.getImageTypeDarkMode() == null) {
-      Ivy.log().warn("WidgetId [{0}] does not has imageType. Skip write to cms.", widget.getId());
-      return;
-    }
-    
     if (StringUtils.isNotBlank(widget.getImageContent())) {
       String newImageLocation = ImageUploadUtils.imageBase64ToApplicationCMSFile(widget.getImageContent(), 
           widget.getImageType(), ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY);
@@ -145,10 +145,12 @@ public class NavigationWidgetUtils {
   
   public static void removeNavigateWidgetImage(NavigationDashboardWidget navWid) {
     if (!StringUtils.isAllBlank(navWid.getImageLocation(), navWid.getImageType())) {
-      ImageUploadUtils.removeImage(navWid.getImageLocation(), navWid.getImageType());
+      ImageUploadUtils.removeImage(navWid.getImageLocation(), navWid.getImageType(),
+          ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY);
     }
     if (!StringUtils.isAllBlank(navWid.getImageLocationDarkMode(), navWid.getImageTypeDarkMode())) {
-      ImageUploadUtils.removeImage(navWid.getImageLocationDarkMode(), navWid.getImageTypeDarkMode());
+      ImageUploadUtils.removeImage(navWid.getImageLocationDarkMode(), navWid.getImageTypeDarkMode(),
+          ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY);
     }
   }
 }

@@ -98,6 +98,55 @@ class TestImageUploadUtils {
     assertThat(ImageUploadUtils.isValidImageUrl("non_existent_image", "png")).isFalse();
   }
 
+  @Test
+  void isImageInDirectory_directChild_returnsTrue() {
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "/abc-123", TEST_DIR)).isTrue();
+    assertThat(ImageUploadUtils.isImageInDirectory(TEST_DIR + "/abc-123", TEST_DIR)).isTrue();
+  }
+
+  @Test
+  void isImageInDirectory_outsideOrPathTricks_returnsFalse() {
+    assertThat(ImageUploadUtils.isImageInDirectory(null, TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR, TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "/", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "/..", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "/../ExternalLink/abc", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "/sub/abc", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "/..\\abc", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("//" + TEST_DIR + "/abc", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "Evil/abc", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY + "/abc", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/ch.ivy.addon.portalkit.ui.jsf/common/logo", TEST_DIR)).isFalse();
+  }
+
+  @Test
+  void isValidImageUrl_withDirectory_onlyAcceptsImagesInDirectory() {
+    String navigationImage = ImageUploadUtils.imageBase64ToApplicationCMSFile(VALID_PNG_BASE64, "png", TEST_DIR);
+    String externalLinkImage = ImageUploadUtils.imageBase64ToApplicationCMSFile(VALID_PNG_BASE64, "png",
+        ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
+    try {
+      assertThat(ImageUploadUtils.isValidImageUrl(navigationImage, "png", TEST_DIR)).isTrue();
+      assertThat(ImageUploadUtils.isValidImageUrl(externalLinkImage, "png")).isTrue();
+      assertThat(ImageUploadUtils.isValidImageUrl(externalLinkImage, "png", TEST_DIR)).isFalse();
+    } finally {
+      ImageUploadUtils.removeImage(externalLinkImage, "png", ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
+    }
+  }
+
+  @Test
+  void removeImage_withDirectory_ignoresImagesOutsideDirectory() {
+    String externalLinkImage = ImageUploadUtils.imageBase64ToApplicationCMSFile(VALID_PNG_BASE64, "png",
+        ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
+    try {
+      ImageUploadUtils.removeImage(externalLinkImage, "png", TEST_DIR);
+      assertThat(ImageUploadUtils.isValidImageUrl(externalLinkImage, "png")).isTrue();
+    } finally {
+      ImageUploadUtils.removeImage(externalLinkImage, "png", ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
+    }
+    assertThat(ImageUploadUtils.isValidImageUrl(externalLinkImage, "png")).isFalse();
+  }
+
   private static Optional<ContentObject> folder() {
     return ContentManagement.cms(Application.current()).root().child().get(TEST_DIR);
   }

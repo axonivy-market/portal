@@ -23,6 +23,7 @@ public class ImageUploadUtils {
   public static final String DEFAULT_LOCALE_TAG = "en";
   public static final String EXTERNAL_LINK_IMAGE_DIRECTORY = "com/axonivy/portal/ExternalLink";
   public static final String NAVIGATION_WIDGET_IMAGE_DIRECTORY = "com/axonivy/portal/NavigationWidget";
+  private static final String FOLDER_DELIMITER = "/";
 
   public static ImageUploadResult handleImageUpload(FileUploadEvent event, String imageDir) {
     UploadedFile file = event.getFile();
@@ -61,6 +62,36 @@ public class ImageUploadUtils {
     }
   }
 
+  public static void removeImage(String imageUrl, String imageType, String imageDir) {
+    if (!isImageInDirectory(imageUrl, imageDir)) {
+      return;
+    }
+    ContentObject imageObject = getImageObjectInDirectory(imageUrl, imageType, imageDir);
+    if (imageObject != null) {
+      imageObject.delete();
+    }
+  }
+
+  public static boolean isImageInDirectory(String imageLocation, String imageDir) {
+    if (StringUtils.isAnyBlank(imageLocation, imageDir)) {
+      return false;
+    }
+    String location = imageLocation.startsWith(FOLDER_DELIMITER) ? imageLocation.substring(1) : imageLocation;
+    String directory = imageDir.startsWith(FOLDER_DELIMITER) ? imageDir.substring(1) : imageDir;
+    String prefix = directory.endsWith(FOLDER_DELIMITER) ? directory : directory.concat(FOLDER_DELIMITER);
+    if (!location.startsWith(prefix)) {
+      return false;
+    }
+    String fileName = location.substring(prefix.length());
+    return StringUtils.isNotBlank(fileName)
+        && !StringUtils.containsAny(fileName, '/', '\\')
+        && !".".equals(fileName) && !"..".equals(fileName);
+  }
+
+  private static ContentObject getImageObjectInDirectory(String imageLocation, String imageType, String imageDir) {
+    return getApplicationCMS().child().folder(imageDir).child().file(getFileNameOfImage(imageLocation), imageType);
+  }
+
   public static String imageBase64ToApplicationCMSFile(String base64Data, String imageType, String imageDir) {
     try {
       if (UploadDocumentUtils.isBase64ImageSizeExceeded(base64Data)) {
@@ -96,6 +127,13 @@ public class ImageUploadUtils {
 
     ContentObject imageCMSObject = getApplicationCMS().child().file(imageLocation, imageType);
     return imageCMSObject.exists();
+  }
+
+  public static boolean isValidImageUrl(String imageLocation, String imageType, String imageDir) {
+    if (!isImageInDirectory(imageLocation, imageDir)) {
+      return false;
+    }
+    return getImageObjectInDirectory(imageLocation, imageType, imageDir).exists();
   }
 
   public static ContentObjectValue readObjectValueOfDefaultLocale(ContentObject contentObject) {

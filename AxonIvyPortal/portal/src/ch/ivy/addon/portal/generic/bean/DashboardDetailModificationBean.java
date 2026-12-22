@@ -1310,12 +1310,14 @@ public class DashboardDetailModificationBean extends DashboardBean implements Pr
       navWid.setImageContent(null);
       navWid.setImageContentDarkMode(null);
       if (!StringUtils.isAllBlank(navWid.getImageLocation(), navWid.getImageType())) {
-        ImageUploadUtils.removeImage(navWid.getImageLocation(), navWid.getImageType());
+        ImageUploadUtils.removeImage(navWid.getImageLocation(), navWid.getImageType(),
+            ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY);
         navWid.setImageType(null);
         navWid.setImageLocation(null);
       }
       if (!StringUtils.isAllBlank(navWid.getImageLocationDarkMode(), navWid.getImageTypeDarkMode())) {
-        ImageUploadUtils.removeImage(navWid.getImageLocationDarkMode(), navWid.getImageTypeDarkMode());
+        ImageUploadUtils.removeImage(navWid.getImageLocationDarkMode(), navWid.getImageTypeDarkMode(),
+            ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY);
         navWid.setImageTypeDarkMode(null);
         navWid.setImageLocationDarkMode(null);
       }

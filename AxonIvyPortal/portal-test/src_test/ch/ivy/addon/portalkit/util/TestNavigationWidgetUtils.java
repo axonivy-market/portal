@@ -30,11 +30,14 @@ class TestNavigationWidgetUtils {
 
   @AfterEach
   void cleanCmsFolder() {
-    folder().ifPresent(f -> {
-      for (ContentObject child : f.children()) {
-        child.delete();
-      }
-    });
+    for (String dir : new String[] {ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY,
+        ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY}) {
+      folder(dir).ifPresent(f -> {
+        for (ContentObject child : f.children()) {
+          child.delete();
+        }
+      });
+    }
   }
 
   @Test
@@ -126,13 +129,133 @@ class TestNavigationWidgetUtils {
     widget.setImageContent(VALID_PNG_BASE64);
     NavigationWidgetUtils.writeNavigateWidgetImage(widget);
 
-    assertThat(widget.getImageLocation()).isNotEmpty();
+    String location = widget.getImageLocation();
+    assertThat(location).isNotEmpty();
+    assertThat(ImageUploadUtils.isValidImageUrl(location, "png")).isTrue();
 
     NavigationWidgetUtils.removeNavigateWidgetImage(widget);
+
+    assertThat(ImageUploadUtils.isValidImageUrl(location, "png")).isFalse();
   }
 
-  private static Optional<ContentObject> folder() {
-    return ContentManagement.cms(Application.current()).root()
-        .child().get(ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY);
+  @Test
+  void writeNavigateWidgetImage_foreignLocationWithoutType_clearsImageAndKeepsVictimImage() {
+    String victimLocation = createNavigationImage();
+    String victimLocationDarkMode = createNavigationImage();
+
+    NavigationDashboardWidget imported = new NavigationDashboardWidget();
+    imported.setId("nav_imported_no_type");
+    imported.setImageLocation(victimLocation);
+    imported.setImageType("");
+    imported.setImageLocationDarkMode(victimLocationDarkMode);
+    imported.setImageTypeDarkMode(null);
+
+    NavigationWidgetUtils.writeNavigateWidgetImage(imported);
+
+    assertThat(imported.getImageLocation()).isNull();
+    assertThat(imported.getImageType()).isNull();
+    assertThat(imported.getImageContent()).isNull();
+    assertThat(imported.getImageLocationDarkMode()).isNull();
+    assertThat(imported.getImageTypeDarkMode()).isNull();
+    assertThat(imported.getImageContentDarkMode()).isNull();
+
+    NavigationWidgetUtils.removeNavigateWidgetImage(imported);
+    assertThat(ImageUploadUtils.isValidImageUrl(victimLocation, "png")).isTrue();
+    assertThat(ImageUploadUtils.isValidImageUrl(victimLocationDarkMode, "png")).isTrue();
+  }
+
+  @Test
+  void writeNavigateWidgetImage_foreignLocationWithInvalidContentType_clearsImage() {
+    String victimLocation = createNavigationImage();
+
+    NavigationDashboardWidget imported = new NavigationDashboardWidget();
+    imported.setId("nav_imported_invalid_type");
+    imported.setImageLocation(victimLocation);
+    imported.setImageType("exe");
+    imported.setImageContent(VALID_PNG_BASE64);
+
+    NavigationWidgetUtils.writeNavigateWidgetImage(imported);
+
+    assertThat(imported.getImageLocation()).isNull();
+    assertThat(imported.getImageType()).isNull();
+    assertThat(imported.getImageContent()).isNull();
+  }
+
+  @Test
+  void writeNavigateWidgetImage_foreignLocationWithType_clonesToOwnImage() {
+    String victimLocation = createNavigationImage();
+
+    NavigationDashboardWidget imported = new NavigationDashboardWidget();
+    imported.setId("nav_imported_with_type");
+    imported.setImageLocation(victimLocation);
+    imported.setImageType("png");
+
+    NavigationWidgetUtils.writeNavigateWidgetImage(imported);
+
+    assertThat(imported.getImageLocation()).isNotEmpty().isNotEqualTo(victimLocation);
+    assertThat(imported.getImageType()).isEqualTo("png");
+
+    NavigationWidgetUtils.removeNavigateWidgetImage(imported);
+    assertThat(ImageUploadUtils.isValidImageUrl(victimLocation, "png")).isTrue();
+  }
+
+  @Test
+  void writeNavigateWidgetImage_locationOutsideNavigationDirectory_clearsImage() {
+    String externalLinkImage = createExternalLinkImage();
+
+    NavigationDashboardWidget imported = new NavigationDashboardWidget();
+    imported.setId("nav_imported_outside_dir");
+    imported.setImageLocation(externalLinkImage);
+    imported.setImageType("png");
+
+    NavigationWidgetUtils.writeNavigateWidgetImage(imported);
+
+    assertThat(imported.getImageLocation()).isNull();
+    assertThat(imported.getImageType()).isNull();
+    assertThat(ImageUploadUtils.isValidImageUrl(externalLinkImage, "png")).isTrue();
+  }
+
+  @Test
+  void removeNavigateWidgetImage_locationOutsideNavigationDirectory_doesNotDelete() {
+    String externalLinkImage = createExternalLinkImage();
+    String fileName = externalLinkImage.substring(externalLinkImage.lastIndexOf('/') + 1);
+
+    NavigationDashboardWidget widget = new NavigationDashboardWidget();
+    widget.setId("nav_remove_outside_dir");
+    widget.setImageLocation(externalLinkImage);
+    widget.setImageType("png");
+    widget.setImageLocationDarkMode("/" + ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY + "/../ExternalLink/" + fileName);
+    widget.setImageTypeDarkMode("png");
+
+    NavigationWidgetUtils.removeNavigateWidgetImage(widget);
+
+    assertThat(ImageUploadUtils.isValidImageUrl(externalLinkImage, "png")).isTrue();
+  }
+
+  @Test
+  void cloneLightModeImage_blankExtension_clearsForeignLocation() throws Exception {
+    String victimLocation = createNavigationImage();
+    NavigationDashboardWidget widget = new NavigationDashboardWidget();
+    widget.setId("nav_test_clone_blank_ext");
+    widget.setImageLocation(victimLocation);
+
+    NavigationWidgetUtils.cloneLightModeImage("", victimLocation, widget);
+
+    assertThat(widget.getImageLocation()).isNull();
+    assertThat(widget.getImageType()).isNull();
+  }
+
+  private static String createNavigationImage() {
+    return ImageUploadUtils.imageBase64ToApplicationCMSFile(VALID_PNG_BASE64, "png",
+        ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY);
+  }
+
+  private static String createExternalLinkImage() {
+    return ImageUploadUtils.imageBase64ToApplicationCMSFile(VALID_PNG_BASE64, "png",
+        ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
+  }
+
+  private static Optional<ContentObject> folder(String dir) {
+    return ContentManagement.cms(Application.current()).root().child().get(dir);
   }
 }
