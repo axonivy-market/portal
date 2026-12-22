@@ -99,6 +99,35 @@ class TestImageUploadUtils {
   }
 
   @Test
+  void isAllowedImageType_onlyAcceptsBareAllowedExtension() {
+    assertThat(ImageUploadUtils.isAllowedImageType("png")).isTrue();
+    assertThat(ImageUploadUtils.isAllowedImageType("JPG")).isTrue();
+    assertThat(ImageUploadUtils.isAllowedImageType("svg")).isTrue();
+    assertThat(ImageUploadUtils.isAllowedImageType(null)).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("")).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("exe")).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("victim.png")).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("../ExternalLink/victim.png")).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("..\\victim.png")).isFalse();
+  }
+
+  @Test
+  void imageBase64ToApplicationCMSFile_pathLikeType_returnsEmpty() {
+    assertThat(ImageUploadUtils.imageBase64ToApplicationCMSFile(VALID_PNG_BASE64, "../ExternalLink/victim.png", TEST_DIR))
+        .isEmpty();
+  }
+
+  @Test
+  void isValidImageUrlAndRemoveImage_missingOrPathLikeType_ignoresImage() {
+    String image = ImageUploadUtils.imageBase64ToApplicationCMSFile(VALID_PNG_BASE64, "png", TEST_DIR);
+    for (String type : new String[] {null, "", "../NavigationWidget/victim.png"}) {
+      assertThat(ImageUploadUtils.isValidImageUrl(image, type, TEST_DIR)).isFalse();
+      ImageUploadUtils.removeImage(image, type, TEST_DIR);
+    }
+    assertThat(ImageUploadUtils.isValidImageUrl(image, "png", TEST_DIR)).isTrue();
+  }
+
+  @Test
   void isImageInDirectory_directChild_returnsTrue() {
     assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "/abc-123", TEST_DIR)).isTrue();
     assertThat(ImageUploadUtils.isImageInDirectory(TEST_DIR + "/abc-123", TEST_DIR)).isTrue();

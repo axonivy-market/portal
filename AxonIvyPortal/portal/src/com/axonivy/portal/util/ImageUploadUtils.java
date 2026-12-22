@@ -2,6 +2,7 @@ package com.axonivy.portal.util;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
+import java.util.Locale;
 import java.util.UUID;
 
 import org.apache.commons.io.FilenameUtils;
@@ -63,13 +64,18 @@ public class ImageUploadUtils {
   }
 
   public static void removeImage(String imageUrl, String imageType, String imageDir) {
-    if (!isImageInDirectory(imageUrl, imageDir)) {
+    if (!isAllowedImageType(imageType) || !isImageInDirectory(imageUrl, imageDir)) {
       return;
     }
     ContentObject imageObject = getImageObjectInDirectory(imageUrl, imageType, imageDir);
     if (imageObject != null) {
       imageObject.delete();
     }
+  }
+
+  public static boolean isAllowedImageType(String imageType) {
+    return StringUtils.isNotBlank(imageType)
+        && ImageDocumentDetector.ALLOWED_IMAGE_EXTENSIONS.contains(imageType.toLowerCase(Locale.ROOT));
   }
 
   public static boolean isImageInDirectory(String imageLocation, String imageDir) {
@@ -98,7 +104,7 @@ public class ImageUploadUtils {
         Ivy.log().warn("Image rejected: size exceeded limit (base64 path).");
         return StringUtils.EMPTY;
       }
-      if (!ImageDocumentDetector.isAllowedImageExtension(imageType)) {
+      if (!isAllowedImageType(imageType)) {
         Ivy.log().warn("Image rejected: invalid image extension (base64 path): {0}", imageType);
         return StringUtils.EMPTY;
       }
@@ -130,7 +136,7 @@ public class ImageUploadUtils {
   }
 
   public static boolean isValidImageUrl(String imageLocation, String imageType, String imageDir) {
-    if (!isImageInDirectory(imageLocation, imageDir)) {
+    if (!isAllowedImageType(imageType) || !isImageInDirectory(imageLocation, imageDir)) {
       return false;
     }
     return getImageObjectInDirectory(imageLocation, imageType, imageDir).exists();

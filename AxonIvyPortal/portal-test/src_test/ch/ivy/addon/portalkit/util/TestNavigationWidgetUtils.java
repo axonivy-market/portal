@@ -263,6 +263,29 @@ class TestNavigationWidgetUtils {
   }
 
   @Test
+  void pathLikeImageType_isNotClonedExportedOrDeleted() {
+    String location = createNavigationImage();
+    String externalLinkImage = createExternalLinkImage();
+    String pathLikeType = "../ExternalLink/" + externalLinkImage.substring(externalLinkImage.lastIndexOf('/') + 1) + ".png";
+
+    NavigationDashboardWidget widget = new NavigationDashboardWidget();
+    widget.setId("nav_path_like_type");
+    widget.setImageLocation(location);
+    widget.setImageType(pathLikeType);
+
+    NavigationWidgetUtils.prepareWidgetForExport(widget);
+    assertThat(widget.getImageContent()).isNull();
+
+    NavigationWidgetUtils.removeNavigateWidgetImage(widget);
+    assertThat(ImageUploadUtils.isValidImageUrl(location, "png")).isTrue();
+    assertThat(ImageUploadUtils.isValidImageUrl(externalLinkImage, "png")).isTrue();
+
+    NavigationWidgetUtils.writeNavigateWidgetImage(widget);
+    assertThat(widget.getImageLocation()).isNull();
+    assertThat(widget.getImageType()).isNull();
+  }
+
+  @Test
   void writeNavigateWidgetImage_locationOutsideNavigationDirectory_clearsImage() {
     String externalLinkImage = createExternalLinkImage();
 

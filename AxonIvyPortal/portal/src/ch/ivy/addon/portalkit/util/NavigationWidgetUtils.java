@@ -26,7 +26,7 @@ public class NavigationWidgetUtils {
       return;
     }
 
-    if (!ImageDocumentDetector.isAllowedImageExtension(extension)) {
+    if (!ImageUploadUtils.isAllowedImageType(extension)) {
       return;
     }
 
@@ -84,7 +84,8 @@ public class NavigationWidgetUtils {
   }
 
   private static String imageToBase64(String imageLocation, String imageType) {
-    if (!ImageUploadUtils.isImageInDirectory(imageLocation, ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY)) {
+    if (!ImageUploadUtils.isAllowedImageType(imageType)
+        || !ImageUploadUtils.isImageInDirectory(imageLocation, ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY)) {
       return StringUtils.EMPTY;
     }
     return ImageUploadUtils.imageToBase64(imageLocation, imageType, ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY);
