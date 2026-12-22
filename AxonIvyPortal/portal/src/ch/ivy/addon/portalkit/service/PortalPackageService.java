@@ -430,11 +430,17 @@ public class PortalPackageService {
   }
 
   private void writeExternalLinkImage(ExternalLink link) {
+    String location = null;
     if (StringUtils.isNotBlank(link.getImageContent())) {
-      String location = ImageUploadUtils.imageBase64ToApplicationCMSFile(link.getImageContent(),
+      location = ImageUploadUtils.imageBase64ToApplicationCMSFile(link.getImageContent(),
           link.getImageType(), ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
+    }
+    link.setImageContent(null);
+    if (StringUtils.isBlank(location)) {
+      link.setImageLocation(null);
+      link.setImageType(null);
+    } else {
       link.setImageLocation(location);
-      link.setImageContent(null);
     }
   }
 

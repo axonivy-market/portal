@@ -296,7 +296,8 @@ public class ProcessWidgetBean extends AbstractProcessBean implements IMultiLang
   public void removeTempExternalLinkImage() {
     if (this.editedExternalLink != null && StringUtils.isNoneBlank(this.editedExternalLink.getImageLocation())) {
       if (!Objects.equals(this.editedExternalLink.getImageLocation(), this.originalExternalLinkImage)) {
-        ImageUploadUtils.removeImage(this.editedExternalLink.getImageLocation(), this.editedExternalLink.getImageType());
+        ImageUploadUtils.removeImage(this.editedExternalLink.getImageLocation(), this.editedExternalLink.getImageType(),
+            ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
       }
       this.editedExternalLink.setImageLocation(null);
       this.editedExternalLink.setImageType(null);
@@ -305,7 +306,7 @@ public class ProcessWidgetBean extends AbstractProcessBean implements IMultiLang
 
   public void removeOriginalExternalLinkImage(String imageUrl, String imageType) {
     if (StringUtils.isNoneBlank(imageUrl) && !isDefaultProcessImage(imageUrl)) {
-      ImageUploadUtils.removeImage(imageUrl, imageType);
+      ImageUploadUtils.removeImage(imageUrl, imageType, ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
     }
   }
 

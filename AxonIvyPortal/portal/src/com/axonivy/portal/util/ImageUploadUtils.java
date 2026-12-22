@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.file.UploadedFile;
 
@@ -59,6 +60,30 @@ public class ImageUploadUtils {
     if (imageObject != null) {
       imageObject.delete();
     }
+  }
+
+  public static void removeImage(String imageUrl, String imageType, String imageDir) {
+    if (StringUtils.isBlank(imageUrl)) {
+      return;
+    }
+    if (!isImageInDirectory(imageUrl, imageDir)) {
+      Ivy.log().warn("Image not removed: location {0} is outside of {1}", imageUrl, imageDir);
+      return;
+    }
+    removeImage(imageUrl, imageType);
+  }
+
+  public static boolean isImageInDirectory(String imageUrl, String imageDir) {
+    if (StringUtils.isAnyBlank(imageUrl, imageDir) || imageUrl.contains("\\")) {
+      return false;
+    }
+    String prefix = Strings.CS.appendIfMissing(Strings.CS.removeStart(imageDir, "/"), "/");
+    String path = Strings.CS.removeStart(imageUrl, "/");
+    if (!path.startsWith(prefix)) {
+      return false;
+    }
+    String fileName = path.substring(prefix.length());
+    return StringUtils.isNotBlank(fileName) && !fileName.contains("/") && !fileName.startsWith(".");
   }
 
   public static String imageBase64ToApplicationCMSFile(String base64Data, String imageType, String imageDir) {

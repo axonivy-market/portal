@@ -105,7 +105,8 @@ public class ExternalLinkBean implements Serializable, IMultiLanguage {
   
   public void removeImage() {
     if (StringUtils.isNoneBlank(externalLink.getImageLocation())) {
-      ImageUploadUtils.removeImage(externalLink.getImageLocation(), externalLink.getImageType());
+      ImageUploadUtils.removeImage(externalLink.getImageLocation(), externalLink.getImageType(),
+          ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
       externalLink.setImageLocation(null);
       externalLink.setImageType(null);
     }

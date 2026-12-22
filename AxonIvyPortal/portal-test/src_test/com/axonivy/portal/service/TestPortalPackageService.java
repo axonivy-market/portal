@@ -19,6 +19,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 
@@ -29,6 +31,7 @@ import org.primefaces.model.StreamedContent;
 import com.axonivy.portal.bo.Statistic;
 import com.axonivy.portal.components.configuration.CustomSubMenuItem;
 import com.axonivy.portal.dto.menu.MenuOrder;
+import com.axonivy.portal.util.ImageUploadUtils;
 
 import ch.ivy.addon.portalkit.configuration.Application;
 import ch.ivy.addon.portalkit.configuration.ExternalLink;
@@ -240,6 +243,68 @@ public class TestPortalPackageService {
 
     assertThat(results).containsEntry(PortalPackageFile.EXTERNAL_LINK.getFilename(), true);
     assertThat(Ivy.var().get(PortalPackageFile.EXTERNAL_LINK.getVariableKey())).isEqualTo(json);
+  }
+
+  @Test
+  void importPackage_externalLink_importedImageLocationWithoutContent_isCleared() throws IOException {
+    ExternalLink externalLink = buildExternalLink("link-1", "My Link", "https://example.com");
+    externalLink.setImageLocation("/" + ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY + "/victim-image");
+    externalLink.setImageType("png");
+    byte[] zipBytes = buildZip(Map.of(PortalPackageFile.EXTERNAL_LINK.getFilename(), toJson(List.of(externalLink))));
+
+    Map<String, Boolean> results = service.importPackage(zipBytes);
+
+    assertThat(results).containsEntry(PortalPackageFile.EXTERNAL_LINK.getFilename(), true);
+    ExternalLink imported = importedExternalLinks().get(0);
+    assertThat(imported.getImageLocation()).isNull();
+    assertThat(imported.getImageType()).isNull();
+  }
+
+  @Test
+  void importPackage_externalLink_rejectedImage_clearsLocationAndType() throws IOException {
+    String unsafeSvg = Base64.getEncoder()
+        .encodeToString("<svg><script>alert(1)</script></svg>".getBytes(StandardCharsets.UTF_8));
+    ExternalLink externalLink =
+        buildExternalLinkWithImage("link-1", "My Link", "https://example.com", unsafeSvg, "svg");
+    externalLink.setImageLocation("/" + ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY + "/victim-image");
+    byte[] zipBytes = buildZip(Map.of(PortalPackageFile.EXTERNAL_LINK.getFilename(), toJson(List.of(externalLink))));
+
+    Map<String, Boolean> results = service.importPackage(zipBytes);
+
+    assertThat(results).containsEntry(PortalPackageFile.EXTERNAL_LINK.getFilename(), true);
+    ExternalLink imported = importedExternalLinks().get(0);
+    assertThat(imported.getImageLocation()).isNull();
+    assertThat(imported.getImageType()).isNull();
+    assertThat(imported.getImageContent()).isNull();
+  }
+
+  @Test
+  void importPackage_externalLink_validImage_writesNewImageInExternalLinkDirectory() throws IOException {
+    byte[] png = new byte[] {(byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A,
+        0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52};
+    ExternalLink externalLink = buildExternalLinkWithImage("link-1", "My Link", "https://example.com",
+        Base64.getEncoder().encodeToString(png), "png");
+    String foreignLocation = "/" + ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY + "/victim-image";
+    externalLink.setImageLocation(foreignLocation);
+    byte[] zipBytes = buildZip(Map.of(PortalPackageFile.EXTERNAL_LINK.getFilename(), toJson(List.of(externalLink))));
+
+    service.importPackage(zipBytes);
+
+    ExternalLink imported = importedExternalLinks().get(0);
+    try {
+      assertThat(imported.getImageLocation()).isNotEqualTo(foreignLocation);
+      assertThat(ImageUploadUtils.isImageInDirectory(imported.getImageLocation(),
+          ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY)).isTrue();
+      assertThat(imported.getImageType()).isEqualTo("png");
+    } finally {
+      ImageUploadUtils.removeImage(imported.getImageLocation(), imported.getImageType(),
+          ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
+    }
+  }
+
+  private static List<ExternalLink> importedExternalLinks() {
+    return BusinessEntityConverter.jsonValueToEntities(
+        Ivy.var().get(PortalPackageFile.EXTERNAL_LINK.getVariableKey()), ExternalLink.class);
   }
 
   @Test
