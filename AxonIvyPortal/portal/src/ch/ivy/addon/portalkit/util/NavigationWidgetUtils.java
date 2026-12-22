@@ -71,18 +71,23 @@ public class NavigationWidgetUtils {
   }
   
   public static void prepareWidgetForExport(NavigationDashboardWidget widget) {
-    String content = ImageUploadUtils.imageToBase64(widget.getImageLocation(), widget.getImageType(),
-        ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY);
+    String content = imageToBase64(widget.getImageLocation(), widget.getImageType());
     if (StringUtils.isNotBlank(content)) {
       widget.setImageContent(content);
       widget.setImageLocation(null);
     }
-    String contentDarkMode = ImageUploadUtils.imageToBase64(widget.getImageLocationDarkMode(),
-        widget.getImageTypeDarkMode(), ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY);
+    String contentDarkMode = imageToBase64(widget.getImageLocationDarkMode(), widget.getImageTypeDarkMode());
     if (StringUtils.isNotBlank(contentDarkMode)) {
       widget.setImageContentDarkMode(contentDarkMode);
       widget.setImageLocationDarkMode(null);
     }
+  }
+
+  private static String imageToBase64(String imageLocation, String imageType) {
+    if (!ImageUploadUtils.isImageInDirectory(imageLocation, ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY)) {
+      return StringUtils.EMPTY;
+    }
+    return ImageUploadUtils.imageToBase64(imageLocation, imageType, ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY);
   }
 
   public static void cloneDarkModeImage(String extension, String oldImageLocation,

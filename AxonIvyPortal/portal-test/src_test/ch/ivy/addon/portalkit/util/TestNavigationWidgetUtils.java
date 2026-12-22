@@ -10,8 +10,10 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 import com.axonivy.portal.dto.dashboard.NavigationDashboardWidget;
+import com.axonivy.portal.util.DashboardCloneUtils;
 import com.axonivy.portal.util.ImageUploadUtils;
 
+import ch.ivy.addon.portalkit.enums.VisualType;
 import ch.ivyteam.ivy.application.app.Application;
 import ch.ivyteam.ivy.cm.ContentObject;
 import ch.ivyteam.ivy.cm.exec.ContentManagement;
@@ -119,6 +121,67 @@ class TestNavigationWidgetUtils {
 
     assertThat(widget.getImageLocation()).isNull();
     assertThat(widget.getImageContent()).isEqualTo(VALID_PNG_BASE64);
+  }
+
+  @Test
+  void prepareWidgetForExport_locationOutsideNavigationDirectory_doesNotExportImageWithSameName() {
+    String navigationImage = createNavigationImage();
+    String foreignLocation = "/" + ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY
+        + navigationImage.substring(navigationImage.lastIndexOf('/'));
+
+    NavigationDashboardWidget widget = new NavigationDashboardWidget();
+    widget.setId("nav_export_outside_dir");
+    widget.setImageLocation(foreignLocation);
+    widget.setImageType("png");
+    widget.setImageLocationDarkMode(foreignLocation);
+    widget.setImageTypeDarkMode("png");
+
+    NavigationWidgetUtils.prepareWidgetForExport(widget);
+
+    assertThat(widget.getImageContent()).isNull();
+    assertThat(widget.getImageContentDarkMode()).isNull();
+  }
+
+  @Test
+  void cloneWidget_missingImageType_keepsSourceWidgetUnchanged() {
+    String location = createNavigationImage();
+    NavigationDashboardWidget source = new NavigationDashboardWidget();
+    source.setId("nav_clone_source");
+    source.setImageLocation(location);
+
+    NavigationDashboardWidget clone = (NavigationDashboardWidget) DashboardCloneUtils.cloneWidget(source);
+
+    assertThat(source.getId()).isEqualTo("nav_clone_source");
+    assertThat(source.getImageLocation()).isEqualTo(location);
+    assertThat(clone.getId()).isNotEqualTo(source.getId());
+    assertThat(clone.getImageLocation()).isNull();
+  }
+
+  @Test
+  void cloneWidget_validImages_clonesToOwnImagesAndKeepsSourceImages() {
+    String location = createNavigationImage();
+    String locationDarkMode = createNavigationImage();
+    NavigationDashboardWidget source = new NavigationDashboardWidget();
+    source.setId("nav_clone_source_valid");
+    source.setTargetDashboardId("target");
+    source.setVisualType(VisualType.IMAGE);
+    source.setImageLocation(location);
+    source.setImageType("png");
+    source.setImageLocationDarkMode(locationDarkMode);
+    source.setImageTypeDarkMode("png");
+
+    NavigationDashboardWidget clone = (NavigationDashboardWidget) DashboardCloneUtils.cloneWidget(source);
+
+    assertThat(clone.getTargetDashboardId()).isEqualTo("target");
+    assertThat(clone.getVisualType()).isEqualTo(VisualType.IMAGE);
+    assertThat(clone.getImageLocation()).isNotEmpty().isNotEqualTo(location);
+    assertThat(clone.getImageLocationDarkMode()).isNotEmpty().isNotEqualTo(locationDarkMode);
+    assertThat(source.getImageLocation()).isEqualTo(location);
+    assertThat(source.getImageLocationDarkMode()).isEqualTo(locationDarkMode);
+
+    NavigationWidgetUtils.removeNavigateWidgetImage(clone);
+    assertThat(ImageUploadUtils.isValidImageUrl(location, "png")).isTrue();
+    assertThat(ImageUploadUtils.isValidImageUrl(locationDarkMode, "png")).isTrue();
   }
 
   @Test
