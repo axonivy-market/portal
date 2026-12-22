@@ -7,6 +7,15 @@ translations in the four Sphinx PO catalogs under
 
 They run up to 1 MB each — **never read one in full**. Use the commands below.
 
+## Tool rules
+
+- Edit catalogs only with the edit or apply-patch tool. Never use shell commands
+  to write files.
+- Shell commands are limited to `grep` and read-only `git diff`.
+- Run one command per call. A single pipeline joined with `|` is fine. Do not
+  chain commands with `;`, `&&` or `||`.
+- Do not run `git commit`, `git checkout`, `git push`, `git reset`, or `rm`.
+
 ## Procedure
 
 One catalog at a time.
@@ -16,28 +25,26 @@ One catalog at a time.
 Empty translations:
 
 ```
-awk '/^msgstr ""$/{n=NR; next} n && $0=="" {print n} {n=0} END{if(n) print n}' FILE
+grep -n -A1 '^msgstr ""$' FILE | grep -B1 -E '^[0-9]+-$'
 ```
 
-Not a plain `grep 'msgstr ""'` — most of its hits are the opening line of a
-finished multi-line translation.
+The pipeline keeps only `msgstr` lines immediately followed by a blank line;
+finished multi-line translations are excluded.
 
 Fuzzy matches:
 
 ```
-grep -n '^#, fuzzy' FILE
+grep -n '^#,.*fuzzy' FILE
 ```
 
 Skip the header entry at the top of the file (its `msgid` is `""`) and anything
-commented out with `#~`. No hits in any catalog means you are done.
+commented out with `#~`. A fuzzy flag on the header is not your work; ignore
+it. No other hits in any catalog means you are done.
 
 ### 2. Read ~40 lines around each hit
 
-```
-sed -n 'START,ENDp' FILE
-```
-
-Use them to understand the context the entry sits in.
+Use the `view` tool to inspect roughly 40 lines around each candidate in the
+catalog. Use them to understand the context the entry sits in.
 
 ### 3. Translate it and write it back
 
@@ -46,46 +53,68 @@ Following the **Translation rules** below, fill in the translation to the
 
 A fuzzy `msgstr` was copied from a similar but different string, so it is
 usually wrong, roles and anchors included. Translate the `msgid` from scratch,
-use the old text only as a hint for tone, and delete the `#, fuzzy` line.
+use the old text only as a hint for tone, and remove `fuzzy` from the `#,` flag
+line (delete the line only if `fuzzy` was the only flag; keep other flags).
 
 Never touch a `msgid`, never reorder, add or delete entries, never edit the
 header, and do not add comments of your own.
 
 ### 4. Self-check
 
-Re-run both searches from step 1 on every catalog: the awk must print nothing,
-the fuzzy grep nothing but the `index.po` header.
+Re-run both searches from step 1 on every catalog. The empty-translation
+pipeline must print nothing. The fuzzy search may still show the `index.po`
+header; ignore that one entry.
 
-HEAD holds the catalogs as they were before you started, so the diff is exactly
-your own work. Source strings must be untouched:
+HEAD holds the catalogs as they were before you started. Never change a
+`msgid`, `msgid_plural`, or their quoted continuation lines. The workflow checks
+these source fields and will fail if they changed. If your diff shows a source
+change, stop and report it rather than trying to restore files with shell
+commands.
 
-```
-git diff -- weblate/locale | grep '^[-+]msgid'
-```
-
-Any output means you broke a `msgid`. Restore that file and redo it — git needs
-the `./` from this subdirectory:
-
-```
-git show "HEAD:./weblate/locale/ja/LC_MESSAGES/FILE.po" > weblate/locale/ja/LC_MESSAGES/FILE.po
-```
-
-List the entries where you left the `msgstr` identical to its `msgid`:
+Review the diff for translations left identical to their source. The wider
+context includes unchanged source lines and continuation lines:
 
 ```
-git diff -- weblate/locale | awk '/^[ +]msgid /{id=substr($0,8); next} /^\+msgstr /{if (substr($0,9)==id) print id}'
+git diff -U6 -- weblate/locale | grep -E '^[ +](msgid|msgstr|")'
 ```
 
-Every line must be something that belongs in English — an identifier, a colour
-value, a file name, a piece of code. Any line that is a sentence is one you
-failed to translate; go back and translate it.
+Compare each `msgstr` with its corresponding `msgid`. Identical entries must
+belong in English — an identifier, a colour value, a file name, or a piece of
+code. Any unchanged sentence is one you failed to translate; go back and
+translate it.
 
 Finally read `git diff -- weblate/locale` and check every role, anchor, literal
 and substitution in a `msgstr` against its `msgid`.
 
 ## Translation rules
 
-Broken markup breaks the published page, so it outranks elegant phrasing.
+Broken markup breaks the published page, so syntax correctness outranks elegant
+phrasing.
+
+- **Translate prose, not machine-readable content.** Translate visible prose
+  and UI labels. Preserve URLs, reference targets, identifiers, code, paths,
+  placeholders, and substitution names exactly. Preserve the number and
+  identity of every link, footnote reference, `:term:` reference, and
+  placeholder. Reorder them only when Japanese word order requires it; keep
+  position-dependent items such as `[#]_`, anonymous links (`__`), `%s`, and
+  `{}` in source order.
+- **Preserve reStructuredText structure.** Keep role names, delimiters, nesting,
+  link suffixes, escapes, and markup spans intact. Never move prose into or out
+  of a role. Markup characters (backticks, `*`, `_`, `|`, `<`, `>`, and role
+  colons) must be ASCII when they act as markup; do not substitute full-width
+  look-alikes.
+- **Keep PO strings valid.** Escape quotes and backslashes as required by PO
+  syntax. Do not use backslash-escaped spaces (`\ `). Preserve meaningful
+  source whitespace and line breaks; keep leading or trailing `\n` markers
+  when they occur in the source. Never change `msgid`, `msgid_plural`, or their
+  continuation lines.
+- **Keep inline-markup boundaries valid.** Put one half-width space between
+  Japanese text and an adjacent inline markup span, on each side where they
+  touch. No space is needed next to Japanese punctuation such as `、` `。` `，`
+  `：` or `・`. Never put padding spaces inside markup delimiters.
+- **Do not guess unfamiliar syntax.** Copy the uncertain construct unchanged,
+  translate the surrounding prose, and report the uncertainty in your final
+  summary.
 
 **`:ref:` has two forms with opposite rules.** A bare target is copied verbatim;
 in the titled form only the text is translated and `<target>` stays:
@@ -106,7 +135,9 @@ variable, template name or other identifier shown in English:
 :guilabel:`Portal.Chat.EnablePrivate` -> :guilabel:`Portal.Chat.EnablePrivate`
 ```
 
-**`:download:`, `:kbd:`** — copy the whole role verbatim.
+**`:download:`, `:kbd:`, `:code:`, and `:file:`** — copy the whole role
+verbatim. For other roles, preserve the role syntax and target; translate only
+human-readable text such as a `:guilabel:` label.
 
 **` ``literal`` `** — copy verbatim: code, paths, URLs, `.ivp` links, variable
 names, and placeholders inside them like `` ``news_{uuid}`` ``. Only the
@@ -124,9 +155,17 @@ are copied unchanged.
 **`**bold**`** — translate between the asterisks, keep the asterisks. It
 usually marks a UI element; render it as the surrounding entries do.
 
-Never move text into or out of a role: `` the :guilabel:`Save` button `` must
-not become `` :guilabel:`」をクリックし、` ``. Keep leading and trailing spaces,
-and keep `\n` only where the source has it.
+Examples of required boundary spacing and fuzzy-flag handling:
+
+```
+msgid  "Click :guilabel:`Next` to continue."
+msgstr ":guilabel:`次へ` をクリックして続行します。"
+
+#, fuzzy, python-format  becomes  #, python-format
+```
+
+A multi-line `msgstr` beginning with `msgstr ""` followed by quoted
+continuation lines is not an empty translation. Do not change the header.
 
 ### Leave in English
 
