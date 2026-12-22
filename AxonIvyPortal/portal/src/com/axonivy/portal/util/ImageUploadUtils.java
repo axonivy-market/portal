@@ -2,6 +2,7 @@ package com.axonivy.portal.util;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
+import java.util.Locale;
 import java.util.UUID;
 
 import org.apache.commons.io.FilenameUtils;
@@ -73,6 +74,11 @@ public class ImageUploadUtils {
     removeImage(imageUrl, imageType);
   }
 
+  public static boolean isAllowedImageType(String imageType) {
+    return StringUtils.isNotBlank(imageType)
+        && ImageDocumentDetector.ALLOWED_IMAGE_EXTENSIONS.contains(imageType.toLowerCase(Locale.ROOT));
+  }
+
   public static boolean isImageInDirectory(String imageUrl, String imageDir) {
     if (StringUtils.isAnyBlank(imageUrl, imageDir) || imageUrl.contains("\\")) {
       return false;
@@ -92,7 +98,7 @@ public class ImageUploadUtils {
         Ivy.log().warn("Image rejected: size exceeded limit (base64 path).");
         return StringUtils.EMPTY;
       }
-      if (!ImageDocumentDetector.isAllowedImageExtension(imageType)) {
+      if (!isAllowedImageType(imageType)) {
         Ivy.log().warn("Image rejected: invalid image extension (base64 path): {0}", imageType);
         return StringUtils.EMPTY;
       }

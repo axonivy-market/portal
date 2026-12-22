@@ -99,6 +99,19 @@ class TestImageUploadUtils {
   }
 
   @Test
+  void isAllowedImageType_onlyAcceptsBareAllowedExtension() {
+    assertThat(ImageUploadUtils.isAllowedImageType("png")).isTrue();
+    assertThat(ImageUploadUtils.isAllowedImageType("JPG")).isTrue();
+    assertThat(ImageUploadUtils.isAllowedImageType("svg")).isTrue();
+    assertThat(ImageUploadUtils.isAllowedImageType(null)).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("")).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("exe")).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("victim.png")).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("/../victim_en.png")).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("..\\victim.png")).isFalse();
+  }
+
+  @Test
   void isImageInDirectory_directChild_returnsTrue() {
     String dir = ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY;
     assertThat(ImageUploadUtils.isImageInDirectory("/" + dir + "/1234-abcd", dir)).isTrue();

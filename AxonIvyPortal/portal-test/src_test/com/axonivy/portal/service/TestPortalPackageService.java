@@ -302,6 +302,31 @@ public class TestPortalPackageService {
     }
   }
 
+  @Test
+  void importPackage_externalLink_pathLikeImageType_doesNotOverwriteOtherImage() throws IOException {
+    byte[] victimPng = new byte[] {(byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x01};
+    byte[] attackerPng = new byte[] {(byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x02};
+    String victimContent = Base64.getEncoder().encodeToString(victimPng);
+    String victimLocation = ImageUploadUtils.imageBase64ToApplicationCMSFile(victimContent, "png",
+        ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
+    String victimFile = victimLocation.substring(victimLocation.lastIndexOf('/') + 1) + "_en.png";
+    ExternalLink externalLink = buildExternalLinkWithImage("link-1", "My Link", "https://example.com",
+        Base64.getEncoder().encodeToString(attackerPng), "/../" + victimFile);
+    byte[] zipBytes = buildZip(Map.of(PortalPackageFile.EXTERNAL_LINK.getFilename(), toJson(List.of(externalLink))));
+
+    try {
+      service.importPackage(zipBytes);
+
+      assertThat(ImageUploadUtils.imageToBase64(victimLocation, "png", ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY))
+          .isEqualTo(victimContent);
+      ExternalLink imported = importedExternalLinks().get(0);
+      assertThat(imported.getImageLocation()).isNull();
+      assertThat(imported.getImageType()).isNull();
+    } finally {
+      ImageUploadUtils.removeImage(victimLocation, "png", ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
+    }
+  }
+
   private static List<ExternalLink> importedExternalLinks() {
     return BusinessEntityConverter.jsonValueToEntities(
         Ivy.var().get(PortalPackageFile.EXTERNAL_LINK.getVariableKey()), ExternalLink.class);
