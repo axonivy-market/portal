@@ -30,21 +30,21 @@ msgstr "エンドユーザー、開発者、コンポーネント向けのAxon I
 
 #: ../../source/index.rst:8
 msgid "Translation Test Cases"
-msgstr ""
+msgstr "翻訳テストケース"
 
 #: ../../source/index.rst:10
 #, python-brace-format
 msgid "Keep the placeholder ``{user_name}`` unchanged while translating the surrounding sentence."
-msgstr ""
+msgstr "周囲の文を翻訳する際も、プレースホルダー ``{user_name}`` は変更しないでください。"
 
 #: ../../source/index.rst:12
 msgid "Select :guilabel:`Save` to keep **all changes**, then open :doc:`the user guide <portal-user-guide/index>` if you need help."
-msgstr ""
+msgstr ":guilabel:`保存` を選択して **すべての変更** を保持し、ヘルプが必要な場合は :doc:`ユーザーガイド <portal-user-guide/index>` を開いてください。"
 
 #: ../../source/index.rst:14
 msgid "Use the `support page <https://example.com/help>`_ or press ``Alt + 1`` to continue."
-msgstr ""
+msgstr "続行するには `サポートページ <https://example.com/help>`_ を利用するか、``Alt + 1`` を押してください。"
 
 #: ../../source/index.rst:16
 msgid "The word “Close” is ambiguous: does it mean to dismiss a window, or to bring something nearby?"
-msgstr ""
+msgstr "「Close」という語は曖昧です。ウィンドウを閉じる意味ですか、それとも何かを近くに寄せる意味ですか？"
