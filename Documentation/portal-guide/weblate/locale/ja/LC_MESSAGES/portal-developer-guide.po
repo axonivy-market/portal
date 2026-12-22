@@ -4284,7 +4284,7 @@ msgid "Below is a complete JSON definition of a news widget in the Portal dashbo
 msgstr "以下は、ポータルダッシュボード内のニュースウィジェットに関する完全なJSON定義です："
 
 #: ../../source/portal-developer-guide/dashboard/dashboard-newsfeed-widget.rst:59
-#: ../../source/portal-developer-guide/dashboard/index.rst:111
+#: ../../source/portal-developer-guide/dashboard/index.rst:110
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-case-widget.rst:100
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-custom-widget.rst:103
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-external-page-widget.rst:66
@@ -4321,7 +4321,7 @@ msgid "Must be set to ``\"news\"`` for news widget"
 msgstr "ニュースウィジェット用に、``\"news\"`` に設定する必要があります。"
 
 #: ../../source/portal-developer-guide/dashboard/dashboard-newsfeed-widget.rst:68
-#: ../../source/portal-developer-guide/dashboard/index.rst:117
+#: ../../source/portal-developer-guide/dashboard/index.rst:116
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-navigation-dashboard-widget.rst:90
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-task-widget.rst:107
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-template.rst:110
@@ -4335,7 +4335,7 @@ msgid "Unique widget identifier"
 msgstr "一意のウィジェット識別子"
 
 #: ../../source/portal-developer-guide/dashboard/dashboard-newsfeed-widget.rst:71
-#: ../../source/portal-developer-guide/dashboard/index.rst:120
+#: ../../source/portal-developer-guide/dashboard/index.rst:119
 msgid "Must be unique across all dashboards"
 msgstr "すべてのダッシュボードにおいて一意である必要があります。"
 
@@ -4349,7 +4349,7 @@ msgid "Example: ``\"news_18459642ba614d79bddea3f57e800bcf\"``"
 msgstr "例：``\"news_18459642ba614d79bddea3f57e800bcf\"``"
 
 #: ../../source/portal-developer-guide/dashboard/dashboard-newsfeed-widget.rst:75
-#: ../../source/portal-developer-guide/dashboard/index.rst:259
+#: ../../source/portal-developer-guide/dashboard/index.rst:252
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-navigation-dashboard-widget.rst:93
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-task-widget.rst:110
 msgid "``names`` (array)"
@@ -4360,7 +4360,7 @@ msgid "Multilingual widget title displayed in the header"
 msgstr "ヘッダーに表示される多言語対応ウィジェットのタイトル"
 
 #: ../../source/portal-developer-guide/dashboard/dashboard-newsfeed-widget.rst:78
-#: ../../source/portal-developer-guide/dashboard/index.rst:132
+#: ../../source/portal-developer-guide/dashboard/index.rst:131
 msgid "Each entry contains ``locale`` and ``value``"
 msgstr "各エントリには以下の要素が含まれます：``locale``、および ``value``。"
 
@@ -4601,259 +4601,243 @@ msgstr "この変数の値はラッパーオブジェクトです：``version`` 
 msgid "Below is a comprehensive JSON example configuring a dashboard with a task widget:"
 msgstr "以下は、タスクウィジェットを備えたダッシュボードを設定する包括的なJSONの例です："
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:113
+#: ../../source/portal-developer-guide/dashboard/index.rst:112
 msgid "Each dashboard in the JSON array supports the following properties:"
 msgstr "JSON配列内の各ダッシュボードは、以下のプロパティをサポートしております："
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:115
+#: ../../source/portal-developer-guide/dashboard/index.rst:114
 msgid "**Dashboard Properties:**"
 msgstr "**ダッシュボードのプロパティ：**"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:118
+#: ../../source/portal-developer-guide/dashboard/index.rst:117
 msgid "Unique identifier for the dashboard"
 msgstr "ダッシュボードの固有識別子"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:121
+#: ../../source/portal-developer-guide/dashboard/index.rst:120
 msgid "Used for internal tracking and configuration"
 msgstr "内部追跡および設定に使用されます"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:123
+#: ../../source/portal-developer-guide/dashboard/index.rst:122
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-template.rst:113
 msgid "``templateId`` (string)"
 msgstr "``templateId`` (string)"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:124
+#: ../../source/portal-developer-guide/dashboard/index.rst:123
 msgid "Reference to predefined dashboard template"
 msgstr "事前定義されたダッシュボードテンプレートへの参照"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:126
+#: ../../source/portal-developer-guide/dashboard/index.rst:125
 msgid "Example: ``\"default-portal-dashboard-template\"``"
 msgstr "例：``\"default-portal-dashboard-template\"``"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:127
+#: ../../source/portal-developer-guide/dashboard/index.rst:126
 msgid "See :ref:`Dashboard Templates <customization-dashboard-templates>` section"
 msgstr "詳細は :ref:`ダッシュボードのテンプレートの設定 <customization-dashboard-templates>` のセクションをご参照ください。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:129
+#: ../../source/portal-developer-guide/dashboard/index.rst:128
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-template.rst:116
 #: ../../source/portal-developer-guide/usermenu/index.rst:92
 msgid "``titles`` (array)"
 msgstr "``titles`` (array)"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:130
+#: ../../source/portal-developer-guide/dashboard/index.rst:129
 msgid "Multilingual dashboard tab labels"
 msgstr "多言語対応ダッシュボードタブのラベル"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:133
+#: ../../source/portal-developer-guide/dashboard/index.rst:132
 msgid "Portal displays title matching user's language"
 msgstr "ポータルはユーザーの言語に一致するタイトルを表示します"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:134
+#: ../../source/portal-developer-guide/dashboard/index.rst:133
 msgid "Example languages: en, de, fr, es, it, ja, zh"
 msgstr "対応言語例：en、de、fr、es、it、ja、zh"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:136
-#: ../../source/portal-developer-guide/dashboard/index.rst:266
+#: ../../source/portal-developer-guide/dashboard/index.rst:135
+#: ../../source/portal-developer-guide/dashboard/index.rst:259
 #: ../../source/portal-developer-guide/usermenu/index.rst:131
 msgid "``icon`` (string)"
 msgstr "``icon`` (string)"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:137
+#: ../../source/portal-developer-guide/dashboard/index.rst:136
 msgid "Dashboard tab icon"
 msgstr "ダッシュボードタブアイコン"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:139
+#: ../../source/portal-developer-guide/dashboard/index.rst:138
 #: ../../source/portal-developer-guide/static-page/index.rst:307
 #: ../../source/portal-developer-guide/usermenu/index.rst:134
 msgid "Supports Tabler Icons (e.g., ``\"ti-player-play\"``, ``\"ti-dashboard\"``)"
 msgstr "Tabler Icons(例、 ``\"ti-player-play\"`` 、 ``\"ti-dashboard\"`` )をサポート"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:141
+#: ../../source/portal-developer-guide/dashboard/index.rst:140
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-template.rst:122
 msgid "``widgets`` (array)"
 msgstr "``widgets`` (array)"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:142
+#: ../../source/portal-developer-guide/dashboard/index.rst:141
 msgid "Array of widget configurations for the dashboard"
 msgstr "ダッシュボード用ウィジェット設定の配列"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:144
+#: ../../source/portal-developer-guide/dashboard/index.rst:143
 msgid "See widget configuration sections below"
 msgstr "以下のウィジェット設定セクションをご参照ください。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:145
+#: ../../source/portal-developer-guide/dashboard/index.rst:144
 msgid "Each widget must have unique ``id``"
 msgstr "各ウィジェットには固有の ``id`` が必要です。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:146
+#: ../../source/portal-developer-guide/dashboard/index.rst:145
 msgid "Widgets positioned using ``layout`` property"
 msgstr "``layout`` プロパティを使用して配置されたウィジェット"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:148
+#: ../../source/portal-developer-guide/dashboard/index.rst:147
 #: ../../source/portal-developer-guide/dashboard/new-dashboard-template.rst:119
 #: ../../source/portal-developer-guide/usermenu/index.rst:108
 msgid "``permissions`` (array)"
 msgstr "``permissions`` (array)"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:149
+#: ../../source/portal-developer-guide/dashboard/index.rst:148
 msgid "Roles or users who can access this dashboard"
 msgstr "このダッシュボードにアクセスできる役割またはユーザー"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:151
+#: ../../source/portal-developer-guide/dashboard/index.rst:150
 msgid "Roles: ``[\"Everybody\", \"Employee\", \"Manager\"]``"
 msgstr "役割:``[\"Everybody\", \"Employee\", \"Manager\"]``"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:152
+#: ../../source/portal-developer-guide/dashboard/index.rst:151
 #: ../../source/portal-developer-guide/static-page/index.rst:294
 msgid "Users: Prefix with ``#`` (e.g., ``[\"#john.doe\"]``)"
 msgstr "ユーザー: ``#`` で始まる（例：``[\"#john.doe\"]``）"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:153
+#: ../../source/portal-developer-guide/dashboard/index.rst:152
 msgid "Default: If omitted, all users can see the dashboard"
 msgstr "デフォルト：省略された場合、すべてのユーザーがダッシュボードを閲覧できます"
 
 #: ../../source/portal-developer-guide/dashboard/index.rst:155
-msgid "``accessibility`` (boolean)"
-msgstr "``accessibility`` (boolean)"
-
-#: ../../source/portal-developer-guide/dashboard/index.rst:156
-msgid "Enable accessibility features for the dashboard"
-msgstr "ダッシュボードのアクセシビリティ機能を有効にしてください。"
-
-#: ../../source/portal-developer-guide/dashboard/index.rst:158
-msgid "Default: ``false``"
-msgstr "デフォルト:``false``"
-
-#: ../../source/portal-developer-guide/dashboard/index.rst:159
-msgid "Set to ``true`` for enhanced screen reader support"
-msgstr "スクリーンリーダーのサポート強化のため、``true`` に設定してください。"
-
-#: ../../source/portal-developer-guide/dashboard/index.rst:162
 msgid "**Dashboard Permission Best Practices:**"
 msgstr "**ダッシュボード権限のベストプラクティス：**"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:164
+#: ../../source/portal-developer-guide/dashboard/index.rst:157
 msgid "Use ``\"Everybody\"`` for public dashboards all users should see"
 msgstr "すべてのユーザーが閲覧可能な公開ダッシュボードには、``\"Everybody\"`` をご使用ください。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:165
+#: ../../source/portal-developer-guide/dashboard/index.rst:158
 msgid "Create role-specific dashboards (e.g., ``[\"Manager\"]`` for management dashboard)"
 msgstr "役割別のダッシュボードを作成してください（例：管理ダッシュボード用 ``[\"Manager\"]``）。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:166
+#: ../../source/portal-developer-guide/dashboard/index.rst:159
 msgid "Combine roles for shared access (e.g., ``[\"Employee\", \"Contractor\"]``)"
 msgstr "共有アクセス用のロールを結合してください（例：``、[\"Employee\", \"Contractor\"]``）。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:167
+#: ../../source/portal-developer-guide/dashboard/index.rst:160
 msgid "Omit permissions to make dashboard visible to all users"
 msgstr "ダッシュボードを全ユーザーに表示可能にする権限は省略してください。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:170
+#: ../../source/portal-developer-guide/dashboard/index.rst:163
 #, python-brace-format
 msgid "Widget ``id`` must be unique across ALL dashboards. Use descriptive prefixes like ``task_{unique-id}`` or UUIDs."
 msgstr "ウィジェットの ``id`` は、すべてのダッシュボードで一意である必要があります。``task_{unique-id}`` のような説明的なプレフィックス、またはUUIDを使用してください。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:173
+#: ../../source/portal-developer-guide/dashboard/index.rst:166
 msgid "Configure Dashboard Widgets"
 msgstr "ダッシュボードのウィジェットの設定"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:175
+#: ../../source/portal-developer-guide/dashboard/index.rst:168
 msgid "Each widget type has specific configuration options for customization. Click on a widget type below to learn about its configuration:"
 msgstr "各ウィジェットタイプには、カスタマイズのための特定の設定オプションがございます。下記のウィジェットタイプをクリックして、その設定についてご確認ください："
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:193
+#: ../../source/portal-developer-guide/dashboard/index.rst:186
 msgid "**Quick Start with Examples:**"
 msgstr "**例を用いたクイックスタート：**"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:195
+#: ../../source/portal-developer-guide/dashboard/index.rst:188
 msgid "To understand the JSON structure of custom dashboards:"
 msgstr "カスタムダッシュボードのJSON構造を理解するには："
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:197
+#: ../../source/portal-developer-guide/dashboard/index.rst:190
 msgid "Open ``portal-developer-examples`` project"
 msgstr "``portal-developer-examples`` プロジェクトを開きます。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:198
+#: ../../source/portal-developer-guide/dashboard/index.rst:191
 msgid "Navigate to ``resources/files/variables.Portal.Dashboard.json``"
 msgstr "``resources/files/variables.Portal.Dashboard.json`` へ移動してください。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:199
+#: ../../source/portal-developer-guide/dashboard/index.rst:192
 msgid "Copy this file to application configuration:"
 msgstr "このファイルをアプリケーション設定にコピーしてください："
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:201
+#: ../../source/portal-developer-guide/dashboard/index.rst:194
 msgid "Location: ``<engine>/configuration/applications/<application>``"
 msgstr "場所：``<engine>/configuration/applications/<application>``"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:203
+#: ../../source/portal-developer-guide/dashboard/index.rst:196
 msgid "Run the test data creation process:"
 msgstr "テストデータ作成プロセスを実行してください："
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:205
+#: ../../source/portal-developer-guide/dashboard/index.rst:198
 msgid "``Start Processes/CreateTestData/CreateTestDataForCustomizedDashboard.ivp``"
 msgstr "``Start Processes/CreateTestData/CreateTestDataForCustomizedDashboard.ivp``"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:207
+#: ../../source/portal-developer-guide/dashboard/index.rst:200
 msgid "Open Portal to see the customized dashboard with example widgets"
 msgstr "カスタマイズされたダッシュボードとサンプルウィジェットをご覧になるには、ポータルを開いてください。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:209
+#: ../../source/portal-developer-guide/dashboard/index.rst:202
 msgid "For variable configuration details, see :doc-url:`Axon Ivy Variables </reference/configuration/variables.html>`"
 msgstr "変数設定の詳細については、以下をご参照ください。:doc-url:`Axon Ivy 変数 </reference/configuration/variables.html>`"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:214
+#: ../../source/portal-developer-guide/dashboard/index.rst:207
 msgid "Configure Dashboard Templates"
 msgstr "ダッシュボードのテンプレートの設定"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:216
+#: ../../source/portal-developer-guide/dashboard/index.rst:209
 msgid "Configure dashboard templates using the **Portal.DashboardTemplates** variable to provide predefined configurations for users."
 msgstr "**のPortal.DashboardTemplates** 変数を使用してダッシュボードテンプレートを設定し、ユーザー向けに事前定義された構成を提供してください。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:224
+#: ../../source/portal-developer-guide/dashboard/index.rst:217
 msgid "Template configuration is optional. Portal provides default templates out of the box."
 msgstr "テンプレートの設定は任意です。Portalは初期状態でデフォルトのテンプレートを提供します。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:227
+#: ../../source/portal-developer-guide/dashboard/index.rst:220
 msgid "Configure Dashboard Main Menu Item"
 msgstr "ダッシュボードのメインメニュー項目を設定する"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:229
+#: ../../source/portal-developer-guide/dashboard/index.rst:222
 msgid "Customize the Dashboard menu item using the **Portal.Dashboard.MainMenuEntry** variable."
 msgstr "ダッシュボードメニュー項目は、**のPortal.Dashboard.MainMenuEntry** 変数を使用してカスタマイズしてください。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:257
+#: ../../source/portal-developer-guide/dashboard/index.rst:250
 #: ../../source/portal-developer-guide/static-page/index.rst:158
 #: ../../source/portal-developer-guide/static-page/index.rst:273
 msgid "**Configuration Properties:**"
 msgstr "**設定プロパティ：**"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:260
+#: ../../source/portal-developer-guide/dashboard/index.rst:253
 msgid "Multilingual menu entry labels"
 msgstr "多言語メニュー項目ラベル"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:262
+#: ../../source/portal-developer-guide/dashboard/index.rst:255
 #: ../../source/portal-developer-guide/usermenu/index.rst:95
 msgid "Each entry contains ``locale`` (language code) and ``value`` (translated text)"
 msgstr "各エントリには、 ``locale`` （言語コード）と ``value`` （翻訳済みテキスト）が含まれます。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:263
+#: ../../source/portal-developer-guide/dashboard/index.rst:256
 msgid "Portal displays name matching user's language preference"
 msgstr "ポータルには、ユーザーの言語設定に一致する名称が表示されます。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:264
+#: ../../source/portal-developer-guide/dashboard/index.rst:257
 #: ../../source/portal-developer-guide/usermenu/index.rst:97
 msgid "Falls back to first entry if user's locale not found"
 msgstr "ユーザーのロケールが見つからない場合は、最初のエントリにフォールバックします。"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:267
+#: ../../source/portal-developer-guide/dashboard/index.rst:260
 msgid "Icon displayed next to menu label"
 msgstr "メニューラベルの横に表示されるアイコン"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:269
+#: ../../source/portal-developer-guide/dashboard/index.rst:262
 msgid "**Tabler Icons**: ``ti ti-icon-name`` (e.g., ``\"ti ti-layout-list\"``)"
 msgstr "**Tabler Icons**: ``ti ti-icon-name`` (例: ``\"ti ti-layout-list\"`` )"
 
-#: ../../source/portal-developer-guide/dashboard/index.rst:272
+#: ../../source/portal-developer-guide/dashboard/index.rst:265
 msgid "The menu entry name follows the user's language setting. If no matching locale is found, the first entry in the ``names`` array is used as default."
 msgstr "メニュー項目の名称は、ユーザーの言語設定に従います。一致するロケールが見つからない場合、``names`` 配列の最初の項目がデフォルトとして使用されます。"
 
@@ -16913,3 +16897,15 @@ msgstr "Portal.UserMenu変数の変更は即時反映されます。更新内容
 
 #~ msgid "Designer"
 #~ msgstr "デザイナー"
+
+#~ msgid "``accessibility`` (boolean)"
+#~ msgstr "``accessibility`` (boolean)"
+
+#~ msgid "Enable accessibility features for the dashboard"
+#~ msgstr "ダッシュボードのアクセシビリティ機能を有効にしてください。"
+
+#~ msgid "Default: ``false``"
+#~ msgstr "デフォルト:``false``"
+
+#~ msgid "Set to ``true`` for enhanced screen reader support"
+#~ msgstr "スクリーンリーダーのサポート強化のため、``true`` に設定してください。"
