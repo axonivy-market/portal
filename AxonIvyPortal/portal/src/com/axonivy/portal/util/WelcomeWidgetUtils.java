@@ -46,11 +46,14 @@ public class WelcomeWidgetUtils {
    * @param imageLocation location of image
    * 
    */
-  public static void migrateWelcomeWidget(String widgetId, String imageType, String imageLocation) {
+  public static boolean migrateWelcomeWidget(String widgetId, String imageType, String imageLocation) {
     // Create new file in CMS and update image location
     byte[] oldFileContent = getImageAsByteData(imageLocation);
     if (oldFileContent == null) {
-      return;
+      return true;
+    }
+    if (!isSafeImage(toImageExtension(imageType), oldFileContent)) {
+      return false;
     }
     String fileExtension = getFileTypeOfImage(imageType);
     imageLocation = widgetId.concat(DEFAULT_LOCALE_AND_DOT).concat(fileExtension);
@@ -58,6 +61,7 @@ public class WelcomeWidgetUtils {
     if (imageObject != null) {
       readObjectValueOfDefaultLocale(imageObject).write().bytes(oldFileContent);
     }
+    return true;
   }
 
   public static byte[] getImageAsByteData(String filePath) {
@@ -126,7 +130,23 @@ public class WelcomeWidgetUtils {
   public static String getFileTypeOfImage(String imageType) {
     String[] types = StringUtils.defaultIfEmpty(imageType, EMPTY).split(FOLDER_DELIMITER);
     List<String> filteredTypes = Stream.of(types).filter(type -> !IMAGE_PREFIX.equals(type)).toList();
-    return filteredTypes.get(filteredTypes.size() - 1);
+    return filteredTypes.isEmpty() ? EMPTY : filteredTypes.getLast();
+  }
+
+  public static String toImageExtension(String imageType) {
+    return normalizeSvgExtension(getFileTypeOfImage(imageType));
+  }
+
+  public static boolean isSafeImage(String fileExtension, byte[] content) {
+    return ImageDocumentDetector.isAllowedImageExtension(fileExtension) && ImageDocumentDetector.isImageSafe(content, fileExtension);
+  }
+
+  public static byte[] decodeBase64(String content) {
+    try {
+      return Base64.getDecoder().decode(content);
+    } catch (IllegalArgumentException e) {
+      return null;
+    }
   }
 
   public static String getFileNameOfImage(String imageLocation) {
@@ -139,16 +159,18 @@ public class WelcomeWidgetUtils {
    * @param widget
    */
   public static void writeWelcomeWidgetImage(WelcomeDashboardWidget widget) {
-    if (widget.getImageType() == null && widget.getImageTypeDarkMode() == null) {
-      Ivy.log().warn("WidgetId [{0}] does not has imageType. Skip write to cms.", widget.getId());
-      return;
-    }
     String widgetId = DashboardWidgetUtils.generateNewWidgetId(WELCOME);
-    if (StringUtils.isNotBlank(widget.getImageLocation()) && StringUtils.isNotBlank(widget.getImageType())) {
-      String rawExtension = WelcomeWidgetUtils.getFileTypeOfImage(widget.getImageType());
-      String fileExtension = normalizeSvgExtension(rawExtension);
+    writeLightModeImage(widget, widgetId);
+    writeDarkModeImage(widget, widgetId);
+  }
+
+  private static void writeLightModeImage(WelcomeDashboardWidget widget, String widgetId) {
+    if (StringUtils.isNotBlank(widget.getImageLocation())) {
+      String fileExtension = toImageExtension(widget.getImageType());
       if (!ImageDocumentDetector.isAllowedImageExtension(fileExtension)) {
         Ivy.log().warn("WidgetId [{0}] image rejected: invalid image extension [{1}].", widget.getId(), fileExtension);
+        widget.setImageContent(null);
+        widget.setImageLocation(null);
         return;
       }
       String imageLocation = widgetId.concat(WelcomeWidgetUtils.DEFAULT_LOCALE_AND_DOT).concat(fileExtension);
@@ -160,7 +182,7 @@ public class WelcomeWidgetUtils {
           widget.setImageLocation(null);
           return;
         }
-        byte[] content = Base64.getDecoder().decode(widget.getImageContent());
+        byte[] content = decodeBase64(widget.getImageContent());
         if (!ImageDocumentDetector.isImageSafe(content, fileExtension)) {
           Ivy.log().warn("WidgetId [{0}] image rejected: unsafe or invalid image content (base64 path).", widget.getId());
           widget.setImageContent(null);
@@ -169,6 +191,7 @@ public class WelcomeWidgetUtils {
         }
         WelcomeWidgetUtils.readObjectValueOfDefaultLocale(newImageObject).write().bytes(content);
         widget.setImageLocation(imageLocation);
+        widget.setImageType(fileExtension);
         widget.setImageContent(null);
       } else {
         byte[] oldFileContent = WelcomeWidgetUtils.getImageAsByteData(widget.getImageLocation());
@@ -182,11 +205,15 @@ public class WelcomeWidgetUtils {
         }
       }
     }
-    if (StringUtils.isNotBlank(widget.getImageLocationDarkMode()) && StringUtils.isNotBlank(widget.getImageTypeDarkMode())) {
-      String rawExtensionDarkMode = WelcomeWidgetUtils.getFileTypeOfImage(widget.getImageTypeDarkMode());
-      String fileExtensionDarkMode = normalizeSvgExtension(rawExtensionDarkMode);
+  }
+
+  private static void writeDarkModeImage(WelcomeDashboardWidget widget, String widgetId) {
+    if (StringUtils.isNotBlank(widget.getImageLocationDarkMode())) {
+      String fileExtensionDarkMode = toImageExtension(widget.getImageTypeDarkMode());
       if (!ImageDocumentDetector.isAllowedImageExtension(fileExtensionDarkMode)) {
         Ivy.log().warn("WidgetId [{0}] dark mode image rejected: invalid image extension [{1}].", widget.getId(), fileExtensionDarkMode);
+        widget.setImageContentDarkMode(null);
+        widget.setImageLocationDarkMode(null);
         return;
       }
       String imageLocationDarkMode = widgetId.concat(WelcomeWidgetUtils.DARK_MODE).concat(WelcomeWidgetUtils.DEFAULT_LOCALE_AND_DOT).concat(fileExtensionDarkMode);
@@ -199,7 +226,7 @@ public class WelcomeWidgetUtils {
           return;
         }
         // If has defined content, create new image
-        byte[] contentDarkMode = Base64.getDecoder().decode(widget.getImageContentDarkMode());
+        byte[] contentDarkMode = decodeBase64(widget.getImageContentDarkMode());
         if (!ImageDocumentDetector.isImageSafe(contentDarkMode, fileExtensionDarkMode)) {
           Ivy.log().warn("WidgetId [{0}] image rejected: unsafe or invalid SVG/image content (base64 path).", widget.getId());
           widget.setImageContentDarkMode(null);
@@ -208,6 +235,7 @@ public class WelcomeWidgetUtils {
         }
         WelcomeWidgetUtils.readObjectValueOfDefaultLocale(newImageObjectDarkMode).write().bytes(contentDarkMode);
         widget.setImageLocationDarkMode(imageLocationDarkMode);
+        widget.setImageTypeDarkMode(fileExtensionDarkMode);
         widget.setImageContentDarkMode(null);
       } else {
         // If has defined location, clone new image
@@ -215,6 +243,7 @@ public class WelcomeWidgetUtils {
         if (oldFileContentDarkMode != null) {
           if (!ImageDocumentDetector.isImageSafe(oldFileContentDarkMode, fileExtensionDarkMode)) {
             Ivy.log().warn("WidgetId [{0}] dark mode image clone rejected: unsafe or invalid image content (clone path).", widget.getId());
+            widget.setImageLocationDarkMode(null);
             return;
           }
           WelcomeWidgetUtils.readObjectValueOfDefaultLocale(newImageObjectDarkMode).write().bytes(oldFileContentDarkMode);
@@ -291,10 +320,6 @@ public class WelcomeWidgetUtils {
     if (ext == null) {
       return EMPTY;
     }
-    String lower = ext.toLowerCase();
-    if (lower.startsWith("svg")) {
-  return "svg";
-    }
-    return ext;
+    return "svg+xml".equalsIgnoreCase(ext) ? "svg" : ext;
   }
 }
