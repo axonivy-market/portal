@@ -15,7 +15,6 @@ import com.axonivy.portal.selenium.common.ScreenshotUtils;
 import com.axonivy.portal.selenium.common.TestAccount;
 import com.axonivy.portal.selenium.common.Variable;
 import com.axonivy.portal.selenium.page.DashboardModificationPage;
-import com.axonivy.portal.selenium.page.MainMenuPage;
 import com.axonivy.portal.selenium.page.NewDashboardDetailsEditPage;
 import com.axonivy.portal.selenium.page.NewDashboardPage;
 import com.axonivy.portal.selenium.page.TaskEditWidgetNewDashBoardPage;
@@ -378,17 +377,17 @@ public class DashboardTaskWidgetTest extends BaseTest {
 
     var configurationPage = newDashboardPage.openDashboardConfigurationPage();
     DashboardModificationPage modificationPage = configurationPage.openEditPublicDashboardsPage();
-    modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
+    var editor = modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
 
-    taskWidget.openEditTaskWidget();
-    taskWidget.clickOnManageColumns();
+    var taskEditor = taskWidget.openEditTaskWidget();
+    taskEditor.openColumnManagementDialog();
     taskWidget.selectCustomBusinessCaseFieldType();
     taskWidget.selectCustomerNameField();
     taskWidget.clickAddButton();
-    taskWidget.clickSaveButton();
-    taskWidget.saveWidgetConfiguration();
-    MainMenuPage mainMenu = new MainMenuPage();
-    mainMenu.clickOnLogo();
+    taskEditor.saveColumn();
+    taskEditor.save();
+    editor.backToConfigurationPage();
+    redirectToNewDashBoard();
     TaskWidgetNewDashBoardPage taskWidget2 = newDashboardPage.selectTaskWidget(YOUR_TASKS_WIDGET);
     assertEquals(AXON_IVY, taskWidget2.getCustomBusinessCaseFieldValueFromRowIndex(0));
     assertEquals(AXON_IVY, taskWidget2.getCustomBusinessCaseFieldValueFromRowIndex(1));

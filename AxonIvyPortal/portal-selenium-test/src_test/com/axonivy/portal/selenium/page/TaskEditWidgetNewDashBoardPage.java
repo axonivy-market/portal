@@ -357,9 +357,13 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
   
   public void applyFilter() {
-    $(taskEditWidgetId).shouldBe(appear, DEFAULT_TIMEOUT).$("button[id$='preview-button']")
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    $(".filter-panel-header").shouldBe(Condition.disappear, DEFAULT_TIMEOUT);
+    // Applying the filters closes the dialog before replacing the preview table.
+    var preview = $(taskEditWidgetId).$("div[id$=':widget-preview']");
+    var previousPreview = preview.shouldBe(appear, DEFAULT_TIMEOUT).cached();
+    $(taskEditWidgetId).$("button[id$='preview-button']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
+    $("div[id$=':widget-filter-content']").shouldBe(disappear, DEFAULT_TIMEOUT);
+    previousPreview.shouldNot(Condition.exist, DEFAULT_TIMEOUT);
+    preview.$("[id$=':dashboard-tasks_head']").shouldBe(appear, DEFAULT_TIMEOUT);
   }
   
   public void removeFilter(int index) {

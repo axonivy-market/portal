@@ -417,16 +417,11 @@ public class NewDashboardPage extends TemplatePage {
   private SelenideElement openCompactModeProcessActionsMenu() {
     SelenideElement actionsMenuButton =
         getCompactModeProcessActionsMenuButton().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
-    String menuId = actionsMenuButton.shouldHave(Condition.attribute("aria-controls"), DEFAULT_TIMEOUT)
-        .getAttribute("aria-controls");
-    SelenideElement actionsMenuPanel = $("[id='" + menuId + "']");
-
-    // Reuse the visible menu instead of toggling it between badge checks and filter actions.
-    if (!actionsMenuPanel.isDisplayed()) {
-      actionsMenuButton.sendKeys(Keys.ARROW_DOWN);
+    // Badge checks leave the menu open; a fullscreen action closes it.
+    if (actionsMenuButton.has(Condition.attribute("aria-expanded", "true"))) {
+      return $(By.id(actionsMenuButton.getDomAttribute("aria-controls"))).shouldBe(appear, DEFAULT_TIMEOUT);
     }
-    return actionsMenuPanel.shouldBe(appear, DEFAULT_TIMEOUT)
-        .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
+    return openWidgetActions(actionsMenuButton);
   }
 
   public SelenideElement getCompactModeProcessActionsMenuButton() {
@@ -549,6 +544,8 @@ public class NewDashboardPage extends TemplatePage {
 
     SelenideElement expandLink = actionsMenuPanel.$("[id$=':toggle-fullscreen-item-2']");
     expandLink.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    actionsMenuPanel.shouldBe(disappear, DEFAULT_TIMEOUT);
+    getCompactModeProcessActionsMenuButton().shouldHave(Condition.attribute("aria-expanded", "false"), DEFAULT_TIMEOUT);
     gridStackItem.shouldHave(Condition.cssClass("expand-fullscreen"), DEFAULT_TIMEOUT);
   }
 
@@ -558,6 +555,8 @@ public class NewDashboardPage extends TemplatePage {
 
     SelenideElement collapseLink = actionsMenuPanel.$("[id$=':toggle-fullscreen-item-2']");
     collapseLink.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    actionsMenuPanel.shouldBe(disappear, DEFAULT_TIMEOUT);
+    getCompactModeProcessActionsMenuButton().shouldHave(Condition.attribute("aria-expanded", "false"), DEFAULT_TIMEOUT);
     gridStackItem.shouldNotHave(Condition.cssClass("expand-fullscreen"), DEFAULT_TIMEOUT);
   }
 
@@ -1062,6 +1061,10 @@ public class NewDashboardPage extends TemplatePage {
   @Override
   public NewDashboardPage openTaskList() {
     return openMainMenu().selectTaskMenu();
+  }
+
+  public void waitForSignedInUser(String fullName) {
+    $("#user-settings-menu .user-name").shouldHave(Condition.exactText(fullName), DEFAULT_TIMEOUT);
   }
 
   public void isChatDisplayed() {

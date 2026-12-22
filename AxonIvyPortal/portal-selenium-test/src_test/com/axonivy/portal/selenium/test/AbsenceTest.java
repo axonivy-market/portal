@@ -47,7 +47,7 @@ public class AbsenceTest extends BaseTest {
     newAbsencePage.setDeputyAsPermanent(0);
     newAbsencePage.proceed();
 
-    assertEquals(1, absencePage.getAbsenceRowCount());
+    absencePage.waitForAbsenceTableChange(1);
     assertTrue(absencePage.getAbsenceSubstitutesText(0).contains(TestAccount.GUEST_USER.getFullName()));
     assertTrue(absencePage.hasPermanentSubstituteIcon(0));
 

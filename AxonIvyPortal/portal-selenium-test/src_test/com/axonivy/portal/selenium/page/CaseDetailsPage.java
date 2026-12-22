@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Action;
 import org.openqa.selenium.interactions.Actions;
@@ -579,10 +580,8 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void resetToDefault() {
-    waitForElementDisplayed(By.cssSelector("[id$=':reset-details-settings-button']"), true);
-    $(By.cssSelector("[id$=':reset-details-settings-button']")).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT)
-        .click();
-
+    $("button[id$=':reset-details-settings-button']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT)
+        .sendKeys(Keys.ENTER);
   }
 
   public void confirmResetToDefault() {
@@ -592,12 +591,11 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void switchToEditMode() {
-    waitForElementDisplayed(By.cssSelector("[id$=':switch-to-edit-mode-button']"), true);
-    $(By.cssSelector("[id$=':switch-to-edit-mode-button']")).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    com.axonivy.portal.selenium.common.WaitHelper.assertTrueWithWait(() -> {
-      var infoWidget = findElementByCssSelector("[id$='case-details-information-panel']");
-      return infoWidget.getAttribute(CLASS_PROPERTY).contains("ui-resizable ui-resizable-autohide");
-    });
+    // The action bar is replaced after saving. Activate the button without relying on its screen position.
+    $("button[id$=':switch-to-edit-mode-button']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT)
+        .sendKeys(Keys.ENTER);
+    waitForSaveButtonDisplayed();
+    $("#case-details-information-panel").shouldHave(Condition.cssClass("ui-resizable"), DEFAULT_TIMEOUT);
   }
 
   public void waitForSaveButtonDisplayed() {
@@ -608,6 +606,7 @@ public class CaseDetailsPage extends TemplatePage {
     waitForElementDisplayed(By.cssSelector("[id$=':switch-to-view-mode-button']"), true);
     $(By.cssSelector("[id$=':switch-to-view-mode-button']")).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
     waitForElementDisplayed(By.cssSelector("[id$=':switch-to-edit-mode-button']"), true);
+    $("#case-details-information-panel").shouldHave(Condition.cssClass("ui-resizable-disabled"), DEFAULT_TIMEOUT);
   }
 
   public void waitForResetButtonDisplayed() {

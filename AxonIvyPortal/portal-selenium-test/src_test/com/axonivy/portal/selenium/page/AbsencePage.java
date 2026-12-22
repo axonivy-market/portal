@@ -112,7 +112,7 @@ public class AbsencePage extends TemplatePage {
 
   public void waitForAbsenceTableChange(int newRowCount) {
     $("tbody[id$='absence-table_data']").shouldBe(appear, DEFAULT_TIMEOUT);
-    $$("tbody[id$='absence-table_data'] tr").shouldHave(CollectionCondition.size(newRowCount), DEFAULT_TIMEOUT);
+    $$("tbody[id$='absence-table_data'] tr[data-ri]").shouldHave(CollectionCondition.size(newRowCount), DEFAULT_TIMEOUT);
   }
 
   public void waitForSubstituteRowCountToChange(int newRowCount) {

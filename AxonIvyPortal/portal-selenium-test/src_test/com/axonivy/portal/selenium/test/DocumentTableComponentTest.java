@@ -32,9 +32,10 @@ public class DocumentTableComponentTest extends BaseTest {
     DocumentTableComponentPage documentTableComponentPage = new DocumentTableComponentPage();
     documentTableComponentPage.uploadSampleDocument(FileHelper.getAbsolutePathToTestFile("sample-file.txt") 
       + "\n" + FileHelper.getAbsolutePathToTestFile("test-no-files-no-js.pdf"));
+    documentTableComponentPage.assertDocuments("sample-file.txt", "test-no-files-no-js.pdf");
     refreshPage();
     documentTableComponentPage.waitForDocumentTableComponentPageLoaded();
-    assertEquals(2, documentTableComponentPage.countDocuments());
+    documentTableComponentPage.assertDocuments("sample-file.txt", "test-no-files-no-js.pdf");
   }
 
   @Test

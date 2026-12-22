@@ -272,10 +272,12 @@ public class TaskIFrameTemplatePage extends TemplatePage {
   public void inputValue(String employee, String from, String to, String representation) {
     SelenideElement fullNameElement =
         $(By.id("leave-request:fullname")).shouldBe(Condition.appear).shouldBe(Condition.editable);
-    fullNameElement.setValue(employee);
+    fullNameElement.click();
+    fullNameElement.shouldBe(Condition.focused, DEFAULT_TIMEOUT).setValue(employee)
+        .shouldHave(Condition.exactValue(employee), DEFAULT_TIMEOUT);
     SelenideElement representationElement =
         $(By.id("leave-request:substitute")).shouldBe(Condition.appear).shouldBe(Condition.editable);
-    representationElement.setValue(representation);
+    representationElement.setValue(representation).shouldHave(Condition.exactValue(representation), DEFAULT_TIMEOUT);
     SelenideElement fromElement =
         $(By.id("leave-request:from_input")).shouldBe(Condition.appear).shouldBe(Condition.editable);
     fromElement.setValue(from);

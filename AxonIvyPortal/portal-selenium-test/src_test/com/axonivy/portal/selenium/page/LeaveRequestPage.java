@@ -91,9 +91,10 @@ public class LeaveRequestPage extends TaskTemplateIFramePage {
   }
 
   public void enterApproverComment(String approverComment) {
-    findElementById("leave-request:approver-comment").shouldBe(Condition.editable, DEFAULT_TIMEOUT)
-        .setValue(approverComment)
-        .shouldHave(Condition.value(approverComment), DEFAULT_TIMEOUT);
+    var comment = $(By.id("leave-request:approver-comment")).shouldBe(Condition.editable, DEFAULT_TIMEOUT);
+    comment.click();
+    comment.shouldBe(Condition.focused, DEFAULT_TIMEOUT).setValue(approverComment)
+        .shouldHave(Condition.exactValue(approverComment), DEFAULT_TIMEOUT);
   }
 
   public NewDashboardPage clickApproveBtn() {

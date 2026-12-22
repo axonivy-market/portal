@@ -3,6 +3,7 @@ package com.axonivy.portal.selenium.page.component;
 import static com.codeborne.selenide.Selenide.$;
 
 import com.axonivy.portal.selenium.page.TemplatePage;
+import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
 
@@ -28,6 +29,14 @@ public class DocumentTableComponentPage extends TemplatePage {
 
   public void waitForDocumentTableComponentPageLoaded() {
     $("[id$=':document-table-component']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
+  }
+
+  public void assertDocuments(String... names) {
+    var rows = getDocuments().filter(Condition.visible);
+    rows.shouldHave(CollectionCondition.size(names.length), DEFAULT_TIMEOUT);
+    for (String name : names) {
+      rows.findBy(Condition.text(name)).shouldBe(Condition.visible, DEFAULT_TIMEOUT);
+    }
   }
 
   public int countDocuments() {

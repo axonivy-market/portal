@@ -361,13 +361,12 @@ public class DashboardConfigurationPage extends TemplatePage {
     SelenideElement panel = $(By.id(autocomplete.getDomAttribute("id") + "_panel"));
     for (String permissionName : permissions) {
       dropdown.click();
-      panel.shouldBe(appear, DEFAULT_TIMEOUT)
-          .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
+      panel.shouldBe(appear, DEFAULT_TIMEOUT);
       SelenideElement option = panel.$$("tr.ui-autocomplete-item[data-item-label]")
           .findBy(Condition.match("permission " + permissionName, row ->
               permissionName.equals(row.getDomAttribute("data-item-label"))
                   || permissionName.equals(row.findElement(By.cssSelector(".name-after-avatar")).getDomAttribute("title"))))
-          .shouldBe(appear, DEFAULT_TIMEOUT);
+          .shouldBe(Condition.clickable, DEFAULT_TIMEOUT);
       String label = option.getDomAttribute("data-item-label");
       option.scrollIntoView(ScrollIntoViewOptions.instant().block(Block.center)).click();
       panel.shouldBe(disappear, DEFAULT_TIMEOUT);

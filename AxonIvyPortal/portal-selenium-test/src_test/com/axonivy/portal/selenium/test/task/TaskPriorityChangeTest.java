@@ -8,6 +8,7 @@ import com.axonivy.portal.selenium.common.BaseTest;
 import com.axonivy.portal.selenium.common.NavigationHelper;
 import com.axonivy.portal.selenium.common.TestAccount;
 import com.axonivy.portal.selenium.common.Variable;
+import com.axonivy.portal.selenium.page.NewDashboardPage;
 import com.axonivy.portal.selenium.page.TaskDetailsPage;
 import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
 
@@ -29,7 +30,10 @@ public class TaskPriorityChangeTest extends BaseTest {
     int firstTask = 0;
     int priorityIntValue = 2;
     String priorityStringValue = "Normal";
-    NavigationHelper.navigateToTaskList();
+    redirectToNewDashBoard();
+    NewDashboardPage dashboard = new NewDashboardPage();
+    dashboard.waitForSignedInUser(TestAccount.ADMIN_USER.getFullName());
+    dashboard.openMainMenu().selectTaskMenuItem();
     TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
     TaskDetailsPage taskDetailsPage = taskWidget.openTaskDetailsPageByAction(firstTask);
     taskDetailsPage.changePriorityOfTask(priorityIntValue);

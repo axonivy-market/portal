@@ -434,7 +434,6 @@ public class CaseDetailsTest extends BaseTest {
   public void testDragDropWidgets() {
     createTestingTask();
     detailsPage.switchToEditMode();
-    detailsPage.waitForSaveButtonDisplayed();
     detailsPage.drapAndDropWidgets("information", "document");
     detailsPage.drapAndDropWidgets("document", "information");
     detailsPage.saveAndSwitchToViewMode();

@@ -22,6 +22,14 @@ final class FailureDiagnostics {
       const shown = selector => Array.from(document.querySelectorAll(selector)).filter(visible);
       const describe = e => ({tag: e.tagName, id: e.id, classes: e.className, expanded: e.getAttribute('aria-expanded')});
       const text = e => e.innerText.trim().slice(0, 100);
+      const chat = document.getElementById('chat-panel');
+      const taskDocument = document.getElementById('iFrame')?.contentDocument ?? document;
+      const leaveFields = taskDocument.querySelectorAll(
+          '[id="leave-request:fullname"], [id="leave-request:substitute"], [id="leave-request:approver-comment"]');
+      const controls = shown(['#toggle-chat-panel-command', '[id$=":actions-menu-button_button"]',
+          '[id$=":switch-to-edit-mode-button"]', '[id$=":switch-to-view-mode-button"]',
+          '[id$=":reset-details-settings-button"]', '[id$=":manage-column"]', '[id$=":show-filter"]',
+          '[id$=":widget-configuration-button"]', '#widget-configuration-save-button'].join(','));
       const exception = document.querySelector('body.exception-body');
       const details = exception?.querySelector('.ui-dialog-content')?.textContent;
       const history = shown('td.history-note a[id*=":case-histories:case-histories:"]');
@@ -38,6 +46,26 @@ final class FailureDiagnostics {
         focus: document.activeElement && describe(document.activeElement),
         overlays: shown('.ui-dialog, .ui-datepicker, .ui-menu-dynamic, .ui-selectonemenu-panel, .ui-autocomplete-panel')
             .slice(0, 10).map(describe),
+        chat: chat && {
+          active: chat.classList.contains('active'),
+          contactsActive: !!chat.querySelector('.js-chat-contact-panel.active'),
+          groups: chat.querySelectorAll('.js-group-chat-container .js-group-card-name').length,
+          visibleGroups: shown('#chat-panel .js-group-chat-container .js-group-card-name').length
+        },
+        controls: controls.slice(0, 15).map(e => {
+          const r = e.getBoundingClientRect();
+          const target = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+          return {...describe(e), disabled: e.matches(':disabled'), inViewport: !!target,
+              blockedBy: target && !e.contains(target) ? describe(target) : null};
+        }),
+        leaveFields: Array.from(leaveFields, e => ({id: e.id, length: e.value.length,
+            invalid: e.getAttribute('aria-invalid'), focused: e === taskDocument.activeElement})),
+        validationErrors: taskDocument.querySelectorAll('.ui-messages-error-summary').length,
+        documentRows: shown('[id$=":document-table-component:document-table_data"] tr[data-ri]').length,
+        absenceRows: shown('[id$=":absence-table_data"] tr[data-ri]').length,
+        permissionOptions: shown('[id$=":dashboard-permission_panel"] tr.ui-autocomplete-item').length,
+        selectedPermissions: shown('[id$=":dashboard-permission"] li.ui-autocomplete-token').length,
+        previewRows: shown('[id$=":task-widget-preview:dashboard-tasks_data"] tr[data-ri]').length,
         dates: shown('[id="leave-request:from_input"], [id="leave-request:to_input"]')
             .map(e => ({...describe(e), value: e.value})),
         dashboards: shown('li.menu-item-dashboard.active-menuitem a.DASHBOARD').map(text),

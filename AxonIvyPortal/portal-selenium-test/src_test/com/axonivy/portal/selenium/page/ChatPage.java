@@ -4,7 +4,6 @@ import static com.codeborne.selenide.Condition.appear;
 import static com.codeborne.selenide.Condition.exist;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
-import static com.codeborne.selenide.Selenide.refresh;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -89,13 +88,9 @@ public class ChatPage extends TemplatePage {
     return $$(".js-message").asFixedIterable().stream().map(WebElement::getText).collect(Collectors.joining(","));
   }
 
-  public int refreshAndCountGroupChat() {
-    refresh();
-    getChat();
-    waitForElementExisted(By.id("chat-form:group-chat-container"), true);
-    ElementsCollection chatGroups = findElementById("chat-form:group-chat-container").findAll(".js-group-card-name");
-    chatGroups.shouldBe(CollectionCondition.sizeGreaterThan(0), DEFAULT_TIMEOUT);
-    return chatGroups.size();
+  public void assertGroupCount(int expected) {
+    $$("#chat-panel.active .js-group-chat-container .js-group-card-name").filter(appear)
+        .shouldHave(CollectionCondition.size(expected), DEFAULT_TIMEOUT);
   }
 
   public void closeChatMessageList() {
