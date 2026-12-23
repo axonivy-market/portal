@@ -196,7 +196,13 @@ In the column management dialog, you find two sections to configure the table co
 
     Quick search is enabled for the standard field name and description by default.
 
-Portal supports to display **custom case fields** and **business custom case** within the task list.
+Portal supports displaying **Custom Case Fields** and **Custom Business Case Fields** within the task list.
+
+.. note::
+
+   - **Custom Case Fields** only display custom fields from subcases.
+   - **Custom Business Case Fields** only display custom fields from business cases.
+
 
 |task-column-field-type-configuration|
 
