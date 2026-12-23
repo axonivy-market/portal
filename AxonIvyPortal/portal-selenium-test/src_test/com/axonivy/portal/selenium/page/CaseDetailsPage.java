@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Action;
 import org.openqa.selenium.interactions.Actions;
@@ -89,14 +90,13 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void addNoteContent(String noteContent) {
-    $("div.ui-dialog[aria-hidden='false']").shouldBe(appear, DEFAULT_TIMEOUT);
-    SelenideElement addNoteDialog = $("div.ui-dialog[aria-hidden='false']").shouldBe(appear, DEFAULT_TIMEOUT);
-    SelenideElement textArea = addNoteDialog.$("textarea[id$='note-content']").shouldBe(appear, DEFAULT_TIMEOUT);
-    textArea.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    textArea.sendKeys(noteContent);
-    SelenideElement saveButton = addNoteDialog.$("button[id$='save-add-note-command']");
-    saveButton.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    var addNoteDialog = $("div[id$=':case-histories:add-note-dialog']");
+    // PrimeFaces sets aria-hidden=false when it adds the mask, but only focuses the input in postShow.
+    addNoteDialog.$("textarea[id$=':note-content']").shouldBe(Condition.focused, DEFAULT_TIMEOUT)
+        .setValue(noteContent);
+    addNoteDialog.$("button[id$=':save-add-note-command']").click();
     addNoteDialog.shouldBe(disappear, DEFAULT_TIMEOUT);
+    $("[id$=':case-histories:add-note-dialog_modal']").shouldBe(disappear, DEFAULT_TIMEOUT);
   }
 
   public ElementsCollection getNotesWithContent(String content) {
@@ -579,25 +579,19 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void resetToDefault() {
-    waitForElementDisplayed(By.cssSelector("[id$=':reset-details-settings-button']"), true);
-    $(By.cssSelector("[id$=':reset-details-settings-button']")).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT)
-        .click();
-
+    $("button[id$=':reset-details-settings-button']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT)
+        .sendKeys(Keys.ENTER);
   }
 
   public void confirmResetToDefault() {
-    waitForElementDisplayed(By.cssSelector("[id$=':reset-to-default-case-form:confirm-destruction']"), true);
-    $(By.cssSelector("[id$=':reset-to-default-case-form:confirm-destruction']"))
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    $("[id$=':reset-to-default-case-form:confirm-destruction']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
   }
 
   public void switchToEditMode() {
-    waitForElementDisplayed(By.cssSelector("[id$=':switch-to-edit-mode-button']"), true);
-    $(By.cssSelector("[id$=':switch-to-edit-mode-button']")).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    com.axonivy.portal.selenium.common.WaitHelper.assertTrueWithWait(() -> {
-      var infoWidget = findElementByCssSelector("[id$='case-details-information-panel']");
-      return infoWidget.getAttribute(CLASS_PROPERTY).contains("ui-resizable ui-resizable-autohide");
-    });
+    // The action bar is replaced after saving. Activate the button without relying on its screen position.
+    $("button[id$=':switch-to-edit-mode-button']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).sendKeys(Keys.ENTER);
+    $("#case-details-information-panel").shouldHave(Condition.cssClass("ui-resizable"), DEFAULT_TIMEOUT)
+        .shouldNotHave(Condition.cssClass("ui-resizable-disabled"), DEFAULT_TIMEOUT);
   }
 
   public void waitForSaveButtonDisplayed() {
@@ -605,13 +599,8 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void saveAndSwitchToViewMode() {
-    waitForElementDisplayed(By.cssSelector("[id$=':switch-to-view-mode-button']"), true);
-    $(By.cssSelector("[id$=':switch-to-view-mode-button']")).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    waitForElementDisplayed(By.cssSelector("[id$=':switch-to-edit-mode-button']"), true);
-  }
-
-  public void waitForResetButtonDisplayed() {
-    waitForElementDisplayed(By.cssSelector("[id$=':reset-details-settings-button']"), true);
+    $("[id$=':switch-to-view-mode-button']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
+    $("#case-details-information-panel").shouldHave(Condition.cssClass("ui-resizable-disabled"), DEFAULT_TIMEOUT);
   }
 
   public String getProcessLinkInCustomIFrameWidget() {
@@ -951,9 +940,7 @@ public class CaseDetailsPage extends TemplatePage {
   public void uploadDocumentWithoutError(String pathToFile) {
     openAddDocumentDialogAndUploadDocument(pathToFile);
     $("span[class$='ui-messages-info-summary']").shouldBe(appear, DEFAULT_TIMEOUT);
-    $("button[id$='document:document-upload-close-command']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT)
-        .click();
-    WaitHelper.waitPageNoAjaxAndAnimation();
+    closeUploadDocumentDialog();
   }
 
   public void uploadDocument(String pathToFile) {
@@ -985,7 +972,6 @@ public class CaseDetailsPage extends TemplatePage {
   public void closeUploadDocumentDialog() {
     $("button[id$='document-upload-close-command']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
     $("[id$='document:document-upload-dialog']").shouldBe(disappear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAjaxAndAnimation();
   }
 
   public ElementsCollection findDocumentItemInCaseDetailsDocumentTable() {

@@ -9,9 +9,10 @@ import static com.codeborne.selenide.Selenide.$$;
 
 import java.util.List;
 
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 
-import com.axonivy.portal.selenium.common.WaitHelper;
+import com.axonivy.portal.selenium.common.SelectOneMenu;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.ScrollIntoViewOptions;
@@ -35,11 +36,8 @@ public class NewDashboardDetailsEditPage extends TemplatePage {
   }
 
   public WebElement addWidget() {
-    WaitHelper.waitPageNoAjaxAndAnimation();
-    $("button[id='add-button']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    $("div[id$='new-widget-dialog']").shouldBe(appear, DEFAULT_TIMEOUT);
-    $("div[id$='new-widget-dialog_content']").shouldBe(appear, DEFAULT_TIMEOUT);
-    return $("div[id$='new-widget-dialog']");
+    $("#add-button").sendKeys(Keys.ENTER);
+    return $("#new-widget-dialog").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
   public void filterStatisticWidgets() {
@@ -50,17 +48,17 @@ public class NewDashboardDetailsEditPage extends TemplatePage {
   }
 
   public TaskEditWidgetNewDashBoardPage addNewTaskWidget() {
-    addWidgetByName("Task List");
-    $("div[id$=':task-widget-preview:dashboard-tasks']").shouldBe(appear, DEFAULT_TIMEOUT)
-        .shouldBe(getClickableCondition());
-    return new TaskEditWidgetNewDashBoardPage();
+    addWidgetByName(TASK_WIDGET);
+    var widget = new TaskEditWidgetNewDashBoardPage();
+    widget.waitPreviewTableLoaded();
+    return widget;
   }
 
   public CaseEditWidgetNewDashBoardPage addNewCaseWidget() {
-    addWidgetByName("Case List");
-    $("div[id$=':case-widget-preview:dashboard-cases']").shouldBe(appear, DEFAULT_TIMEOUT)
-        .shouldBe(getClickableCondition());
-    return new CaseEditWidgetNewDashBoardPage();
+    addWidgetByName(CASE_WIDGET);
+    var widget = new CaseEditWidgetNewDashBoardPage();
+    widget.waitPreviewTableLoaded();
+    return widget;
   }
 
   public ProcessEditWidgetNewDashBoardPage addNewProcessWidget() {
@@ -280,20 +278,8 @@ public class NewDashboardDetailsEditPage extends TemplatePage {
   }
 
   public void fillCloneWidgetDialog(String dashboardName, String widgetName) {
-    $("[id $= 'clone-widget-from-dashboard:clone-widget-form:clone-dashboard']")
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    $("[id $= 'clone-widget-from-dashboard:clone-widget-form:clone-dashboard_items']")
-        .shouldBe(appear, DEFAULT_TIMEOUT).$$("li")
-        .filter(Condition.text(dashboardName)).get(0).click();
-
-    $("[id $= 'clone-widget-from-dashboard:clone-widget-form:clone-widget']")
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-
-    $("[id $= 'clone-widget-from-dashboard:clone-widget-form:clone-widget_items']")
-        .shouldBe(appear, DEFAULT_TIMEOUT).$$("li")
-        .filter(Condition.text(widgetName)).get(0).click();
+    SelectOneMenu.select($("[id$='clone-widget-from-dashboard:clone-widget-form:clone-dashboard']"), dashboardName);
+    SelectOneMenu.select($("[id$='clone-widget-from-dashboard:clone-widget-form:clone-widget']"), Condition.text(widgetName));
   }
 
   public void cloneWidgetFromDashboard(String dashboardName, String widgetName,
@@ -304,10 +290,10 @@ public class NewDashboardDetailsEditPage extends TemplatePage {
 
     if (isStatisticWidget) {
       $("[id $= 'clone-widget-from-dashboard:clone-button-statistic']")
-          .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+          .shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
     } else {
       $("[id $= 'clone-widget-from-dashboard:clone-button']")
-          .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+          .shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
     }
 
     $("[id $= 'clone-widget-from-dashboard:clone-widget-dialog']")
@@ -358,13 +344,7 @@ public class NewDashboardDetailsEditPage extends TemplatePage {
     $("[id$='clone-widget-component:clone-to-dashboard-dialog']")
         .shouldBe(appear, DEFAULT_TIMEOUT);
 
-    $("[id$='clone-widget-component:clone-widget-form:clone-dashboard']")
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-
-    clickByJavaScript($("[id$='clone-widget-component:clone-widget-form:clone-dashboard_items']")
-        .shouldBe(appear, DEFAULT_TIMEOUT).$$("li")
-        .filter(Condition.text(dashboardName)).get(0));
+    SelectOneMenu.select($("[id$='clone-widget-component:clone-widget-form:clone-dashboard']"), dashboardName);
   }
 
   public void openWelcomeWidgetActionMenu(String widgetId) {

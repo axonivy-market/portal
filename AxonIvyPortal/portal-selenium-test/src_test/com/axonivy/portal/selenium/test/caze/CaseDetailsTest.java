@@ -434,12 +434,10 @@ public class CaseDetailsTest extends BaseTest {
   public void testDragDropWidgets() {
     createTestingTask();
     detailsPage.switchToEditMode();
-    detailsPage.waitForSaveButtonDisplayed();
     detailsPage.drapAndDropWidgets("information", "document");
     detailsPage.drapAndDropWidgets("document", "information");
     detailsPage.saveAndSwitchToViewMode();
     detailsPage.switchToEditMode();
-    detailsPage.waitForResetButtonDisplayed();
     detailsPage.resetToDefault();
     detailsPage.confirmResetToDefault();
     detailsPage.saveAndSwitchToViewMode();
@@ -497,9 +495,7 @@ public class CaseDetailsTest extends BaseTest {
     createTestingCaseContainTechnicalCases();
     ScreenshotUtils.resizeBrowser(new Dimension(1920, 1080));
     detailsPage.getNumberOfHistory().shouldHave(size(1), DEFAULT_TIMEOUT);
-    detailsPage.addNote("This is note on business case");
-    detailsPage.waitPageLoaded();
-    refreshPage();
+    addNoteAndRefresh(detailsPage, "This is note on business case");
     detailsPage.getNumberOfHistory().shouldHave(size(2), DEFAULT_TIMEOUT);
     assertEquals("This is note on business case", detailsPage.getLatestHistoryContent());
     detailsPage.clickRelatedCaseActionButton(0);
@@ -507,19 +503,20 @@ public class CaseDetailsTest extends BaseTest {
     new WebDriverWait(WebDriverRunner.getWebDriver(), DEFAULT_TIMEOUT)
         .until((_) -> CASE_DETAILS_TITLE.equals(relatedCaseDetailsPage.getPageTitle()));
 
-    relatedCaseDetailsPage.addNote("The first note of sub-case");
-    relatedCaseDetailsPage.waitForPageLoad();
-    refreshPage();
-
-    relatedCaseDetailsPage.addNote("The second note of sub-case");
-    relatedCaseDetailsPage.waitForPageLoad();
-    refreshPage();
+    addNoteAndRefresh(relatedCaseDetailsPage, "The first note of sub-case");
+    addNoteAndRefresh(relatedCaseDetailsPage, "The second note of sub-case");
 
     relatedCaseDetailsPage.getNumberOfHistory().shouldHave(size(2), DEFAULT_TIMEOUT);
     relatedCaseDetailsPage.getNumberOfHistoryForRelatedCaseLink().shouldHave(size(0), DEFAULT_TIMEOUT);
     detailsPage = relatedCaseDetailsPage.openBusinessCaseFromTechnicalCase();
     detailsPage.getNumberOfHistory().shouldHave(size(4), DEFAULT_TIMEOUT);
     detailsPage.getNumberOfRelatedCaseRows().shouldHave(size(1), DEFAULT_TIMEOUT);
+  }
+
+  private void addNoteAndRefresh(CaseDetailsPage page, String note) {
+    page.addNote(note);
+    page.getNumberOfHistory().findBy(Condition.exactText(note)).shouldBe(Condition.visible, DEFAULT_TIMEOUT);
+    refreshPage();
   }
 
   @Test

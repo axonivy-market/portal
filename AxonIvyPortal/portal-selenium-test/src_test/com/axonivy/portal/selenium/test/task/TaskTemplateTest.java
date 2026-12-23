@@ -18,6 +18,7 @@ import com.axonivy.portal.selenium.page.TaskIFrameTemplatePage;
 import com.axonivy.portal.selenium.page.TaskTemplatePage;
 import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
 import com.axonivy.portal.selenium.page.WorkingTaskDialogPage;
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.WebDriverRunner;
 
 import ch.ivy.addon.portalkit.enums.PortalPermission;
@@ -88,13 +89,13 @@ public class TaskTemplateTest extends BaseTest {
   public void testLeaveWorkingTaskByClickingOnLogo() {
     createTestData();
     TaskIFrameTemplatePage taskTemplatePage = startATask();
-    taskTemplatePage.inputValue("Test", "05/05/2025", "05/05/2025", "Test");
+    String taskName = taskTemplatePage.getDisplayedTaskTitle().getDomAttribute("title");
     taskTemplatePage.clickOnLogo();
-    WorkingTaskDialogPage dialogPage = new WorkingTaskDialogPage();
-    dialogPage.leaveTask();
+    new WorkingTaskDialogPage().leaveTask();
+
     NavigationHelper.navigateToTaskList();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-    assertTrue("open".equalsIgnoreCase(taskWidget.stateOfFirstTask().text()));
+    new TopMenuTaskWidgetPage().filterByTaskName(taskName, FilterOperator.IS)
+        .stateOfFirstTask().shouldHave(Condition.exactText("Open"));
   }
 
   @Test

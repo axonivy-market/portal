@@ -92,8 +92,8 @@ public class PortalPermissionTest extends BaseTest {
     taskWidget.addFilter("state", null);
     taskWidget.inputValueOnLatestFilter(FilterValueType.STATE_TYPE, "Delayed");
     taskWidget.applyFilter();
-    boolean systemTaskAppear = taskWidget.checkNameOfTaskAt(0, "I'm a system task with delay");
-    assertTrue(systemTaskAppear);
+    taskWidget.getCellByRowAndColumnName(0, "Task name")
+        .shouldHave(text("I'm a system task with delay"), DEFAULT_TIMEOUT);
 
     // Navigate to Dashboard widget to check system task
     CaseWidgetNewDashBoardPage caseWidgetPage = NavigationHelper.navigateToCaseList();

@@ -211,6 +211,22 @@ public abstract class TemplatePage extends AbstractPage {
     waitForElementClickable(cssSelector).click();
   }
 
+  protected boolean hasWidgetAction(SelenideElement widget, String itemSelector) {
+    var button = widget.$("button[id$=':actions-menu-button_button']").shouldBe(appear, DEFAULT_TIMEOUT);
+    var menu = openWidgetActions(button);
+    boolean present = menu.$(itemSelector).exists();
+    button.click();
+    menu.shouldBe(disappear, DEFAULT_TIMEOUT);
+    return present;
+  }
+
+  protected SelenideElement openWidgetActions(SelenideElement button) {
+    String menuId = button.getDomAttribute("id").replace("_button", "_menu");
+    button.shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
+    button.shouldHave(Condition.attribute("aria-expanded", "true"), DEFAULT_TIMEOUT);
+    return $(By.id(menuId)).shouldBe(appear, DEFAULT_TIMEOUT);
+  }
+
   public void switchToIFrameOfTask() {
     switchToIframeWithId("iFrame");
   }
@@ -514,9 +530,8 @@ public abstract class TemplatePage extends AbstractPage {
 
 
   public ChatPage getChat() {
-    $(By.id("toggle-chat-panel-command")).shouldBe(appear, Duration.ofSeconds(5));
-    WaitHelper.waitPageNoAjaxAndAnimation();
-    waitForElementClickableThenClick("[id$='toggle-chat-panel-command']");
+    waitForElementClickableThenClick(By.id("toggle-chat-panel-command"));
+    $("#chat-panel").shouldHave(Condition.cssClass("active"), DEFAULT_TIMEOUT);
     return new ChatPage();
   }
 

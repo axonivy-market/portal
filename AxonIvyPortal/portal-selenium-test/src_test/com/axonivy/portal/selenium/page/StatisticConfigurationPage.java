@@ -10,8 +10,7 @@ import org.openqa.selenium.WebElement;
 import com.axonivy.portal.selenium.common.ComplexFilterHelper;
 import com.axonivy.portal.selenium.common.FilterOperator;
 import com.axonivy.portal.selenium.common.FilterValueType;
-import com.axonivy.portal.selenium.common.Sleeper;
-import com.axonivy.portal.selenium.common.WaitHelper;
+import com.axonivy.portal.selenium.common.SelectOneMenu;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
@@ -27,53 +26,41 @@ public class StatisticConfigurationPage extends TemplatePage {
     $("input[id$='config-form:name']").shouldBe(appear, DEFAULT_TIMEOUT).sendKeys(name);
   }
 
+  // These selections rebuild the chart colors. A new label alone can precede that update.
+  private void selectChartOption(String field, String value) {
+    var menu = $("div[id$='config-form:" + field + "']").shouldBe(appear, DEFAULT_TIMEOUT);
+    if (menu.$(".ui-selectonemenu-label").has(Condition.exactText(value))) {
+      return;
+    }
+    var colors = $("[id$='config-form:chart-background-colors']");
+    var oldColors = colors.should(Condition.exist, DEFAULT_TIMEOUT).cached();
+    SelectOneMenu.select(menu, value);
+    oldColors.shouldNot(Condition.exist, DEFAULT_TIMEOUT);
+    colors.should(Condition.exist, DEFAULT_TIMEOUT);
+  }
+
   public void changeChartTarget(String chartTargetName) {
-    $("div[id$='config-form:target'] div.ui-selectonemenu-trigger").shouldBe(Condition.appear, DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li[id^='config-form:target_']").filter(text(chartTargetName)).first().shouldBe(getClickableCondition()).click();
-    waitForElementDisplayed($("div[id$='config-form:target_panel']"), false);
+    selectChartOption("target", chartTargetName);
   }
 
   public void changeChartType(String chartTypeName) {
-    $("div[id$='config-form:type'] div.ui-selectonemenu-trigger").shouldBe(Condition.appear, DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li[id^='config-form:type_']").filter(text(chartTypeName)).first().shouldBe(getClickableCondition()).click();
-    waitForElementDisplayed($("div[id$='config-form:type_panel']"), false);
+    selectChartOption("type", chartTypeName);
   }
 
   public void changeKPIField(String kpiFieldName) {
-    $("div[id$='config-form:kpi-custom-fields'] div.ui-selectonemenu-trigger")
-        .shouldBe(Condition.appear, DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li[id^='config-form:kpi-custom-fields_']").filter(text(kpiFieldName)).first().shouldBe(getClickableCondition())
-        .click();
-    waitForElementDisplayed($("div[id$='config-form:kpi-custom-fields_panel']"), false);
+    SelectOneMenu.select($("div[id$='config-form:kpi-custom-fields']"), kpiFieldName);
   }
 
   public void changeAggregationMethod(String aggMethod) {
-    $("div[id$='config-form:kpi-aggregation-method'] div.ui-selectonemenu-trigger")
-        .shouldBe(Condition.appear, DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li[id^='config-form:kpi-aggregation-method_']").filter(text(aggMethod)).first()
-        .shouldBe(getClickableCondition())
-        .click();
-    waitForElementDisplayed($("div[id$='config-form:kpi-aggregation-method_panel']"), false);
+    SelectOneMenu.select($("div[id$='config-form:kpi-aggregation-method']"), text(aggMethod));
   }
 
   public void changeCustomFieldGroupBy(String customField) {
-    $("div[id$='config-form:aggregates-custom-fields'] div.ui-selectonemenu-trigger")
-        .shouldBe(Condition.appear, DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li[id^='config-form:aggregates-custom-fields_']").filter(text(customField)).first()
-        .shouldBe(getClickableCondition()).click();
-    waitForElementDisplayed($("div[id$='config-form:aggregates-custom-fields_panel']"), false);
+    selectChartOption("aggregates-custom-fields", customField);
   }
 
   public void changeGroupBy(String groupByName) {
-    $("div[id$='config-form:aggregates'] div.ui-selectonemenu-trigger").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li[id^='config-form:aggregates_']").filter(text(groupByName)).first().shouldBe(getClickableCondition()).click();
-    waitForElementDisplayed($("div[id$='config-form:aggregates_panel']"), false);
+    selectChartOption("aggregates", groupByName);
   }
 
   public ElementsCollection getPermissions() {
@@ -157,21 +144,14 @@ public class StatisticConfigurationPage extends TemplatePage {
   }
 
   public void changeOperator(String filterLabel, FilterOperator operator, String type) {
-    String typeInput = String.format("div[id$=':%s-filter-operator-panel']", type);
-    $("div[id$='widget-filter-content']").shouldBe(appear, DEFAULT_TIMEOUT).$("div[id$=':filter-container']").$$("span[id$=':field-selection_label']").filter(text(filterLabel)).first().shouldBe(appear, DEFAULT_TIMEOUT);
-
-    $(typeInput).shouldBe(getClickableCondition()).$("span[id$=':operator-selection_label']").click();
-    WaitHelper.waitPageNoAnimation();
-
-    $$("li").filter(text(operator.getValue())).first().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    waitForElementDisplayed($("[id$=':operator-selection_panel']"), false);
+    ComplexFilterHelper.changeOperator(filterLabel, operator, type);
   }
   
   public void toggleConditionBasedColoring() {
-    Sleeper.sleep(5000);
-    SelenideElement toggle = $("div[id$='config-form:condition-based-coloring-enabled-toggle']");
-    toggle.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
-    toggle.click();
+    var thresholds = $("div[id$='config-form:condition-background-colors-container']");
+    boolean enabled = thresholds.isDisplayed();
+    waitForElementClickableThenClick("div[id$='config-form:condition-based-coloring-enabled-toggle']");
+    thresholds.shouldBe(enabled ? Condition.hidden : appear, DEFAULT_TIMEOUT);
   }
 
   private SelenideElement getUserThreshold() {
@@ -195,50 +175,30 @@ public class StatisticConfigurationPage extends TemplatePage {
   }
   
   public void selectColoringScope(String scope) {
-    $("div[id$='config-form:coloring-option'] div.ui-selectonemenu-trigger").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li[id^='config-form:coloring-option_']").filter(text(scope)).first().shouldBe(getClickableCondition()).click();
-    waitForElementDisplayed($("div[id$='config-form:coloring-option_panel']"), false);
+    selectChartOption("coloring-option", scope);
   }
   
   public WebElement getColoringScope() {
-    $("div[id$='config-form:coloring-option'] div.ui-selectonemenu-trigger").shouldBe(getClickableCondition()).click();
-    Sleeper.sleep(500); // Explicitly wait for better screenshots
-    return $("div[id$='config-form:coloring-option_panel']").shouldBe(appear, DEFAULT_TIMEOUT);
+    return SelectOneMenu.open($("div[id$='config-form:coloring-option']"));
   }
   
-  public void configureThreshold(int index, String operator, String value, String color) {
-    String thresholdPrefix = String.format("div[id$='config-form:condition-background-color-list:%d:threshold-component:threshold-panel']", index);
-    
-    $(thresholdPrefix).$(".threshold-operator-value div.ui-selectonemenu-trigger")
-        .shouldBe(getClickableCondition()).scrollIntoCenter().click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li").filter(text(operator)).first().shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    $(thresholdPrefix).$(".threshold-input-value input").shouldBe(appear, DEFAULT_TIMEOUT).clear();
-    $(thresholdPrefix).$(".threshold-input-value input").sendKeys(value);
-    $(thresholdPrefix).$("input.threshold-color-value").shouldBe(appear, DEFAULT_TIMEOUT).clear();
-    $(thresholdPrefix).$("input.threshold-color-value").sendKeys(color);
+  private SelenideElement threshold(int index) {
+    return $(String.format("div[id$='config-form:condition-background-color-list:%d:threshold-component:threshold-panel']", index))
+        .shouldBe(appear, DEFAULT_TIMEOUT);
   }
-  public void configureThresholdWithCategory(int index, String operator, String value, String color, String category) {
-    String thresholdPrefix = String.format("div[id$='config-form:condition-background-color-list:%d:threshold-component:threshold-panel']", index);
-    $(thresholdPrefix).$(".threshold-category-data div.ui-selectonemenu-trigger")
-        .shouldBe(getClickableCondition()).scrollIntoCenter().click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li").filter(text(category)).first().shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    $(thresholdPrefix).$(".threshold-operator-value div.ui-selectonemenu-trigger").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li").filter(text(operator)).first().shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
 
-    $(thresholdPrefix).$(".threshold-input-value input").shouldBe(appear, DEFAULT_TIMEOUT).clear();
-    $(thresholdPrefix).$(".threshold-input-value input").sendKeys(value);
-    
-    $(thresholdPrefix).$("input.threshold-color-value").shouldBe(appear, DEFAULT_TIMEOUT).clear();
-    $(thresholdPrefix).$("input.threshold-color-value").sendKeys(color);
+  public void configureThreshold(int index, String operator, String value, String color) {
+    var row = threshold(index);
+    SelectOneMenu.select(row.$(".threshold-operator-value").scrollIntoCenter(), operator);
+    row.$(".threshold-input-value input").shouldBe(Condition.editable, DEFAULT_TIMEOUT).setValue(value);
+    row.$("input.threshold-color-value").shouldBe(Condition.editable, DEFAULT_TIMEOUT).setValue(color);
   }
-  
+
+  public void configureThresholdWithCategory(int index, String operator, String value, String color, String category) {
+    SelectOneMenu.select(threshold(index).$(".threshold-category-data").scrollIntoCenter(), category);
+    configureThreshold(index, operator, value, color);
+  }
+
   public void clearAllConditions() {
     ElementsCollection deleteButtons = $$("button[id$=':remove-threshold']");
     while (deleteButtons.size() > 0) {
@@ -256,10 +216,7 @@ public class StatisticConfigurationPage extends TemplatePage {
   }
   
   public void selectCustomField(String customFieldName) {
-    $("div[id$='config-form:aggregates-custom-fields'] div.ui-selectonemenu-trigger").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    $$("li").filter(text(customFieldName)).first().shouldBe(getClickableCondition()).click();
-    waitForElementDisplayed($("div[id$='config-form:aggregates-custom-fields_panel']"), false);
+    changeCustomFieldGroupBy(customFieldName);
   }
   
   public void verifyCustomFieldSelectionVisible() {

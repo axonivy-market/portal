@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 
 import com.axonivy.ivy.webtest.IvyWebTest;
 import com.axonivy.portal.selenium.common.BaseTest;
-import com.axonivy.portal.selenium.common.NavigationHelper;
 import com.axonivy.portal.selenium.page.CaseWidgetNewDashBoardPage;
 import com.axonivy.portal.selenium.page.MainMenuPage;
 import com.axonivy.portal.selenium.page.NewDashboardPage;
@@ -33,17 +32,9 @@ public class SideStepTest extends BaseTest {
 
   @Test
   public void testSideSteps() {
-    TaskTemplatePage taskTemplatePage = startATask();
-    taskTemplatePage.clickTaskActionMenu();
-    taskTemplatePage.countSideSteps();
-    assertEquals(2, taskTemplatePage.countSideSteps());
+    new NewDashboardPage().openMainMenu().selectTaskMenuItem();
+    TaskTemplatePage task = new TopMenuTaskWidgetPage().startTaskByIndex(0);
+    task.clickTaskActionMenu();
+    assertEquals(2, task.countSideSteps());
   }
-
-  private TaskTemplatePage startATask() {
-    NavigationHelper.navigateToTaskList();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-    TaskTemplatePage taskTemplatePage = taskWidget.startTaskByIndex(0);
-    return taskTemplatePage;
-  }
-
 }

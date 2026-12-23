@@ -39,14 +39,14 @@ public class ChatTest extends BaseTest {
   @Test
   public void chatAddGroup() {
     Responsible chatUser1 = new Responsible(TestAccount.ADMIN_USER.getUsername(), false);
-    ChatPage chatPage = enableChatGroup();
+    enableChatGroup();
     createChatGroup(TestAccount.DEMO_USER);
     joinChatGroupWhichAlreadyHadChatGroup(TestAccount.ADMIN_USER);
     chatMessageInGroup(TestAccount.DEMO_USER, CHAT_MESSAGE_USER_DEMO);
 
     openNewTabOrWindow(WindowType.WINDOW);
     launchBrowserAndGotoRelativeLink(NewDashboardPage.PORTAL_HOME_PAGE_URL);
-    ChatPage chatPage2 = chatMessageInGroup(TestAccount.ADMIN_USER, CHAT_MESSAGE_USER_ADMIN);
+    chatMessageInGroup(TestAccount.ADMIN_USER, CHAT_MESSAGE_USER_ADMIN);
 
     openNewTabOrWindow(WindowType.WINDOW);
     launchBrowserAndGotoRelativeLink(NewDashboardPage.PORTAL_HOME_PAGE_URL);
@@ -54,11 +54,8 @@ public class ChatTest extends BaseTest {
     Responsible chatGroupEveryBody = new Responsible("Everybody", true);
     createChatGroup(TestAccount.GUEST_USER, chatUser1, chatGroupEveryBody);
 
-    login(TestAccount.ADMIN_USER);
-    assertEquals(2, chatPage2.refreshAndCountGroupChat());
-
-    login(TestAccount.DEMO_USER);
-    assertEquals(2, chatPage.refreshAndCountGroupChat());
+    getChatGroup(TestAccount.ADMIN_USER).assertGroupCount(2);
+    getChatGroup(TestAccount.DEMO_USER).assertGroupCount(2);
   }
 
   // @Test
@@ -169,8 +166,6 @@ public class ChatTest extends BaseTest {
   }
 
   private ChatPage openChatGroup(TestAccount chatUser) {
-    login(chatUser);
-    redirectToRelativeLink(NewDashboardPage.PORTAL_HOME_PAGE_URL);
     ChatPage chatPage = getChatGroup(chatUser);
     chatPage.openFirstGroupChat();
     return chatPage;
@@ -179,7 +174,9 @@ public class ChatTest extends BaseTest {
   private ChatPage getChatGroup(TestAccount chatUser) {
     login(chatUser);
     redirectToRelativeLink(NewDashboardPage.PORTAL_HOME_PAGE_URL);
-    return new NewDashboardPage().getChat();
+    var dashboard = new NewDashboardPage();
+    dashboard.waitForSignedInUser(chatUser.getFullName());
+    return dashboard.getChat();
   }
 
   private void assertContainMessage(ChatPage chatPage, String message) {

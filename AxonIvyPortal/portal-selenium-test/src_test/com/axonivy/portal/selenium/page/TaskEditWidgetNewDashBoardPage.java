@@ -5,7 +5,7 @@ import org.openqa.selenium.WebElement;
 import com.axonivy.portal.selenium.common.ComplexFilterHelper;
 import com.axonivy.portal.selenium.common.FilterOperator;
 import com.axonivy.portal.selenium.common.FilterValueType;
-import com.axonivy.portal.selenium.common.WaitHelper;
+import com.axonivy.portal.selenium.common.SelectOneMenu;
 import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
 import static com.codeborne.selenide.Condition.appear;
@@ -130,8 +130,7 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void waitPreviewTableLoaded() {
-    $(taskEditWidgetId).$(".task-dashboard-widget__loading-message").shouldHave(Condition.cssClass("hidden"), DEFAULT_TIMEOUT);
-    $(taskEditWidgetId).$("div[id$=':dashboard-tasks-container']").shouldBe(appear, DEFAULT_TIMEOUT).shouldNotHave(Condition.cssClass("hidden"));
+    $(taskEditWidgetId).$("[id$=':task-widget-preview:dashboard-tasks_head']").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
   public SelenideElement getAddLanguageButton() {
@@ -217,9 +216,7 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   private SelenideElement getStandardFieldSelection() {
-    getColumnManagementDialog().$("div[id$='standard-field-selection'] .ui-selectonemenu-trigger")
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
-    return getColumnManagementDialog().$("div[id$='standard-field-selection'] .ui-selectonemenu-trigger");
+    return getColumnManagementDialog().$("div[id$='standard-field-selection']");
   }
 
   public void selectCustomCaseType() {
@@ -233,16 +230,13 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public String addFirstStandardField() {
-    getStandardFieldSelection().click();
-    SelenideElement standardFieldPanel = $("div[id$='column-management-form:standard-field-selection_panel']");
-    standardFieldPanel.shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAnimation();
+    var standardFieldPanel = SelectOneMenu.open(getStandardFieldSelection());
     SelenideElement firstFieldElement = standardFieldPanel.$("li").shouldBe(getClickableCondition());
     String field = firstFieldElement.getText();
     firstFieldElement.click();
 
-    getFieldDisplayName().clear();
-    getFieldDisplayName().sendKeys(field);
+    standardFieldPanel.shouldBe(disappear, DEFAULT_TIMEOUT);
+    getFieldDisplayName().shouldNotBe(Condition.empty, DEFAULT_TIMEOUT).setValue(field);
 
     getColumnManagementDialog().$("button[id$='field-add-btn']").click();
 
@@ -255,21 +249,18 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void selectFieldType(String type) {
-    getColumnManagementDialog().$("div[id$='field-type-selection'] span.ui-icon-triangle-1-s")
-        .shouldBe(Condition.appear, DEFAULT_TIMEOUT).shouldBe(Condition.enabled, DEFAULT_TIMEOUT).click();
-    SelenideElement panel = $("div[id$='column-management-form:field-type-selection_panel']")
-        .shouldBe(appear, DEFAULT_TIMEOUT)
-        .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
-    panel.$("li[data-label='" + type + "']")
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    panel.shouldBe(disappear, DEFAULT_TIMEOUT);
+    SelectOneMenu.select(getColumnManagementDialog().$("div[id$='field-type-selection']"), type);
+  }
+
+  private SelenideElement openCustomFieldPanel() {
+    getCustomFieldSelection().shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
+    var panel = $("span[id$='column-management-form:custom-field-selection_panel']").shouldBe(appear, DEFAULT_TIMEOUT);
+    panel.$(".ui-autocomplete-item, .ui-autocomplete-empty-message").shouldBe(appear, DEFAULT_TIMEOUT);
+    return panel;
   }
 
   public SelenideElement getCustomField(String field) {
-    getCustomFieldSelection().click();
-    SelenideElement customFieldPanel = $("span[id$='column-management-form:custom-field-selection_panel']");
-    customFieldPanel.shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAnimation();
+    var customFieldPanel = openCustomFieldPanel();
     return customFieldPanel.$("li[data-item-value='" + field + "']");
   }
 
@@ -289,13 +280,12 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
 
   public String addFirstCustomField() {
     selectCustomType();
-    getCustomFieldSelection().click();
-    SelenideElement customFieldPanel = $("span[id$='column-management-form:custom-field-selection_panel']");
-    customFieldPanel.shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAnimation();
+    var customFieldPanel = openCustomFieldPanel();
     SelenideElement firstFieldElement = customFieldPanel.$("li").shouldBe(getClickableCondition());
     String field = firstFieldElement.getText();
     firstFieldElement.click();
+    customFieldPanel.shouldBe(disappear, DEFAULT_TIMEOUT);
+    getFieldDisplayName().shouldNotBe(Condition.empty, DEFAULT_TIMEOUT);
 
     getColumnManagementDialog().$("button[id$='field-add-btn']").click();
 
@@ -319,10 +309,7 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public SelenideElement getStandardField(String field) {
-    getStandardFieldSelection().click();
-    SelenideElement standardFieldPanel = $("div[id$='column-management-form:standard-field-selection_panel']");
-    standardFieldPanel.shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAnimation();
+    var standardFieldPanel = SelectOneMenu.open(getStandardFieldSelection());
     return standardFieldPanel.$("li[data-label='" + field + "']");
   }
   
@@ -354,10 +341,7 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
   
   public void openFilter() {
-    $("div#new-widget-configuration-dialog").shouldBe(Condition.appear, DEFAULT_TIMEOUT)
-    .$("button[id$=':show-filter']").shouldBe(getClickableCondition()).click();
-    $("div[id$='widget-filter-content']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    waitForElementDisplayed($("div[id$='widget-filter-content']"), isDisplayed());
+    ComplexFilterHelper.openWidgetFilter();
   }
   
   public void addFilter(String columnName, FilterOperator operator) {
@@ -369,9 +353,7 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
   
   public void applyFilter() {
-    $(taskEditWidgetId).shouldBe(appear, DEFAULT_TIMEOUT).$("button[id$='preview-button']")
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    $(".filter-panel-header").shouldBe(Condition.disappear, DEFAULT_TIMEOUT);
+    ComplexFilterHelper.applyWidgetFilter();
   }
   
   public void removeFilter(int index) {
@@ -407,9 +389,7 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
   
   public void closeFilter() {
-    $("button[id$=':preview-button']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    $("div[id$=':widget-filter-content']").shouldBe(disappear, DEFAULT_TIMEOUT);
-    waitPreviewTableLoaded();
+    applyFilter();
   }
   
   public void resetFilter() {

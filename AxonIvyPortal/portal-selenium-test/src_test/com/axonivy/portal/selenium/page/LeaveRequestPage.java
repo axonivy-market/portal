@@ -1,20 +1,14 @@
 package com.axonivy.portal.selenium.page;
 
-import static com.codeborne.selenide.Condition.disappear;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 
-import java.util.stream.Collectors;
-
-import org.apache.commons.lang3.StringUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
 
-import com.axonivy.portal.selenium.common.WaitHelper;
+import com.axonivy.portal.selenium.common.SelectOneMenu;
 import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
-import com.codeborne.selenide.ElementsCollection;
 
 public class LeaveRequestPage extends TaskTemplateIFramePage {
 
@@ -36,84 +30,32 @@ public class LeaveRequestPage extends TaskTemplateIFramePage {
     clickByJavaScript($(By.id("leave-request:button-submit")));
   }
 
-  public void clickSubmitLeaveRequest() {
-    waitForElementClickableThenClick(By.id("leave-request:button-submit"));
-  }
-
-  public String clickSubmitAndGetValidationMsg() {
-    int numberOfErrors = $$("span.ui-messages-error-summary").size();
-    try {
-      clickSubmitAndWaitValidationSummary(numberOfErrors);
-    } catch (AssertionError e) {
-      if (!$("[id='leave-request:leave-request-validation-msg']").isDisplayed()) {
-        clickSubmitAndWaitValidationSummary(numberOfErrors);
-      }
-    }
-    return getValidationMsg();
-  }
-
-  private void clickSubmitAndWaitValidationSummary(int numberOfErrors) {
-    clickSubmitLeaveRequest();
-    waitForPageLoad();
-    $$("span.ui-messages-error-summary").shouldBe(CollectionCondition.sizeNotEqual(numberOfErrors), DEFAULT_TIMEOUT);
-  }
-
-  public String getValidationMsg() {
-    ElementsCollection messages = $$("span.ui-messages-error-summary");
-    return StringUtils.join(messages.asFixedIterable().stream().map(WebElement::getText).collect(Collectors.toList()), ",");
+  public void submitAndExpectErrors(String... messages) {
+    $(By.id("leave-request:button-submit")).click();
+    $$("span.ui-messages-error-summary").shouldHave(CollectionCondition.exactTexts(messages), DEFAULT_TIMEOUT);
   }
 
   public void enterLeaveRequestInformation(String leaveType, String from, String to, String approver,
       String requesterComment) {
-    selectLeaveType(leaveType);
-    findElementById("leave-request:from_input").sendKeys(from);
-    closePanelDatePicker(findElementById("leave-request:from_input"));
-    findElementById("leave-request:to_input").sendKeys(to);
-    closePanelDatePicker(findElementById("leave-request:to_input"));
+    SelectOneMenu.select($(By.id("leave-request:leave-type")), leaveType);
+    enterDate("leave-request:from", from);
+    enterDate("leave-request:to", to);
     findElementById("leave-request:requester-comment").sendKeys(requesterComment);
-    selectApprover(approver);
+    SelectOneMenu.select($(By.id("leave-request:approver")), approver);
   }
 
-  private void selectLeaveType(String leaveType) {
-    boolean isPanelDisplayed = false;
-    while(!isPanelDisplayed) {
-      waitForElementClickableThenClick("[id='leave-request:leave-type']");
-      isPanelDisplayed = $("[id='leave-request:leave-type_panel']").isDisplayed();
-    }
-    WaitHelper.waitPageNoAnimation();
-
-    String leaveTypeSelector = "li[data-label='" + leaveType + "']";
-    waitForElementDisplayed(By.cssSelector(leaveTypeSelector), true);
-    waitForElementClickableThenClick(leaveTypeSelector);
-    waitForElementDisplayed($("[id='leave-request:leave-type_panel']"), false);
-  }
-
-  private void closePanelDatePicker(WebElement inputElement) {
-    WaitHelper.waitPageNoAnimation();
-    inputElement.sendKeys(Keys.ESCAPE);
-    By panel = By.id(inputElement.getDomAttribute("id").replace("_input", "_panel"));
-    if ($(panel).exists()) {
-      waitForElementDisplayed(panel, false);
-    }
-  }
-
-  private void selectApprover(String approver) {
-    boolean isPanelDisplayed = false;
-    while(!isPanelDisplayed) {
-      waitForElementClickableThenClick("[id='leave-request:approver']");
-      isPanelDisplayed = $("[id='leave-request:approver_panel']").isDisplayed();
-    }
-    WaitHelper.waitPageNoAnimation();
-
-    String approverSelector = "li[data-label='" + approver + "']";
-    waitForElementDisplayed(By.cssSelector(approverSelector), true);
-    waitForElementClickableThenClick(approverSelector);
-    waitForElementDisplayed($("[id='leave-request:approver_panel']"), false);
+  private void enterDate(String id, String value) {
+    var input = findElementById(id + "_input").shouldBe(Condition.editable, DEFAULT_TIMEOUT);
+    input.sendKeys(value);
+    // PrimeFaces ignores Escape until the picker has opened and bound its dismiss handler.
+    input.shouldHave(Condition.attribute("aria-expanded", "true"), DEFAULT_TIMEOUT).sendKeys(Keys.ESCAPE);
+    input.shouldHave(Condition.exactValue(value), DEFAULT_TIMEOUT);
+    $(By.id(id + "_panel")).shouldBe(Condition.hidden, DEFAULT_TIMEOUT);
   }
 
   public void enterApproverComment(String approverComment) {
-    findElementById("leave-request:approver-comment").setValue(approverComment)
-        .shouldHave(Condition.value(approverComment), DEFAULT_TIMEOUT);
+    $(By.id("leave-request:approver-comment")).setValue(approverComment)
+        .shouldHave(Condition.exactValue(approverComment), DEFAULT_TIMEOUT);
   }
 
   public NewDashboardPage clickApproveBtn() {
@@ -131,8 +73,7 @@ public class LeaveRequestPage extends TaskTemplateIFramePage {
   }
 
   public NewDashboardPage clickRejectBtn() {
-    $("button[id$='leave-request:rejected-btn']").should(clickable(), DEFAULT_TIMEOUT).click();;
-    $("button[id$='leave-request:rejected-btn']").should(disappear, DEFAULT_TIMEOUT);
+    $(By.id("leave-request:rejected-btn")).click();
     waitPageDisappear();
     switchBackToParent();
     return new NewDashboardPage();

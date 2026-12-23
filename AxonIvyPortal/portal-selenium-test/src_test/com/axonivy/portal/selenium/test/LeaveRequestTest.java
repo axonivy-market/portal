@@ -1,6 +1,5 @@
 package com.axonivy.portal.selenium.test;
 
-
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
@@ -12,10 +11,8 @@ import com.axonivy.ivy.webtest.IvyWebTest;
 import com.axonivy.portal.selenium.common.BaseTest;
 import com.axonivy.portal.selenium.common.DateTimePattern;
 import com.axonivy.portal.selenium.common.FilterOperator;
-import com.axonivy.portal.selenium.common.FilterValueType;
 import com.axonivy.portal.selenium.common.NavigationHelper;
 import com.axonivy.portal.selenium.common.TestAccount;
-import com.axonivy.portal.selenium.common.WaitHelper;
 import com.axonivy.portal.selenium.page.LeaveRequestPage;
 import com.axonivy.portal.selenium.page.NewDashboardPage;
 import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
@@ -27,7 +24,8 @@ public class LeaveRequestTest extends BaseTest {
   private static final String APPROVAL_TITLE = "Approval";
   private static final String CREATE_LEAVE_REQUEST_TITLE = "Create leave request";
   
-  private LeaveRequestPage leaveRequestPage;
+  private static final DateTimeFormatter DATE_TIME =
+      DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN, Locale.ENGLISH);
 
   @BeforeEach
   @Override
@@ -37,105 +35,57 @@ public class LeaveRequestTest extends BaseTest {
 
   @Test
   public void testLeaveRequestValidation() {
-    leaveRequestPage = startLeaveRequestProcess();
-    assertEquals(
-        "Leave type: This field is required" + ",From: This field is required," + "To: This field is required,"
-            + "Approver: This field is required," + "Requester comment: This field is required",
-        leaveRequestPage.clickSubmitAndGetValidationMsg());
-    String today = LocalDateTime.now().format(DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN));
-    String yesterday =
-        LocalDateTime.now().minusDays(1).format(DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN));
-    leaveRequestPage.enterLeaveRequestInformation("Maternity Leave", today, yesterday,
+    var request = startLeaveRequestProcess();
+    request.submitAndExpectErrors("Leave type: This field is required", "From: This field is required",
+        "To: This field is required", "Approver: This field is required", "Requester comment: This field is required");
+    var today = LocalDateTime.now();
+    request.enterLeaveRequestInformation("Maternity Leave", today.format(DATE_TIME), today.minusDays(1).format(DATE_TIME),
         TestAccount.DEMO_USER.getFullName(), "requester comment");
-    assertEquals("'To' must be later than 'From'.", leaveRequestPage.clickSubmitAndGetValidationMsg());
+    request.submitAndExpectErrors("'To' must be later than 'From'.");
   }
 
   @Test
   public void testApproveScenario() {
-    leaveRequestPage = startLeaveRequestProcess();
-    assertEquals(CREATE_LEAVE_REQUEST_TITLE, leaveRequestPage.getPageTitle());
-    String today =
-        LocalDateTime.now().format(DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN, Locale.of("en")));
-    String yesterday = LocalDateTime.now().minusDays(1)
-        .format(DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN, Locale.of("en")));
-    leaveRequestPage.waitForIFrameContentVisible();
-    leaveRequestPage.enterLeaveRequestInformation("Maternity Leave", yesterday, today,
-        TestAccount.ADMIN_USER.getFullName(), "requester comment");
-    leaveRequestPage.clickSubmitButton();
-
-    NewDashboardPage dashboardPage = new NewDashboardPage();
-    dashboardPage.waitForCaseWidgetLoaded();
-    dashboardPage.clickOnLogout();
-    login(TestAccount.ADMIN_USER);
-
-    NewDashboardPage taskWidgetPage = NavigationHelper.navigateToTaskList();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-    taskWidget.startTaskIFrameByIndex(0);
-    leaveRequestPage.assertPageTitle(APPROVAL_TITLE);
-    WaitHelper.waitPageNoAjaxAndAnimation();
-    leaveRequestPage.enterApproverComment("Approved");
-    leaveRequestPage.clickApproveBtn();
-
-    taskWidgetPage = new NewDashboardPage();
-    taskWidgetPage.waitPageLoaded();
-    taskWidgetPage.clickOnLogout();
-    login(TestAccount.DEMO_USER);
-    redirectToNewDashBoard();
-
-    taskWidgetPage = NavigationHelper.navigateToTaskList();
-    taskWidget = new TopMenuTaskWidgetPage();
-    taskWidget.openFilterWidget();
-    taskWidget.addFilter("Name", FilterOperator.IS);
-    taskWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "Your leave request is approved");
-    taskWidget.applyFilter();
-    taskWidget.startTaskIFrameByIndex(0);
-    leaveRequestPage.assertPageTitle(APPROVAL_RESULT_TITLE);
+    var approval = openRequestForApproval();
+    approval.enterApproverComment("Approved");
+    checkRequesterResult(approval.clickApproveBtn(), "Your leave request is approved");
   }
 
   @Test
   public void testRejectScenario() {
-    leaveRequestPage = startLeaveRequestProcess();
-    leaveRequestPage.assertPageTitle(CREATE_LEAVE_REQUEST_TITLE);
+    var approval = openRequestForApproval();
+    approval.enterApproverComment("Rejected");
+    checkRequesterResult(approval.clickRejectBtn(), "Your leave request is rejected");
+  }
 
-    String today =
-        LocalDateTime.now().format(DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN, Locale.of("en")));
-    String yesterday = LocalDateTime.now().minusDays(1)
-        .format(DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN, Locale.of("en")));
-    leaveRequestPage.enterLeaveRequestInformation("Maternity Leave", yesterday, today,
+  private LeaveRequestPage openRequestForApproval() {
+    var request = startLeaveRequestProcess();
+    request.assertPageTitle(CREATE_LEAVE_REQUEST_TITLE);
+    var today = LocalDateTime.now();
+    request.enterLeaveRequestInformation("Maternity Leave", today.minusDays(1).format(DATE_TIME), today.format(DATE_TIME),
         TestAccount.ADMIN_USER.getFullName(), "requester comment");
-    leaveRequestPage.clickSubmitButton();
-
-    NewDashboardPage dashboardPage = new NewDashboardPage();
-    dashboardPage.waitForCaseWidgetLoaded();
-    dashboardPage.clickOnLogout();
+    var dashboard = request.clickSubmitButton();
+    dashboard.clickOnLogout();
     login(TestAccount.ADMIN_USER);
+    NavigationHelper.navigateToTaskList();
+    new TopMenuTaskWidgetPage().startTaskIFrameByIndex(0);
+    request.assertPageTitle(APPROVAL_TITLE);
+    return request;
+  }
 
-    NewDashboardPage taskWidgetPage = NavigationHelper.navigateToTaskList();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-    taskWidget.startTaskIFrameByIndex(0);
-    leaveRequestPage.assertPageTitle(APPROVAL_TITLE);
-
-    leaveRequestPage.enterApproverComment("Rejected");
-    leaveRequestPage.clickRejectBtn();
-
-    taskWidgetPage = new NewDashboardPage();
-    taskWidgetPage.waitPageLoaded();
-    taskWidgetPage.clickOnLogout();
+  private void checkRequesterResult(NewDashboardPage dashboard, String expectedTask) {
+    dashboard.clickOnLogout();
     login(TestAccount.DEMO_USER);
-
-    taskWidgetPage = NavigationHelper.navigateToTaskList();
-    taskWidget = new TopMenuTaskWidgetPage();
-    taskWidget.openFilterWidget();
-    taskWidget.addFilter("Name", FilterOperator.IS);
-    taskWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "Your leave request is rejected");
-    taskWidget.applyFilter();
-    taskWidget.startTaskIFrameByIndex(0);
-    leaveRequestPage.assertPageTitle(APPROVAL_RESULT_TITLE);
+    // Login ends on the permission helper. Navigate from the requester's dashboard.
+    redirectToNewDashBoard();
+    new NewDashboardPage().openMainMenu().selectTaskMenuItem();
+    var taskWidget = new TopMenuTaskWidgetPage().filterByTaskName(expectedTask, FilterOperator.IS);
+    taskWidget.startTaskIFrameByIndex(0).assertPageTitle(APPROVAL_RESULT_TITLE);
   }
 
   private LeaveRequestPage startLeaveRequestProcess() {
     redirectToRelativeLinkWithEmbedInFrame(LEAVE_REQUEST_START_LINK);
-    leaveRequestPage = new LeaveRequestPage();
+    var leaveRequestPage = new LeaveRequestPage();
     leaveRequestPage.switchToIFrameOfTask();
     return leaveRequestPage;
   }

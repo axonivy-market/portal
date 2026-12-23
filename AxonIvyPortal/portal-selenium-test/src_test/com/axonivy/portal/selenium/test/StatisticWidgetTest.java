@@ -19,6 +19,7 @@ import com.axonivy.portal.selenium.page.StatisticConfigurationPage;
 import com.axonivy.portal.selenium.page.StatisticWidgetNewDashboardPage;
 import com.axonivy.portal.selenium.page.TaskWidgetNewDashBoardPage;
 import com.codeborne.selenide.CollectionCondition;
+import com.codeborne.selenide.Condition;
 
 import ch.ivy.addon.portalkit.enums.DashboardDisplayType;
 
@@ -39,13 +40,10 @@ public class StatisticWidgetTest extends BaseTest {
     redirectToRelativeLink(create12CasesWithCategoryUrl);
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
     redirectToNewDashBoard();
-    StatisticWidgetNewDashboardPage openTasksWidget = newDashboardPage.selectStatisticChartWidget("Open Tasks");
-    StatisticWidgetNewDashboardPage runningCasesWidget = newDashboardPage.selectStatisticChartWidget("Running Cases");
     ScreenshotUtils.maximizeBrowser();
-    openTasksWidget.getAllChartNumbers().shouldHave(CollectionCondition.size(1));
-    openTasksWidget.getAllChartLabels().shouldHave(CollectionCondition.size(1));
-    openTasksWidget.getAllChartLabels().first().text().equals("Open");
-    runningCasesWidget.getAllChartLabels().first().text().equals("Running");
+    // Other states may also have cards, depending on the tasks left by previous tests.
+    newDashboardPage.selectStatisticChartWidget("Open Tasks").numberForState("Open").shouldHave(Condition.matchText("\\d+"));
+    newDashboardPage.selectStatisticChartWidget("Running Cases").numberForState("Open").shouldHave(Condition.matchText("\\d+"));
   }
 
   @Test

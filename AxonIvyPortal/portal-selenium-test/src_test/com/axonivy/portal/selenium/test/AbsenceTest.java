@@ -47,7 +47,7 @@ public class AbsenceTest extends BaseTest {
     newAbsencePage.setDeputyAsPermanent(0);
     newAbsencePage.proceed();
 
-    assertEquals(1, absencePage.getAbsenceRowCount());
+    absencePage.waitForAbsenceTableChange(1);
     assertTrue(absencePage.getAbsenceSubstitutesText(0).contains(TestAccount.GUEST_USER.getFullName()));
     assertTrue(absencePage.hasPermanentSubstituteIcon(0));
 
@@ -67,7 +67,7 @@ public class AbsenceTest extends BaseTest {
     newAbsencePage.addDeputy(TestAccount.GUEST_USER.getFullName());
     newAbsencePage.proceed();
 
-    assertEquals(1, absencePage.getAbsenceRowCount());
+    absencePage.waitForAbsenceTableChange(1);
     String initialPeriod = absencePage.getAbsencePeriodText(0);
 
     NewAbsencePage editAbsencePage = absencePage.openEditAbsenceDialog(0);
@@ -88,7 +88,7 @@ public class AbsenceTest extends BaseTest {
     AbsencePage absencePage = openAbsencePage();
 
     createAbsenceForCurrentUser(TODAY, TODAY, "To remove", absencePage);
-    assertEquals(1, absencePage.getAbsenceRowCount());
+    absencePage.waitForAbsenceTableChange(1);
     absencePage.deleteAbsence(0);
     redirectToNewDashBoard();
     openAbsencePage();
@@ -103,10 +103,9 @@ public class AbsenceTest extends BaseTest {
     createAbsenceForCurrentUser(TODAY, TODAY, "For party", absencePage);
     createAbsenceForCurrentUser(YESTERDAY, YESTERDAY, "For travel", absencePage);
     absencePage.waitForAbsencesGrowlMessageHide();
-    assertEquals(1, absencePage.getAbsenceRowCount());
+    absencePage.waitForAbsenceTableChange(1);
     absencePage.showAbsencesInThePast(true);
     absencePage.waitForAbsenceTableChange(2);
-    assertEquals(2, absencePage.getAbsenceRowCount());
   }
 
   @Test
@@ -119,7 +118,7 @@ public class AbsenceTest extends BaseTest {
     grantAdminAbsencePermissions();
     AbsencePage adminAbsencePage = openAbsencePage();
     adminAbsencePage.setSelectedUser(TestAccount.DEMO_USER.getFullName());
-    assertEquals(1, adminAbsencePage.getAbsenceRowCount());
+    adminAbsencePage.waitForAbsenceTableChange(1);
   }
 
   @Test
@@ -133,7 +132,7 @@ public class AbsenceTest extends BaseTest {
     newAbsencePage.proceed();
     absencePage.openAbsencesTab();
     absencePage.setSelectedUser(TestAccount.DEMO_USER.getFullName());
-    assertEquals(1, absencePage.getAbsenceRowCount());
+    absencePage.waitForAbsenceTableChange(1);
   }
 
   @Test
@@ -153,7 +152,7 @@ public class AbsenceTest extends BaseTest {
     editAbsencePage.updateDates(YESTERDAY, YESTERDAY);
     editAbsencePage.proceed();
     adminAbsencePage.showAbsencesInThePast(true);
-    assertEquals(1, adminAbsencePage.getAbsenceRowCount());
+    adminAbsencePage.waitForAbsenceTableChange(1);
   }
 
   @Test
@@ -161,7 +160,7 @@ public class AbsenceTest extends BaseTest {
     grantNormalUserAbsencePermissions();
     AbsencePage absencePage = openAbsencePage();
     createAbsenceForCurrentUser(TODAY, TODAY, "Existing", absencePage);
-    assertEquals(1, absencePage.getAbsenceRowCount());
+    absencePage.waitForAbsenceTableChange(1);
 
     NewAbsencePage newAbsencePage = absencePage.openNewAbsenceDialog();
     newAbsencePage.selectTodayFromDatePicker("input[id*='absence-start-date']");

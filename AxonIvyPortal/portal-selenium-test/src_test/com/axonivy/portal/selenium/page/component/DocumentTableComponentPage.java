@@ -3,6 +3,7 @@ package com.axonivy.portal.selenium.page.component;
 import static com.codeborne.selenide.Selenide.$;
 
 import com.axonivy.portal.selenium.page.TemplatePage;
+import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
 
@@ -18,7 +19,6 @@ public class DocumentTableComponentPage extends TemplatePage {
     $("[id$=':document-upload-dialog']").shouldBe(Condition.visible, DEFAULT_TIMEOUT);
     
     $("[id$=':document-upload_input']").sendKeys(pathToFile);
-    getDocuments().get(0).shouldBe(Condition.appear, DEFAULT_TIMEOUT);
     $("[id$=':document-upload-dialog'] span[class$='ui-messages-info-summary']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
   }
 
@@ -30,8 +30,12 @@ public class DocumentTableComponentPage extends TemplatePage {
     $("[id$=':document-table-component']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
   }
 
-  public int countDocuments() {
-    return getDocuments().size();
+  public void assertDocuments(String... names) {
+    var rows = getDocuments();
+    rows.shouldHave(CollectionCondition.size(names.length), DEFAULT_TIMEOUT);
+    for (String name : names) {
+      rows.findBy(Condition.text(name)).shouldBe(Condition.visible, DEFAULT_TIMEOUT);
+    }
   }
 
   public void clickPreviewButton() {

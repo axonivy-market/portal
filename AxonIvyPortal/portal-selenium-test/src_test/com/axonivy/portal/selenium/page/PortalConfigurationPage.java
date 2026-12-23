@@ -3,6 +3,7 @@ package com.axonivy.portal.selenium.page;
 import org.openqa.selenium.interactions.Action;
 import org.openqa.selenium.interactions.Actions;
 
+import com.axonivy.portal.selenium.common.SelectOneMenu;
 import com.codeborne.selenide.Condition;
 import static com.codeborne.selenide.Condition.appear;
 import static com.codeborne.selenide.Condition.disappear;
@@ -145,14 +146,7 @@ public class PortalConfigurationPage extends TemplatePage {
   }
 
   public void selectMenuType(String menuKindLabel) {
-    $("[id$='menu-configuration-form:menu-type']").shouldBe(appear, DEFAULT_TIMEOUT)
-        .shouldBe(getClickableCondition()).click();
-    SelenideElement panel = $("[id$='menu-type_panel']").shouldBe(Condition.visible, DEFAULT_TIMEOUT);
-    SelenideElement targetOption = panel.$$("li").filter(Condition.exactText(menuKindLabel)).first()
-        .shouldBe(Condition.visible, DEFAULT_TIMEOUT).shouldBe(getClickableCondition());
-    targetOption.scrollIntoView(ScrollIntoViewOptions.instant().block(Block.center)).click();
-    $("[id$='menu-type_label']").shouldHave(Condition.exactText(menuKindLabel), DEFAULT_TIMEOUT);
-    panel.shouldBe(disappear, DEFAULT_TIMEOUT);
+    SelectOneMenu.select($("[id$='menu-configuration-form:menu-type']"), menuKindLabel);
   }
 
   public void setExternalLink(String url) {
