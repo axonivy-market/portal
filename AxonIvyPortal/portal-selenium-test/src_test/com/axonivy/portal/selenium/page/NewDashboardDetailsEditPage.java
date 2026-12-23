@@ -9,6 +9,7 @@ import static com.codeborne.selenide.Selenide.$$;
 
 import java.util.List;
 
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 
 import com.axonivy.portal.selenium.common.SelectOneMenu;
@@ -35,10 +36,8 @@ public class NewDashboardDetailsEditPage extends TemplatePage {
   }
 
   public WebElement addWidget() {
-    $("button[id='add-button']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
-    $("div[id$='new-widget-dialog']").shouldBe(appear, DEFAULT_TIMEOUT);
-    $("div[id$='new-widget-dialog_content']").shouldBe(appear, DEFAULT_TIMEOUT);
-    return $("div[id$='new-widget-dialog']");
+    $("#add-button").sendKeys(Keys.ENTER);
+    return $("#new-widget-dialog").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
   public void filterStatisticWidgets() {
@@ -49,17 +48,17 @@ public class NewDashboardDetailsEditPage extends TemplatePage {
   }
 
   public TaskEditWidgetNewDashBoardPage addNewTaskWidget() {
-    addWidgetByName("Task List");
-    $("div[id$=':task-widget-preview:dashboard-tasks']").shouldBe(appear, DEFAULT_TIMEOUT)
-        .shouldBe(getClickableCondition());
-    return new TaskEditWidgetNewDashBoardPage();
+    addWidgetByName(TASK_WIDGET);
+    var widget = new TaskEditWidgetNewDashBoardPage();
+    widget.waitPreviewTableLoaded();
+    return widget;
   }
 
   public CaseEditWidgetNewDashBoardPage addNewCaseWidget() {
-    addWidgetByName("Case List");
-    $("div[id$=':case-widget-preview:dashboard-cases']").shouldBe(appear, DEFAULT_TIMEOUT)
-        .shouldBe(getClickableCondition());
-    return new CaseEditWidgetNewDashBoardPage();
+    addWidgetByName(CASE_WIDGET);
+    var widget = new CaseEditWidgetNewDashBoardPage();
+    widget.waitPreviewTableLoaded();
+    return widget;
   }
 
   public ProcessEditWidgetNewDashBoardPage addNewProcessWidget() {

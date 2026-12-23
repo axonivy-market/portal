@@ -130,8 +130,7 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void waitPreviewTableLoaded() {
-    $(taskEditWidgetId).$(".task-dashboard-widget__loading-message").shouldHave(Condition.cssClass("hidden"), DEFAULT_TIMEOUT);
-    $(taskEditWidgetId).$("div[id$=':dashboard-tasks-container']").shouldBe(appear, DEFAULT_TIMEOUT).shouldNotHave(Condition.cssClass("hidden"));
+    $(taskEditWidgetId).$("[id$=':task-widget-preview:dashboard-tasks_head']").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
   public SelenideElement getAddLanguageButton() {
@@ -342,10 +341,7 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
   
   public void openFilter() {
-    $("div#new-widget-configuration-dialog").shouldBe(Condition.appear, DEFAULT_TIMEOUT)
-    .$("button[id$=':show-filter']").shouldBe(getClickableCondition()).click();
-    $("div[id$='widget-filter-content']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    waitForElementDisplayed($("div[id$='widget-filter-content']"), isDisplayed());
+    ComplexFilterHelper.openWidgetFilter();
   }
   
   public void addFilter(String columnName, FilterOperator operator) {
@@ -357,13 +353,7 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
   
   public void applyFilter() {
-    // Applying the filters closes the dialog before replacing the preview table.
-    var preview = $(taskEditWidgetId).$("div[id$=':widget-preview']");
-    var previousPreview = preview.shouldBe(appear, DEFAULT_TIMEOUT).cached();
-    $(taskEditWidgetId).$("button[id$='preview-button']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
-    $("div[id$=':widget-filter-content']").shouldBe(disappear, DEFAULT_TIMEOUT);
-    previousPreview.shouldNot(Condition.exist, DEFAULT_TIMEOUT);
-    preview.$("[id$=':dashboard-tasks_head']").shouldBe(appear, DEFAULT_TIMEOUT);
+    ComplexFilterHelper.applyWidgetFilter();
   }
   
   public void removeFilter(int index) {
@@ -399,9 +389,7 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
   
   public void closeFilter() {
-    $("button[id$=':preview-button']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    $("div[id$=':widget-filter-content']").shouldBe(disappear, DEFAULT_TIMEOUT);
-    waitPreviewTableLoaded();
+    applyFilter();
   }
   
   public void resetFilter() {

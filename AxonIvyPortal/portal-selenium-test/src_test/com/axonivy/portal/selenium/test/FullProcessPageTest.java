@@ -64,13 +64,11 @@ public class FullProcessPageTest extends BaseTest {
 
     processWidgetPage.selectGridMode();
     processWidgetPage.waitForGridProcessListDisplayed();
-    processWidgetPage.enterSearchKeyword(AAGOOGLE_LINK);
-    processWidgetPage.waitUntilProcessDisplayed(AAGOOGLE_LINK);
+    findTestProcess();
     String currentIcon = processWidgetPage.getProcessItemIcon(0);
     processWidgetPage.selectImageMode();
     processWidgetPage.waitForImageProcessListDisplayed();
-    processWidgetPage.enterSearchKeyword(AAGOOGLE_LINK);
-    processWidgetPage.waitUntilProcessDisplayed(AAGOOGLE_LINK);
+    findTestProcess();
     processWidgetPage.clickMoreButtonOfFirstImageProcess();
     processWidgetPage.clickOnProcessEditMenu(0);
     processWidgetPage.changeProcessIcon();
@@ -80,8 +78,7 @@ public class FullProcessPageTest extends BaseTest {
     
     processWidgetPage.selectGridMode();
     processWidgetPage.waitForGridProcessListDisplayed();
-    processWidgetPage.enterSearchKeyword(AAGOOGLE_LINK);
-    processWidgetPage.waitUntilProcessDisplayed(AAGOOGLE_LINK);
+    findTestProcess();
     String newIcon = processWidgetPage.getProcessItemIcon(0);
     assertNotEquals(currentIcon, newIcon);
 
@@ -96,8 +93,7 @@ public class FullProcessPageTest extends BaseTest {
     newDashboardPage = new NewDashboardPage();
     mainMenuPage = newDashboardPage.openMainMenu();
     processWidgetPage = mainMenuPage.selectProcessesMenu();
-    processWidgetPage.enterSearchKeyword(AAGOOGLE_LINK);
-    processWidgetPage.waitUntilProcessDisplayed(AAGOOGLE_LINK);
+    findTestProcess();
 
     login(TestAccount.ADMIN_USER);
     newDashboardPage = new NewDashboardPage();
@@ -110,6 +106,11 @@ public class FullProcessPageTest extends BaseTest {
     processWidgetPage.deleteGridProcess(AAGOOGLE_LINK);
     processWidgetPage.enterSearchKeyword(AAGOOGLE_LINK);
     processWidgetPage.waitUntilNoProcessFound();
+  }
+
+  private void findTestProcess() {
+    processWidgetPage.enterSearchKeyword(AAGOOGLE_LINK);
+    processWidgetPage.waitUntilProcessDisplayed(AAGOOGLE_LINK);
   }
 
   private void createPublicExternalTestProcess(String processName, String processLink, String rolePermission) {

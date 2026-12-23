@@ -82,16 +82,6 @@ public class AbsencePage extends TemplatePage {
     return "true".equals(tabHeader.$("a").getAttribute("aria-selected"));
   }
 
-  public void countAbsences(int expectedSize) {
-    $("div[id*='absence-table']").shouldBe(appear, DEFAULT_TIMEOUT);
-    $("td.absence-period").shouldBe(appear, DEFAULT_TIMEOUT);
-    $$("td.absence-period").shouldBe(CollectionCondition.sizeGreaterThanOrEqual(expectedSize));
-  }
-
-  public int getAbsenceRowCount() {
-    return $("tbody[id$='absence-table_data']").shouldBe(appear, DEFAULT_TIMEOUT).$$("tr").size();
-  }
-
   public boolean isEmptyMessageAvailable() {
     $("div[id*='absence-table']").shouldBe(appear, DEFAULT_TIMEOUT);
     ElementsCollection rows = $$("tbody[id$='absence-table_data'] tr");
@@ -111,7 +101,6 @@ public class AbsencePage extends TemplatePage {
   }
 
   public void waitForAbsenceTableChange(int newRowCount) {
-    $("tbody[id$='absence-table_data']").shouldBe(appear, DEFAULT_TIMEOUT);
     $$("tbody[id$='absence-table_data'] tr[data-ri]").shouldHave(CollectionCondition.size(newRowCount), DEFAULT_TIMEOUT);
   }
 

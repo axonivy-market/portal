@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.openqa.selenium.Keys;
-import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
 
 import com.axonivy.portal.selenium.common.ComplexFilterHelper;
@@ -67,39 +66,27 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public SelenideElement getCellByRowAndColumnName(int rowIndex, String columnName) {
-    int columnIndex = getColumnIndexByName(columnName);
-    return getTaskRow(rowIndex).$$("td").get(columnIndex);
-  }
-
-  private int getColumnIndexByName(String columnName) {
-    StaleElementReferenceException lastException = null;
-    for (int attempt = 0; attempt < 3; attempt++) {
-      try {
-        return $(taskWidgetId).shouldBe(appear, DEFAULT_TIMEOUT).$$("thead th").texts().indexOf(columnName);
-      } catch (StaleElementReferenceException e) {
-        lastException = e;
-      }
-    }
-    throw lastException;
+    var header = $(taskWidgetId).$$("thead th").findBy(Condition.exactText(columnName));
+    return getTaskRow(rowIndex).$$("td").get(Integer.parseInt(header.getDomProperty("cellIndex")));
   }
 
   public void startFirstTask() {
-    WaitHelper.waitForNavigation(() -> getCellByRowAndColumnName(0, "Start").shouldBe(appear, DEFAULT_TIMEOUT).click());
+    WaitHelper.waitForNavigation(() -> startTask(0));
   }
 
   public void startFirstTaskAndWaitShowHomePageButton() {
-    getCellByRowAndColumnName(0, "Start").shouldBe(appear, DEFAULT_TIMEOUT).click();
+    startTask(0);
   }
 
   public void startTask(int taskIndex) {
-    getCellByRowAndColumnName(taskIndex, "Start").shouldBe(getClickableCondition()).click();
+    getTaskRow(taskIndex).$("button[id$=':start-task']").click();
   }
 
   public void startTask(String taskName) {
     int taskIndex =
         getAllTasksOfTaskWidget().asFixedIterable().stream().map(WebElement::getText).collect(Collectors.toList())
         .indexOf(taskName);
-    getCellByRowAndColumnName(taskIndex, "Start").shouldBe(getClickableCondition()).click();
+    startTask(taskIndex);
   }
 
   public ElementsCollection countRelatedCases() {

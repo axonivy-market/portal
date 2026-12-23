@@ -8,6 +8,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import com.axonivy.portal.selenium.common.FilterOperator;
 import com.axonivy.portal.selenium.common.NavigationHelper;
 import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.CollectionCondition;
@@ -48,8 +49,16 @@ public class TopMenuTaskWidgetPage extends TaskWidgetNewDashBoardPage {
     return $(getLoadedLocator()).shouldBe(Condition.appear, DEFAULT_TIMEOUT);
   }
 
+  public TopMenuTaskWidgetPage filterByTaskName(String name, FilterOperator operator) {
+    openFilterWidget();
+    filterTaskName(name, operator);
+    applyFilter();
+    countAllTasks().first().shouldHave(operator == FilterOperator.IS ? Condition.exactText(name) : text(name), DEFAULT_TIMEOUT);
+    return this;
+  }
+
   public TaskTemplatePage startTaskByIndex(int taskIndex) {
-    getCellByRowAndColumnName(taskIndex, "Start").shouldBe(getClickableCondition()).click();
+    startTask(taskIndex);
     return new TaskTemplatePage();
   }
 
@@ -62,7 +71,7 @@ public class TopMenuTaskWidgetPage extends TaskWidgetNewDashBoardPage {
   }
 
   public TaskIFrameTemplatePage startTaskIFrameByIndex(int taskIndex) {
-    getCellByRowAndColumnName(taskIndex, "Start").shouldBe(getClickableCondition()).click();
+    startTask(taskIndex);
     switchToIFrameOfTask();
     return new TaskIFrameTemplatePage();
   }
@@ -165,11 +174,6 @@ public class TopMenuTaskWidgetPage extends TaskWidgetNewDashBoardPage {
   public void openTaskProcessViewer(int taskIndex) {
     clickOnTaskActionLink(taskIndex);
     clickTaskAction(taskIndex, "Process Viewer");
-  }
-
-  @Override
-  public void startTask(int taskIndex) {
-    getCellByRowAndColumnName(taskIndex, "Start").shouldBe(getClickableCondition()).click();
   }
 
   public void startTask(String taskName) {

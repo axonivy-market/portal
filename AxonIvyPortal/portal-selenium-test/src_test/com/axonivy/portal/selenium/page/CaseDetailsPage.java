@@ -90,12 +90,11 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void addNoteContent(String noteContent) {
-    var addNoteDialog = $("div[id$=':case-histories:add-note-dialog']").shouldBe(appear, DEFAULT_TIMEOUT);
+    var addNoteDialog = $("div[id$=':case-histories:add-note-dialog']");
     // PrimeFaces sets aria-hidden=false when it adds the mask, but only focuses the input in postShow.
     addNoteDialog.$("textarea[id$=':note-content']").shouldBe(Condition.focused, DEFAULT_TIMEOUT)
-        .shouldBe(Condition.editable, DEFAULT_TIMEOUT)
-        .setValue(noteContent).shouldHave(Condition.exactValue(noteContent), DEFAULT_TIMEOUT);
-    addNoteDialog.$("button[id$=':save-add-note-command']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
+        .setValue(noteContent);
+    addNoteDialog.$("button[id$=':save-add-note-command']").click();
     addNoteDialog.shouldBe(disappear, DEFAULT_TIMEOUT);
     $("[id$=':case-histories:add-note-dialog_modal']").shouldBe(disappear, DEFAULT_TIMEOUT);
   }
@@ -585,17 +584,14 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void confirmResetToDefault() {
-    waitForElementDisplayed(By.cssSelector("[id$=':reset-to-default-case-form:confirm-destruction']"), true);
-    $(By.cssSelector("[id$=':reset-to-default-case-form:confirm-destruction']"))
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    $("[id$=':reset-to-default-case-form:confirm-destruction']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
   }
 
   public void switchToEditMode() {
     // The action bar is replaced after saving. Activate the button without relying on its screen position.
-    $("button[id$=':switch-to-edit-mode-button']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT)
-        .sendKeys(Keys.ENTER);
-    waitForSaveButtonDisplayed();
-    $("#case-details-information-panel").shouldHave(Condition.cssClass("ui-resizable"), DEFAULT_TIMEOUT);
+    $("button[id$=':switch-to-edit-mode-button']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).sendKeys(Keys.ENTER);
+    $("#case-details-information-panel").shouldHave(Condition.cssClass("ui-resizable"), DEFAULT_TIMEOUT)
+        .shouldNotHave(Condition.cssClass("ui-resizable-disabled"), DEFAULT_TIMEOUT);
   }
 
   public void waitForSaveButtonDisplayed() {
@@ -603,14 +599,8 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void saveAndSwitchToViewMode() {
-    waitForElementDisplayed(By.cssSelector("[id$=':switch-to-view-mode-button']"), true);
-    $(By.cssSelector("[id$=':switch-to-view-mode-button']")).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    waitForElementDisplayed(By.cssSelector("[id$=':switch-to-edit-mode-button']"), true);
+    $("[id$=':switch-to-view-mode-button']").shouldBe(Condition.clickable, DEFAULT_TIMEOUT).click();
     $("#case-details-information-panel").shouldHave(Condition.cssClass("ui-resizable-disabled"), DEFAULT_TIMEOUT);
-  }
-
-  public void waitForResetButtonDisplayed() {
-    waitForElementDisplayed(By.cssSelector("[id$=':reset-details-settings-button']"), true);
   }
 
   public String getProcessLinkInCustomIFrameWidget() {

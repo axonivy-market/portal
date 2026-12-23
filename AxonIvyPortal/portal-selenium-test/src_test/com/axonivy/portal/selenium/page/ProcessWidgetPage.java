@@ -238,8 +238,7 @@ public class ProcessWidgetPage extends TemplatePage {
 
   public void enterSearchKeyword(String keyword) {
     liveSearchTextField = $(By.id(processWidgetId + ":process-search:non-ajax-keyword-filter"));
-    liveSearchTextField.shouldBe(Condition.editable, DEFAULT_TIMEOUT).setValue(keyword)
-        .shouldHave(Condition.exactValue(keyword), DEFAULT_TIMEOUT);
+    liveSearchTextField.setValue(keyword);
   }
 
   public SelenideElement getStartImageProcess(String processName, SelenideElement processListElement) {

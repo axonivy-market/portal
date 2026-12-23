@@ -10,7 +10,6 @@ import org.openqa.selenium.By;
 import com.axonivy.ivy.webtest.IvyWebTest;
 import com.axonivy.portal.selenium.common.BaseTest;
 import com.axonivy.portal.selenium.common.FilterOperator;
-import com.axonivy.portal.selenium.common.FilterValueType;
 import com.axonivy.portal.selenium.common.NavigationHelper;
 import com.axonivy.portal.selenium.common.Variable;
 import com.axonivy.portal.selenium.common.WaitHelper;
@@ -130,11 +129,7 @@ public class TaskTemplateIFrameTest extends BaseTest {
     redirectToRelativeLink(IFRAME_TASK_URL);
     waitForTemplateRender();
     new TaskTemplatePage().finishCreateInvestmentTask();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-    taskWidget.openFilterWidget();
-    taskWidget.addFilter("Name", FilterOperator.CONTAINS);
-    taskWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "Approve Investment");
-    taskWidget.applyFilter();
+    var taskWidget = new TopMenuTaskWidgetPage().filterByTaskName("Approve Investment", FilterOperator.CONTAINS);
     TaskIFrameTemplatePage taskTemplatePage = taskWidget.startTaskIFrameByIndex(0);
     taskTemplatePage.switchToDefaultContent();
     waitForTemplateRender();
@@ -145,11 +140,7 @@ public class TaskTemplateIFrameTest extends BaseTest {
   public void testCustomParamsForIFrameTaskTemplate() {
     redirectToRelativeLink(CUSTOM_PARAMS_TEMPLATE_TASK_URL);
     NavigationHelper.navigateToTaskList();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-    taskWidget.openFilterWidget();
-    taskWidget.addFilter("Name", FilterOperator.IS);
-    taskWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "IFrame task with custom params");
-    taskWidget.applyFilter();
+    var taskWidget = new TopMenuTaskWidgetPage().filterByTaskName("IFrame task with custom params", FilterOperator.IS);
     TaskIFrameTemplatePage taskTemplatePage = taskWidget.startTaskIFrameByIndex(0);
     assertFalse(taskTemplatePage.isTaskNameDisplayed());
     assertFalse(taskTemplatePage.isTaskActionDisplayed());
@@ -172,11 +163,7 @@ public class TaskTemplateIFrameTest extends BaseTest {
     waitForTemplateRender();
     TaskTemplatePage taskTemplatePage1 = new TaskTemplatePage();
     taskTemplatePage1.finishCreateInvestmentTask();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-    taskWidget.openFilterWidget();
-    taskWidget.addFilter("Name", FilterOperator.CONTAINS);
-    taskWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "Approve Investment");
-    taskWidget.applyFilter();
+    var taskWidget = new TopMenuTaskWidgetPage().filterByTaskName("Approve Investment", FilterOperator.CONTAINS);
     TaskIFrameTemplatePage taskTemplatePage2 = taskWidget.startTaskIFrameByIndex(0);
     taskTemplatePage2.waitForPageLoad();
     taskTemplatePage2.clickOnHomeLogo();
@@ -189,11 +176,7 @@ public class TaskTemplateIFrameTest extends BaseTest {
     waitForTemplateRender();
     TaskTemplatePage taskTemplatePage1 = new TaskTemplatePage();
     taskTemplatePage1.finishCreateInvestmentTask();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-    taskWidget.openFilterWidget();
-    taskWidget.addFilter("Name", FilterOperator.CONTAINS);
-    taskWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "Approve Investment");
-    taskWidget.applyFilter();
+    var taskWidget = new TopMenuTaskWidgetPage().filterByTaskName("Approve Investment", FilterOperator.CONTAINS);
     TaskIFrameTemplatePage taskTemplatePage2 = taskWidget.startTaskIFrameByIndex(0);
     taskTemplatePage2.backToHomeInIFrameApprovalTask();
   }
@@ -204,11 +187,7 @@ public class TaskTemplateIFrameTest extends BaseTest {
     waitForTemplateRender();
     TaskTemplatePage taskTemplatePage1 = new TaskTemplatePage();
     taskTemplatePage1.finishCreateInvestmentTask();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-    taskWidget.openFilterWidget();
-    taskWidget.addFilter("Name", FilterOperator.CONTAINS);
-    taskWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "Approve Investment");
-    taskWidget.applyFilter();
+    var taskWidget = new TopMenuTaskWidgetPage().filterByTaskName("Approve Investment", FilterOperator.CONTAINS);
     assertEquals(1, taskWidget.getFilterNotiNumber());
     TaskIFrameTemplatePage taskTemplatePage2 = taskWidget.startTaskIFrameByIndex(0);
     NewDashboardPage taskWidgetPage2 = taskTemplatePage2.finishIFrameReviewTask();
@@ -228,11 +207,7 @@ public class TaskTemplateIFrameTest extends BaseTest {
     waitForTemplateRender();
     TaskTemplatePage taskTemplatePage1 = new TaskTemplatePage();
     taskTemplatePage1.finishCreateInvestmentTask();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-    taskWidget.openFilterWidget();
-    taskWidget.addFilter("Name", FilterOperator.CONTAINS);
-    taskWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "Approve Investment");
-    taskWidget.applyFilter();
+    var taskWidget = new TopMenuTaskWidgetPage().filterByTaskName("Approve Investment", FilterOperator.CONTAINS);
     TaskIFrameTemplatePage taskTemplatePage2 = taskWidget.startTaskIFrameByIndex(0);
     taskTemplatePage2.waitForIFrameContentVisible();
     assertEquals("Review Request (Skip Tasklist in IFrame)",
@@ -244,11 +219,7 @@ public class TaskTemplateIFrameTest extends BaseTest {
     redirectToRelativeLink("InternalSupport/15B1EA24CCF377E8/saleAndInform.ivp");
     NewDashboardPage newDashboardPage = new NewDashboardPage();
     newDashboardPage.openTaskList();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-    taskWidget.openFilterWidget();
-    taskWidget.addFilter("Name", FilterOperator.CONTAINS);
-    taskWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "sale department");
-    taskWidget.applyFilter();
+    var taskWidget = new TopMenuTaskWidgetPage().filterByTaskName("sale department", FilterOperator.CONTAINS);
     TaskIFrameTemplatePage startTask = taskWidget.startTaskIFrameByIndex(0);
     startTask.openCaseInfo();
     resizeBrowserTo2kResolution();

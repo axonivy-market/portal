@@ -1,5 +1,8 @@
 package com.axonivy.portal.selenium.test;
 
+import java.util.Arrays;
+import java.util.stream.Collectors;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -20,34 +23,30 @@ public class DocumentTableComponentTest extends BaseTest {
 
   @Test
   public void testUploadDocument() {
-    DocumentTableComponentPage documentTableComponentPage = new DocumentTableComponentPage();
-    documentTableComponentPage.uploadSampleDocument(FileHelper.getAbsolutePathToTestFile("sample-file.txt"));
-    refreshPage();
-    documentTableComponentPage.waitForDocumentTableComponentPageLoaded();
-    assertEquals(1, documentTableComponentPage.countDocuments());
+    uploadAndCheckPersistence("sample-file.txt");
   }
 
   @Test
   public void testUploadMultipleDocuments() {
-    DocumentTableComponentPage documentTableComponentPage = new DocumentTableComponentPage();
-    documentTableComponentPage.uploadSampleDocument(FileHelper.getAbsolutePathToTestFile("sample-file.txt") 
-      + "\n" + FileHelper.getAbsolutePathToTestFile("test-no-files-no-js.pdf"));
-    documentTableComponentPage.assertDocuments("sample-file.txt", "test-no-files-no-js.pdf");
-    refreshPage();
-    documentTableComponentPage.waitForDocumentTableComponentPageLoaded();
-    documentTableComponentPage.assertDocuments("sample-file.txt", "test-no-files-no-js.pdf");
+    uploadAndCheckPersistence("sample-file.txt", "test-no-files-no-js.pdf");
   }
 
   @Test
   public void testPreviewDocument() {
-    DocumentTableComponentPage documentTableComponentPage = new DocumentTableComponentPage();
-    documentTableComponentPage.uploadSampleDocument(FileHelper.getAbsolutePathToTestFile("sample-file.txt"));
+    var documents = uploadAndCheckPersistence("sample-file.txt");
+    documents.clickPreviewButton();
+    documents.waitForPreviewDialog();
+    assertTrue(documents.isPreviewContentDisplayed());
+  }
+
+  private DocumentTableComponentPage uploadAndCheckPersistence(String... names) {
+    var documents = new DocumentTableComponentPage();
+    String paths = Arrays.stream(names).map(FileHelper::getAbsolutePathToTestFile).collect(Collectors.joining("\n"));
+    documents.uploadSampleDocument(paths);
+    documents.assertDocuments(names);
     refreshPage();
-    documentTableComponentPage.waitForDocumentTableComponentPageLoaded();
-    assertEquals(1, documentTableComponentPage.countDocuments());
-    documentTableComponentPage.clickPreviewButton();
-    documentTableComponentPage.waitForPreviewDialog();
-    assertTrue(documentTableComponentPage.isPreviewContentDisplayed());
+    documents.assertDocuments(names);
+    return documents;
   }
 
   @Test

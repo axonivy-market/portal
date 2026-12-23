@@ -539,25 +539,18 @@ public class NewDashboardPage extends TemplatePage {
   }
 
   public void expandCompactModeProcess() {
-    SelenideElement gridStackItem = getCompactModeProcessActionsMenuButton().ancestor(".grid-stack-item");
-    SelenideElement actionsMenuPanel = openCompactModeProcessActionsMenu();
-
-    SelenideElement expandLink = actionsMenuPanel.$("[id$=':toggle-fullscreen-item-2']");
-    expandLink.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    actionsMenuPanel.shouldBe(disappear, DEFAULT_TIMEOUT);
-    getCompactModeProcessActionsMenuButton().shouldHave(Condition.attribute("aria-expanded", "false"), DEFAULT_TIMEOUT);
-    gridStackItem.shouldHave(Condition.cssClass("expand-fullscreen"), DEFAULT_TIMEOUT);
+    toggleCompactModeFullscreen().shouldHave(Condition.cssClass("expand-fullscreen"), DEFAULT_TIMEOUT);
   }
 
   public void collapseCompactModeProcess() {
-    SelenideElement gridStackItem = getCompactModeProcessActionsMenuButton().ancestor(".grid-stack-item");
-    SelenideElement actionsMenuPanel = openCompactModeProcessActionsMenu();
+    toggleCompactModeFullscreen().shouldNotHave(Condition.cssClass("expand-fullscreen"), DEFAULT_TIMEOUT);
+  }
 
-    SelenideElement collapseLink = actionsMenuPanel.$("[id$=':toggle-fullscreen-item-2']");
-    collapseLink.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    actionsMenuPanel.shouldBe(disappear, DEFAULT_TIMEOUT);
-    getCompactModeProcessActionsMenuButton().shouldHave(Condition.attribute("aria-expanded", "false"), DEFAULT_TIMEOUT);
-    gridStackItem.shouldNotHave(Condition.cssClass("expand-fullscreen"), DEFAULT_TIMEOUT);
+  private SelenideElement toggleCompactModeFullscreen() {
+    var menu = openCompactModeProcessActionsMenu();
+    menu.$("[id$=':toggle-fullscreen-item-2']").click();
+    menu.shouldBe(disappear, DEFAULT_TIMEOUT);
+    return getCompactModeProcessActionsMenuButton().ancestor(".grid-stack-item");
   }
 
   public SelenideElement getCompactModeProcessExpandLink() {

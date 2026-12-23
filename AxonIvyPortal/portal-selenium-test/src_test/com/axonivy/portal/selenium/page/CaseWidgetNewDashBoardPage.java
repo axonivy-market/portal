@@ -144,7 +144,6 @@ public class CaseWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public CaseEditWidgetNewDashBoardPage openEditWidget() {
-    getEditWidgetLink().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
     waitForElementClickableThenClick(getEditWidgetLink());
     // The dialog moves focus to its title on open. Let it do so before opening a child panel.
     $("#new-widget-configuration-dialog input[id$=':widget-title']").shouldBe(Condition.focused, DEFAULT_TIMEOUT);

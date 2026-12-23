@@ -21,8 +21,7 @@ public final class SelectOneMenu {
     menu.shouldBe(visible, DEFAULT_TIMEOUT).shouldNotHave(cssClass("ui-state-disabled"), DEFAULT_TIMEOUT);
     var panel = $(By.id(menu.getDomAttribute("id") + "_panel"));
     menu.$(".ui-selectonemenu-trigger").shouldBe(clickable, DEFAULT_TIMEOUT).click();
-    return panel.shouldBe(visible, DEFAULT_TIMEOUT)
-        .shouldHave(cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
+    return panel.shouldBe(visible, DEFAULT_TIMEOUT);
   }
 
   public static void select(SelenideElement menu, String label) {

@@ -24,6 +24,22 @@ import com.codeborne.selenide.WebElementCondition;
 public class ComplexFilterHelper {
   protected final static Duration DEFAULT_TIMEOUT = WaitHelper.DEFAULT_TIMEOUT;
 
+  public static void openWidgetFilter() {
+    $("#new-widget-configuration-dialog button[id$=':show-filter']").click();
+    $("[id$=':widget-filter-content']").shouldBe(visible, DEFAULT_TIMEOUT);
+  }
+
+  public static void applyWidgetFilter() {
+    // The dialog closes before the preview is replaced, even when the result count stays the same.
+    var preview = $("#new-widget-configuration-dialog [id$=':widget-preview']");
+    var oldPreview = preview.cached();
+    var dialog = $("[id$=':widget-filter-content']");
+    dialog.$("button[id$=':preview-button']").click();
+    dialog.shouldBe(disappear, DEFAULT_TIMEOUT);
+    oldPreview.shouldNot(exist, DEFAULT_TIMEOUT);
+    preview.$("[id$=':dashboard-tasks_head'], [id$=':dashboard-cases_head']").shouldBe(visible, DEFAULT_TIMEOUT);
+  }
+
   public static SelenideElement getNewFilter(int filterIndex) {
     String latestFilter = String.format("div[id$=':%s:filter-component:filter-selection-panel']", filterIndex);
     return $(".dashboard-widget-filter__main-panel").$(latestFilter).shouldBe(Condition.appear, DEFAULT_TIMEOUT);

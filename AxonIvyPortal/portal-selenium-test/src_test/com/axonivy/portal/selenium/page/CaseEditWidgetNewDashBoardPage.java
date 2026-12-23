@@ -57,15 +57,11 @@ public class CaseEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void applyFilter() {
-    $(caseEditWidgetId).shouldBe(appear, DEFAULT_TIMEOUT).$("button[id$='preview-button']")
-        .shouldBe(getClickableCondition()).click();
-    $(caseEditWidgetId).shouldBe(appear, DEFAULT_TIMEOUT).$("button[id$='preview-button']").$("span[id*='ui-icon-loading]").exists();
-    $(caseEditWidgetId).shouldBe(appear, DEFAULT_TIMEOUT).$("button[id$='preview-button']").shouldNotHave(Condition.attribute("disabled", "disabled"), DEFAULT_TIMEOUT);
+    ComplexFilterHelper.applyWidgetFilter();
   }
 
   public void openFilter() {
-    $("button[id$=':show-filter']").shouldBe(getClickableCondition()).click();
-    $("div.widget-configuration-filter-dialog[style*='display: block']").shouldBe(appear, DEFAULT_TIMEOUT);
+    ComplexFilterHelper.openWidgetFilter();
   }
 
   public void filterCaseName(String caseName) {
@@ -93,10 +89,7 @@ public class CaseEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void waitPreviewTableLoaded() {
-    $(caseEditWidgetId).$("div[id$=':dashboard-cases-container']").shouldBe(appear, DEFAULT_TIMEOUT);
-    $(caseEditWidgetId).$(".case-dashboard-widget__loading-message").shouldHave(Condition.cssClass("hidden"), DEFAULT_TIMEOUT);
-    $(caseEditWidgetId).$("div[id$=':dashboard-cases-container']").shouldBe(appear, DEFAULT_TIMEOUT).shouldNotHave(Condition.cssClass("hidden"));
-    $(caseEditWidgetId).shouldBe(appear, DEFAULT_TIMEOUT).$("button[id$='preview-button']").shouldNotHave(Condition.attribute("disabled", "disabled"), DEFAULT_TIMEOUT);
+    $(caseEditWidgetId).$("[id$=':case-widget-preview:dashboard-cases_head']").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
   public void save() {
@@ -274,9 +267,7 @@ public class CaseEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void closeFilter() {
-    $("button[id$=':preview-button']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    $("div[id$=':widget-filter-content']").shouldBe(disappear, DEFAULT_TIMEOUT);
-    waitPreviewTableLoaded();
+    applyFilter();
   }
 
   public void removeFilter(int index) {

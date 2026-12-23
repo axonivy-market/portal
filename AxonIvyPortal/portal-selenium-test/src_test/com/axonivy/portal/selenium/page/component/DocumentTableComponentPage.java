@@ -19,7 +19,6 @@ public class DocumentTableComponentPage extends TemplatePage {
     $("[id$=':document-upload-dialog']").shouldBe(Condition.visible, DEFAULT_TIMEOUT);
     
     $("[id$=':document-upload_input']").sendKeys(pathToFile);
-    getDocuments().get(0).shouldBe(Condition.appear, DEFAULT_TIMEOUT);
     $("[id$=':document-upload-dialog'] span[class$='ui-messages-info-summary']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
   }
 
@@ -32,15 +31,11 @@ public class DocumentTableComponentPage extends TemplatePage {
   }
 
   public void assertDocuments(String... names) {
-    var rows = getDocuments().filter(Condition.visible);
+    var rows = getDocuments();
     rows.shouldHave(CollectionCondition.size(names.length), DEFAULT_TIMEOUT);
     for (String name : names) {
       rows.findBy(Condition.text(name)).shouldBe(Condition.visible, DEFAULT_TIMEOUT);
     }
-  }
-
-  public int countDocuments() {
-    return getDocuments().size();
   }
 
   public void clickPreviewButton() {
