@@ -200,8 +200,8 @@ Portal supports displaying **Custom Case Fields** and **Custom Business Case Fie
 
 .. note::
 
-      - **Custom Case Fields** only display custom fields from subcases.
-      - **Custom Business Case Fields** only display custom fields from business cases.
+   - **Custom Case Fields** only display custom fields from subcases.
+   - **Custom Business Case Fields** only display custom fields from business cases.
 
 
 |task-column-field-type-configuration|
