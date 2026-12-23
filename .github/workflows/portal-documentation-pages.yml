@@ -48,7 +48,7 @@ jobs:
           server-username: GITHUB_ACTOR
           server-password: GITHUB_TOKEN
 
-      - uses: stCarolas/setup-maven@v5.1
+      - uses: ./.github/actions/setup-maven
         with:
           maven-version: 3.9.16
 
