@@ -68,7 +68,6 @@ jobs:
           mvn -B -ntp -f build/portal-pages/pom.xml clean generate-resources -DincludeDev=false
           jq -e --arg line "$RELEASE_LINE" --arg version "$ARTIFACT_VERSION" \
             '.[$line] == $version' target/portal-pages/portal/versions.json
-          bash build/portal-pages/download-lts10-documentation.sh
           python3 build/portal-pages/build_site.py
           python3 -m unittest discover -s build/portal-pages -v
 
