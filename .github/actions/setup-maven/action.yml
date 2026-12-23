@@ -1,0 +1,27 @@
+name: Set up Maven
+description: Install the pinned Maven version and cache its distribution
+inputs:
+  maven-version:
+    description: Exact Apache Maven version to install
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Restore Maven distribution
+      id: maven-cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ runner.tool_cache }}/maven/${{ inputs.maven-version }}
+        key: maven-install-${{ runner.os }}-${{ runner.arch }}-${{ inputs.maven-version }}
+
+    - name: Set up Maven
+      uses: stCarolas/setup-maven@v5.1
+      with:
+        maven-version: ${{ inputs.maven-version }}
+
+    - name: Save Maven distribution
+      if: ${{ steps.maven-cache.outputs.cache-primary-key && steps.maven-cache.outputs.cache-hit != 'true' && github.event_name != 'pull_request' }}
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ runner.tool_cache }}/maven/${{ inputs.maven-version }}
+        key: ${{ steps.maven-cache.outputs.cache-primary-key }}

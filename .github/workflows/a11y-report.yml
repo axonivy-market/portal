@@ -46,7 +46,7 @@ jobs:
           java-version: '25'
 
       - name: Set up Maven
-        uses: stCarolas/setup-maven@v5.1
+        uses: ./.github/actions/setup-maven
         with:
           maven-version: 3.9.16
 
