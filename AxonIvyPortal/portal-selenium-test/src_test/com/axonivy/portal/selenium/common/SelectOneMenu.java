@@ -1,6 +1,7 @@
 package com.axonivy.portal.selenium.common;
 
 import static com.axonivy.portal.selenium.common.WaitHelper.DEFAULT_TIMEOUT;
+import static com.codeborne.selenide.Condition.attribute;
 import static com.codeborne.selenide.Condition.clickable;
 import static com.codeborne.selenide.Condition.cssClass;
 import static com.codeborne.selenide.Condition.exactText;
@@ -21,7 +22,9 @@ public final class SelectOneMenu {
     menu.shouldBe(visible, DEFAULT_TIMEOUT).shouldNotHave(cssClass("ui-state-disabled"), DEFAULT_TIMEOUT);
     var panel = $(By.id(menu.getDomAttribute("id") + "_panel"));
     menu.$(".ui-selectonemenu-trigger").shouldBe(clickable, DEFAULT_TIMEOUT).click();
-    return panel.shouldBe(visible, DEFAULT_TIMEOUT);
+    // The panel is visible before PrimeFaces accepts a selection.
+    menu.$("[role=combobox]").shouldHave(attribute("aria-expanded", "true"), DEFAULT_TIMEOUT);
+    return panel;
   }
 
   public static void select(SelenideElement menu, String label) {
