@@ -79,7 +79,6 @@ public class AdminSettingsPage extends TemplatePage {
     $("[id='admin-setting-component:valueSetting_label']").shouldHave(Condition.exactText(optionLabel), DEFAULT_TIMEOUT);
     waitForElementClickableThenClick("[id='admin-setting-component:save-setting']");
     waitForElementDisplayed(By.cssSelector("[id$=':settingDialogForm']"), false);
-    WaitHelper.waitPageNoAjaxAndAnimation();
   }
 
   public String getGlobalSingleSelectionLabel(String variableName) {
