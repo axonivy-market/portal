@@ -35,6 +35,21 @@
           frame.src = link;
         }
 
+        var taskActionMenuLoading = false;
+
+        function toggleTaskActionMenu(event, menuWidgetVar, loadMenu) {
+          if (event) {
+            event.stopPropagation();
+          }
+          const menu = PF(menuWidgetVar);
+          if (menu &amp;&amp; menu.jq.is(':visible')) {
+            menu.hide();
+          } else if (!taskActionMenuLoading) {
+            taskActionMenuLoading = true;
+            loadMenu();
+          }
+        }
+
         $(window).resize(function() {
           setTimeout(setupHeightForIFrame(), 1);
         });
@@ -46,8 +61,7 @@
                 oncomplete="keepSession();" global="false" />
       
         <c:set var="case" value="#{caseId ne null ? caseWidgetBean.findCase(caseId) : currentTask.getCase().getBusinessCase()}" />
-        <c:set var="isSideStepDisabled" value="#{!abstractTaskTemplateBean.checkSideStepsEnabled(case)}" scope="request" />
-        <c:set var="isCaseViewable" value="#{!caseWidgetBean.isHiddenCase(case) and caseWidgetBean.isCaseFound(case)}" scope="request" />
+        <c:set var="isCaseViewable" value="#{abstractTaskTemplateBean.isCaseViewable(case)}" scope="request" />
         <ui:insert name="breadCrumb" />
         <p:inputText id="application-name-for-title" value="#{masterDataBean.applicationName}" type="hidden"/>
         <h:panelGroup id="header-container" layout="block" styleClass="task-header-container js-task-header-container #{processChainDirection eq 'VERTICAL' ? '' : 'task-template-title-horizontal-container'}">
@@ -69,15 +83,21 @@
               <p:spacer width="10" />
               <p:commandButton id="vertical-task-actions" type="button" rendered="#{!isHideTaskAction}" styleClass="rounded-button ui-button-outlined"
                 ariaLabel="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/action')}"
-                title="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/action')}" icon="si si-navigation-menu" />
+                title="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/action')}" icon="si si-navigation-menu"
+                onclick="toggleTaskActionMenu(event, 'vertical-task-action-menu', loadVerticalTaskActionMenu)" />
             </h:panelGroup>
-            
+
             <h:form id="vertical-task-action-form" rendered="#{processChainDirection eq 'VERTICAL'}">
-              <p:menu id="vertical-task-action-menu" overlay="true" trigger="vertical-task-actions" my="right top" at="right bottom"
+              <p:remoteCommand id="load-vertical-task-action-menu" name="loadVerticalTaskActionMenu" process="@this" global="false"
+                actionListener="#{abstractTaskTemplateBean.loadSideStepList(case)}"
+                update="vertical-task-action-menu" oncomplete="taskActionMenuLoading = false; PF('vertical-task-action-menu').show()" />
+
+              <p:menu id="vertical-task-action-menu" widgetVar="vertical-task-action-menu" overlay="true"
+                trigger="vertical-task-actions" triggerEvent="none" my="right top" at="right bottom"
                 styleClass="action-steps-panel task-actions-menu">
 
                 <p:menuitem id="side-steps-menu" styleClass="empty-side-steps" global="false"
-                  disabled="#{empty abstractTaskTemplateBean.sideStepList}" rendered="#{isSideStepDisabled}"
+                  disabled="#{empty abstractTaskTemplateBean.sideStepList}" rendered="#{empty abstractTaskTemplateBean.sideStepList}"
                   value="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/caseDetails/noSideSteps')}" />
 
                 <c:forEach var="sidestep" items="#{abstractTaskTemplateBean.sideStepList}" varStatus="taskStatus">
@@ -113,10 +133,16 @@
             <p:spacer width="10" />
             <p:commandButton id="horizontal-task-actions" type="button" rendered="#{!isHideTaskAction}" styleClass="rounded-button ui-button-outlined"
               ariaLabel="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/action')}"
-              title="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/action')}" icon="si si-navigation-menu" />
-          
+              title="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/action')}" icon="si si-navigation-menu"
+              onclick="toggleTaskActionMenu(event, 'horizontal-task-action-menu', loadTaskActionMenu)" />
+
             <h:form id="horizontal-task-action-form">
-              <p:menu id="horizontal-task-action-menu" overlay="true" trigger="horizontal-task-actions" my="right top" at="right bottom"
+              <p:remoteCommand id="load-task-action-menu" name="loadTaskActionMenu" process="@this" global="false"
+                actionListener="#{abstractTaskTemplateBean.loadSideStepList(case)}"
+                update="horizontal-task-action-menu" oncomplete="taskActionMenuLoading = false; PF('horizontal-task-action-menu').show()" />
+
+              <p:menu id="horizontal-task-action-menu" widgetVar="horizontal-task-action-menu" overlay="true"
+                trigger="horizontal-task-actions" triggerEvent="none" my="right top" at="right bottom"
                 styleClass="action-steps-panel task-actions-menu" rendered="#{!isHideTaskAction}">
     
                 <p:menuitem id="chat-group" icon="si si-messages-bubble-add" action="#{chatAssigneeBean.createGroupChatForConfiguredRoleList(currentTask)}"
@@ -130,7 +156,7 @@
                     rendered="#{chatRendererBean.isGroupChatRendered and !(currentTask.state eq 'CREATED')}" />
     
                 <p:menuitem id="side-steps-menu" styleClass="empty-side-steps" global="false"
-                  disabled="#{empty abstractTaskTemplateBean.sideStepList}" rendered="#{isSideStepDisabled}"
+                  disabled="#{empty abstractTaskTemplateBean.sideStepList}" rendered="#{empty abstractTaskTemplateBean.sideStepList}"
                   value="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/caseDetails/noSideSteps')}" />
                   
                 <c:forEach var="sidestep" items="#{abstractTaskTemplateBean.sideStepList}" varStatus="taskStatus">
