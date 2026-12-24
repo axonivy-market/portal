@@ -121,18 +121,18 @@ public class UserProfilePage extends TemplatePage {
 
   private void setAllNotificationChannels(String targetIcon) {
     restoreDefaultNotificationSettings();
-    for (var checkbox : $$(NOTI_CHANNELS_CHECKBOX_SELECTOR).asDynamicIterable()) {
-      var box = checkbox.$(".ui-chkbox-box");
-      var icon = box.$(".ui-chkbox-icon");
-      // A tri-state checkbox takes at most two changes. Each change replaces the table.
-      for (int i = 0; i < 2 && !icon.has(Condition.cssClass(targetIcon)); i++) {
-        String previous = icon.getDomAttribute("class");
-        var oldBox = box.shouldBe(Condition.clickable).cached();
-        oldBox.click();
-        oldBox.shouldNot(Condition.exist);
-        icon.shouldNotHave(Condition.attribute("class", previous));
+    var target = Condition.cssClass(targetIcon);
+    for (String id : $$(NOTI_CHANNELS_CHECKBOX_SELECTOR).attributes("id")) {
+      // Each click replaces the table. A tri-state checkbox needs at most two clicks.
+      for (int i = 0; i < 2; i++) {
+        var checkbox = $(By.id(id)).shouldBe(appear).cached();
+        if (checkbox.$(".ui-chkbox-icon").has(target)) {
+          break;
+        }
+        checkbox.$(".ui-chkbox-box").shouldBe(Condition.clickable).click();
+        checkbox.shouldNot(Condition.exist);
       }
-      icon.shouldHave(Condition.cssClass(targetIcon));
+      $(By.id(id)).$(".ui-chkbox-icon").shouldHave(target);
     }
   }
 
