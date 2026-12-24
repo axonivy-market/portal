@@ -6,6 +6,7 @@ import static com.codeborne.selenide.Selenide.$$;
 
 import org.openqa.selenium.By;
 
+import com.axonivy.portal.selenium.common.SelectOneMenu;
 import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.Selenide;
@@ -33,10 +34,8 @@ public class UserProfilePage extends TemplatePage {
   }
 
   public void selectLanguage(int newLanguage) {
-    $(LANGUAGE_SELECTION_SELECTOR).shouldBe(Condition.appear, DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    $("li[id$='language-selection_" + newLanguage + "']").shouldBe(Condition.appear, DEFAULT_TIMEOUT).click();
-    $(LANGUAGE_SELECTION_SELECTOR).shouldBe(Condition.appear);
+    var language = $("div[id$=':language-selection']").shouldBe(appear);
+    SelectOneMenu.select(language, Condition.id(language.getDomAttribute("id") + "_" + newLanguage));
   }
 
   public NewDashboardPage save() {
@@ -93,13 +92,7 @@ public class UserProfilePage extends TemplatePage {
   }
 
   public void changeNewDashboardPageToCase() {
-    String newdashboardpageLabel = "my-profile-form:homepage_label";
-    $("[id='" + newdashboardpageLabel + "']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    String caseItemCssSelector = "li.ui-selectonemenu-item[data-label='Cases']";
-    $(caseItemCssSelector).shouldBe(appear, DEFAULT_TIMEOUT).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    $("[id='" + newdashboardpageLabel + "']").shouldBe(appear, DEFAULT_TIMEOUT).shouldHave(Condition.text("Cases"),
-        DEFAULT_TIMEOUT);
+    SelectOneMenu.select($(By.id("my-profile-form:homepage")), "Cases");
   }
 
   public void saveWithoutWaitingNavigation() {
@@ -112,41 +105,35 @@ public class UserProfilePage extends TemplatePage {
   }
 
   public void restoreDefaultNotificationSettings() {
-    $("[id='my-profile-form:restore-to-default-button']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
-    clickByJavaScript($("[id='my-profile-form:restore-to-default-button']"));
-    WaitHelper.waitPageNoAjaxAndAnimation();
+    var table = $("[id$=':notification-Channels-Table']").shouldBe(appear).cached();
+    waitForElementClickableThenClick(By.id("my-profile-form:restore-to-default-button"));
+    table.shouldNot(Condition.exist);
+    $(NOTI_CHANNELS_CHECKBOX_SELECTOR).shouldBe(appear);
   }
 
   public void unsubscribeAllChannels() {
-    restoreDefaultNotificationSettings();
-    $$(NOTI_CHANNELS_CHECKBOX_SELECTOR).asDynamicIterable().forEach(checkbox -> {
-      boolean isUnsubcribed = false;
-      while (!isUnsubcribed) {
-        SelenideElement checkboxElem = checkbox.$(".ui-chkbox-box");
-        checkboxElem.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
-        isUnsubcribed = checkboxElem.$("span.ui-chkbox-icon").has(Condition.cssClass("ui-icon-closethick"));
-        if (!isUnsubcribed) {
-          checkboxElem.click();
-          WaitHelper.waitPageNoAjaxAndAnimation();
-        }
-      }
-    });
+    setAllNotificationChannels("ui-icon-closethick");
   }
 
   public void subscribeAllChannels() {
+    setAllNotificationChannels("ui-icon-check");
+  }
+
+  private void setAllNotificationChannels(String targetIcon) {
     restoreDefaultNotificationSettings();
-    $$(NOTI_CHANNELS_CHECKBOX_SELECTOR).asDynamicIterable().forEach(checkbox -> {
-      boolean isSubcribed = false;
-      while (!isSubcribed) {
-        SelenideElement checkboxElem = checkbox.$(".ui-chkbox-box");
-        checkboxElem.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
-        isSubcribed = checkboxElem.$("span.ui-chkbox-icon").has(Condition.cssClass("ui-icon-check"));
-        if (!isSubcribed) {
-          checkboxElem.click();
-          WaitHelper.waitPageNoAjaxAndAnimation();
-        }
+    for (var checkbox : $$(NOTI_CHANNELS_CHECKBOX_SELECTOR).asDynamicIterable()) {
+      var box = checkbox.$(".ui-chkbox-box");
+      var icon = box.$(".ui-chkbox-icon");
+      // A tri-state checkbox takes at most two changes. Each change replaces the table.
+      for (int i = 0; i < 2 && !icon.has(Condition.cssClass(targetIcon)); i++) {
+        String previous = icon.getDomAttribute("class");
+        var oldBox = box.shouldBe(Condition.clickable).cached();
+        oldBox.click();
+        oldBox.shouldNot(Condition.exist);
+        icon.shouldNotHave(Condition.attribute("class", previous));
       }
-    });
+      icon.shouldHave(Condition.cssClass(targetIcon));
+    }
   }
 
   public void selectTaskSortField(String selectValue) {
