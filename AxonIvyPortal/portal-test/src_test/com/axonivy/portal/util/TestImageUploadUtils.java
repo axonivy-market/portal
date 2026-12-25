@@ -98,6 +98,84 @@ class TestImageUploadUtils {
     assertThat(ImageUploadUtils.isValidImageUrl("non_existent_image", "png")).isFalse();
   }
 
+  @Test
+  void isAllowedImageType_onlyAcceptsBareAllowedExtension() {
+    assertThat(ImageUploadUtils.isAllowedImageType("png")).isTrue();
+    assertThat(ImageUploadUtils.isAllowedImageType("JPG")).isTrue();
+    assertThat(ImageUploadUtils.isAllowedImageType("svg")).isTrue();
+    assertThat(ImageUploadUtils.isAllowedImageType(null)).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("")).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("exe")).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("victim.png")).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("../ExternalLink/victim.png")).isFalse();
+    assertThat(ImageUploadUtils.isAllowedImageType("..\\victim.png")).isFalse();
+  }
+
+  @Test
+  void imageBase64ToApplicationCMSFile_pathLikeType_returnsEmpty() {
+    assertThat(ImageUploadUtils.imageBase64ToApplicationCMSFile(VALID_PNG_BASE64, "../ExternalLink/victim.png", TEST_DIR))
+        .isEmpty();
+  }
+
+  @Test
+  void isValidImageUrlAndRemoveImage_missingOrPathLikeType_ignoresImage() {
+    String image = ImageUploadUtils.imageBase64ToApplicationCMSFile(VALID_PNG_BASE64, "png", TEST_DIR);
+    for (String type : new String[] {null, "", "../NavigationWidget/victim.png"}) {
+      assertThat(ImageUploadUtils.isValidImageUrl(image, type, TEST_DIR)).isFalse();
+      ImageUploadUtils.removeImage(image, type, TEST_DIR);
+    }
+    assertThat(ImageUploadUtils.isValidImageUrl(image, "png", TEST_DIR)).isTrue();
+  }
+
+  @Test
+  void isImageInDirectory_directChild_returnsTrue() {
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "/abc-123", TEST_DIR)).isTrue();
+    assertThat(ImageUploadUtils.isImageInDirectory(TEST_DIR + "/abc-123", TEST_DIR)).isTrue();
+  }
+
+  @Test
+  void isImageInDirectory_outsideOrPathTricks_returnsFalse() {
+    assertThat(ImageUploadUtils.isImageInDirectory(null, TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR, TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "/", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "/..", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "/../ExternalLink/abc", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "/sub/abc", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "/..\\abc", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("//" + TEST_DIR + "/abc", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + TEST_DIR + "Evil/abc", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/" + ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY + "/abc", TEST_DIR)).isFalse();
+    assertThat(ImageUploadUtils.isImageInDirectory("/ch.ivy.addon.portalkit.ui.jsf/common/logo", TEST_DIR)).isFalse();
+  }
+
+  @Test
+  void isValidImageUrl_withDirectory_onlyAcceptsImagesInDirectory() {
+    String navigationImage = ImageUploadUtils.imageBase64ToApplicationCMSFile(VALID_PNG_BASE64, "png", TEST_DIR);
+    String externalLinkImage = ImageUploadUtils.imageBase64ToApplicationCMSFile(VALID_PNG_BASE64, "png",
+        ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
+    try {
+      assertThat(ImageUploadUtils.isValidImageUrl(navigationImage, "png", TEST_DIR)).isTrue();
+      assertThat(ImageUploadUtils.isValidImageUrl(externalLinkImage, "png")).isTrue();
+      assertThat(ImageUploadUtils.isValidImageUrl(externalLinkImage, "png", TEST_DIR)).isFalse();
+    } finally {
+      ImageUploadUtils.removeImage(externalLinkImage, "png", ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
+    }
+  }
+
+  @Test
+  void removeImage_withDirectory_ignoresImagesOutsideDirectory() {
+    String externalLinkImage = ImageUploadUtils.imageBase64ToApplicationCMSFile(VALID_PNG_BASE64, "png",
+        ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
+    try {
+      ImageUploadUtils.removeImage(externalLinkImage, "png", TEST_DIR);
+      assertThat(ImageUploadUtils.isValidImageUrl(externalLinkImage, "png")).isTrue();
+    } finally {
+      ImageUploadUtils.removeImage(externalLinkImage, "png", ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
+    }
+    assertThat(ImageUploadUtils.isValidImageUrl(externalLinkImage, "png")).isFalse();
+  }
+
   private static Optional<ContentObject> folder() {
     return ContentManagement.cms(Application.current()).root().child().get(TEST_DIR);
   }
