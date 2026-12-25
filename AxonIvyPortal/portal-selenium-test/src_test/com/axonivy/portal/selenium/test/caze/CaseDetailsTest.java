@@ -79,7 +79,6 @@ public class CaseDetailsTest extends BaseTest {
     login(TestAccount.ADMIN_USER);
     newDashboardPage = new NewDashboardPage();
     updateGlobalVariable(Variable.TASK_BEHAVIOUR_WHEN_CLICKING_ON_LINE_IN_TASK_LIST.getKey(), ACCESS_TASK_DETAILS);
-    permissions().grantSpecificPortalPermission(PortalPermission.TASK_CASE_ADD_NOTE);
   }
 
   @Test
@@ -486,7 +485,6 @@ public class CaseDetailsTest extends BaseTest {
 
   @AfterEach
   public void teardown() {
-    permissions().denySpecificPortalPermission(PortalPermission.TASK_CASE_ADD_NOTE);
     permissions().denySpecificPortalPermission(PortalPermission.NOTE_READ_ALL_CASE_TASK_DETAILS);
   }
 
