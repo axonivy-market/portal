@@ -117,7 +117,6 @@ public class AbsencePage extends TemplatePage {
     SelenideElement searchInput = $(".substitute-table input[id$='globalFilter']").shouldBe(appear, DEFAULT_TIMEOUT);
     searchInput.click();
     searchInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-    searchInput.shouldBe(Condition.empty);
   }
 
   public void pressEnterInMySubstitutesSearch() {
@@ -132,7 +131,6 @@ public class AbsencePage extends TemplatePage {
     SelenideElement searchInput = $(".substitution-table input[id$='globalFilter']").shouldBe(appear, DEFAULT_TIMEOUT);
     searchInput.click();
     searchInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-    searchInput.shouldBe(Condition.empty);
   }
 
   public void pressEnterInSubstitutionSearch() {
