@@ -1,5 +1,6 @@
 package com.axonivy.portal.selenium.page;
 
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -52,6 +53,8 @@ public class CaseDetailsPage extends TemplatePage {
   private static final String RELATED_CASES = "Related Cases";
   private static final String RELATED_TASKS_OF_CASES = "Related Tasks of Case";
   private static final String HISTORY = "History";
+  private final SelenideElement addNoteDialog = $("div[id$=':case-histories:add-note-dialog']");
+  private final SelenideElement noteInput = addNoteDialog.$("textarea[id$=':note-content']");
   private SelenideElement caseItem;
 
   @Override
@@ -85,13 +88,12 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void addNote(String noteContent) {
-    onClickHistoryIcon();
+    openAddNoteDialog();
     addNoteContent(noteContent);
   }
 
   public void addNoteContent(String noteContent) {
-    var addNoteDialog = $("div[id$=':case-histories:add-note-dialog']");
-    addNoteDialog.$("textarea[id$=':note-content']").shouldBe(Condition.focused).setValue(noteContent);
+    noteInput.setValue(noteContent);
     addNoteDialog.$("button[id$=':save-add-note-command']").click();
     addNoteDialog.shouldBe(disappear);
     $("[id$=':case-histories:add-note-dialog_modal']").shouldBe(disappear);
@@ -238,11 +240,9 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public SelenideElement getAddNoteDialog() {
-    onClickHistoryIcon();
-    var result = $("div[id$=':case-histories:add-note-dialog']").shouldBe(appear, DEFAULT_TIMEOUT);
-    result.$(".ui-dialog-title").shouldBe(appear, DEFAULT_TIMEOUT).click();
-    Sleeper.sleep(500); // Explicitly wait for better screenshots
-    return result.shouldBe(appear, DEFAULT_TIMEOUT);
+    openAddNoteDialog();
+    addNoteDialog.$(".ui-dialog-title").click();
+    return addNoteDialog;
   }
 
   public SelenideElement openAddAttachmentDialog() {
@@ -405,9 +405,10 @@ public class CaseDetailsPage extends TemplatePage {
     return $("div[id$='case-custom-fields-dialog']").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
-  public void onClickHistoryIcon() {
-    $("[id$=':case-histories:add-note-command']").shouldBe(appear, DEFAULT_TIMEOUT).scrollIntoView(new ScrollIntoViewOptions(Behavior.instant, Block.end, Inline.end));
-    $("[id$=':case-histories:add-note-command']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+  private void openAddNoteDialog() {
+    $("[id$=':case-histories:add-note-command']")
+        .scrollIntoView(new ScrollIntoViewOptions(Behavior.instant, Block.end, Inline.end)).click();
+    noteInput.shouldBe(Condition.focused);
   }
 
   public void onClickDestroyCase() {
@@ -925,18 +926,16 @@ public class CaseDetailsPage extends TemplatePage {
     findElementByCssSelector(resetCommandButton).click();
   }
 
-  public int countNumberOfDocument() {
-    return $$("a[id$='download']").size();
-  }
-
-  public boolean checkNumberOfDocument(int number) {
-    return $$("a[id$='download']").size() == number;
+  public ElementsCollection documentNames() {
+    return $$(".case-details-documents a[id$=':download'] .js-document-name");
   }
 
   public void uploadDocumentWithoutError(String pathToFile) {
     openAddDocumentDialogAndUploadDocument(pathToFile);
-    $("span[class$='ui-messages-info-summary']").shouldBe(appear, DEFAULT_TIMEOUT);
+    $("[id$=':upload-messages'] .ui-messages-info-summary").shouldBe(appear);
     closeUploadDocumentDialog();
+    String fileName = Path.of(pathToFile).getFileName().toString();
+    documentNames().findBy(Condition.exactText(fileName)).shouldBe(appear);
   }
 
   public void uploadDocument(String pathToFile) {
