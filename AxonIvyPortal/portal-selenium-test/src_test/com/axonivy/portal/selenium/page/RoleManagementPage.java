@@ -96,13 +96,9 @@ public class RoleManagementPage extends TemplatePage {
         .stream().map(SelenideElement::getText).collect(Collectors.joining(";"));
   }
 
-  public String getTotalUsersOfRoleInRoleTreeTable(String roleName) {
-    for (var row : getRolesOnTheTreeTable()) {
-      if (row.$(By.cssSelector("span[id$=':role-username']")).getText().equalsIgnoreCase(roleName)) {
-        return row.$(By.cssSelector("span[id$=':role-assigned-users-text']")).getText();
-      }
-    }
-    return "";
+  public SelenideElement assignedUserCount(String roleName) {
+    return getRoleTreeTable().$$("tbody tr.role span[id$=':role-username']")
+        .findBy(Condition.exactText(roleName)).closest("tr").$("span[id$=':role-assigned-users-text']");
   }
 
   public SelenideElement getDeleteActionEnableForRole(String roleName) {
@@ -148,10 +144,6 @@ public class RoleManagementPage extends TemplatePage {
         .shouldBe(Condition.appear, DEFAULT_TIMEOUT);
   }
 
-  private ElementsCollection getRolesOnTheTreeTable() {
-    return getRoleTreeTable().$$(By.cssSelector("tbody tr.role"));
-  }
-
   private SelenideElement getRoleTreeTable() {
     return $("[id$=':role-management-form:role-tree-table']");
   }
@@ -192,22 +184,16 @@ public class RoleManagementPage extends TemplatePage {
   private void assignUsersToRole(List<String> members) {
     for (var userName : members) {
       var usersAssignmentInput = $("[id$=':manage-role-details-form:user-assignment-selection:user-selection_input']")
-          .shouldBe(Condition.appear, DEFAULT_TIMEOUT);
+          .shouldBe(Condition.appear);
       usersAssignmentInput.click();
       usersAssignmentInput.clear();
       typeIntoAutoComplete(usersAssignmentInput, userName);
-      waitForElementDisplayed(
-          By.cssSelector("[id$=':manage-role-details-form:user-assignment-selection:user-selection_panel"), true);
-      var userSelectionPanel = $("[id$=':manage-role-details-form:user-assignment-selection:user-selection_panel")
-          .shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-      var userOption = userSelectionPanel.$$(By.cssSelector(".ui-autocomplete-item.ui-autocomplete-row")).get(0);
-      userOption.shouldBe(clickable(), DEFAULT_TIMEOUT).click();
-
-      waitForElementDisplayed(
-          By.cssSelector("[id$=':manage-role-details-form:user-assignment-selection:user-selection_panel"), false);
+      var panel = $("[id$=':manage-role-details-form:user-assignment-selection:user-selection_panel']")
+          .shouldBe(Condition.visible);
+      panel.$(".ui-autocomplete-item.ui-autocomplete-row").shouldBe(Condition.clickable).click();
+      panel.shouldBe(Condition.hidden);
       waitForElementClickableThenClick($(By.cssSelector("button[id$=':manage-role-details-form:add-new-user']")));
-      $(By.cssSelector("button[id$=':manage-role-details-form:add-new-user']")).shouldBe(Condition.disabled,
-          DEFAULT_TIMEOUT);
+      $(By.cssSelector("button[id$=':manage-role-details-form:add-new-user']")).shouldBe(Condition.disabled);
     }
   }
 
@@ -235,19 +221,12 @@ public class RoleManagementPage extends TemplatePage {
     });
   }
 
-  public void removeAllUsersOfRole(String roleName) {
+  public void removeOnlyUserOfRole(String roleName) {
     clickOnAssignUsersToRole(roleName);
-    waitForElementDisplayed(By.cssSelector("[id$=':manage-role-details-form:users-of-role-table']"), true);
-    removeUserOfRole(0);
-  }
-
-  private void removeUserOfRole(int index) {
-    waitForElementDisplayed(By.cssSelector("[id$=':manage-role-details-form:users-of-role-table_data']"), true);
-    if ($(By.cssSelector("a[id$=':delete-user-link']")).exists() && $$("a[id$=':delete-user-link']").size() > 0) {
-      waitForElementClickableThenClick($$("a[id$=':delete-user-link']").get(index));
-      WaitHelper.waitPageNoAjaxAndAnimation();
-      removeUserOfRole(0);
-    }
+    var table = $("[id$=':manage-role-details-form:users-of-role-table_data']").shouldBe(Condition.visible);
+    var links = table.$$("a[id$=':delete-user-link']:not(.ui-state-disabled)");
+    waitForElementClickableThenClick(links.shouldHave(CollectionCondition.size(1)).first());
+    table.$("tr.ui-datatable-empty-message").shouldBe(Condition.visible);
   }
 
   public SelenideElement getRoleCreationDialog() {

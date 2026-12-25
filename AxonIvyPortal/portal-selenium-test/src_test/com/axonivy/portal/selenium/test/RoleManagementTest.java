@@ -12,6 +12,7 @@ import com.axonivy.portal.selenium.common.TestAccount;
 import com.axonivy.portal.selenium.page.AdminSettingsPage;
 import com.axonivy.portal.selenium.page.NewDashboardPage;
 import com.axonivy.portal.selenium.page.RoleManagementPage;
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 
 import ch.ivy.addon.portalkit.enums.PortalPermission;
@@ -132,32 +133,30 @@ public class RoleManagementTest extends BaseTest {
     var roleName = "NewRole" + UUID.randomUUID();
     RoleManagementPage roleManagementPage = accessToRoleManagementAndCreateNewRole(roleName);
     assertTrue(roleManagementPage.getRoleNamesInRoleTreeTable().contains(roleName), "New Role is not appear on tree");
-    var totalUsers = roleManagementPage.getTotalUsersOfRoleInRoleTreeTable(roleName);
+    roleManagementPage.assignedUserCount(roleName).shouldHave(Condition.exactText("1 user"));
     var assignUsersLinkClasses =
         roleManagementPage.getAssigningUsersActionEnableForRole(roleName).getAttribute("class");
     assertFalse(assignUsersLinkClasses.contains("ui-state-disabled"), "User can not click on AssignUsers");
     roleManagementPage.assignUsersToRole(roleName, Arrays.asList("demo", "david"));
     roleManagementPage.clickOnCloseAssignUsersButton();
-    assertFalse(totalUsers.equalsIgnoreCase(roleManagementPage.getTotalUsersOfRoleInRoleTreeTable(roleName)),
-        "Total users of role is the same");
+    roleManagementPage.assignedUserCount(roleName).shouldHave(Condition.exactText("3 users"));
   }
 
   @Test
   public void testAssigningUsersToExistedRole() {
     permissions().grantSpecificPortalPermission(PortalPermission.ROLE_MANAGEMENT);
     redirectToRelativeLink(String.format(GRANT_SPECIFIC_PERMISSION, "RoleCreate"));
-    accessToRoleManagement();
-    var roleName = "HR";
+    var roleName = "AssignmentRole" + UUID.randomUUID();
+    accessToRoleManagementAndCreateNewRole(roleName);
     var assignUsersLink = roleManagementPage.getAssigningUsersActionEnableForRole(roleName);
     var assignUsersLinkClasses = assignUsersLink.getAttribute("class");
     assertFalse(assignUsersLinkClasses.contains("ui-state-disabled"), "User can not click on AssignUsers");
-    roleManagementPage.removeAllUsersOfRole(roleName);
+    roleManagementPage.removeOnlyUserOfRole(roleName);
     roleManagementPage.clickOnCloseAssignUsersButton();
-    var totalUsers = roleManagementPage.getTotalUsersOfRoleInRoleTreeTable(roleName);
+    roleManagementPage.assignedUserCount(roleName).shouldHave(Condition.exactText("No users"));
     roleManagementPage.assignUsersToRole(roleName, Arrays.asList("admin", "demo", "david"));
     roleManagementPage.clickOnCloseAssignUsersButton();
-    assertFalse(totalUsers.equalsIgnoreCase(roleManagementPage.getTotalUsersOfRoleInRoleTreeTable(roleName)),
-        "Total users of role is the same");
+    roleManagementPage.assignedUserCount(roleName).shouldHave(Condition.exactText("3 users"));
     permissions().denySpecificPortalPermission(PortalPermission.ROLE_MANAGEMENT);
   }
 

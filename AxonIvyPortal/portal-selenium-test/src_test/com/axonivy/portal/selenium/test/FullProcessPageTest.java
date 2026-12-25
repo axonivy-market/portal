@@ -1,6 +1,5 @@
 package com.axonivy.portal.selenium.test;
 
-import static com.codeborne.selenide.Condition.exist;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 
@@ -38,10 +37,10 @@ public class FullProcessPageTest extends BaseTest {
     processWidgetPage.selectViewMode("COMPACT");
     processWidgetPage.waitForCompactProcessListDisplayed();
     processWidgetPage.enterSearchKeyword("Alpha Company");
-    assertTrue(processWidgetPage.isProcessDisplay("Create Alpha Company"));
+    processWidgetPage.waitUntilProcessDisplayed("Create Alpha Company");
     assertTrue(processWidgetPage.isProcessGroupDisplay("C"));
     processWidgetPage.enterSearchKeyword("random keyword never match with any process");
-    assertTrue(processWidgetPage.isNoProcessFound());
+    processWidgetPage.assertNoProcessesFound();
     assertFalse(processWidgetPage.isProcessGroupDisplay("A"));
   }
 
@@ -65,22 +64,21 @@ public class FullProcessPageTest extends BaseTest {
 
     processWidgetPage.selectGridMode();
     processWidgetPage.waitForGridProcessListDisplayed();
-    processWidgetPage.enterSearchKeyword("link");
+    searchForTestProcess();
     String currentIcon = processWidgetPage.getProcessItemIcon(0);
     processWidgetPage.selectImageMode();
     processWidgetPage.waitForImageProcessListDisplayed();
-    processWidgetPage.enterSearchKeyword("link");
+    searchForTestProcess();
     processWidgetPage.clickMoreButtonOfFirstImageProcess();
     processWidgetPage.clickOnProcessEditMenu(0);
     processWidgetPage.changeProcessIcon();
     processWidgetPage.addNewRolePermission(TestRole.HR_ROLE);
     processWidgetPage.saveEditProcessDialog();
-    $("i[class*='ti-']").shouldBe(exist);
     processWidgetPage = NavigationHelper.navigateToProcessList();
     
     processWidgetPage.selectGridMode();
     processWidgetPage.waitForGridProcessListDisplayed();
-    processWidgetPage.enterSearchKeyword("link");
+    searchForTestProcess();
     String newIcon = processWidgetPage.getProcessItemIcon(0);
     assertNotEquals(currentIcon, newIcon);
 
@@ -89,14 +87,13 @@ public class FullProcessPageTest extends BaseTest {
     mainMenuPage = newDashboardPage.openMainMenu();
     processWidgetPage = mainMenuPage.selectProcessesMenu();
     processWidgetPage.enterSearchKeyword(AAGOOGLE_LINK);
-    assertTrue(processWidgetPage.isNoProcessFound());
+    processWidgetPage.assertNoProcessesFound();
 
     login(TestAccount.HR_ROLE_USER);
     newDashboardPage = new NewDashboardPage();
     mainMenuPage = newDashboardPage.openMainMenu();
     processWidgetPage = mainMenuPage.selectProcessesMenu();
-    processWidgetPage.enterSearchKeyword(AAGOOGLE_LINK);
-    assertTrue(processWidgetPage.isProcessDisplay(AAGOOGLE_LINK));
+    searchForTestProcess();
 
     login(TestAccount.ADMIN_USER);
     newDashboardPage = new NewDashboardPage();
@@ -107,8 +104,13 @@ public class FullProcessPageTest extends BaseTest {
     processWidgetPage.enterSearchKeyword(AAGOOGLE_LINK);
     processWidgetPage.clickMoreButtonOfGridProcess(AAGOOGLE_LINK);
     processWidgetPage.deleteGridProcess(AAGOOGLE_LINK);
-    processWidgetPage.enterSearchKeyword("link");
-    assertTrue(processWidgetPage.isNoProcessFound());
+    processWidgetPage.enterSearchKeyword(AAGOOGLE_LINK);
+    processWidgetPage.assertNoProcessesFound();
+  }
+
+  private void searchForTestProcess() {
+    processWidgetPage.enterSearchKeyword(AAGOOGLE_LINK);
+    processWidgetPage.waitUntilProcessDisplayed(AAGOOGLE_LINK);
   }
 
   private void createPublicExternalTestProcess(String processName, String processLink, String rolePermission) {
