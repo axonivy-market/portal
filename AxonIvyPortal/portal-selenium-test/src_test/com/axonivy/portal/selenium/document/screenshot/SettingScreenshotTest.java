@@ -141,7 +141,7 @@ public class SettingScreenshotTest extends ScreenshotBaseTest {
     ScreenshotUtils.captureElementWithMarginOptionScreenshot(absencePage.getAddAbsenceDialog(),
         ScreenshotUtils.SETTINGS_FOLDER + "add-absence-dialog", new ScreenshotMargin(20));
     newAbsencePage.proceed();// closeAddAbsenceDialog();
-    absencePage.waitForAbsenceTableChange(1);
+    absencePage.assertAbsenceCount(1);
 
     // change tab to wait for data to display
     absencePage.openSubstitutesTab();
