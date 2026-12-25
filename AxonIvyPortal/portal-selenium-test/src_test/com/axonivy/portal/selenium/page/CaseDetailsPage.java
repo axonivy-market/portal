@@ -242,6 +242,7 @@ public class CaseDetailsPage extends TemplatePage {
   public SelenideElement getAddNoteDialog() {
     openAddNoteDialog();
     addNoteDialog.$(".ui-dialog-title").click();
+    Sleeper.sleep(500); // Explicitly wait for better screenshots
     return addNoteDialog;
   }
 
