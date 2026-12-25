@@ -2,10 +2,12 @@ package com.axonivy.portal.util;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
+import java.util.Locale;
 import java.util.UUID;
 
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.file.UploadedFile;
 
@@ -61,13 +63,42 @@ public class ImageUploadUtils {
     }
   }
 
+  public static void removeImage(String imageUrl, String imageType, String imageDir) {
+    if (StringUtils.isBlank(imageUrl)) {
+      return;
+    }
+    if (!isImageInDirectory(imageUrl, imageDir)) {
+      Ivy.log().warn("Image not removed: location {0} is outside of {1}", imageUrl, imageDir);
+      return;
+    }
+    removeImage(imageUrl, imageType);
+  }
+
+  public static boolean isAllowedImageType(String imageType) {
+    return StringUtils.isNotBlank(imageType)
+        && ImageDocumentDetector.ALLOWED_IMAGE_EXTENSIONS.contains(imageType.toLowerCase(Locale.ROOT));
+  }
+
+  public static boolean isImageInDirectory(String imageUrl, String imageDir) {
+    if (StringUtils.isAnyBlank(imageUrl, imageDir) || imageUrl.contains("\\")) {
+      return false;
+    }
+    String prefix = Strings.CS.appendIfMissing(Strings.CS.removeStart(imageDir, "/"), "/");
+    String path = Strings.CS.removeStart(imageUrl, "/");
+    if (!path.startsWith(prefix)) {
+      return false;
+    }
+    String fileName = path.substring(prefix.length());
+    return StringUtils.isNotBlank(fileName) && !fileName.contains("/") && !fileName.startsWith(".");
+  }
+
   public static String imageBase64ToApplicationCMSFile(String base64Data, String imageType, String imageDir) {
     try {
       if (UploadDocumentUtils.isBase64ImageSizeExceeded(base64Data)) {
         Ivy.log().warn("Image rejected: size exceeded limit (base64 path).");
         return StringUtils.EMPTY;
       }
-      if (!ImageDocumentDetector.isAllowedImageExtension(imageType)) {
+      if (!isAllowedImageType(imageType)) {
         Ivy.log().warn("Image rejected: invalid image extension (base64 path): {0}", imageType);
         return StringUtils.EMPTY;
       }

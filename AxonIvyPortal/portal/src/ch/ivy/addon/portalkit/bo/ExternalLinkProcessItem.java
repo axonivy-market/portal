@@ -28,7 +28,8 @@ public class ExternalLinkProcessItem implements Process {
   private void convertBase64ImageToFile() {
     if (StringUtils.isNotBlank(externalLink.getImageType()) && StringUtils.isNotBlank(externalLink.getImageContent())) {
       String imageLocation = ImageUploadUtils.imageBase64ToApplicationCMSFile(externalLink.getImageContent(), externalLink.getImageType(), ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
-      ImageUploadUtils.removeImage(externalLink.getImageLocation(), externalLink.getImageType());
+      ImageUploadUtils.removeImage(externalLink.getImageLocation(), externalLink.getImageType(),
+          ImageUploadUtils.EXTERNAL_LINK_IMAGE_DIRECTORY);
       externalLink.setImageLocation(imageLocation);
       externalLink.setImageContent(null);
       ExternalLinkService.getInstance().save(externalLink);
