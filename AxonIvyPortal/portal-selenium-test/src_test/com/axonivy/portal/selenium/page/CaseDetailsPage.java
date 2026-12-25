@@ -1,5 +1,6 @@
 package com.axonivy.portal.selenium.page;
 
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -11,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Action;
 import org.openqa.selenium.interactions.Actions;
@@ -51,6 +53,8 @@ public class CaseDetailsPage extends TemplatePage {
   private static final String RELATED_CASES = "Related Cases";
   private static final String RELATED_TASKS_OF_CASES = "Related Tasks of Case";
   private static final String HISTORY = "History";
+  private final SelenideElement addNoteDialog = $("div[id$=':case-histories:add-note-dialog']");
+  private final SelenideElement noteInput = addNoteDialog.$("textarea[id$=':note-content']");
   private SelenideElement caseItem;
 
   @Override
@@ -84,19 +88,15 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void addNote(String noteContent) {
-    onClickHistoryIcon();
+    openAddNoteDialog();
     addNoteContent(noteContent);
   }
 
   public void addNoteContent(String noteContent) {
-    $("div.ui-dialog[aria-hidden='false']").shouldBe(appear, DEFAULT_TIMEOUT);
-    SelenideElement addNoteDialog = $("div.ui-dialog[aria-hidden='false']").shouldBe(appear, DEFAULT_TIMEOUT);
-    SelenideElement textArea = addNoteDialog.$("textarea[id$='note-content']").shouldBe(appear, DEFAULT_TIMEOUT);
-    textArea.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    textArea.sendKeys(noteContent);
-    SelenideElement saveButton = addNoteDialog.$("button[id$='save-add-note-command']");
-    saveButton.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    addNoteDialog.shouldBe(disappear, DEFAULT_TIMEOUT);
+    noteInput.setValue(noteContent);
+    addNoteDialog.$("button[id$=':save-add-note-command']").click();
+    addNoteDialog.shouldBe(disappear);
+    $("[id$=':case-histories:add-note-dialog_modal']").shouldBe(disappear);
   }
 
   public ElementsCollection getNotesWithContent(String content) {
@@ -240,11 +240,10 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public SelenideElement getAddNoteDialog() {
-    onClickHistoryIcon();
-    var result = $("div[id$=':case-histories:add-note-dialog']").shouldBe(appear, DEFAULT_TIMEOUT);
-    result.$(".ui-dialog-title").shouldBe(appear, DEFAULT_TIMEOUT).click();
+    openAddNoteDialog();
+    addNoteDialog.$(".ui-dialog-title").click();
     Sleeper.sleep(500); // Explicitly wait for better screenshots
-    return result.shouldBe(appear, DEFAULT_TIMEOUT);
+    return addNoteDialog;
   }
 
   public SelenideElement openAddAttachmentDialog() {
@@ -407,9 +406,10 @@ public class CaseDetailsPage extends TemplatePage {
     return $("div[id$='case-custom-fields-dialog']").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
-  public void onClickHistoryIcon() {
-    $("[id$=':case-histories:add-note-command']").shouldBe(appear, DEFAULT_TIMEOUT).scrollIntoView(new ScrollIntoViewOptions(Behavior.instant, Block.end, Inline.end));
-    $("[id$=':case-histories:add-note-command']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+  private void openAddNoteDialog() {
+    $("[id$=':case-histories:add-note-command']")
+        .scrollIntoView(new ScrollIntoViewOptions(Behavior.instant, Block.end, Inline.end)).click();
+    noteInput.shouldBe(Condition.focused);
   }
 
   public void onClickDestroyCase() {
@@ -432,7 +432,7 @@ public class CaseDetailsPage extends TemplatePage {
     return $$("div[id$=':related-cases-widget:related-cases'] table tbody tr[data-ri]");
   }
 
-  public ElementsCollection getNumberOfHistory() {
+  public ElementsCollection historyEntries() {
     $("[id$=':history-container']").shouldBe(Condition.visible, DEFAULT_TIMEOUT).shouldBe(getClickableCondition(),
         DEFAULT_TIMEOUT);
     return caseItem.$$(By.cssSelector(HISTORY_LIST_CSS_SELECTOR));
@@ -579,25 +579,17 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void resetToDefault() {
-    waitForElementDisplayed(By.cssSelector("[id$=':reset-details-settings-button']"), true);
-    $(By.cssSelector("[id$=':reset-details-settings-button']")).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT)
-        .click();
-
+    $("button[id$=':reset-details-settings-button']").shouldBe(Condition.clickable).sendKeys(Keys.ENTER);
   }
 
   public void confirmResetToDefault() {
-    waitForElementDisplayed(By.cssSelector("[id$=':reset-to-default-case-form:confirm-destruction']"), true);
-    $(By.cssSelector("[id$=':reset-to-default-case-form:confirm-destruction']"))
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
+    $("[id$=':reset-to-default-case-form:confirm-destruction']").shouldBe(Condition.clickable).click();
   }
 
   public void switchToEditMode() {
-    waitForElementDisplayed(By.cssSelector("[id$=':switch-to-edit-mode-button']"), true);
-    $(By.cssSelector("[id$=':switch-to-edit-mode-button']")).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    com.axonivy.portal.selenium.common.WaitHelper.assertTrueWithWait(() -> {
-      var infoWidget = findElementByCssSelector("[id$='case-details-information-panel']");
-      return infoWidget.getAttribute(CLASS_PROPERTY).contains("ui-resizable ui-resizable-autohide");
-    });
+    $("button[id$=':switch-to-edit-mode-button']").shouldBe(Condition.clickable).sendKeys(Keys.ENTER);
+    $("#case-details-information-panel").shouldHave(Condition.cssClass("ui-resizable"))
+        .shouldNotHave(Condition.cssClass("ui-resizable-disabled"));
   }
 
   public void waitForSaveButtonDisplayed() {
@@ -605,13 +597,8 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void saveAndSwitchToViewMode() {
-    waitForElementDisplayed(By.cssSelector("[id$=':switch-to-view-mode-button']"), true);
-    $(By.cssSelector("[id$=':switch-to-view-mode-button']")).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    waitForElementDisplayed(By.cssSelector("[id$=':switch-to-edit-mode-button']"), true);
-  }
-
-  public void waitForResetButtonDisplayed() {
-    waitForElementDisplayed(By.cssSelector("[id$=':reset-details-settings-button']"), true);
+    $("[id$=':switch-to-view-mode-button']").shouldBe(Condition.clickable).click();
+    $("#case-details-information-panel").shouldHave(Condition.cssClass("ui-resizable-disabled"));
   }
 
   public String getProcessLinkInCustomIFrameWidget() {
@@ -940,20 +927,16 @@ public class CaseDetailsPage extends TemplatePage {
     findElementByCssSelector(resetCommandButton).click();
   }
 
-  public int countNumberOfDocument() {
-    return $$("a[id$='download']").size();
-  }
-
-  public boolean checkNumberOfDocument(int number) {
-    return $$("a[id$='download']").size() == number;
+  public ElementsCollection documentNames() {
+    return $$(".case-details-documents a[id$=':download'] .js-document-name");
   }
 
   public void uploadDocumentWithoutError(String pathToFile) {
     openAddDocumentDialogAndUploadDocument(pathToFile);
-    $("span[class$='ui-messages-info-summary']").shouldBe(appear, DEFAULT_TIMEOUT);
-    $("button[id$='document:document-upload-close-command']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT)
-        .click();
-    WaitHelper.waitPageNoAjaxAndAnimation();
+    $("[id$=':upload-messages'] .ui-messages-info-summary").shouldBe(appear);
+    closeUploadDocumentDialog();
+    String fileName = Path.of(pathToFile).getFileName().toString();
+    documentNames().findBy(Condition.exactText(fileName)).shouldBe(appear);
   }
 
   public void uploadDocument(String pathToFile) {
@@ -985,7 +968,6 @@ public class CaseDetailsPage extends TemplatePage {
   public void closeUploadDocumentDialog() {
     $("button[id$='document-upload-close-command']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
     $("[id$='document:document-upload-dialog']").shouldBe(disappear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAjaxAndAnimation();
   }
 
   public ElementsCollection findDocumentItemInCaseDetailsDocumentTable() {

@@ -13,6 +13,7 @@ import com.axonivy.portal.selenium.page.CaseDetailsPage;
 import com.axonivy.portal.selenium.page.CaseWidgetNewDashBoardPage;
 import com.axonivy.portal.selenium.page.MainMenuPage;
 import com.axonivy.portal.selenium.page.NewDashboardPage;
+import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
@@ -39,9 +40,9 @@ public class UploadDocumentTest extends BaseTest {
     initNewDashboardPage(TestAccount.ADMIN_USER);
     casePage = menuPage.openCaseList();
     caseDetailsPage = casePage.openDetailsCase("Leave Request");
-    int numberOfDocument = caseDetailsPage.countNumberOfDocument();
+    int initialCount = caseDetailsPage.documentNames().size();
     caseDetailsPage.uploadDocumentWithoutError(FileHelper.getAbsolutePathToTestFile("test-no-files-no-js.pdf"));
-    caseDetailsPage.checkNumberOfDocument(numberOfDocument + 1);
+    caseDetailsPage.documentNames().shouldHave(CollectionCondition.size(initialCount + 1));
     assertTrue(caseDetailsPage.getFirstItemPreviewDocumentVisible());
   }
 
@@ -136,9 +137,9 @@ public class UploadDocumentTest extends BaseTest {
     casePage = menuPage.openCaseList();
 
     caseDetailsPage = casePage.openDetailsCase("Leave Request");
-    int numberOfDocument = caseDetailsPage.countNumberOfDocument();
+    int initialCount = caseDetailsPage.documentNames().size();
     caseDetailsPage.uploadDocumentWithoutError(FileHelper.getAbsolutePathToTestFile("unsupportedExtension.abc"));
-    caseDetailsPage.checkNumberOfDocument(numberOfDocument + 1);
+    caseDetailsPage.documentNames().shouldHave(CollectionCondition.size(initialCount + 1));
   }
 
   private void initNewDashboardPage(TestAccount account) {
