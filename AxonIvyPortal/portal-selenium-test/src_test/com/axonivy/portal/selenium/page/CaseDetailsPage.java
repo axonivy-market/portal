@@ -91,7 +91,6 @@ public class CaseDetailsPage extends TemplatePage {
 
   public void addNoteContent(String noteContent) {
     var addNoteDialog = $("div[id$=':case-histories:add-note-dialog']");
-    // PrimeFaces focuses the editor in postShow. Saving earlier can reopen the dialog.
     addNoteDialog.$("textarea[id$=':note-content']").shouldBe(Condition.focused).setValue(noteContent);
     addNoteDialog.$("button[id$=':save-add-note-command']").click();
     addNoteDialog.shouldBe(disappear);
@@ -586,7 +585,6 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void switchToEditMode() {
-    // The action bar is replaced after saving. Activate the button without relying on its screen position.
     $("button[id$=':switch-to-edit-mode-button']").shouldBe(Condition.clickable).sendKeys(Keys.ENTER);
     $("#case-details-information-panel").shouldHave(Condition.cssClass("ui-resizable"))
         .shouldNotHave(Condition.cssClass("ui-resizable-disabled"));

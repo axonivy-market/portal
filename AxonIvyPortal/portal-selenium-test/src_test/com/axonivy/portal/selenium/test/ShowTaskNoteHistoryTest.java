@@ -12,8 +12,6 @@ import com.axonivy.portal.selenium.page.TaskDetailsPage;
 import com.axonivy.portal.selenium.page.TaskIFrameTemplatePage;
 import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
 
-import ch.ivy.addon.portalkit.enums.PortalPermission;
-
 @IvyWebTest
 public class ShowTaskNoteHistoryTest extends BaseTest {
 
@@ -24,7 +22,6 @@ public class ShowTaskNoteHistoryTest extends BaseTest {
   @BeforeEach
   public void setup() {
     super.setup();
-    permissions().grantSpecificPortalPermission(PortalPermission.TASK_CASE_ADD_NOTE);
     redirectToRelativeLink(createTestingTasksUrl);
   }
 
