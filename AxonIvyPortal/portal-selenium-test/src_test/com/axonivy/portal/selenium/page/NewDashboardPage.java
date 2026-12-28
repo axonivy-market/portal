@@ -415,18 +415,7 @@ public class NewDashboardPage extends TemplatePage {
   }
 
   private SelenideElement openCompactModeProcessActionsMenu() {
-    SelenideElement actionsMenuButton =
-        getCompactModeProcessActionsMenuButton().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
-    String menuId = actionsMenuButton.shouldHave(Condition.attribute("aria-controls"), DEFAULT_TIMEOUT)
-        .getAttribute("aria-controls");
-    SelenideElement actionsMenuPanel = $("[id='" + menuId + "']");
-
-    // Reuse the visible menu instead of toggling it between badge checks and filter actions.
-    if (!actionsMenuPanel.isDisplayed()) {
-      actionsMenuButton.sendKeys(Keys.ARROW_DOWN);
-    }
-    return actionsMenuPanel.shouldBe(appear, DEFAULT_TIMEOUT)
-        .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
+    return openWidgetActions(getCompactModeProcessActionsMenuButton());
   }
 
   public SelenideElement getCompactModeProcessActionsMenuButton() {
@@ -544,21 +533,18 @@ public class NewDashboardPage extends TemplatePage {
   }
 
   public void expandCompactModeProcess() {
-    SelenideElement gridStackItem = getCompactModeProcessActionsMenuButton().ancestor(".grid-stack-item");
-    SelenideElement actionsMenuPanel = openCompactModeProcessActionsMenu();
-
-    SelenideElement expandLink = actionsMenuPanel.$("[id$=':toggle-fullscreen-item-2']");
-    expandLink.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    gridStackItem.shouldHave(Condition.cssClass("expand-fullscreen"), DEFAULT_TIMEOUT);
+    toggleCompactModeFullscreen().shouldHave(Condition.cssClass("expand-fullscreen"));
   }
 
   public void collapseCompactModeProcess() {
-    SelenideElement gridStackItem = getCompactModeProcessActionsMenuButton().ancestor(".grid-stack-item");
-    SelenideElement actionsMenuPanel = openCompactModeProcessActionsMenu();
+    toggleCompactModeFullscreen().shouldNotHave(Condition.cssClass("expand-fullscreen"));
+  }
 
-    SelenideElement collapseLink = actionsMenuPanel.$("[id$=':toggle-fullscreen-item-2']");
-    collapseLink.shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    gridStackItem.shouldNotHave(Condition.cssClass("expand-fullscreen"), DEFAULT_TIMEOUT);
+  private SelenideElement toggleCompactModeFullscreen() {
+    var menu = openCompactModeProcessActionsMenu();
+    menu.$("[id$=':toggle-fullscreen-item-2']").click();
+    menu.shouldBe(disappear);
+    return getCompactModeProcessActionsMenuButton().ancestor(".grid-stack-item");
   }
 
   public SelenideElement getCompactModeProcessExpandLink() {
@@ -778,20 +764,23 @@ public class NewDashboardPage extends TemplatePage {
     return new DashboardConfigurationPage();
   }
 
-  public ElementsCollection getDashboardCollection() {
+  private SelenideElement getDashboardMenu() {
     if (!$(".js-layout-wrapper").shouldBe(appear, DEFAULT_TIMEOUT).attr("class").contains("layout-static")) {
       $(".layout-menu-container").shouldBe(appear, DEFAULT_TIMEOUT).shouldBe(getClickableCondition(), DEFAULT_TIMEOUT)
           .contextClick();
       $("[id$=':main-navigator:main-menu']").shouldBe(appear, DEFAULT_TIMEOUT).hover();
       waitForElementClickableThenClick($(By.id("user-menu-required-login:toggle-menu")));
     }
-    return $(".layout-menu").shouldBe(appear, DEFAULT_TIMEOUT).$$("li.menu-item-dashboard a.DASHBOARD")
+    return $(".layout-menu").shouldBe(appear);
+  }
+
+  public ElementsCollection getDashboardCollection() {
+    return getDashboardMenu().$$("li.menu-item-dashboard a.DASHBOARD")
         .shouldHave(CollectionCondition.sizeGreaterThan(0));
   }
 
   public SelenideElement getDashboardActive() {
-    return getDashboardCollection().asFixedIterable().stream()
-        .filter(menuItem -> menuItem.parent().has(Condition.cssClass("active-menuitem"))).findFirst().get();
+    return getDashboardMenu().$("li.menu-item-dashboard.active-menuitem a.DASHBOARD");
   }
 
   public void selectDashboard(int index) {
@@ -875,23 +864,12 @@ public class NewDashboardPage extends TemplatePage {
   }
 
   public void openWidgetFilter(int index) {
-    SelenideElement actionsMenuPanel = openWidgetActionsMenu(index);
-    actionsMenuPanel.$$("a.ui-menuitem-link").filter(Condition.text("Filters")).first()
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    $("[id$=':widget-saved-filters-items']").shouldBe(appear, DEFAULT_TIMEOUT);
+    openWidgetActionsMenu(index).$$("a.ui-menuitem-link").findBy(Condition.text("Filters")).click();
+    $("[id$=':widget-saved-filters-items']").shouldBe(appear);
   }
 
   public SelenideElement openWidgetActionsMenu(int index) {
-    return openWidgetActionsMenuFor(getDashboardWidget(index));
-  }
-
-  private SelenideElement openWidgetActionsMenuFor(SelenideElement widget) {
-    SelenideElement actionsMenuButton = widget.$("button[id$=':actions-menu-button_button']")
-        .shouldBe(appear, DEFAULT_TIMEOUT);
-    waitForElementClickableThenClick(actionsMenuButton);
-    String menuId = actionsMenuButton.getAttribute("id").replace("_button", "_menu");
-    return $("[id='" + menuId + "']").shouldBe(appear, DEFAULT_TIMEOUT);
+    return openWidgetActions(getActionsMenuButton(index));
   }
 
   public SelenideElement getWidgetFilter(int index) {
@@ -933,10 +911,10 @@ public class NewDashboardPage extends TemplatePage {
   }
 
   public void closeWidgetActionsMenu(int index) {
-    SelenideElement actionsMenuButton = getActionsMenuButton(index);
-    String menuId = actionsMenuButton.getAttribute("id").replace("_button", "_menu");
-    waitForElementClickableThenClick(actionsMenuButton);
-    $("[id='" + menuId + "']").shouldBe(disappear, DEFAULT_TIMEOUT);
+    var button = getActionsMenuButton(index);
+    var menu = $(By.id(button.getDomAttribute("aria-controls")));
+    button.click();
+    menu.shouldBe(disappear);
   }
 
   private SelenideElement getActionsMenuButton(int index) {
@@ -1060,6 +1038,10 @@ public class NewDashboardPage extends TemplatePage {
   @Override
   public NewDashboardPage openTaskList() {
     return openMainMenu().selectTaskMenu();
+  }
+
+  public void assertSignedInUser(String fullName) {
+    $("#user-settings-menu .user-name").shouldHave(Condition.exactText(fullName));
   }
 
   public void isChatDisplayed() {
