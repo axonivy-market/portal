@@ -28,13 +28,10 @@ import com.codeborne.selenide.SelenideElement;
 @IvyWebTest
 public class WidgetSupportMultiLanguageTest extends BaseTest {
 
-  private NewDashboardPage newDashboardPage;
-
   @Override
   @BeforeEach
   public void setup() {
     super.setup();
-    newDashboardPage = new NewDashboardPage();
     login(TestAccount.ADMIN_USER);
     redirectToNewDashBoard();
     resetLanguageOfCurrentUser();
@@ -71,8 +68,7 @@ public class WidgetSupportMultiLanguageTest extends BaseTest {
 
     newCaseWidget.save();
 
-    changeUserLanguage();
-    var caseWidget = newDashboardPage.selectCaseWidget(updatedTitle);
+    var caseWidget = changeUserLanguage().selectCaseWidget(updatedTitle);
     caseWidget.expand().shouldHave(size(1));
   }
 
@@ -104,8 +100,7 @@ public class WidgetSupportMultiLanguageTest extends BaseTest {
 
     newTaskWidget.save();
 
-    changeUserLanguage();
-    var taskWidget = newDashboardPage.selectTaskWidget(updatedTitle);
+    var taskWidget = changeUserLanguage().selectTaskWidget(updatedTitle);
     ScreenshotUtils.resizeBrowser(new Dimension(2560, 1440));
     taskWidget.expand().shouldHave(size(1), DEFAULT_TIMEOUT);
   }
@@ -137,8 +132,7 @@ public class WidgetSupportMultiLanguageTest extends BaseTest {
 
     newProcessWidget.save();
 
-    changeUserLanguage();
-    var processWidget = newDashboardPage.selectProcessWidget(processTitle);
+    var processWidget = changeUserLanguage().selectProcessWidget(processTitle);
     processWidget.expand().shouldHave(size(1));
   }
 
@@ -151,7 +145,7 @@ public class WidgetSupportMultiLanguageTest extends BaseTest {
     return modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
   }
 
-  private void changeUserLanguage() {
+  private NewDashboardPage changeUserLanguage() {
     NewDashboardDetailsEditPage newDashboardDetailsEditPage = new NewDashboardDetailsEditPage();
     var configurationPage = newDashboardDetailsEditPage.backToConfigurationPage();
     configurationPage.backToHomePage();
@@ -162,7 +156,7 @@ public class WidgetSupportMultiLanguageTest extends BaseTest {
     userMenuPage.accessMenu("My profile");
     UserProfilePage userProfilePage = new UserProfilePage();
     userProfilePage.selectLanguage(3);
-    userProfilePage.save();
+    return userProfilePage.save();
   }
 
   @AfterEach
