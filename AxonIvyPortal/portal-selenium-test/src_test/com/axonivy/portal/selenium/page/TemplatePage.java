@@ -11,6 +11,7 @@ import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
+import static com.codeborne.selenide.Selenide.actions;
 import static com.codeborne.selenide.Selenide.refresh;
 import static com.codeborne.selenide.Selenide.webdriver;
 
@@ -229,6 +230,13 @@ public abstract class TemplatePage extends AbstractPage {
       button.shouldHave(expanded);
     }
     return $(By.id(button.getDomAttribute("aria-controls"))).shouldBe(appear);
+  }
+
+  protected void typeIntoTaskField(SelenideElement field, String value) {
+    field.shouldBe(editable).click();
+    field.shouldBe(Condition.focused);
+    actions().sendKeys(value).perform();
+    field.shouldHave(Condition.exactValue(value));
   }
 
   public void switchToIFrameOfTask() {
