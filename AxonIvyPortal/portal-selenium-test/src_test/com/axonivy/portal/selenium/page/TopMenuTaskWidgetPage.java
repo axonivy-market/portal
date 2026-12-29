@@ -49,26 +49,17 @@ public class TopMenuTaskWidgetPage extends TaskWidgetNewDashBoardPage {
   }
 
   public TaskTemplatePage startTaskByIndex(int taskIndex) {
-    getCellByRowAndColumnName(taskIndex, "Start").shouldBe(getClickableCondition()).click();
+    startTask(taskIndex);
     return new TaskTemplatePage();
   }
 
   public void startTaskByNameInIFrame(String taskName) {
-    int taskIndex =
-        getAllTasksOfTaskWidget().asFixedIterable().stream().map(WebElement::getText).collect(Collectors.toList())
-        .indexOf(taskName);
-    startTaskByIndex(taskIndex);
+    startTask(taskName);
     switchToIFrameOfTask();
   }
 
-  public boolean checkNameOfTaskAt(int taskIndex, String taskName) {
-    return getCellByRowAndColumnName(taskIndex, "Task name").shouldBe(appear, DEFAULT_TIMEOUT)
-        .is(Condition.text(taskName));
-  }
-
-
   public TaskIFrameTemplatePage startTaskIFrameByIndex(int taskIndex) {
-    getCellByRowAndColumnName(taskIndex, "Start").shouldBe(getClickableCondition()).click();
+    startTask(taskIndex);
     switchToIFrameOfTask();
     return new TaskIFrameTemplatePage();
   }
@@ -122,6 +113,8 @@ public class TopMenuTaskWidgetPage extends TaskWidgetNewDashBoardPage {
 
 
   public TaskDetailsPage openTaskDetailsPageByAction(int taskIndex) {
+    // The home dashboard also has task rows, but its action panel belongs to a different widget.
+    $(".js-dashboard-tasks-container-default_task_list_dashboard_task_1").shouldBe(appear);
     clickOnTaskActionLink(taskIndex);
     clickTaskAction(taskIndex, "Details");
     return new TaskDetailsPage();
@@ -171,18 +164,6 @@ public class TopMenuTaskWidgetPage extends TaskWidgetNewDashBoardPage {
     clickTaskAction(taskIndex, "Process Viewer");
   }
 
-  @Override
-  public void startTask(int taskIndex) {
-    getCellByRowAndColumnName(taskIndex, "Start").shouldBe(getClickableCondition()).click();
-  }
-
-  public void startTask(String taskName) {
-    int taskIndex =
-        getAllTasksOfTaskWidget().asFixedIterable().stream().map(WebElement::getText).collect(Collectors.toList())
-        .indexOf(taskName);
-    startTaskByIndex(taskIndex);
-  }
-  
   public boolean isTableHidden() {
     return $(taskWidgetId).is(Condition.hidden);
   }

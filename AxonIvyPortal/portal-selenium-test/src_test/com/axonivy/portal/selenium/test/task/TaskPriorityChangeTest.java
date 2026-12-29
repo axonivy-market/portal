@@ -8,8 +8,10 @@ import com.axonivy.portal.selenium.common.BaseTest;
 import com.axonivy.portal.selenium.common.NavigationHelper;
 import com.axonivy.portal.selenium.common.TestAccount;
 import com.axonivy.portal.selenium.common.Variable;
+import com.axonivy.portal.selenium.page.NewDashboardPage;
 import com.axonivy.portal.selenium.page.TaskDetailsPage;
 import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
+import com.codeborne.selenide.Condition;
 
 @IvyWebTest
 public class TaskPriorityChangeTest extends BaseTest {
@@ -26,14 +28,13 @@ public class TaskPriorityChangeTest extends BaseTest {
   public void testChangeTaskPriority() {
     login(TestAccount.ADMIN_USER);
     resizeBrowserToFullHDResolution();
-    int firstTask = 0;
-    int priorityIntValue = 2;
-    String priorityStringValue = "Normal";
-    NavigationHelper.navigateToTaskList();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-    TaskDetailsPage taskDetailsPage = taskWidget.openTaskDetailsPageByAction(firstTask);
-    taskDetailsPage.changePriorityOfTask(priorityIntValue);
-    assertTrue(priorityStringValue.equals(taskDetailsPage.getPriorityOfTask().getText()));
+    redirectToNewDashBoard();
+    NewDashboardPage dashboard = new NewDashboardPage();
+    dashboard.assertSignedInUser(TestAccount.ADMIN_USER.getFullName());
+    dashboard.openMainMenu().selectTaskMenuItem();
+    TaskDetailsPage task = new TopMenuTaskWidgetPage().openTaskDetailsPageByAction(0);
+    task.changePriorityOfTask("Normal");
+    task.getPriorityOfTask().shouldHave(Condition.exactText("Normal"));
   }
 
   @Test
