@@ -11,7 +11,6 @@ import com.axonivy.ivy.webtest.IvyWebTest;
 import com.axonivy.portal.selenium.common.BaseTest;
 import com.axonivy.portal.selenium.common.DateTimePattern;
 import com.axonivy.portal.selenium.common.FilterOperator;
-import com.axonivy.portal.selenium.common.NavigationHelper;
 import com.axonivy.portal.selenium.common.TestAccount;
 import com.axonivy.portal.selenium.page.LeaveRequestPage;
 import com.axonivy.portal.selenium.page.NewDashboardPage;
@@ -48,14 +47,16 @@ public class LeaveRequestTest extends BaseTest {
   public void testApproveScenario() {
     var approval = openRequestForApproval();
     approval.enterApproverComment("Approved");
-    checkRequesterResult(approval.clickApproveBtn(), "Your leave request is approved");
+    approval.clickApproveBtn();
+    checkRequesterResult("Your leave request is approved");
   }
 
   @Test
   public void testRejectScenario() {
     var approval = openRequestForApproval();
     approval.enterApproverComment("Rejected");
-    checkRequesterResult(approval.clickRejectBtn(), "Your leave request is rejected");
+    approval.clickRejectBtn();
+    checkRequesterResult("Your leave request is rejected");
   }
 
   private LeaveRequestPage openRequestForApproval() {
@@ -64,21 +65,23 @@ public class LeaveRequestTest extends BaseTest {
     var today = LocalDateTime.now();
     request.enterLeaveRequestInformation("Maternity Leave", today.minusDays(1).format(DATE_TIME), today.format(DATE_TIME),
         TestAccount.ADMIN_USER.getFullName(), "requester comment");
-    var dashboard = request.clickSubmitButton();
-    dashboard.clickOnLogout();
-    login(TestAccount.ADMIN_USER);
-    NavigationHelper.navigateToTaskList();
-    new TopMenuTaskWidgetPage().startTaskIFrameByIndex(0);
+    request.clickSubmitButton();
+    openTaskListAs(TestAccount.ADMIN_USER).startTaskIFrameByIndex(0);
     request.assertPageTitle(APPROVAL_TITLE);
     return request;
   }
 
-  private void checkRequesterResult(NewDashboardPage dashboard, String expectedTask) {
-    dashboard.clickOnLogout();
-    login(TestAccount.DEMO_USER);
+  private TopMenuTaskWidgetPage openTaskListAs(TestAccount user) {
+    login(user);
     redirectToNewDashBoard();
-    new NewDashboardPage().openMainMenu().selectTaskMenuItem();
-    var taskWidget = new TopMenuTaskWidgetPage();
+    var dashboard = new NewDashboardPage();
+    dashboard.assertSignedInUser(user.getFullName());
+    dashboard.openMainMenu().selectTaskMenuItem();
+    return new TopMenuTaskWidgetPage();
+  }
+
+  private void checkRequesterResult(String expectedTask) {
+    var taskWidget = openTaskListAs(TestAccount.DEMO_USER);
     taskWidget.applyTaskNameFilter(expectedTask, FilterOperator.IS);
     taskWidget.startTaskIFrameByIndex(0).assertPageTitle(APPROVAL_RESULT_TITLE);
   }
