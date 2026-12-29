@@ -9,7 +9,6 @@ import static com.codeborne.selenide.Selenide.$$;
 
 import java.util.List;
 
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 
 import com.axonivy.portal.selenium.common.SelectOneMenu;
@@ -36,7 +35,7 @@ public class NewDashboardDetailsEditPage extends TemplatePage {
   }
 
   public WebElement addWidget() {
-    $("#add-button").sendKeys(Keys.ENTER);
+    $("#add-button").click();
     return $("#new-widget-dialog").shouldBe(appear);
   }
 
