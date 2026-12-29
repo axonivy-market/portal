@@ -584,6 +584,7 @@ public class CaseDetailsPage extends TemplatePage {
   public void confirmResetToDefault() {
     var oldPanel = $(GENERAL_INFORMATION_COMPONENT_ID).cached();
     $("[id$=':reset-to-default-case-form:confirm-destruction']").shouldBe(Condition.clickable).click();
+    $("[id$=':reset-to-default-case-confirmation-dialog']").shouldBe(disappear);
     oldPanel.shouldNot(exist);
     assertLayoutEditable();
   }
@@ -603,7 +604,7 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void saveAndSwitchToViewMode() {
-    $("[id$=':switch-to-view-mode-button']").shouldBe(Condition.clickable).click();
+    Selenide.actions().click(getSwitchToViewModeButton().shouldBe(Condition.clickable)).perform();
     $(GENERAL_INFORMATION_COMPONENT_ID).shouldHave(Condition.cssClass("ui-resizable-disabled"));
   }
 
