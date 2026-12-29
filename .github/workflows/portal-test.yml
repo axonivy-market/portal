@@ -77,7 +77,7 @@ jobs:
                   const lastRun = workflowRuns.workflow_runs[0];
                   const buildUrl = `${lastRun.html_url}`;
 
-                  comparisonInfo = `📊 Comparing with last successful build: [#${lastRun.run_number}](${buildUrl}) - [${lastSuccessfulSha.substring(0, 7)}](https://github.com/${context.repo.owner}/${context.repo.repo}/commit/${lastSuccessfulSha}) (${lastSuccessfulDateFormatted})`;
+                  comparisonInfo = `📊 Comparing with last successful build: [Run #${lastRun.run_number}](${buildUrl}) - [${lastSuccessfulSha.substring(0, 7)}](https://github.com/${context.repo.owner}/${context.repo.repo}/commit/${lastSuccessfulSha}) (${lastSuccessfulDateFormatted})`;
                 } catch (compareError) {
                   const { data: recentCommits } = await github.rest.repos.listCommits({
                     owner: context.repo.owner,
@@ -104,8 +104,8 @@ jobs:
               if (!commits || commits.length === 0) {
                 await core.summary
                   .addHeading(`📝 Changes since last successful build on '${branch}'`)
-                  .addRaw(comparisonInfo)
-                  .addRaw('\n\n*No new commits found*')
+                  .addRaw(`\n${comparisonInfo}\n\n`)
+                  .addRaw('*No new commits found*')
                   .write();
                 return;
               }
@@ -115,7 +115,7 @@ jobs:
 
               await core.summary
                 .addHeading(`📝 Changes since last successful build on '${branch}' (${commitCount} commit${commitCount !== 1 ? 's' : ''})`)
-                .addRaw(comparisonInfo)
+                .addRaw(`\n${comparisonInfo}\n\n`)
                 .addTable([
                   [
                     { data: 'Commit', header: true },
@@ -144,7 +144,7 @@ jobs:
                       title.replace(/\|/g, '\\|');
 
                     return [
-                      `[${commit.sha.substring(0, 7)}](${commit.html_url})`,
+                      `<a href="${commit.html_url}">${commit.sha.substring(0, 7)}</a>`,
                       messageColumn,
                       `@${commit.author?.login || commit.commit.author.name}`,
                       new Date(commit.commit.author.date).toLocaleString('vi-VN', {
@@ -193,7 +193,7 @@ jobs:
                 });
 
                 const buildUrl = `${lastRun.html_url}`;
-                prComparisonInfo = `📊 PRs merged since last successful build: [#${lastRun.run_number}](${buildUrl}) (${lastSuccessfulDateFormatted})`;
+                prComparisonInfo = `📊 PRs merged since last successful build: [Run #${lastRun.run_number}](${buildUrl}) (${lastSuccessfulDateFormatted})`;
               } else {
                 prComparisonInfo = '🆕 No previous successful build found - showing recent merged PRs';
               }
@@ -223,8 +223,8 @@ jobs:
               if (relevantPrs.length === 0) {
                 await core.summary
                   .addHeading(`🔗 PRs merged since last successful build on '${branch}'`)
-                  .addRaw(prComparisonInfo)
-                  .addRaw('\n\n*No PRs merged since last successful build*')
+                  .addRaw(`\n${prComparisonInfo}\n\n`)
+                  .addRaw('*No PRs merged since last successful build*')
                   .write();
                 return;
               }
@@ -233,7 +233,7 @@ jobs:
 
               await core.summary
                 .addHeading(`🔗 PRs merged since last successful build on '${branch}' (${relevantPrs.length} PR${relevantPrs.length !== 1 ? 's' : ''})`)
-                .addRaw(prComparisonInfo)
+                .addRaw(`\n${prComparisonInfo}\n\n`)
                 .addTable([
                   [
                     { data: 'PR Number', header: true },
@@ -242,7 +242,7 @@ jobs:
                     { data: 'Merged At', header: true }
                   ],
                   ...relevantPrs.slice(0, maxDisplay).map(pr => [
-                    `[#${pr.number}](${pr.html_url})`,
+                    `<a href="${pr.html_url}">#${pr.number}</a>`,
                     pr.title.replace(/\|/g, '\\|'),
                     `@${pr.user.login}`,
                     new Date(pr.merged_at).toLocaleString('vi-VN', {
