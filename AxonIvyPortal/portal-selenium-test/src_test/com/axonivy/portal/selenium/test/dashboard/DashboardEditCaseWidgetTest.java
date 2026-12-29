@@ -16,7 +16,6 @@ import com.axonivy.portal.selenium.common.TestAccount;
 import com.axonivy.portal.selenium.page.CaseEditWidgetNewDashBoardPage;
 import com.axonivy.portal.selenium.page.CaseWidgetNewDashBoardPage;
 import com.axonivy.portal.selenium.page.DashboardConfigurationPage;
-import com.axonivy.portal.selenium.page.NewDashboardDetailsEditPage;
 import com.codeborne.selenide.CollectionCondition;
 
 @IvyWebTest
@@ -36,10 +35,7 @@ public class DashboardEditCaseWidgetTest extends BaseTest {
 
   @Test
   public void toggleFilterDialogTest() {
-    NewDashboardDetailsEditPage newDashboardDetailsEditPage = gotoEditPublicDashboardPage();
-    newDashboardDetailsEditPage.addWidget();
-    CaseEditWidgetNewDashBoardPage caseWidget = newDashboardDetailsEditPage.addNewCaseWidget();
-    caseWidget.waitPreviewTableLoaded();
+    var caseWidget = addCaseWidget();
     caseWidget.openFilter();
     caseWidget.closeFilter();
   }
@@ -49,16 +45,12 @@ public class DashboardEditCaseWidgetTest extends BaseTest {
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
     redirectToRelativeLink("internalSupport/14B2FC03D2E87141/TestCaseListPermissions.ivp");
 
-    NewDashboardDetailsEditPage newDashboardDetailsEditPage = gotoEditPublicDashboardPage();
-    newDashboardDetailsEditPage.addWidget();
-    CaseEditWidgetNewDashBoardPage caseWidget = newDashboardDetailsEditPage.addNewCaseWidget();
-    caseWidget.waitPreviewTableLoaded();
+    var caseWidget = addCaseWidget();
     caseWidget.openFilter();
     caseWidget.addFilter(NAME_STR, FilterOperator.NOT_EMPTY);
     caseWidget.addFilter(NAME_STR, FilterOperator.IS);
     caseWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "Leave Request");
     caseWidget.applyFilter();
-    caseWidget.waitPreviewTableLoaded();
     caseWidget.countCases().shouldBe(CollectionCondition.size(1), DEFAULT_TIMEOUT);
 
     caseWidget.openFilter();
@@ -67,13 +59,11 @@ public class DashboardEditCaseWidgetTest extends BaseTest {
     caseWidget.addFilter(NAME_STR, FilterOperator.CONTAINS);
     caseWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "List", "Pi");
     caseWidget.applyFilter();
-    caseWidget.waitPreviewTableLoaded();
     caseWidget.countCases().shouldBe(CollectionCondition.size(2), DEFAULT_TIMEOUT);
 
     caseWidget.openFilter();
     caseWidget.addFilter(NAME_STR, FilterOperator.EMPTY);
     caseWidget.applyFilter();
-    caseWidget.waitPreviewTableLoaded();
     caseWidget.countCases().shouldBe(CollectionCondition.size(0));
 
     caseWidget.openFilter();
@@ -82,14 +72,12 @@ public class DashboardEditCaseWidgetTest extends BaseTest {
     caseWidget.addFilter(NAME_STR, FilterOperator.START_WITH);
     caseWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "Or", "Te");
     caseWidget.applyFilter();
-    caseWidget.waitPreviewTableLoaded();
     caseWidget.countCases().shouldBe(CollectionCondition.size(2), DEFAULT_TIMEOUT);
 
     caseWidget.openFilter();
     caseWidget.addFilter(NAME_STR, FilterOperator.NOT_START_WITH);
     caseWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "Or", "Te");
     caseWidget.applyFilter();
-    caseWidget.waitPreviewTableLoaded();
     caseWidget.countCases().shouldBe(CollectionCondition.size(0), DEFAULT_TIMEOUT);
 
     caseWidget.openFilter();
@@ -104,15 +92,11 @@ public class DashboardEditCaseWidgetTest extends BaseTest {
   public void filterCreatorTest() {
     login(TestAccount.DEMO_USER);
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
-    NewDashboardDetailsEditPage newDashboardDetailsEditPage = gotoEditPublicDashboardPage();
-    newDashboardDetailsEditPage.addWidget();
-    CaseEditWidgetNewDashBoardPage caseWidget = newDashboardDetailsEditPage.addNewCaseWidget();
-    caseWidget.waitPreviewTableLoaded();
+    var caseWidget = addCaseWidget();
     caseWidget.countCases().shouldBe(CollectionCondition.size(2));
     caseWidget.openFilter();
     caseWidget.addFilter("Creator", FilterOperator.CURRENT_USER);
     caseWidget.applyFilter();
-    caseWidget.waitPreviewTableLoaded();
     caseWidget.countCases().shouldBe(CollectionCondition.size(1));
 
     caseWidget.openFilter();
@@ -120,36 +104,29 @@ public class DashboardEditCaseWidgetTest extends BaseTest {
     caseWidget.addFilter("Creator", FilterOperator.IN);
     caseWidget.inputValueOnLatestFilter(FilterValueType.CREATOR_TYPE, "admin");
     caseWidget.applyFilter();
-    caseWidget.waitPreviewTableLoaded();
     caseWidget.countCases().shouldBe(CollectionCondition.size(1));
 
     caseWidget.openFilter();
     caseWidget.addFilter("Creator", FilterOperator.NOT_IN);
     caseWidget.inputValueOnLatestFilter(FilterValueType.CREATOR_TYPE, "admin");
     caseWidget.applyFilter();
-    caseWidget.waitPreviewTableLoaded();
     caseWidget.countCases().shouldBe(CollectionCondition.size(0));
   }
 
   @Test
   public void filterCategoryTest() {
     login(TestAccount.ADMIN_USER);
-    NewDashboardDetailsEditPage newDashboardDetailsEditPage = gotoEditPublicDashboardPage();
-    newDashboardDetailsEditPage.addWidget();
-    CaseEditWidgetNewDashBoardPage caseWidget = newDashboardDetailsEditPage.addNewCaseWidget();
-    caseWidget.waitPreviewTableLoaded();
+    var caseWidget = addCaseWidget();
     caseWidget.openFilter();
     caseWidget.addFilter("Category", null);
     caseWidget.inputValueOnLatestFilter(FilterValueType.CATEGORY_TYPE, "Leave Request");
     caseWidget.applyFilter();
-    caseWidget.waitPreviewTableLoaded();
     caseWidget.countCases().shouldBe(CollectionCondition.size(1));
 
     caseWidget.openFilter();
     caseWidget.removeFilter(0);
     caseWidget.addFilter("Category", FilterOperator.NO_CATEGORY);
     caseWidget.applyFilter();
-    caseWidget.waitPreviewTableLoaded();
     caseWidget.countCases().shouldBe(CollectionCondition.size(0));
 
     caseWidget.openFilter();
@@ -157,7 +134,6 @@ public class DashboardEditCaseWidgetTest extends BaseTest {
     caseWidget.addFilter("Category", FilterOperator.NOT_CONTAINS);
     caseWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "Leave");
     caseWidget.applyFilter();
-    caseWidget.waitPreviewTableLoaded();
     caseWidget.countCases().shouldBe(CollectionCondition.size(0));
   }
 
@@ -170,10 +146,7 @@ public class DashboardEditCaseWidgetTest extends BaseTest {
     redirectToRelativeLink(testCaseListPermission);
     redirectToRelativeLink(testCaseListPermission);
     ScreenshotUtils.resizeBrowser(new Dimension(1900, 1400));
-    NewDashboardDetailsEditPage newDashboardDetailsEditPage = gotoEditPublicDashboardPage();
-    newDashboardDetailsEditPage.addWidget();
-    CaseEditWidgetNewDashBoardPage caseWidget = newDashboardDetailsEditPage.addNewCaseWidget();
-    caseWidget.waitPreviewTableLoaded();
+    var caseWidget = addCaseWidget();
     caseWidget.addCustomColumns("AccountNumber", "ShipmentDate", "CustomerName", "CustomerType", "InvoiceNumber");
 
     caseWidget.openFilter();
@@ -196,17 +169,13 @@ public class DashboardEditCaseWidgetTest extends BaseTest {
     caseWidget.inputValueOnLatestFilter(FilterValueType.DATE, "11/11/2017");
 
     caseWidget.applyFilter();
-    caseWidget.waitPreviewTableLoaded();
     caseWidget.countCases().shouldBe(CollectionCondition.size(2));
   }
 
   @Test
   public void testCaseQueryTypeBusinessCase() {
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
-    NewDashboardDetailsEditPage newDashboardDetailsEditPage = gotoEditPublicDashboardPage();
-    newDashboardDetailsEditPage.addWidget();
-    CaseEditWidgetNewDashBoardPage caseWidget = newDashboardDetailsEditPage.addNewCaseWidget();
-    caseWidget.waitPreviewTableLoaded();
+    var caseWidget = addCaseWidget();
     // Default is BUSINESS_CASE, should show only business cases
     caseWidget.countCases().shouldBe(CollectionCondition.size(2), DEFAULT_TIMEOUT);
     // Explicitly select Business Cases to confirm
@@ -218,10 +187,7 @@ public class DashboardEditCaseWidgetTest extends BaseTest {
   @Test
   public void testCaseQueryTypeSubCase() {
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
-    NewDashboardDetailsEditPage newDashboardDetailsEditPage = gotoEditPublicDashboardPage();
-    newDashboardDetailsEditPage.addWidget();
-    CaseEditWidgetNewDashBoardPage caseWidget = newDashboardDetailsEditPage.addNewCaseWidget();
-    caseWidget.waitPreviewTableLoaded();
+    var caseWidget = addCaseWidget();
     // Default shows business cases
     caseWidget.countCases().shouldBe(CollectionCondition.size(2), DEFAULT_TIMEOUT);
     // Switch to Sub Cases
@@ -234,10 +200,7 @@ public class DashboardEditCaseWidgetTest extends BaseTest {
   @Test
   public void testCaseQueryTypeAll() {
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
-    NewDashboardDetailsEditPage newDashboardDetailsEditPage = gotoEditPublicDashboardPage();
-    newDashboardDetailsEditPage.addWidget();
-    CaseEditWidgetNewDashBoardPage caseWidget = newDashboardDetailsEditPage.addNewCaseWidget();
-    caseWidget.waitPreviewTableLoaded();
+    var caseWidget = addCaseWidget();
     // Default shows business cases only
     caseWidget.countCases().shouldBe(CollectionCondition.size(2), DEFAULT_TIMEOUT);
     // Switch to All (business + sub cases)
@@ -247,11 +210,12 @@ public class DashboardEditCaseWidgetTest extends BaseTest {
     caseWidget.countCases().shouldBe(CollectionCondition.sizeGreaterThanOrEqual(3), DEFAULT_TIMEOUT);
   }
 
-  private NewDashboardDetailsEditPage gotoEditPublicDashboardPage() {
+  private CaseEditWidgetNewDashBoardPage addCaseWidget() {
     LinkNavigator.redirectToPortalDashboardConfiguration();
-    var configurationPage = new DashboardConfigurationPage();
-    var modificationPage = configurationPage.openEditPublicDashboardsPage();
-    return modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
+    var modificationPage = new DashboardConfigurationPage().openEditPublicDashboardsPage();
+    var editor = modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
+    editor.addWidget();
+    return editor.addNewCaseWidget();
   }
 
   @Test
@@ -260,8 +224,7 @@ public class DashboardEditCaseWidgetTest extends BaseTest {
     redirectToRelativeLink(createAlphaCompanyUrl);
 
     LinkNavigator.redirectToPortalDashboardConfiguration();
-    var configurationPage = new DashboardConfigurationPage();
-    var modificationPage = configurationPage.openEditPublicDashboardsPage();
+    var modificationPage = new DashboardConfigurationPage().openEditPublicDashboardsPage();
     modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
     
     CaseWidgetNewDashBoardPage caseWidget = new CaseWidgetNewDashBoardPage(YOUR_CASES_WIDGET);
