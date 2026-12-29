@@ -15,7 +15,6 @@ import com.axonivy.portal.selenium.common.ScreenshotUtils;
 import com.axonivy.portal.selenium.common.TestAccount;
 import com.axonivy.portal.selenium.common.Variable;
 import com.axonivy.portal.selenium.page.DashboardModificationPage;
-import com.axonivy.portal.selenium.page.MainMenuPage;
 import com.axonivy.portal.selenium.page.NewDashboardDetailsEditPage;
 import com.axonivy.portal.selenium.page.NewDashboardPage;
 import com.axonivy.portal.selenium.page.TaskEditWidgetNewDashBoardPage;
@@ -83,9 +82,7 @@ public class DashboardTaskWidgetTest extends BaseTest {
     redirectToNewDashBoard();
 
     taskWidget.expand().shouldHave(sizeGreaterThanOrEqual(1));
-    taskWidget.openFilterWidget();
-    taskWidget.filterTaskName(SICK_LEAVE_REQUEST, FilterOperator.IS);
-    taskWidget.applyFilter();
+    taskWidget.applyTaskNameFilter(SICK_LEAVE_REQUEST, FilterOperator.IS);
     taskWidget.startTask(SICK_LEAVE_REQUEST);
 
     TaskTemplateIFramePage templatePage = new TaskTemplateIFramePage();
@@ -104,9 +101,7 @@ public class DashboardTaskWidgetTest extends BaseTest {
     redirectToNewDashBoard();
     TaskWidgetNewDashBoardPage taskWidget = newDashboardPage.selectTaskWidget(YOUR_TASKS_WIDGET);
     taskWidget.expand().shouldHave(sizeGreaterThanOrEqual(1));
-    taskWidget.openFilterWidget();
-    taskWidget.filterTaskName(SICK_LEAVE_REQUEST, FilterOperator.IS);
-    taskWidget.applyFilter();
+    taskWidget.applyTaskNameFilter(SICK_LEAVE_REQUEST, FilterOperator.IS);
     taskWidget.clickOnTaskActionLink(0);
     taskWidget.destroy();
     taskWidget.stateOfFirstTask().shouldHave(text(DESTROYED));
@@ -119,9 +114,7 @@ public class DashboardTaskWidgetTest extends BaseTest {
     redirectToNewDashBoard();
     TaskWidgetNewDashBoardPage taskWidget = newDashboardPage.selectTaskWidget(YOUR_TASKS_WIDGET);
     taskWidget.expand().shouldHave(sizeGreaterThanOrEqual(1));
-    taskWidget.openFilterWidget();
-    taskWidget.filterTaskName(SICK_LEAVE_REQUEST, FilterOperator.IS);
-    taskWidget.applyFilter();
+    taskWidget.applyTaskNameFilter(SICK_LEAVE_REQUEST, FilterOperator.IS);
     taskWidget.clickOnTaskActionLink(0);
     taskWidget.destroyTaskLink().shouldNotHave(visible);
   }
@@ -378,17 +371,17 @@ public class DashboardTaskWidgetTest extends BaseTest {
 
     var configurationPage = newDashboardPage.openDashboardConfigurationPage();
     DashboardModificationPage modificationPage = configurationPage.openEditPublicDashboardsPage();
-    modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
+    var editor = modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
 
-    taskWidget.openEditTaskWidget();
-    taskWidget.clickOnManageColumns();
+    var taskEditor = taskWidget.openEditTaskWidget();
+    taskEditor.openColumnManagementDialog();
     taskWidget.selectCustomBusinessCaseFieldType();
     taskWidget.selectCustomerNameField();
     taskWidget.clickAddButton();
-    taskWidget.clickSaveButton();
-    taskWidget.saveWidgetConfiguration();
-    MainMenuPage mainMenu = new MainMenuPage();
-    mainMenu.clickOnLogo();
+    taskEditor.saveColumn();
+    taskEditor.save();
+    editor.backToConfigurationPage();
+    redirectToNewDashBoard();
     TaskWidgetNewDashBoardPage taskWidget2 = newDashboardPage.selectTaskWidget(YOUR_TASKS_WIDGET);
     assertEquals(AXON_IVY, taskWidget2.getCustomBusinessCaseFieldValueFromRowIndex(0));
     assertEquals(AXON_IVY, taskWidget2.getCustomBusinessCaseFieldValueFromRowIndex(1));

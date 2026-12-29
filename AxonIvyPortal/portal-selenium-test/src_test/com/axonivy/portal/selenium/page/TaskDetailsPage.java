@@ -10,6 +10,7 @@ import org.openqa.selenium.interactions.Action;
 import org.openqa.selenium.interactions.Actions;
 
 import com.axonivy.portal.selenium.common.ScreenshotUtils;
+import com.axonivy.portal.selenium.common.SelectOneMenu;
 import com.axonivy.portal.selenium.common.Sleeper;
 import com.axonivy.portal.selenium.common.WaitHelper;
 import com.codeborne.selenide.CollectionCondition;
@@ -374,23 +375,12 @@ public class TaskDetailsPage extends TemplatePage {
     return new CaseDetailsPage();
   }
 
-  public void changePriorityOfTask(int priorityValue) {
-    // task-detail-template:widgets:0:priority-form:edit-priority-inplace_display
-    findElementByCssSelector("[id$=':priority-form:edit-priority-inplace_display']").click();
-    waitForElementDisplayed(By.cssSelector("[id$=':priority-form:priority-select-menu_label']"),
-        true);
-    findElementByCssSelector("[id$=':priority-form:priority-select-menu_label']").click();
-    WaitHelper.waitPageNoAnimation();
-    SelenideElement prioritySelectElement = findElementByCssSelector(
-        String.format("[id$=':priority-form:priority-select-menu_%d']", priorityValue));
-    waitForElementDisplayed(prioritySelectElement, true);
-    prioritySelectElement.click();
-    waitForElementDisplayed(
-        $("[id$=':priority-form:priority-select-menu_panel']"), false);
-    clickByJavaScript($("[id$=':priority-form:edit-priority-inplace_editor'] .ui-inplace-save"));
-    waitForElementDisplayed(
-        By.cssSelector("[id$=':priority-form:edit-priority-inplace_editor'] .ui-inplace-save"),
-        false);
+  public void changePriorityOfTask(String priority) {
+    $("[id$=':priority-form:edit-priority-inplace_display']").click();
+    SelectOneMenu.select($("[id$=':priority-form:priority-select-menu']"), priority);
+    var save = $("[id$=':priority-form:edit-priority-inplace_editor'] .ui-inplace-save");
+    save.click();
+    save.shouldBe(disappear);
   }
 
   public String getTaskNameInDialog() {
