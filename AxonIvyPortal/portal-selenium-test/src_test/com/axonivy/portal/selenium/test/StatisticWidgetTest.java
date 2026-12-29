@@ -25,21 +25,24 @@ import ch.ivy.addon.portalkit.enums.DashboardDisplayType;
 
 @IvyWebTest
 public class StatisticWidgetTest extends BaseTest {
-  private NewDashboardPage newDashboardPage;
 
   @Override
   @BeforeEach
   public void setup() {
     super.setup();
-    this.newDashboardPage = new NewDashboardPage();
+  }
+
+  private NewDashboardPage openDashboard() {
+    redirectToNewDashBoard();
+    return new NewDashboardPage();
   }
 
   @Test
   public void testNumberChart() {
     login(TestAccount.ADMIN_USER);
-    redirectToRelativeLink(create12CasesWithCategoryUrl);
-    redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
-    redirectToNewDashBoard();
+    createTestingTasks();
+    new TaskWidgetNewDashBoardPage().countTasks("Maternity Leave Request").shouldHave(CollectionCondition.size(1));
+    var newDashboardPage = openDashboard();
     ScreenshotUtils.maximizeBrowser();
     newDashboardPage.selectStatisticChartWidget("Open Tasks").numberForState("Open").shouldHave(Condition.matchText("\\d+"));
     newDashboardPage.selectStatisticChartWidget("Running Cases").numberForState("Open").shouldHave(Condition.matchText("\\d+"));
@@ -48,7 +51,7 @@ public class StatisticWidgetTest extends BaseTest {
   @Test
   public void testAddNewStatisticWidget() {
     login(TestAccount.ADMIN_USER);
-    redirectToNewDashBoard();
+    var newDashboardPage = openDashboard();
     DashboardConfigurationPage configurationPage = newDashboardPage.openDashboardConfigurationPage();
     var modificationPage = configurationPage.openEditPublicDashboardsPage();
     modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
@@ -63,7 +66,7 @@ public class StatisticWidgetTest extends BaseTest {
     login(TestAccount.ADMIN_USER);
     redirectToRelativeLink(create12CasesWithCategoryUrl);
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
-    redirectToNewDashBoard();
+    var newDashboardPage = openDashboard();
 
     DashboardConfigurationPage configurationPage = newDashboardPage.openDashboardConfigurationPage();
     var modificationPage = configurationPage.openEditPublicDashboardsPage();
@@ -168,7 +171,7 @@ public class StatisticWidgetTest extends BaseTest {
     login(TestAccount.ADMIN_USER);
     redirectToRelativeLink(create12CasesWithCategoryUrl);
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
-    redirectToNewDashBoard();
+    var newDashboardPage = openDashboard();
 
     DashboardConfigurationPage configurationPage = newDashboardPage.openDashboardConfigurationPage();
     var modificationPage = configurationPage.openEditPublicDashboardsPage();
@@ -286,7 +289,7 @@ public class StatisticWidgetTest extends BaseTest {
     login(TestAccount.ADMIN_USER);
     redirectToRelativeLink(create12CasesWithCategoryUrl);
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
-    redirectToNewDashBoard();
+    var newDashboardPage = openDashboard();
 
     DashboardConfigurationPage configurationPage = newDashboardPage.openDashboardConfigurationPage();
     var modificationPage = configurationPage.openEditPublicDashboardsPage();
@@ -334,7 +337,7 @@ public class StatisticWidgetTest extends BaseTest {
     login(TestAccount.ADMIN_USER);
     redirectToRelativeLink(create12CasesWithCategoryUrl);
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
-    redirectToNewDashBoard();
+    var newDashboardPage = openDashboard();
 
     DashboardConfigurationPage configurationPage = newDashboardPage.openDashboardConfigurationPage();
     var modificationPage = configurationPage.openEditPublicDashboardsPage();
@@ -382,7 +385,7 @@ public class StatisticWidgetTest extends BaseTest {
     login(TestAccount.ADMIN_USER);
     redirectToRelativeLink(create12CasesWithCategoryUrl);
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
-    redirectToNewDashBoard();
+    var newDashboardPage = openDashboard();
 
     DashboardConfigurationPage configurationPage = newDashboardPage.openDashboardConfigurationPage();
     var modificationPage = configurationPage.openEditPublicDashboardsPage();
@@ -409,7 +412,7 @@ public class StatisticWidgetTest extends BaseTest {
     redirectToRelativeLink(create12CasesWithCategoryUrl);
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
     redirectToRelativeLink(createCasesForCaseListCustomization);
-    redirectToNewDashBoard();
+    var newDashboardPage = openDashboard();
 
     DashboardConfigurationPage configurationPage = newDashboardPage.openDashboardConfigurationPage();
     var modificationPage = configurationPage.openEditPublicDashboardsPage();
@@ -441,7 +444,7 @@ public class StatisticWidgetTest extends BaseTest {
     redirectToRelativeLink(create12CasesWithCategoryUrl);
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
     redirectToRelativeLink(testCaseListPermission);
-    redirectToNewDashBoard();
+    var newDashboardPage = openDashboard();
 
     DashboardConfigurationPage configurationPage = newDashboardPage.openDashboardConfigurationPage();
     var modificationPage = configurationPage.openEditPublicDashboardsPage();
@@ -504,7 +507,7 @@ public class StatisticWidgetTest extends BaseTest {
   public void testEnableDrillDownOnStatisticConfiguration() {
     login(TestAccount.ADMIN_USER);
     redirectToRelativeLink(create12CasesWithCategoryUrl);
-    redirectToNewDashBoard();
+    var newDashboardPage = openDashboard();
 
     DashboardConfigurationPage configurationPage = newDashboardPage.openDashboardConfigurationPage();
     configurationPage.openCreatePublicDashboardMenu();
@@ -536,7 +539,7 @@ public class StatisticWidgetTest extends BaseTest {
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
     redirectToRelativeLink(create12CasesWithCategoryUrl);
     redirectToRelativeLink(testCaseListPermission);
-    redirectToNewDashBoard();
+    var newDashboardPage = openDashboard();
 
     DashboardConfigurationPage configurationPage = newDashboardPage.openDashboardConfigurationPage();
     configurationPage.openCreatePublicDashboardMenu();
@@ -584,7 +587,7 @@ public class StatisticWidgetTest extends BaseTest {
     redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
     redirectToRelativeLink(create12CasesWithCategoryUrl);
     redirectToRelativeLink(testCaseListPermission);
-    redirectToNewDashBoard();
+    var newDashboardPage = openDashboard();
 
     DashboardConfigurationPage configurationPage = newDashboardPage.openDashboardConfigurationPage();
     configurationPage.openCreatePublicDashboardMenu();
