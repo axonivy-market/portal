@@ -11,7 +11,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Action;
 import org.openqa.selenium.interactions.Actions;
@@ -46,6 +45,7 @@ public class CaseDetailsPage extends TemplatePage {
   private static final String RELATED_CASES_COMPONENT_ID = "div[id='case-details-technicalCase-panel']";
   private static final String HISTORY_LIST_CSS_SELECTOR = "td.history-note a[id*=':case-histories:case-histories:']";
   private static final String LATEST_HISTORY_LIST_CSS_SELECTOR = "a[id*=':case-histories:case-histories:0:note-link']";
+  private static final String RESET_LAYOUT_DIALOG = "[id$=':reset-to-default-case-confirmation-dialog']";
   private static final String GENERAL_INFORMATION_COMPONENT_ID = "div[id='case-details-information-panel']";
   private static final String PROCESS_OVERVIEW_URL_CSS_SELECTOR = "a[id$=':show-process-overview-link']";
   private static final String VIEW_NOTE_DIALOG_SELECTOR = "[id$=':case-histories:view-note-dialog']";
@@ -335,8 +335,7 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public SelenideElement getResetButton() {
-    $(By.cssSelector("[id$=':reset-details-settings-button']")).shouldBe(Condition.visible, DEFAULT_TIMEOUT);
-    return $("[id$=':reset-details-settings-button']").shouldBe(Condition.visible, DEFAULT_TIMEOUT);
+    return $("button[id$=':reset-details-settings-button']").shouldBe(appear);
   }
 
   public void drapAndDropWidgets(String sourceName, String destinationName) {
@@ -578,13 +577,14 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void resetToDefault() {
-    $("button[id$=':reset-details-settings-button']").shouldBe(Condition.clickable).sendKeys(Keys.ENTER);
+    clickLayoutButton(getResetButton());
+    $(RESET_LAYOUT_DIALOG).shouldBe(appear);
   }
 
   public void confirmResetToDefault() {
     var oldPanel = $(GENERAL_INFORMATION_COMPONENT_ID).cached();
     $("[id$=':reset-to-default-case-form:confirm-destruction']").shouldBe(Condition.clickable).click();
-    $("[id$=':reset-to-default-case-confirmation-dialog']").shouldBe(disappear);
+    $(RESET_LAYOUT_DIALOG).shouldBe(disappear);
     oldPanel.shouldNot(exist);
     assertLayoutEditable();
   }
