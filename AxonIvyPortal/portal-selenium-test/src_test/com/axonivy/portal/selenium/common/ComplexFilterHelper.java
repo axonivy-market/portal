@@ -47,7 +47,12 @@ public class ComplexFilterHelper {
   }
 
   public static void changeOperator(String filterLabel, FilterOperator operator, String type) {
-    var row = $$("span[id$=':field-selection_label']").filter(visible).findBy(Condition.exactText(filterLabel))
+    changeOperator(filterLabel, 0, operator, type);
+  }
+
+  public static void changeOperator(String filterLabel, int occurrenceIndex, FilterOperator operator, String type) {
+    var row = $$("span[id$=':field-selection_label']").filter(visible)
+        .filter(Condition.exactText(filterLabel)).get(occurrenceIndex)
         .closest(".dashboard-widget-filter__filter-panel");
     row.$("[id$=':" + type + "-filter-operator-panel']").shouldBe(appear);
     selectOperator(row, operator);
@@ -73,7 +78,7 @@ public class ComplexFilterHelper {
     return row.$("[id$=':text-filter-operator-panel'], [id$=':date-filter-operator-panel'], "
         + "[id$=':number-filter-operator-panel'], [id$=':creator-filter-operator-panel'], "
         + "[id$=':category-filter-operator-panel'], [id$=':worker-filter-operator-panel'], "
-        + "[id$=':responsible-list-panel'], [id$=':application-filter-operator-panel']").exists();
+        + "[id$=':responsible-filter-operator-panel'], [id$=':application-filter-operator-panel']").exists();
   }
 
   public static void inputValueOnLatestFilter(FilterValueType type, Object... values) {
