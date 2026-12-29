@@ -100,12 +100,12 @@ public class DashboardBean implements Serializable, IMultiLanguage {
       menuView.updateDashboardCache(dashboards);
     }
 
-    if (CollectionUtils.isNotEmpty(DashboardUtils.getDashboardsWithoutMenuItem())
-        || isRequestPathForMainOrDetailModification()) {
+    if (!dashboards.isEmpty() && (CollectionUtils.isNotEmpty(DashboardUtils.getDashboardsWithoutMenuItem())
+        || isRequestPathForMainOrDetailModification())) {
       updateSelectedDashboardIdFromSessionAttribute();
       updateSelectedDashboard();
       storeAndHighlightDashboardIfRequired();
-  }
+    }
     buildWidgetModels(selectedDashboard);
     isRunningTaskWhenClickingOnTaskInList = GlobalSettingService.getInstance()
         .findGlobalSettingValue(GlobalVariable.DEFAULT_BEHAVIOUR_WHEN_CLICKING_ON_LINE_IN_TASK_LIST)

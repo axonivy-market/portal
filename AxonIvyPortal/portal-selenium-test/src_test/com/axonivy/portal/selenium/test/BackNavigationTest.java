@@ -1,23 +1,40 @@
 package com.axonivy.portal.selenium.test;
 
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+
+import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.WindowType;
 
 import com.axonivy.ivy.webtest.IvyWebTest;
 import com.axonivy.portal.selenium.common.BaseTest;
 import com.axonivy.portal.selenium.common.DateTimePattern;
+import com.axonivy.portal.selenium.common.FileHelper;
 import com.axonivy.portal.selenium.common.NavigationHelper;
 import com.axonivy.portal.selenium.common.TestAccount;
 import com.axonivy.portal.selenium.common.Variable;
+import com.axonivy.portal.selenium.common.WaitHelper;
 import com.axonivy.portal.selenium.page.CaseDetailsPage;
 import com.axonivy.portal.selenium.page.CaseWidgetNewDashBoardPage;
 import com.axonivy.portal.selenium.page.NewDashboardPage;
 import com.axonivy.portal.selenium.page.TaskDetailsPage;
 import com.axonivy.portal.selenium.page.TaskIFrameTemplatePage;
 import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
+import com.codeborne.selenide.WebDriverRunner;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+
+import ch.ivy.addon.portalkit.enums.PortalVariable;
+import ch.ivy.addon.portalkit.util.DashboardUtils;
 
 
 @IvyWebTest
@@ -25,6 +42,7 @@ public class BackNavigationTest extends BaseTest {
   private static final String CASE_LIST_TITLE = "Cases - Portal - Axon Ivy";
   private static final String CASE_DETAILS_TITLE = "Case Details - Portal - Axon Ivy";
   private static final String TASK_LIST_TITLE = "Tasks - Portal - Axon Ivy";
+  private static final String DASHBOARD_TITLE = "Dashboard - Portal - Axon Ivy";
   private static final String TASK_DETAILS_TITLE = "Task Details - Portal - Axon Ivy";
 
   private static final String LEAVE_REQUEST_CASE_NAME = "Leave Request";
@@ -106,20 +124,91 @@ public class BackNavigationTest extends BaseTest {
     NavigationHelper.navigateToTaskList();
 
     TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
+    taskDetailsPage = taskWidget.openTaskDetailsPageByAction(findSickLeaveTask(taskWidget));
+    taskDetailsPage.assertPageTitle(TASK_DETAILS_TITLE);
+    finishSickLeaveTask(taskDetailsPage.clickStartTask());
+
+    new TopMenuTaskWidgetPage().assertPageTitle(TASK_LIST_TITLE);
+  }
+
+  @Test
+  public void testFinishTaskReturnsHomeWhenTaskDashboardPermissionIsMissing() throws IOException {
+    assertTaskReturnsHomeAfterRestrictingTasksDashboard(false);
+  }
+
+  @Test
+  public void testFinishTaskFromDetailsReturnsHomeWhenTaskDashboardPermissionIsMissing() throws IOException {
+    assertTaskReturnsHomeAfterRestrictingTasksDashboard(true);
+  }
+
+  private void assertTaskReturnsHomeAfterRestrictingTasksDashboard(boolean viaDetails) throws IOException {
+    createJSonFile("default-dashboard.json", PortalVariable.DASHBOARD.key);
+    createTestingTasks();
+    NavigationHelper.navigateToTaskList();
+    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
+    int taskIndex = findSickLeaveTask(taskWidget);
+    if (viaDetails) {
+      taskWidget.openTaskDetailsPageByAction(taskIndex).clickStartTask();
+    } else {
+      WaitHelper.waitForNavigation(() -> taskWidget.startTask(taskIndex));
+    }
+
+    try {
+      restrictTaskDashboardToTester();
+      WaitHelper.waitForIFrameAvailable(WebDriverRunner.getWebDriver(), "iFrame");
+      finishSickLeaveTask(new TaskIFrameTemplatePage());
+
+      $(".js-welcome-widget").shouldBe(visible);
+      new NewDashboardPage().assertPageTitle(DASHBOARD_TITLE);
+    } finally {
+      createJSonFile("default-dashboard.json", PortalVariable.DASHBOARD.key);
+    }
+  }
+
+  private int findSickLeaveTask(TopMenuTaskWidgetPage taskWidget) {
     int taskIndex = taskWidget.countAllTasks().texts().indexOf("Sick Leave Request");
     assertTrue(taskIndex >= 0, "Sick Leave Request task is visible in the task list");
-    taskDetailsPage = taskWidget.openTaskDetailsPageByAction(taskIndex);
-    taskDetailsPage.assertPageTitle(TASK_DETAILS_TITLE);
+    return taskIndex;
+  }
 
-    TaskIFrameTemplatePage taskTemplatePage = taskDetailsPage.clickStartTask();
+  private void finishSickLeaveTask(TaskIFrameTemplatePage taskTemplatePage) {
     String today = LocalDateTime.now().format(DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN));
     String yesterday =
         LocalDateTime.now().minusDays(1).format(DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN));
     taskTemplatePage.waitForPageLoad();
     taskTemplatePage.inputValue("tester", yesterday, today, "tester");
     taskTemplatePage.clickOnSubmitButton();
+  }
 
-    new TopMenuTaskWidgetPage().assertPageTitle(TASK_LIST_TITLE);
+  private void restrictTaskDashboardToTester() throws IOException {
+    var driver = WebDriverRunner.getWebDriver();
+    String taskTab = driver.getWindowHandle();
+    Path file = Files.createTempFile("restricted-tasks-dashboard", ".json");
+    try {
+      ObjectMapper mapper = new ObjectMapper();
+      Path defaultDashboard = Path.of(FileHelper.getAbsolutePathToTestFile("default-dashboard.json"));
+      var dashboards = (ArrayNode) mapper.readTree(defaultDashboard.toFile());
+      var taskDashboard = dashboards.addObject();
+      taskDashboard.put("id", DashboardUtils.DEFAULT_TASK_LIST_DASHBOARD);
+      taskDashboard.put("version", "12.0.0");
+      taskDashboard.put("templateId", "create-from-scratch");
+      taskDashboard.put("isTopMenu", true);
+      taskDashboard.putArray("titles").addObject().put("locale", "en").put("value", "Tasks");
+      taskDashboard.putArray("permissions").add("Tester");
+      taskDashboard.putArray("widgets");
+      mapper.writeValue(file.toFile(), dashboards);
+
+      driver.switchTo().newWindow(WindowType.TAB);
+      try {
+        redirectToRelativeLink(String.format(createJSonFileUrl,
+            URLEncoder.encode(file.toString(), StandardCharsets.UTF_8), PortalVariable.DASHBOARD.key));
+      } finally {
+        driver.close();
+        driver.switchTo().window(taskTab);
+      }
+    } finally {
+      Files.deleteIfExists(file);
+    }
   }
 
   @Test
