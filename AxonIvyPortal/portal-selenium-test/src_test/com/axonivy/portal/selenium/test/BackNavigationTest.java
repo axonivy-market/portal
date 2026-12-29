@@ -101,6 +101,28 @@ public class BackNavigationTest extends BaseTest {
   }
 
   @Test
+  public void testFinishTaskFromTaskListDetailsReturnsToTaskList() {
+    createTestingTasks();
+    NavigationHelper.navigateToTaskList();
+
+    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
+    int taskIndex = taskWidget.countAllTasks().texts().indexOf("Sick Leave Request");
+    assertTrue(taskIndex >= 0, "Sick Leave Request task is visible in the task list");
+    taskDetailsPage = taskWidget.openTaskDetailsPageByAction(taskIndex);
+    taskDetailsPage.assertPageTitle(TASK_DETAILS_TITLE);
+
+    TaskIFrameTemplatePage taskTemplatePage = taskDetailsPage.clickStartTask();
+    String today = LocalDateTime.now().format(DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN));
+    String yesterday =
+        LocalDateTime.now().minusDays(1).format(DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN));
+    taskTemplatePage.waitForPageLoad();
+    taskTemplatePage.inputValue("tester", yesterday, today, "tester");
+    taskTemplatePage.clickOnSubmitButton();
+
+    new TopMenuTaskWidgetPage().assertPageTitle(TASK_LIST_TITLE);
+  }
+
+  @Test
   public void testNavigateFromTechToBusinessCase() {
     redirectToRelativeLink(createNewPaymentUrl);
     caseWidgetPage = NavigationHelper.navigateToCaseList();
