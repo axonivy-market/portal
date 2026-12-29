@@ -12,7 +12,6 @@ import com.axonivy.portal.selenium.common.LinkNavigator;
 import com.axonivy.portal.selenium.common.ScreenshotUtils;
 import com.axonivy.portal.selenium.common.TestAccount;
 import com.axonivy.portal.selenium.page.DashboardConfigurationPage;
-import com.axonivy.portal.selenium.page.NewDashboardDetailsEditPage;
 import com.axonivy.portal.selenium.page.TaskEditWidgetNewDashBoardPage;
 import com.axonivy.portal.selenium.page.TaskWidgetNewDashBoardPage;
 import com.codeborne.selenide.CollectionCondition;
@@ -24,8 +23,6 @@ public class DashboardEditTaskWidgetTest extends BaseTest {
   private static final String MATERNITY_LEAVE_REQUEST = "Maternity Leave Request";
   private static final String SICK_LEAVE_REQUEST = "Sick Leave Request";
 
-  private NewDashboardDetailsEditPage newDashboardDetailsEditPage;
-  
   @Override
   @BeforeEach
   public void setup() {
@@ -36,26 +33,17 @@ public class DashboardEditTaskWidgetTest extends BaseTest {
   
   @Test
   public void testFilterName() {
-    LinkNavigator.redirectToPortalDashboardConfiguration();
-    var configurationPage = new DashboardConfigurationPage();
-    var modificationPage = configurationPage.openEditPublicDashboardsPage();
-    newDashboardDetailsEditPage = modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
-    
-    newDashboardDetailsEditPage.addWidget();
-    TaskEditWidgetNewDashBoardPage taskWidget = newDashboardDetailsEditPage.addNewTaskWidget();
-    taskWidget.waitPreviewTableLoaded();
+    var taskWidget = addTaskWidget();
     taskWidget.openFilter();
     taskWidget.addFilter("Name",FilterOperator.CONTAINS);
     taskWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "leave request");
     taskWidget.applyFilter();
     taskWidget.countAllTasks().shouldHave(CollectionCondition.size(4));
-    taskWidget.waitPreviewTableLoaded();
 
     taskWidget.openFilter();
     taskWidget.resetFilter();
     taskWidget.addFilter("Name",FilterOperator.NOT_EMPTY);
     taskWidget.applyFilter();
-    taskWidget.waitPreviewTableLoaded();
     taskWidget.countAllTasks().shouldHave(CollectionCondition.size(4));
 
     taskWidget.openFilter();
@@ -66,20 +54,12 @@ public class DashboardEditTaskWidgetTest extends BaseTest {
     taskWidget.addFilter("Name",FilterOperator.START_WITH);
     taskWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "sick");
     taskWidget.applyFilter();
-    taskWidget.waitPreviewTableLoaded();
     taskWidget.countAllTasks().shouldHave(CollectionCondition.size(1), DEFAULT_TIMEOUT);
   }
   
   @Test
   public void testFilterDate() {
-    LinkNavigator.redirectToPortalDashboardConfiguration();
-    var configurationPage = new DashboardConfigurationPage();
-    var modificationPage = configurationPage.openEditPublicDashboardsPage();
-    newDashboardDetailsEditPage = modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
-    
-    newDashboardDetailsEditPage.addWidget();
-    TaskEditWidgetNewDashBoardPage taskWidget = newDashboardDetailsEditPage.addNewTaskWidget();
-    taskWidget.waitPreviewTableLoaded();
+    var taskWidget = addTaskWidget();
     taskWidget.openFilter();
     taskWidget.addFilter("Created",FilterOperator.TODAY);
     taskWidget.applyFilter();
@@ -95,14 +75,7 @@ public class DashboardEditTaskWidgetTest extends BaseTest {
   
   @Test
   public void testFilterCategory() {
-    LinkNavigator.redirectToPortalDashboardConfiguration();
-    var configurationPage = new DashboardConfigurationPage();
-    var modificationPage = configurationPage.openEditPublicDashboardsPage();
-    newDashboardDetailsEditPage = modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
-    
-    newDashboardDetailsEditPage.addWidget();
-    TaskEditWidgetNewDashBoardPage taskWidget = newDashboardDetailsEditPage.addNewTaskWidget();
-    taskWidget.waitPreviewTableLoaded();
+    var taskWidget = addTaskWidget();
     taskWidget.openFilter();
     taskWidget.addFilter("Category", null);
     taskWidget.inputValueOnLatestFilter(FilterValueType.CATEGORY_TYPE, "Leave Request");
@@ -125,15 +98,8 @@ public class DashboardEditTaskWidgetTest extends BaseTest {
   
   @Test
   public void testFilterMixedFields() {
-    LinkNavigator.redirectToPortalDashboardConfiguration();
-    var configurationPage = new DashboardConfigurationPage();
-    var modificationPage = configurationPage.openEditPublicDashboardsPage();
-    newDashboardDetailsEditPage = modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
-    
     ScreenshotUtils.resizeBrowser(new Dimension(1920, 1080));
-    newDashboardDetailsEditPage.addWidget();
-    TaskEditWidgetNewDashBoardPage taskWidget = newDashboardDetailsEditPage.addNewTaskWidget();
-    taskWidget.waitPreviewTableLoaded();
+    var taskWidget = addTaskWidget();
     taskWidget.addCustomColumns("CustomerName", "AccountNumber", "ShipmentDate");
     taskWidget.openFilter();
     taskWidget.addFilter("Name", FilterOperator.CONTAINS);
@@ -157,14 +123,7 @@ public class DashboardEditTaskWidgetTest extends BaseTest {
   
   @Test
   public void testFilterResponsible() {
-    LinkNavigator.redirectToPortalDashboardConfiguration();
-    var configurationPage = new DashboardConfigurationPage();
-    var modificationPage = configurationPage.openEditPublicDashboardsPage();
-    newDashboardDetailsEditPage = modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
-    
-    newDashboardDetailsEditPage.addWidget();
-    TaskEditWidgetNewDashBoardPage taskWidget = newDashboardDetailsEditPage.addNewTaskWidget();
-    taskWidget.waitPreviewTableLoaded();
+    var taskWidget = addTaskWidget();
     taskWidget.openFilter();
     taskWidget.addFilter("Responsible", FilterOperator.CURRENT_USER);
     taskWidget.addFilter("Responsible", FilterOperator.IN);
@@ -177,14 +136,7 @@ public class DashboardEditTaskWidgetTest extends BaseTest {
   
   @Test
   public void testFilterWorker() {
-    LinkNavigator.redirectToPortalDashboardConfiguration();
-    var configurationPage = new DashboardConfigurationPage();
-    var modificationPage = configurationPage.openEditPublicDashboardsPage();
-    newDashboardDetailsEditPage = modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
-
-    newDashboardDetailsEditPage.addWidget();
-    TaskEditWidgetNewDashBoardPage taskWidget = newDashboardDetailsEditPage.addNewTaskWidget();
-    taskWidget.waitPreviewTableLoaded();
+    var taskWidget = addTaskWidget();
 
     taskWidget.openColumnManagementDialog();
     taskWidget.addStandardField("worker");
@@ -200,14 +152,7 @@ public class DashboardEditTaskWidgetTest extends BaseTest {
 
   @Test
   public void testFilterBusinessCaseId() {
-    LinkNavigator.redirectToPortalDashboardConfiguration();
-    var configurationPage = new DashboardConfigurationPage();
-    var modificationPage = configurationPage.openEditPublicDashboardsPage();
-    newDashboardDetailsEditPage = modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
-
-    newDashboardDetailsEditPage.addWidget();
-    TaskEditWidgetNewDashBoardPage taskWidget = newDashboardDetailsEditPage.addNewTaskWidget();
-    taskWidget.waitPreviewTableLoaded();
+    var taskWidget = addTaskWidget();
     taskWidget.countAllTasks().shouldHave(CollectionCondition.sizeGreaterThanOrEqual(1));
 
     taskWidget.openColumnManagementDialog();
@@ -223,14 +168,7 @@ public class DashboardEditTaskWidgetTest extends BaseTest {
 
   @Test
   public void testFilterTechnicalCaseId() {
-    LinkNavigator.redirectToPortalDashboardConfiguration();
-    var configurationPage = new DashboardConfigurationPage();
-    var modificationPage = configurationPage.openEditPublicDashboardsPage();
-    newDashboardDetailsEditPage = modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
-
-    newDashboardDetailsEditPage.addWidget();
-    TaskEditWidgetNewDashBoardPage taskWidget = newDashboardDetailsEditPage.addNewTaskWidget();
-    taskWidget.waitPreviewTableLoaded();
+    var taskWidget = addTaskWidget();
     taskWidget.countAllTasks().shouldHave(CollectionCondition.sizeGreaterThanOrEqual(1));
 
     taskWidget.openColumnManagementDialog();
@@ -245,6 +183,14 @@ public class DashboardEditTaskWidgetTest extends BaseTest {
   }
 
   
+  private TaskEditWidgetNewDashBoardPage addTaskWidget() {
+    LinkNavigator.redirectToPortalDashboardConfiguration();
+    var modificationPage = new DashboardConfigurationPage().openEditPublicDashboardsPage();
+    var editor = modificationPage.navigateToEditDashboardDetailsByName("Dashboard");
+    editor.addWidget();
+    return editor.addNewTaskWidget();
+  }
+
   @Test
   public void testDefaultSortOnTaskWidget() {
     LinkNavigator.redirectToPortalDashboardConfiguration();
