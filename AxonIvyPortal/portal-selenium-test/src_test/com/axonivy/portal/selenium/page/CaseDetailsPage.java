@@ -590,8 +590,13 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void switchToEditMode() {
-    Selenide.actions().click(getSwitchToEditModeButton().shouldBe(Condition.clickable)).perform();
+    clickLayoutButton(getSwitchToEditModeButton());
     assertLayoutEditable();
+  }
+
+  private void clickLayoutButton(SelenideElement button) {
+    button.shouldBe(Condition.clickable).scrollIntoCenter();
+    Selenide.actions().click(button).perform();
   }
 
   private void assertLayoutEditable() {
@@ -604,7 +609,7 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void saveAndSwitchToViewMode() {
-    Selenide.actions().click(getSwitchToViewModeButton().shouldBe(Condition.clickable)).perform();
+    clickLayoutButton(getSwitchToViewModeButton());
     $(GENERAL_INFORMATION_COMPONENT_ID).shouldHave(Condition.cssClass("ui-resizable-disabled"));
   }
 

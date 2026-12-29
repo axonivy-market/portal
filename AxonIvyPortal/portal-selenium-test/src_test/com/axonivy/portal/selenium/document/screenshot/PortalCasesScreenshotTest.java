@@ -217,6 +217,7 @@ public class PortalCasesScreenshotTest extends ScreenshotBaseTest {
         ScreenshotUtils.CASE_DETAIL_FOLDER + "how-to-switch-to-view-mode", new ScreenshotMargin(100, 200));
 
     caseDetailsPage.saveAndSwitchToViewMode();
+    refreshPage();
     caseDetailsPage.switchToEditMode();
     ScreenshotUtils.executeDecorateJs("highlightResetToDefault()");
     SelenideElement resetButton = caseDetailsPage.getResetButton();
