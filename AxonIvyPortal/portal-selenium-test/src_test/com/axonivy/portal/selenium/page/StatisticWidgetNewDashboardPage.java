@@ -40,6 +40,11 @@ public class StatisticWidgetNewDashboardPage extends TemplatePage {
     this.widgetName = widgetName;
   }
 
+  public SelenideElement numberForState(String state) {
+    return $(".card-widget-panel[aria-label='" + widgetName + "']").$$(".chart-label-container")
+        .findBy(Condition.exactText(state)).closest(".chart-content-card").$("span.card-number");
+  }
+
   public ElementsCollection getAllChartLabels() {
     return $(widgetId).$$("div.chart-content-card > div.chart-label-container");
   }
