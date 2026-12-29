@@ -583,12 +583,19 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void confirmResetToDefault() {
+    var oldPanel = $(GENERAL_INFORMATION_COMPONENT_ID).cached();
     $("[id$=':reset-to-default-case-form:confirm-destruction']").shouldBe(Condition.clickable).click();
+    oldPanel.shouldNot(exist);
+    assertLayoutEditable();
   }
 
   public void switchToEditMode() {
-    $("button[id$=':switch-to-edit-mode-button']").shouldBe(Condition.clickable).sendKeys(Keys.ENTER);
-    $("#case-details-information-panel").shouldHave(Condition.cssClass("ui-resizable"))
+    getSwitchToEditModeButton().click();
+    assertLayoutEditable();
+  }
+
+  private void assertLayoutEditable() {
+    $(GENERAL_INFORMATION_COMPONENT_ID).shouldHave(Condition.cssClass("ui-resizable"))
         .shouldNotHave(Condition.cssClass("ui-resizable-disabled"));
   }
 
@@ -598,7 +605,7 @@ public class CaseDetailsPage extends TemplatePage {
 
   public void saveAndSwitchToViewMode() {
     $("[id$=':switch-to-view-mode-button']").shouldBe(Condition.clickable).click();
-    $("#case-details-information-panel").shouldHave(Condition.cssClass("ui-resizable-disabled"));
+    $(GENERAL_INFORMATION_COMPONENT_ID).shouldHave(Condition.cssClass("ui-resizable-disabled"));
   }
 
   public String getProcessLinkInCustomIFrameWidget() {
