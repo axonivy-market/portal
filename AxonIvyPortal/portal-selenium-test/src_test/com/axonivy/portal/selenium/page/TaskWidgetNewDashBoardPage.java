@@ -392,7 +392,6 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
     $$("div.table-widget-panel div.widget__header").filter(text(taskWidgetName)).first()
         .shouldBe(appear, DEFAULT_TIMEOUT).$("div[id$='widget-header-actions']").$("[id*='edit-widget']")
         .shouldBe(getClickableCondition()).click();
-    // The dialog moves focus to its title on open. Let it do so before opening a child panel.
     $("#new-widget-configuration-dialog input[id$=':widget-title']").shouldBe(Condition.focused);
     return new TaskEditWidgetNewDashBoardPage();
   }
@@ -477,7 +476,6 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
   private void clickOnToggleFullscreenMenuItem() {
     var actionsMenuPanel = openWidgetActionsMenu();
     actionsMenuPanel.$(".toggle-fullscreen-item").click();
-    // Escape would dismiss the menu instead of collapsing the widget while the menu is still visible.
     actionsMenuPanel.shouldBe(disappear);
   }
 

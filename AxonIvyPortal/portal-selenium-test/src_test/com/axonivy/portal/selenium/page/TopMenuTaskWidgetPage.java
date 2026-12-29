@@ -113,7 +113,6 @@ public class TopMenuTaskWidgetPage extends TaskWidgetNewDashBoardPage {
 
 
   public TaskDetailsPage openTaskDetailsPageByAction(int taskIndex) {
-    // The home dashboard also has task rows, but its action panel belongs to a different widget.
     $(".js-dashboard-tasks-container-default_task_list_dashboard_task_1").shouldBe(appear);
     clickOnTaskActionLink(taskIndex);
     clickTaskAction(taskIndex, "Details");
