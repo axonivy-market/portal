@@ -9,7 +9,7 @@ import java.util.List;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.interactions.Actions;
 
-import com.axonivy.portal.selenium.common.WaitHelper;
+import com.axonivy.portal.selenium.common.SelectOneMenu;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.ScrollIntoViewOptions;
@@ -107,9 +107,7 @@ public class ProcessEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void selectProcessMode(String mode) {
-    getProcessDisplayMode().click();
-    WaitHelper.waitPageNoAnimation();
-    clickByJavaScript($("li[data-label='" + mode + "']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT));
+    SelectOneMenu.select(getProcessDisplayMode(), mode);
   }
 
   public SelenideElement getFullModeProcessSelectedProcess() {

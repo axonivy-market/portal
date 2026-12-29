@@ -1,10 +1,8 @@
 package com.axonivy.portal.selenium.page;
 
 import static com.codeborne.selenide.Condition.appear;
-import static com.codeborne.selenide.Condition.exist;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
-import static com.codeborne.selenide.Selenide.refresh;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -29,10 +27,15 @@ public class ChatPage extends TemplatePage {
   }
 
   public void openFirstGroupChat() {
-    ElementsCollection chatNames =
-        $("[id='chat-form:group-chat-container']").shouldBe(exist, DEFAULT_TIMEOUT).$$(".js-group-card-name");
-    chatNames.shouldBe(CollectionCondition.sizeGreaterThan(0), DEFAULT_TIMEOUT);
-    chatNames.get(0).shouldBe(appear, DEFAULT_TIMEOUT).click();
+    visibleChatGroups().first().click();
+  }
+
+  public void assertGroupCount(int expected) {
+    visibleChatGroups().shouldHave(CollectionCondition.size(expected));
+  }
+
+  private ElementsCollection visibleChatGroups() {
+    return $$("#chat-panel.active .js-group-chat-container .js-group-card-name").filter(appear);
   }
 
   public void addUserToChatGroup(List<Responsible> responsibles) {
@@ -87,15 +90,6 @@ public class ChatPage extends TemplatePage {
   public String getAllMessagesChatLog() {
     waitForElementDisplayed(By.id("chat-message-list"), true);
     return $$(".js-message").asFixedIterable().stream().map(WebElement::getText).collect(Collectors.joining(","));
-  }
-
-  public int refreshAndCountGroupChat() {
-    refresh();
-    getChat();
-    waitForElementExisted(By.id("chat-form:group-chat-container"), true);
-    ElementsCollection chatGroups = findElementById("chat-form:group-chat-container").findAll(".js-group-card-name");
-    chatGroups.shouldBe(CollectionCondition.sizeGreaterThan(0), DEFAULT_TIMEOUT);
-    return chatGroups.size();
   }
 
   public void closeChatMessageList() {

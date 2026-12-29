@@ -39,14 +39,14 @@ public class ChatTest extends BaseTest {
   @Test
   public void chatAddGroup() {
     Responsible chatUser1 = new Responsible(TestAccount.ADMIN_USER.getUsername(), false);
-    ChatPage chatPage = enableChatGroup();
+    enableChatGroup();
     createChatGroup(TestAccount.DEMO_USER);
     joinChatGroupWhichAlreadyHadChatGroup(TestAccount.ADMIN_USER);
     chatMessageInGroup(TestAccount.DEMO_USER, CHAT_MESSAGE_USER_DEMO);
 
     openNewTabOrWindow(WindowType.WINDOW);
     launchBrowserAndGotoRelativeLink(NewDashboardPage.PORTAL_HOME_PAGE_URL);
-    ChatPage chatPage2 = chatMessageInGroup(TestAccount.ADMIN_USER, CHAT_MESSAGE_USER_ADMIN);
+    chatMessageInGroup(TestAccount.ADMIN_USER, CHAT_MESSAGE_USER_ADMIN);
 
     openNewTabOrWindow(WindowType.WINDOW);
     launchBrowserAndGotoRelativeLink(NewDashboardPage.PORTAL_HOME_PAGE_URL);
@@ -54,11 +54,8 @@ public class ChatTest extends BaseTest {
     Responsible chatGroupEveryBody = new Responsible("Everybody", true);
     createChatGroup(TestAccount.GUEST_USER, chatUser1, chatGroupEveryBody);
 
-    login(TestAccount.ADMIN_USER);
-    assertEquals(2, chatPage2.refreshAndCountGroupChat());
-
-    login(TestAccount.DEMO_USER);
-    assertEquals(2, chatPage.refreshAndCountGroupChat());
+    openChatAs(TestAccount.ADMIN_USER).assertGroupCount(2);
+    openChatAs(TestAccount.DEMO_USER).assertGroupCount(2);
   }
 
   // @Test
@@ -75,15 +72,15 @@ public class ChatTest extends BaseTest {
     chatPage = chatMessageInGroup(TestAccount.DEMO_USER, CHAT_MESSAGE_USER_DEMO);
     chatPage.sendMessage("from 1 to 2");
 
-    chatPage2 = getChatGroup(TestAccount.ADMIN_USER);
+    chatPage2 = openChatAs(TestAccount.ADMIN_USER);
     assertChatNotification(chatPage2, true);
 
     chatPage2.openFirstGroupChat();
     chatPage2.sendMessage("from 2 to 1");
 
-    chatPage = getChatGroup(TestAccount.DEMO_USER);
+    chatPage = openChatAs(TestAccount.DEMO_USER);
     assertContainMessage(chatPage, "from 2 to 1");
-    chatPage2 = getChatGroup(TestAccount.ADMIN_USER);
+    chatPage2 = openChatAs(TestAccount.ADMIN_USER);
     assertContainMessage(chatPage2, "from 1 to 2");
   }
 
@@ -122,9 +119,7 @@ public class ChatTest extends BaseTest {
 
   private ChatPage createChatGroup(TestAccount creatorChatGroup, Responsible... participants) {
     redirectToRelativeLink(createTestingCaseUrlForDefaultAdditionalCaseDetails);
-    login(creatorChatGroup);
-    redirectToRelativeLink(NewDashboardPage.PORTAL_HOME_PAGE_URL);
-    ChatPage chatPage = new NewDashboardPage().getChat();
+    ChatPage chatPage = openChatAs(creatorChatGroup);
     // Create chat group via task
     NavigationHelper.navigateToTaskList();
     TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
@@ -163,23 +158,18 @@ public class ChatTest extends BaseTest {
   }
 
   private ChatPage chatMessageInGroup(TestAccount chatUser, String chatMessage) {
-    ChatPage chatPage = openChatGroup(chatUser);
+    ChatPage chatPage = openChatAs(chatUser);
+    chatPage.openFirstGroupChat();
     chatPage.sendMessage(chatMessage);
     return chatPage;
   }
 
-  private ChatPage openChatGroup(TestAccount chatUser) {
+  private ChatPage openChatAs(TestAccount chatUser) {
     login(chatUser);
     redirectToRelativeLink(NewDashboardPage.PORTAL_HOME_PAGE_URL);
-    ChatPage chatPage = getChatGroup(chatUser);
-    chatPage.openFirstGroupChat();
-    return chatPage;
-  }
-
-  private ChatPage getChatGroup(TestAccount chatUser) {
-    login(chatUser);
-    redirectToRelativeLink(NewDashboardPage.PORTAL_HOME_PAGE_URL);
-    return new NewDashboardPage().getChat();
+    var dashboard = new NewDashboardPage();
+    dashboard.assertSignedInUser(chatUser.getFullName());
+    return dashboard.getChat();
   }
 
   private void assertContainMessage(ChatPage chatPage, String message) {

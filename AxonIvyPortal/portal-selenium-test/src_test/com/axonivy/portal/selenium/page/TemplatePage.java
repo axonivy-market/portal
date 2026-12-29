@@ -211,6 +211,26 @@ public abstract class TemplatePage extends AbstractPage {
     waitForElementClickable(cssSelector).click();
   }
 
+  protected boolean hasWidgetAction(SelenideElement widget, String itemSelector) {
+    var button = widget.$("button[id$=':actions-menu-button_button']");
+    var menu = openWidgetActions(button);
+    boolean present = menu.$(itemSelector).exists();
+    button.click();
+    menu.shouldBe(disappear);
+    return present;
+  }
+
+  protected SelenideElement openWidgetActions(SelenideElement button) {
+    button.shouldBe(Condition.clickable);
+    // Reuse the visible menu instead of toggling it between badge checks and filter actions.
+    var expanded = Condition.attribute("aria-expanded", "true");
+    if (!button.has(expanded)) {
+      button.click();
+      button.shouldHave(expanded);
+    }
+    return $(By.id(button.getDomAttribute("aria-controls"))).shouldBe(appear);
+  }
+
   public void switchToIFrameOfTask() {
     switchToIframeWithId("iFrame");
   }
@@ -514,9 +534,8 @@ public abstract class TemplatePage extends AbstractPage {
 
 
   public ChatPage getChat() {
-    $(By.id("toggle-chat-panel-command")).shouldBe(appear, Duration.ofSeconds(5));
-    WaitHelper.waitPageNoAjaxAndAnimation();
-    waitForElementClickableThenClick("[id$='toggle-chat-panel-command']");
+    $("#toggle-chat-panel-command").click();
+    $("#chat-panel").shouldHave(Condition.cssClass("active"));
     return new ChatPage();
   }
 
