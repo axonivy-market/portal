@@ -1,5 +1,9 @@
 package com.axonivy.portal.selenium.test;
 
+import static com.codeborne.selenide.CollectionCondition.size;
+import static com.codeborne.selenide.Condition.exactText;
+import static com.codeborne.selenide.Condition.text;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -15,8 +19,11 @@ import com.axonivy.portal.selenium.common.Variable;
 import com.axonivy.portal.selenium.page.CaseDetailsPage;
 import com.axonivy.portal.selenium.page.CaseWidgetNewDashBoardPage;
 import com.axonivy.portal.selenium.page.NewDashboardPage;
+import com.axonivy.portal.selenium.page.SearchResultPage;
 import com.axonivy.portal.selenium.page.TaskDetailsPage;
 import com.axonivy.portal.selenium.page.TaskIFrameTemplatePage;
+import com.axonivy.portal.selenium.page.TaskWidgetNewDashBoardPage;
+import com.axonivy.portal.selenium.page.TaskWidgetPage;
 import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
 
 
@@ -26,6 +33,7 @@ public class BackNavigationTest extends BaseTest {
   private static final String CASE_DETAILS_TITLE = "Case Details - Portal";
   private static final String TASK_LIST_TITLE = "Tasks - Portal";
   private static final String TASK_DETAILS_TITLE = "Task Details - Portal";
+  private static final String DASHBOARD_TITLE = "Dashboard - Portal";
 
   private static final String LEAVE_REQUEST_CASE_NAME = "Leave Request";
   private static final String PAYMENT_CASE_NAME = "Create New Payment";
@@ -64,6 +72,50 @@ public class BackNavigationTest extends BaseTest {
   }
 
   @Test
+  public void testFinishTaskFromDashboardDetailsReturnsToTaskList() {
+    createTestingTasks();
+    redirectToNewDashBoard();
+    new NewDashboardPage().assertPageTitle(DASHBOARD_TITLE);
+
+    finishTaskFromDetails(new TaskWidgetNewDashBoardPage());
+
+    taskWidgetPage = new NewDashboardPage();
+    taskWidgetPage.assertPageTitle(TASK_LIST_TITLE);
+    assertTrue(taskWidgetPage.isTaskListDisplayed());
+  }
+
+  @Test
+  public void testFinishTaskFromTaskListDetailsReturnsToTaskList() {
+    createTestingTasks();
+    taskWidgetPage = NavigationHelper.navigateToTaskList();
+    taskWidgetPage.assertPageTitle(TASK_LIST_TITLE);
+
+    finishTaskFromDetails(new TopMenuTaskWidgetPage());
+
+    taskWidgetPage = new NewDashboardPage();
+    taskWidgetPage.assertPageTitle(TASK_LIST_TITLE);
+    assertTrue(taskWidgetPage.isTaskListDisplayed());
+  }
+
+  @Test
+  public void testFinishTaskFromGlobalSearchDetailsReturnsToSearchResults() {
+    createTestingTasks();
+    redirectToNewDashBoard();
+    SearchResultPage searchResultPage =
+        new NewDashboardPage().getGlobalSearch().inputSearchKeyword(DASHBOARD_TASK_NAME);
+    searchResultPage.openTaskTab();
+    assertEquals(DASHBOARD_TASK_NAME, searchResultPage.getTaskResult(0));
+
+    TaskWidgetPage taskWidget = new TaskWidgetPage("search-results-tabview:task-results");
+    taskDetailsPage = taskWidget.openTaskDetailsFromActionMenu(0);
+    finishTaskFromDetails(taskDetailsPage, DASHBOARD_TASK_NAME);
+
+    searchResultPage = new SearchResultPage();
+    searchResultPage.assertTaskTabSelected();
+    searchResultPage.assertTaskSearchKeyword(DASHBOARD_TASK_NAME);
+  }
+
+  @Test
   public void testEnterCaseDetailAndGoBack() {
     createTestingTasks();
     caseWidgetPage = NavigationHelper.navigateToCaseList();
@@ -76,26 +128,22 @@ public class BackNavigationTest extends BaseTest {
   }
 
   @Test
-  public void testFinishTaskFromCaseDetailAndGoBack() {
+  public void testFinishTaskFromCaseListDetailsReturnsToCaseDetails() {
     createTestingTasks();
     caseWidgetPage = NavigationHelper.navigateToCaseList();
 
     caseDetailsPage = caseWidgetPage.openDetailsCase(LEAVE_REQUEST_CASE_NAME);
     caseDetailsPage.waitPageLoaded();
+    String caseName = caseDetailsPage.getCaseName();
 
-    TaskDetailsPage taskDetailsPage = caseDetailsPage.openTasksOfCasePage("Sick Leave Request");
-    taskDetailsPage.waitPageLoaded();
-
-    TaskIFrameTemplatePage taskTemplatePage = taskDetailsPage.clickStartTask();
-    String today = LocalDateTime.now().format(DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN));
-    String yesterday =
-        LocalDateTime.now().minusDays(1).format(DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN));
-    taskTemplatePage.waitForPageLoad();
-    taskTemplatePage.inputValue("tester", yesterday, today, "tester");
-    taskTemplatePage.clickOnSubmitButton();
+    String taskName = "Sick Leave Request";
+    caseDetailsPage.clickRelatedTaskActionButton(taskName);
+    taskDetailsPage = caseDetailsPage.openTasksOfCasePageViaDetailsAction(caseDetailsPage.getTaskRowIndex(taskName));
+    finishTaskFromDetails(taskDetailsPage, taskName);
 
     caseDetailsPage = new CaseDetailsPage();
     caseDetailsPage.assertPageTitle(CASE_DETAILS_TITLE);
+    assertEquals(caseName, caseDetailsPage.getCaseName());
 
     caseWidgetPage = caseDetailsPage.goBackToCaseListFromCaseDetails();
     caseWidgetPage.assertPageTitle(CASE_LIST_TITLE);
@@ -172,6 +220,29 @@ public class BackNavigationTest extends BaseTest {
     caseWidgetPage = caseDetailsPage.goBackToCaseListFromCaseDetails();
     caseWidgetPage.assertPageTitle(CASE_LIST_TITLE);
 
+  }
+
+  private void finishTaskFromDetails(TaskWidgetNewDashBoardPage taskWidget) {
+    taskWidget.countTasks(DASHBOARD_TASK_NAME).shouldHave(size(1), DEFAULT_TIMEOUT);
+    int taskIndex = taskWidget.countAllTasks().texts().indexOf(DASHBOARD_TASK_NAME);
+    taskWidget.getActiveTaskActions(taskIndex).filter(exactText("Details")).first().click();
+    taskDetailsPage = new TaskDetailsPage();
+    finishTaskFromDetails(taskDetailsPage, DASHBOARD_TASK_NAME);
+  }
+
+  private void finishTaskFromDetails(TaskDetailsPage taskDetailsPage, String taskName) {
+    taskDetailsPage.assertPageTitle(TASK_DETAILS_TITLE);
+    assertEquals(taskName, taskDetailsPage.getTaskName());
+
+    TaskIFrameTemplatePage taskTemplatePage = taskDetailsPage.clickStartTask();
+    String today = LocalDateTime.now().format(DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN));
+    String yesterday =
+        LocalDateTime.now().minusDays(1).format(DateTimeFormatter.ofPattern(DateTimePattern.DATE_TIME_PATTERN));
+    taskTemplatePage.waitForPageLoad();
+    taskTemplatePage.inputValue("tester", yesterday, today, "tester");
+    taskTemplatePage.clickOnSubmitButton();
+    taskDetailsPage.getGlobalGrowlMessage()
+        .shouldHave(text("You have finished the task successfully."), DEFAULT_TIMEOUT);
   }
 
 }

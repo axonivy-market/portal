@@ -1,6 +1,8 @@
 package com.axonivy.portal.selenium.page;
 
 import static com.codeborne.selenide.Condition.appear;
+import static com.codeborne.selenide.Condition.cssClass;
+import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 
@@ -19,6 +21,16 @@ public class SearchResultPage extends TemplatePage {
   public void openTaskTab() {
     waitForPageLoad();
     waitForElementClickableThenClick($(By.cssSelector("li.task-tab-title")));
+  }
+
+  public void assertTaskTabSelected() {
+    waitForPageLoad();
+    $("li.task-tab-title").shouldHave(cssClass("ui-state-active"), DEFAULT_TIMEOUT);
+  }
+
+  public void assertTaskSearchKeyword(String keyword) {
+    $(By.id("search-results-tabview:task-results:global-search-text"))
+        .shouldBe(appear, DEFAULT_TIMEOUT).shouldHave(text("\"" + keyword + "\""), DEFAULT_TIMEOUT);
   }
 
   public void openCaseTab() {

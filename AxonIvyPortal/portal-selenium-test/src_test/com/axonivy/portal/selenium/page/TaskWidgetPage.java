@@ -419,11 +419,11 @@ public class TaskWidgetPage extends TemplatePage {
   }
 
   public void sideStepMenuOnActionButton(int index) {
-    String actionButton =
-        String.format("[id$='%d\\:task-item\\:task-action\\:additional-options\\:task-side-steps-menu']", index);
-    waitForElementClickableThenClick($(actionButton));
+    String actionButtonId = taskWidgetId + ":task-list-scroller:" + index
+        + ":task-item:task-action:additional-options:task-side-steps-menu";
+    waitForElementClickableThenClick($(By.id(actionButtonId)));
     String actionPanel = String
-        .format("task-widget:task-list-scroller:%d:task-item:task-action:additional-options:side-steps-panel", index);
+        .format(taskWidgetId + ":task-list-scroller:%d:task-item:task-action:additional-options:side-steps-panel", index);
     waitForElementDisplayed(By.id(actionPanel), true);
   }
 
@@ -435,8 +435,9 @@ public class TaskWidgetPage extends TemplatePage {
 
   public TaskDetailsPage openTaskDetailsFromActionMenu(int index) {
     sideStepMenuOnActionButton(index);
-    String detailOptionCssSelector = "a[id$='additional-options:task-open-detail-command']";
-    waitForElementClickableThenClick(detailOptionCssSelector);
+    String detailOptionId = taskWidgetId + ":task-list-scroller:" + index
+        + ":task-item:task-action:additional-options:task-open-detail-command";
+    waitForElementClickableThenClick($(By.id(detailOptionId)));
     return new TaskDetailsPage();
   }
 
