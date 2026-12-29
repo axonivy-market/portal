@@ -354,10 +354,7 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
   
   public void openFilter() {
-    $("div#new-widget-configuration-dialog").shouldBe(Condition.appear, DEFAULT_TIMEOUT)
-    .$("button[id$=':show-filter']").shouldBe(getClickableCondition()).click();
-    $("div[id$='widget-filter-content']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    waitForElementDisplayed($("div[id$='widget-filter-content']"), isDisplayed());
+    ComplexFilterHelper.openWidgetFilter();
   }
   
   public void addFilter(String columnName, FilterOperator operator) {
@@ -369,9 +366,7 @@ public class TaskEditWidgetNewDashBoardPage extends TemplatePage {
   }
   
   public void applyFilter() {
-    $(taskEditWidgetId).shouldBe(appear, DEFAULT_TIMEOUT).$("button[id$='preview-button']")
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    $(".filter-panel-header").shouldBe(Condition.disappear, DEFAULT_TIMEOUT);
+    ComplexFilterHelper.applyWidgetFilter();
   }
   
   public void removeFilter(int index) {
