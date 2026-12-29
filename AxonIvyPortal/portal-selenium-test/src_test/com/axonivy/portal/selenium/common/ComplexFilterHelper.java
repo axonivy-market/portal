@@ -185,7 +185,7 @@ public class ComplexFilterHelper {
     var panel = SelectOneMenu.open(filterElement.$("[id$=':period-n-type-selection']"));
     panel.$$("li.ui-selectonemenu-item").findBy(Condition.exactText(String.valueOf(values[1]))).click();
     // ensure the dropdown panel fully closes, otherwise it can obscure the apply button on slower environments
-    $("div[id$=':period-n-type-selection_panel']").shouldBe(Condition.hidden, DEFAULT_TIMEOUT);
+    panel.shouldBe(Condition.hidden, DEFAULT_TIMEOUT);
   }
 
   private static void handleFilterDateCurrent(SelenideElement filterElement, Object... values) {
