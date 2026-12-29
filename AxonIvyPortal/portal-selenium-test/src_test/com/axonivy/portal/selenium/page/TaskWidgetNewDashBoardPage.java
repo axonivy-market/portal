@@ -64,8 +64,12 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
     return $$("div.widget__header").filter(text(taskWidgetName));
   }
 
+  private ElementsCollection visibleTaskNames() {
+    return $(taskWidgetId).$$("span[id$=':task-name'], span[id$=':task-name-sm']").filter(appear);
+  }
+
   private SelenideElement getTaskRow(String taskName) {
-    return getAllTasksOfTaskWidget().findBy(Condition.exactText(taskName)).closest("tr");
+    return visibleTaskNames().findBy(Condition.exactText(taskName)).closest("tr");
   }
 
   public SelenideElement getCellByRowAndColumnName(int rowIndex, String columnName) {
@@ -111,7 +115,7 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
     openFilterWidget();
     filterTaskName(name, operator);
     applyFilter();
-    countAllTasks().first().shouldHave(operator == FilterOperator.IS ? Condition.exactText(name) : text(name));
+    visibleTaskNames().first().shouldHave(operator == FilterOperator.IS ? Condition.exactText(name) : text(name));
   }
 
   public void filterTaskName(String input, FilterOperator operator) {
