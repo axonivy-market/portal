@@ -4,7 +4,6 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -737,10 +736,9 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public Integer getTaskRowIndex(String taskName) {
-    ElementsCollection taskNames = $$(".task-name-value");
-    int taskIndex = IntStream.range(0, taskNames.size()).filter(i -> taskNames.get(i).getText().equals(taskName))
-        .findFirst().getAsInt();
-    return taskIndex;
+    var row = $("[id$=':task-widget:related-tasks_data']").$$(".task-name-value")
+        .findBy(Condition.exactText(taskName)).shouldBe(appear).closest("tr");
+    return Integer.valueOf(row.getDomAttribute("data-ri"));
   }
 
   public void reserveTask(String taskName) {
@@ -762,13 +760,6 @@ public class CaseDetailsPage extends TemplatePage {
 
   public SelenideElement getTaskCustomFieldsDialog() {
     return $("div[id$='task-custom-fields-dialog']");
-  }
-
-  public int getTaskRowIndexFromDetailPage(String taskName) {
-    ElementsCollection taskNames = $$(".task-name-value");
-    int taskIndex = IntStream.range(0, taskNames.size()).filter(i -> taskNames.get(i).getText().equals(taskName))
-        .findFirst().getAsInt();
-    return taskIndex;
   }
 
   public void openRelatedTaskWorkflowEvents(int index) {
