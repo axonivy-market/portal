@@ -12,6 +12,7 @@ import com.axonivy.portal.selenium.common.Variable;
 import com.axonivy.portal.selenium.page.NewDashboardPage;
 import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
 import com.axonivy.portal.selenium.page.UserProfilePage;
+import com.codeborne.selenide.Condition;
 
 @IvyWebTest
 public class TaskDescriptionChangeTest extends BaseTest {
@@ -29,11 +30,12 @@ public class TaskDescriptionChangeTest extends BaseTest {
   public void testChangeTaskDescription() {
     login(TestAccount.ADMIN_USER);
     resizeBrowserToFullHDResolution();
-    int firstTask = 0;
-    NavigationHelper.navigateToTaskList();
+    redirectToNewDashBoard();
+    NewDashboardPage dashboard = new NewDashboardPage();
+    dashboard.assertSignedInUser(TestAccount.ADMIN_USER.getFullName());
+    dashboard.openMainMenu().selectTaskMenuItem();
     TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-
-    taskWidget.openTaskDetailsPageByAction(firstTask);
+    taskWidget.openTaskDetailsPageByAction(0);
     testChangeTaskDescription("Hello World!", "Hello World!", taskWidget);
     testChangeTaskDescription(
         "<b>HTML</b> description could contain malicious script <script>alert('Attacking')</script> but it will be sanitized.",
@@ -46,7 +48,7 @@ public class TaskDescriptionChangeTest extends BaseTest {
   private void testChangeTaskDescription(String newDescription, String shownDescriptionInDetails,
       TopMenuTaskWidgetPage taskWidgetPage) {
     taskWidgetPage.changeDescriptionOfTask(newDescription);
-    assertEquals(taskWidgetPage.getTaskDescription(), shownDescriptionInDetails);
+    taskWidgetPage.getTaskDescription().shouldHave(Condition.exactText(shownDescriptionInDetails));
   }
 
   @Test

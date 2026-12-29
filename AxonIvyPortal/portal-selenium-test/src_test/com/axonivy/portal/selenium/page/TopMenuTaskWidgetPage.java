@@ -205,11 +205,10 @@ public class TopMenuTaskWidgetPage extends TaskWidgetNewDashBoardPage {
     taskNameInput.clear();
     taskNameInput.sendKeys(description);
     waitForElementClickableThenClick("span[id$=':task-description-inplace_editor'] .ui-inplace-save");
-    waitForElementDisplayed(findElementByCssSelector("[id$='task-description-output']"), true);
   }
 
-  public String getTaskDescription() {
-    return $("[id$='task-description-output'] .task-detail-description-output").getText();
+  public SelenideElement getTaskDescription() {
+    return $("[id$='task-description-output'] .task-detail-description-output");
   }
 
   public boolean isTaskNameChangeComponentPresented(int index) {
