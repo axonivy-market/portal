@@ -44,31 +44,31 @@ public class DashboardCaseWidgetFilterTest extends BaseTest {
     redirectToNewDashBoard();
     CaseWidgetNewDashBoardPage caseWidget = newDashboardPage.selectCaseWidget(YOUR_CASES_WIDGET);
 
-    // Filter Case Name IS_NOT
+    String caseNameField = "Case name";
     caseWidget.openFilterWidget();
     caseWidget.addFilter("State", null);
     caseWidget.inputValueOnLatestFilter(FilterValueType.STATE_TYPE, "OPEN");
 
-    caseWidget.addFilter("Name", FilterOperator.IS);
+    caseWidget.addFilter(caseNameField, FilterOperator.IS);
     caseWidget.inputValueOnLatestFilter(FilterValueType.TEXT, "TestCase");
     caseWidget.applyFilter();
     caseWidget.countCases("TestCase").shouldHave(CollectionCondition.size(12));
 
     // CONTAINS
     caseWidget.openFilterWidget();
-    caseWidget.changeOperator("Name", FilterOperator.CONTAINS, "text");
+    caseWidget.changeOperator(caseNameField, FilterOperator.CONTAINS, "text");
     caseWidget.applyFilter();
     caseWidget.countCases("TestCase").shouldHave(CollectionCondition.size(12));
 
     // START_WITH
     caseWidget.openFilterWidget();
-    caseWidget.changeOperator("Name", FilterOperator.START_WITH, "text");
+    caseWidget.changeOperator(caseNameField, FilterOperator.START_WITH, "text");
     caseWidget.applyFilter();
     caseWidget.countCases("TestCase").shouldHave(CollectionCondition.size(12));
 
     // END_WITH
     caseWidget.openFilterWidget();
-    caseWidget.changeOperator("Name", FilterOperator.END_WITH, "text");
+    caseWidget.changeOperator(caseNameField, FilterOperator.END_WITH, "text");
     caseWidget.applyFilter();
     caseWidget.countCases("TestCase").shouldHave(CollectionCondition.size(12));
   }

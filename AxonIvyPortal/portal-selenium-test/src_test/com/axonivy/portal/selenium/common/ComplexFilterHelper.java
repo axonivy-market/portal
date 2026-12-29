@@ -3,6 +3,7 @@ package com.axonivy.portal.selenium.common;
 import java.time.Duration;
 import java.util.Arrays;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 
 import com.codeborne.selenide.CollectionCondition;
@@ -22,40 +23,66 @@ import com.codeborne.selenide.WebElementCondition;
 
 public class ComplexFilterHelper {
   protected final static Duration DEFAULT_TIMEOUT = WaitHelper.DEFAULT_TIMEOUT;
+  private static final String WIDGET_FILTER_DIALOG = ".widget-configuration-filter-dialog";
 
-  public static SelenideElement getNewFilter(int filterIndex) {
-    String latestFilter = String.format("div[id$=':%s:filter-component:filter-selection-panel']", filterIndex);
-    return $(".dashboard-widget-filter__main-panel").$(latestFilter).shouldBe(Condition.appear, DEFAULT_TIMEOUT);
+  public static void openWidgetFilter() {
+    $("#new-widget-configuration-dialog button[id$=':show-filter']").click();
+    $(WIDGET_FILTER_DIALOG).shouldBe(visible);
   }
 
-  public static void selectFilterColumnName(String columnName, int filterIndex) {
-    var filterElement = getNewFilter(filterIndex);
-    filterElement.$("div[id$=':filter-component:field-selection']").shouldBe(getClickableCondition()).click();
-    String columnSelection = String.format("div[id$=':%s:filter-component:field-selection_panel']", filterIndex);
-    SelenideElement selectionPanel = $(columnSelection).shouldBe(appear, DEFAULT_TIMEOUT)
-        .shouldHave(Condition.cssClass("ui-connected-overlay-enter-done"), DEFAULT_TIMEOUT);
-    selectionPanel.$$("li.ui-selectonemenu-item").filter(text(columnName)).first()
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    selectionPanel.shouldBe(disappear, DEFAULT_TIMEOUT);
-    getNewFilter(filterIndex).$("span[id$=':field-selection_label']")
-        .shouldHave(text(columnName), DEFAULT_TIMEOUT);
+  public static void applyWidgetFilter() {
+    var preview = $("#new-widget-configuration-dialog [id$=':widget-preview']");
+    var oldPreview = preview.cached();
+    var dialog = $(WIDGET_FILTER_DIALOG);
+    dialog.$("button[id$=':preview-button']").click();
+    dialog.shouldBe(disappear);
+    oldPreview.shouldNot(exist);
+    preview.$("[id$=':dashboard-tasks_head'], [id$=':dashboard-cases_head']").shouldBe(visible);
   }
 
-  public static void selectFilterOperator(FilterOperator operator, int filterIndex) {
-    var filterElement = getNewFilter(filterIndex);
-    filterElement.$("div[id$=':operator-selection']").shouldBe(appear, DEFAULT_TIMEOUT).shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    WaitHelper.waitForActionComplete(".dashboard-widget-filter__main-panel",
-        () -> $("div[id$=':operator-selection_panel'] [id$=':operator-selection_items']").$$("li")
-            .filter(text(operator.getValue())).first().click());
+  private static void selectFilterColumnName(SelenideElement row, String columnName) {
+    var previousRow = row.cached();
+    SelectOneMenu.select(row.$("div[id$=':field-selection']"), text(columnName));
+    previousRow.shouldNot(exist);
+  }
+
+  public static void changeOperator(String filterLabel, FilterOperator operator, String type) {
+    changeOperator(filterLabel, 0, operator, type);
+  }
+
+  public static void changeOperator(String filterLabel, int occurrenceIndex, FilterOperator operator, String type) {
+    var row = $$("span[id$=':field-selection_label']").filter(visible)
+        .filter(Condition.exactText(filterLabel)).get(occurrenceIndex)
+        .closest(".dashboard-widget-filter__filter-panel");
+    row.$("[id$=':" + type + "-filter-operator-panel']").shouldBe(appear);
+    selectOperator(row, operator);
+  }
+
+  private static void selectOperator(SelenideElement row, FilterOperator operator) {
+    var menu = row.$("div[id$=':operator-selection']").shouldBe(appear);
+    var label = menu.$(".ui-selectonemenu-label");
+    var expected = Condition.exactText(operator.getValue());
+    if (label.has(expected)) {
+      return;
+    }
+    boolean replacesInputs = replacesFilterInputs(row);
+    var previousMenu = menu.cached();
+    SelectOneMenu.select(menu, operator.getValue());
+    if (replacesInputs) {
+      previousMenu.shouldNot(exist);
+      label.shouldHave(expected);
+    }
+  }
+
+  private static boolean replacesFilterInputs(SelenideElement row) {
+    return row.$("[id$=':text-filter-operator-panel'], [id$=':date-filter-operator-panel'], "
+        + "[id$=':number-filter-operator-panel'], [id$=':creator-filter-operator-panel'], "
+        + "[id$=':category-filter-operator-panel'], [id$=':worker-filter-operator-panel'], "
+        + "[id$=':responsible-filter-operator-panel'], [id$=':application-filter-operator-panel']").exists();
   }
 
   public static void inputValueOnLatestFilter(FilterValueType type, Object... values) {
-    int currentIndex = filterSelectionPanels().size();
-    if (currentIndex < 1) {
-      return;
-    }
-    var filterElement = getNewFilter(currentIndex - 1);
+    var filterElement = filterSelectionPanels().last().shouldBe(appear);
     switch (type) {
       case STATE_TYPE:
         handleFilterState(filterElement, values);
@@ -99,32 +126,36 @@ public class ComplexFilterHelper {
   }
 
   private static ElementsCollection filterSelectionPanels() {
-    return $$(".dashboard-widget-filter__main-panel div[id$=':filter-component:filter-selection-panel']")
-        .shouldBe(CollectionCondition.sizeGreaterThanOrEqual(0), DEFAULT_TIMEOUT);
+    return $$(".dashboard-widget-filter__main-panel div[id$=':filter-component:filter-selection-panel']").filter(visible);
   }
 
   public static SelenideElement addFilter(String columnName, FilterOperator operator) {
     int currentIndex = filterSelectionPanels().size();
-    $("button[id$=':add-filter']").shouldBe(getClickableCondition()).click();
-    $$(".dashboard-widget-filter__main-panel div[id$=':filter-component:filter-selection-panel']")
-        .shouldBe(CollectionCondition.sizeGreaterThanOrEqual(currentIndex + 1), DEFAULT_TIMEOUT);
+    $$("button[id$=':add-filter']").findBy(visible).click();
+    var row = filterSelectionPanels().get(currentIndex).shouldBe(appear);
     // selectFilterColumnName already waits for the new filter panel to appear, no need for a global ajax wait here
-    ComplexFilterHelper.selectFilterColumnName(columnName, currentIndex);
+    selectFilterColumnName(row, columnName);
     if (operator != null) {
-      ComplexFilterHelper.selectFilterOperator(operator, currentIndex);
+      selectOperator(row, operator);
     }
-    return ComplexFilterHelper.getNewFilter(currentIndex);
+    return row;
   }
 
   private static void handleFilterState(SelenideElement filterElement, Object... values) {
-    filterElement.$("div[id$=':states']").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    for (int i = 0; i < values.length; i++) {
-      getValueOfCheckBox(String.valueOf(values[i])).shouldBe(getClickableCondition()).click();
-      WaitHelper.waitPageNoAjaxAndAnimation();
+    var states = filterElement.$("div[id$=':states']").shouldBe(Condition.clickable);
+    var panel = $(By.id(states.getDomAttribute("id") + "_panel"));
+    states.click();
+    panel.shouldBe(appear);
+    var checked = Condition.cssClass("ui-state-active");
+    for (var value : values) {
+      var box = panel.$$("li.ui-selectcheckboxmenu-item").findBy(Condition.exactText(String.valueOf(value)))
+          .$(".ui-chkbox-box").shouldBe(Condition.clickable);
+      boolean wasChecked = box.has(checked);
+      box.click();
+      box.shouldHave(wasChecked ? Condition.not(checked) : checked);
     }
-    getCloseCheckBox().shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAjaxAndAnimation();
+    panel.$(".ui-selectcheckboxmenu-close").shouldBe(Condition.clickable).click();
+    panel.shouldBe(disappear);
   }
 
   private static void handleFilterText(SelenideElement filterElement, Object... values) {
@@ -156,23 +187,14 @@ public class ComplexFilterHelper {
     numberPeriodInput.clear();
     numberPeriodInput.shouldBe(Condition.empty, DEFAULT_TIMEOUT).sendKeys(String.valueOf(values[0]));
 
-    var periodTypeSelection = $("div[id$=':period-type-panel']").shouldBe(getClickableCondition());
-    periodTypeSelection.click();
-    WaitHelper.waitPageNoAnimation();
-
-    $$("li").filter(text(String.valueOf(values[1]))).first().shouldBe(getClickableCondition(), DEFAULT_TIMEOUT)
-        .click();
+    var panel = SelectOneMenu.open(filterElement.$("[id$=':period-n-type-selection']"));
+    panel.$$("li.ui-selectonemenu-item").findBy(Condition.exactText(String.valueOf(values[1]))).click();
     // ensure the dropdown panel fully closes, otherwise it can obscure the apply button on slower environments
-    $("div[id$=':period-n-type-selection_panel']").shouldBe(Condition.hidden, DEFAULT_TIMEOUT);
+    panel.shouldBe(Condition.hidden, DEFAULT_TIMEOUT);
   }
 
   private static void handleFilterDateCurrent(SelenideElement filterElement, Object... values) {
-    var date_current = filterElement.$("[id$=':current-period-selection']").shouldBe(getClickableCondition());
-    date_current.click();
-    WaitHelper.waitPageNoAnimation();
-    var selectPanel = $("div[id$=':current-period-selection_panel']").shouldBe(appear);
-    selectPanel.$$("ul li").filter(text(String.valueOf(values[0]))).first().shouldBe(getClickableCondition())
-        .click();
+    SelectOneMenu.select(filterElement.$("[id$=':current-period-selection']"), String.valueOf(values[0]));
   }
 
   private static void handleFilterCategory(SelenideElement filterElement, Object... values) {
@@ -282,23 +304,13 @@ public class ComplexFilterHelper {
     setDateInputValue(toInput, String.valueOf(values[1]));
   }
 
-  private static SelenideElement getValueOfCheckBox(String value) {
-    return $("div.ui-selectcheckboxmenu-panel[style*='display: block']").shouldBe(appear, DEFAULT_TIMEOUT)
-        .$$("li.ui-selectcheckboxmenu-item").filter(text(value)).first().$("div.ui-chkbox-box");
-  }
-
   protected static WebElementCondition getClickableCondition() {
     return and("should be clickable", visible, exist);
   }
 
-  private static SelenideElement getCloseCheckBox() {
-    return $("div.ui-selectcheckboxmenu-panel[style*='display: block']").shouldBe(appear, DEFAULT_TIMEOUT).$("a.ui-selectcheckboxmenu-close");
-  }
-
   private static void filterCategories(SelenideElement filterEl, String... categories) {
     filterEl.$("[id$=':widget-filter-category']").shouldBe(getClickableCondition()).click();
-    WaitHelper.waitPageNoAnimation();
-    var categoriesPanel = $("[id$=':widget-filter-category-panel']").shouldBe(appear, DEFAULT_TIMEOUT);
+    var categoriesPanel = $$("[id$=':widget-filter-category-panel']").findBy(appear);
     categoriesPanel.$("[id$=':widget-category-filter-tree']").$$(".ui-chkbox").first().shouldBe(getClickableCondition())
         .click();
 

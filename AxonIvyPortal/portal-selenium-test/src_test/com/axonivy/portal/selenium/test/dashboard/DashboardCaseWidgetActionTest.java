@@ -80,7 +80,6 @@ public class DashboardCaseWidgetActionTest extends BaseTest {
     // Destroyed
     filterByCaseState("Open");
     caseWidget.destroyCase(0);
-    caseWidget.waitTableLoaded();
     assertCaseActionsByCaseState("Destroyed",
         Arrays.asList("Details", "Pin", "Process overview", "Business details", "Process Viewer"));
   }
