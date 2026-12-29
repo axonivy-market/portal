@@ -140,7 +140,6 @@ public class CaseWidgetNewDashBoardPage extends TemplatePage {
 
   public CaseEditWidgetNewDashBoardPage openEditWidget() {
     waitForElementClickableThenClick(getEditWidgetLink());
-    // The dialog moves focus to its title on open. Let it do so before opening a child panel.
     $("#new-widget-configuration-dialog input[id$=':widget-title']").shouldBe(Condition.focused);
     return new CaseEditWidgetNewDashBoardPage();
   }
@@ -254,13 +253,13 @@ public class CaseWidgetNewDashBoardPage extends TemplatePage {
 
   public void destroyCase(int caseIndex) {
     getActiveCaseActions(caseIndex).filter(text("Destroy")).first().shouldBe(getClickableCondition()).click();
-    confirmDestroy();
-  }
-
-  private void confirmDestroy() {
+    var container = getCaseWidgetHeader().$(getLoadedLocator());
+    var previousContainer = container.cached();
     var dialog = $("div[id$='destroy-case-confirmation-dialog']");
     dialog.$("button[id$='confirm-destruction-dashboard-cases']").click();
     dialog.shouldBe(disappear);
+    previousContainer.shouldNot(Condition.exist);
+    container.shouldBe(appear);
   }
 
   public SelenideElement getCreatorAvatar() {
@@ -455,10 +454,6 @@ public class CaseWidgetNewDashBoardPage extends TemplatePage {
   public boolean isEmptyMessageAppear() {
     return $("div[id$='empty-message-container'][class='empty-message-container ']").shouldBe(appear, DEFAULT_TIMEOUT)
         .isDisplayed();
-  }
-
-  public void waitTableLoaded() {
-    $(caseWidgetId).shouldBe(appear).shouldNotHave(Condition.cssClass("hidden"));
   }
 
   public boolean isExpandButtonAppear() {

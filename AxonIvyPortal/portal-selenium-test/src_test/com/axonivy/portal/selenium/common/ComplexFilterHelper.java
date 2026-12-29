@@ -23,26 +23,21 @@ import com.codeborne.selenide.WebElementCondition;
 
 public class ComplexFilterHelper {
   protected final static Duration DEFAULT_TIMEOUT = WaitHelper.DEFAULT_TIMEOUT;
+  private static final String WIDGET_FILTER_DIALOG = ".widget-configuration-filter-dialog";
 
   public static void openWidgetFilter() {
     $("#new-widget-configuration-dialog button[id$=':show-filter']").click();
-    $("[id$=':widget-filter-content']").shouldBe(visible);
+    $(WIDGET_FILTER_DIALOG).shouldBe(visible);
   }
 
   public static void applyWidgetFilter() {
-    // The dialog closes before the preview refreshes, and row counts can stay the same.
     var preview = $("#new-widget-configuration-dialog [id$=':widget-preview']");
     var oldPreview = preview.cached();
-    var dialog = $("[id$=':widget-filter-content']");
+    var dialog = $(WIDGET_FILTER_DIALOG);
     dialog.$("button[id$=':preview-button']").click();
     dialog.shouldBe(disappear);
     oldPreview.shouldNot(exist);
     preview.$("[id$=':dashboard-tasks_head'], [id$=':dashboard-cases_head']").shouldBe(visible);
-  }
-
-  private static SelenideElement filterRow(int filterIndex) {
-    String latestFilter = String.format("div[id$=':%s:filter-component:filter-selection-panel']", filterIndex);
-    return $(".dashboard-widget-filter__main-panel").$(latestFilter).shouldBe(appear);
   }
 
   private static void selectFilterColumnName(SelenideElement row, String columnName) {
@@ -52,8 +47,8 @@ public class ComplexFilterHelper {
   }
 
   public static void changeOperator(String filterLabel, FilterOperator operator, String type) {
-    var row = $("div[id$='widget-filter-content']").$$("span[id$=':field-selection_label']")
-        .findBy(text(filterLabel)).shouldBe(appear).closest(".dashboard-widget-filter__filter-panel");
+    var row = $$("span[id$=':field-selection_label']").filter(visible).findBy(Condition.exactText(filterLabel))
+        .closest(".dashboard-widget-filter__filter-panel");
     row.$("[id$=':" + type + "-filter-operator-panel']").shouldBe(appear);
     selectOperator(row, operator);
   }
@@ -126,13 +121,13 @@ public class ComplexFilterHelper {
   }
 
   private static ElementsCollection filterSelectionPanels() {
-    return $$(".dashboard-widget-filter__main-panel div[id$=':filter-component:filter-selection-panel']");
+    return $$(".dashboard-widget-filter__main-panel div[id$=':filter-component:filter-selection-panel']").filter(visible);
   }
 
   public static SelenideElement addFilter(String columnName, FilterOperator operator) {
     int currentIndex = filterSelectionPanels().size();
-    $("button[id$=':add-filter']").click();
-    var row = filterRow(currentIndex);
+    $$("button[id$=':add-filter']").findBy(visible).click();
+    var row = filterSelectionPanels().get(currentIndex).shouldBe(appear);
     // selectFilterColumnName already waits for the new filter panel to appear, no need for a global ajax wait here
     selectFilterColumnName(row, columnName);
     if (operator != null) {
