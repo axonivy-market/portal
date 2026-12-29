@@ -35,7 +35,7 @@ public class NewDashboardDetailsEditPage extends TemplatePage {
   }
 
   public WebElement addWidget() {
-    $("#add-button").click();
+    clickByJavaScript($("#add-button").shouldBe(clickable()));
     return $("#new-widget-dialog").shouldBe(appear);
   }
 

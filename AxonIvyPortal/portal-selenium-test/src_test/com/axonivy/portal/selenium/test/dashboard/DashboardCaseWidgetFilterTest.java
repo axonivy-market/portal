@@ -280,6 +280,7 @@ public class DashboardCaseWidgetFilterTest extends BaseTest {
 
   @Test
   public void testFilterNumberOnCustomFields() {
+    login(TestAccount.ADMIN_USER);
     redirectToRelativeLink(testCaseListPermission);
     CaseWidgetNewDashBoardPage caseWidget = newDashboardPage.selectCaseWidget(YOUR_CASES_WIDGET);
     addCustomFields(caseWidget, List.of("AccountNumber", "InvoiceSubtotalAmount"));
