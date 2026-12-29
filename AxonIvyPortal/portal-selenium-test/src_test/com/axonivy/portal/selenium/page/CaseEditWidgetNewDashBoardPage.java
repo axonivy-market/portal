@@ -6,7 +6,7 @@ import org.openqa.selenium.interactions.Actions;
 import com.axonivy.portal.selenium.common.ComplexFilterHelper;
 import com.axonivy.portal.selenium.common.FilterOperator;
 import com.axonivy.portal.selenium.common.FilterValueType;
-import com.axonivy.portal.selenium.common.WaitHelper;
+import com.axonivy.portal.selenium.common.SelectOneMenu;
 import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
 import static com.codeborne.selenide.Condition.appear;
@@ -20,7 +20,6 @@ import com.codeborne.selenide.SelenideElement;
 public class CaseEditWidgetNewDashBoardPage extends TemplatePage {
 
   private static final String FILTER_CASE_STATE = "State";
-  private static final String FILTER_CASE_NAME = "Case name";
 
   private String caseEditWidgetId;
 
@@ -90,10 +89,7 @@ public class CaseEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void waitPreviewTableLoaded() {
-    $(caseEditWidgetId).$("div[id$=':dashboard-cases-container']").shouldBe(appear, DEFAULT_TIMEOUT);
-    $(caseEditWidgetId).$(".case-dashboard-widget__loading-message").shouldHave(Condition.cssClass("hidden"), DEFAULT_TIMEOUT);
-    $(caseEditWidgetId).$("div[id$=':dashboard-cases-container']").shouldBe(appear, DEFAULT_TIMEOUT).shouldNotHave(Condition.cssClass("hidden"));
-    $(caseEditWidgetId).shouldBe(appear, DEFAULT_TIMEOUT).$("button[id$='preview-button']").shouldNotHave(Condition.attribute("disabled", "disabled"), DEFAULT_TIMEOUT);
+    $(caseEditWidgetId).$("[id$=':case-widget-preview:dashboard-cases_head']").shouldBe(appear);
   }
 
   public void save() {
@@ -132,12 +128,7 @@ public class CaseEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void selectFieldType(String type) {
-    getColumnManagementDialog().$("div[id$='field-type-selection'] span.ui-icon-triangle-1-s")
-        .shouldBe(Condition.appear, DEFAULT_TIMEOUT).shouldBe(Condition.enabled, DEFAULT_TIMEOUT).click();
-    WaitHelper.waitPageNoAnimation();
-    clickByJavaScript(
-        $("div[id$='column-management-form:field-type-selection_panel'] li[data-label='" + type + "']")
-            .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT));
+    SelectOneMenu.select(getColumnManagementDialog().$("div[id$='field-type-selection']"), type);
   }
 
   public void removeAddedField(String field) {
@@ -150,23 +141,26 @@ public class CaseEditWidgetNewDashBoardPage extends TemplatePage {
     return getColumnManagementDialog().$("tbody td.js-column-field-" + field + " a").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
+  private SelenideElement openCustomFieldPanel() {
+    getCustomFieldSelection().shouldBe(Condition.clickable).click();
+    var panel = $("span[id$='column-management-form:custom-field-selection_panel']").shouldBe(appear);
+    panel.$(".ui-autocomplete-item, .ui-autocomplete-empty-message").shouldBe(appear);
+    return panel;
+  }
+
   public SelenideElement getCustomField(String field) {
-    getCustomFieldSelection().click();
-    SelenideElement customFieldPanel = $("span[id$='column-management-form:custom-field-selection_panel']")
-        .shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAnimation();
+    var customFieldPanel = openCustomFieldPanel();
     return customFieldPanel.$("li[data-item-value='" + field + "']");
   }
 
   public String addFirstCustomField() {
     selectCustomType();
-    getCustomFieldSelection().click();
-    SelenideElement customFieldPanel = $("span[id$='column-management-form:custom-field-selection_panel']");
-    customFieldPanel.shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAnimation();
+    var customFieldPanel = openCustomFieldPanel();
     SelenideElement firstFieldElement = customFieldPanel.$("li").shouldBe(getClickableCondition());
     String field = firstFieldElement.getText();
     firstFieldElement.click();
+    customFieldPanel.shouldBe(disappear);
+    getFieldDisplayName().shouldNotBe(Condition.empty);
 
     getColumnManagementDialog().$("button[id$='field-add-btn']").click();
 
@@ -176,14 +170,13 @@ public class CaseEditWidgetNewDashBoardPage extends TemplatePage {
 
   public String addCustomColumnByName(String columnName) {
     selectCustomType();
-    getCustomFieldSelection().click();
-    $("span[id$='column-management-form:custom-field-selection_panel']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAnimation();
-    SelenideElement result = $("span[id$='column-management-form:custom-field-selection_panel']").$$("li")
+    var customFieldPanel = openCustomFieldPanel();
+    SelenideElement result = customFieldPanel.$$("li")
         .filter(Condition.text(columnName)).first().shouldBe(getClickableCondition());
     String field = result.getText();
     result.click();
-    $("input[id$=':field-display-name'").shouldNot(Condition.empty, DEFAULT_TIMEOUT);
+    customFieldPanel.shouldBe(disappear);
+    getFieldDisplayName().shouldNotBe(Condition.empty);
 
     getColumnManagementDialog().$("button[id$='field-add-btn']").click();
     getAddedFieldRemoveLink(field).shouldBe(Condition.appear, DEFAULT_TIMEOUT);
@@ -197,24 +190,18 @@ public class CaseEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public SelenideElement getStandardField(String field) {
-    getStandardFieldSelection().click();
-    SelenideElement standardFieldPanel = $("div[id$='column-management-form:standard-field-selection_panel']");
-    standardFieldPanel.shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAnimation();
+    var standardFieldPanel = SelectOneMenu.open(getStandardFieldSelection());
     return standardFieldPanel.$("li[data-label='" + field + "']");
   }
 
   public String addFirstStandardField() {
-    getStandardFieldSelection().click();
-    SelenideElement standardFieldPanel = $("div[id$='column-management-form:standard-field-selection_panel']");
-    standardFieldPanel.shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAnimation();
+    var standardFieldPanel = SelectOneMenu.open(getStandardFieldSelection());
     SelenideElement firstFieldElement = standardFieldPanel.$("li").shouldBe(getClickableCondition());
     String field = firstFieldElement.getText();
     firstFieldElement.click();
 
-    getFieldDisplayName().clear();
-    getFieldDisplayName().sendKeys(field);
+    standardFieldPanel.shouldBe(disappear);
+    getFieldDisplayName().shouldNotBe(Condition.empty).setValue(field);
 
     getColumnManagementDialog().$("button[id$='field-add-btn']").click();
 
@@ -228,9 +215,7 @@ public class CaseEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   private SelenideElement getStandardFieldSelection() {
-    getColumnManagementDialog().$("div[id$='standard-field-selection'] .ui-selectonemenu-trigger")
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT);
-    return getColumnManagementDialog().$("div[id$='standard-field-selection'] .ui-selectonemenu-trigger");
+    return getColumnManagementDialog().$("div[id$='standard-field-selection']");
   }
 
   private SelenideElement getFieldDisplayName() {
@@ -282,9 +267,7 @@ public class CaseEditWidgetNewDashBoardPage extends TemplatePage {
   }
 
   public void closeFilter() {
-    $("button[id$=':preview-button']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    $("div[id$=':widget-filter-content']").shouldBe(disappear, DEFAULT_TIMEOUT);
-    waitPreviewTableLoaded();
+    applyFilter();
   }
 
   public void removeFilter(int index) {
@@ -307,14 +290,12 @@ public class CaseEditWidgetNewDashBoardPage extends TemplatePage {
 
   public void addCustomField(String fieldName) {
     selectCustomType();
-    getCustomFieldSelection().click();
-    SelenideElement customFieldPanel = $("span[id$='column-management-form:custom-field-selection_panel']");
-    customFieldPanel.shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    WaitHelper.waitPageNoAnimation();
+    var customFieldPanel = openCustomFieldPanel();
     SelenideElement fieldElement =
         customFieldPanel.$$("li").filter(text(fieldName)).first().scrollIntoCenter().shouldBe(getClickableCondition());
-    fieldElement.getAttribute(FILTER_CASE_NAME);
     fieldElement.click();
+    customFieldPanel.shouldBe(disappear);
+    getFieldDisplayName().shouldNotBe(Condition.empty);
     getColumnManagementDialog().$("button[id$='field-add-btn']").click();
   }
 
