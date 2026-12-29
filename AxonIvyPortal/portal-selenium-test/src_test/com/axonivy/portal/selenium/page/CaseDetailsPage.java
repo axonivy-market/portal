@@ -590,7 +590,7 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void switchToEditMode() {
-    getSwitchToEditModeButton().click();
+    Selenide.actions().click(getSwitchToEditModeButton().shouldBe(Condition.clickable)).perform();
     assertLayoutEditable();
   }
 
