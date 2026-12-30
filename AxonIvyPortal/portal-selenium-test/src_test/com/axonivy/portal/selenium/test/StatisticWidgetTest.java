@@ -138,31 +138,13 @@ public class StatisticWidgetTest extends BaseTest {
     statisticConfigurationPage.autoRefeshToggleVisible();
     statisticConfigurationPage.hideLabelVisible();
 
-    // Configure for Filter
-    statisticConfigurationPage.changeChartType("Number");
-    // Change to State
-    statisticConfigurationPage.changeGroupBy("State");
-
-    // Filter State
-    statisticConfigurationPage.addFilter("State", null);
-    statisticConfigurationPage.inputValueOnLatestFilter(FilterValueType.STATE_TYPE, "OPEN");
-    statisticConfigurationPage.clickGeneratePreviewChart();
-    assertEquals(statisticConfigurationPage.getPreviewChartNumberLabel(), "Open");
-    assertTrue(statisticConfigurationPage.getPreviewChartNumberValue() == 13);
-
-    // Filter Category
-    statisticConfigurationPage.addFilter("Category", null);
-    statisticConfigurationPage.inputValueOnLatestFilter(FilterValueType.CATEGORY_TYPE, "TestCase11");
-    statisticConfigurationPage.clickGeneratePreviewChart();
-    assertEquals(statisticConfigurationPage.getPreviewChartNumberLabel(), "Open");
-    assertTrue(statisticConfigurationPage.getPreviewChartNumberValue() == 1);
-
+    verifyOpenItemsByCategory(statisticConfigurationPage);
     statisticConfigurationPage.clickCreateStatisticChart();
 
     // Add Custom statistic widget
     configurationPage.clickOnAddWidgetButton();
     StatisticWidgetNewDashboardPage openCasesWidget = configurationPage.addNewStatisticWidget("Custom statistic chart CASE");
-    openCasesWidget.getAllChartLabels().first().text().equals("Open");
+    openCasesWidget.numberForState("Open").shouldHave(Condition.exactText("1"));
     openCasesWidget.getAllChartNumbers().shouldHave(CollectionCondition.size(1));
   }
 
@@ -257,31 +239,28 @@ public class StatisticWidgetTest extends BaseTest {
     statisticConfigurationPage.autoRefeshToggleVisible();
     statisticConfigurationPage.hideLabelVisible();
 
-    // Configure for Filter
-    statisticConfigurationPage.changeChartType("Number");
-    statisticConfigurationPage.changeGroupBy("State");
-
-    // Filter State
-    statisticConfigurationPage.addFilter("State", null);
-    statisticConfigurationPage.inputValueOnLatestFilter(FilterValueType.STATE_TYPE, "OPEN");
-    statisticConfigurationPage.clickGeneratePreviewChart();
-    assertEquals(statisticConfigurationPage.getPreviewChartNumberLabel(), "Open");
-    assertTrue(statisticConfigurationPage.getPreviewChartNumberValue() == 14);
-
-    // Filter Category
-    statisticConfigurationPage.addFilter("Category", null);
-    statisticConfigurationPage.inputValueOnLatestFilter(FilterValueType.CATEGORY_TYPE, "TestCase11");
-    statisticConfigurationPage.clickGeneratePreviewChart();
-    assertEquals(statisticConfigurationPage.getPreviewChartNumberLabel(), "Open");
-    assertTrue(statisticConfigurationPage.getPreviewChartNumberValue() == 1);
-
+    verifyOpenItemsByCategory(statisticConfigurationPage);
     statisticConfigurationPage.clickCreateStatisticChart();
 
     // Add Custom statistic widget
     configurationPage.clickOnAddWidgetButton();
     StatisticWidgetNewDashboardPage openTasksWidget = configurationPage.addNewStatisticWidget("Custom statistic chart TASK");
-    openTasksWidget.getAllChartLabels().first().text().equals("Open");
+    openTasksWidget.numberForState("Open").shouldHave(Condition.exactText("1"));
     openTasksWidget.getAllChartNumbers().shouldHave(CollectionCondition.size(1));
+  }
+
+  private void verifyOpenItemsByCategory(StatisticConfigurationPage chart) {
+    chart.addFilter("State", null);
+    chart.inputValueOnLatestFilter(FilterValueType.STATE_TYPE, "OPEN");
+    chart.addFilter("Category", FilterOperator.CONTAINS);
+    chart.inputValueOnLatestFilter(FilterValueType.TEXT, "TestCase");
+    chart.clickGeneratePreviewChart();
+    chart.previewNumberForState("Open").shouldHave(Condition.exactText("12"));
+
+    chart.changeOperator("Category", FilterOperator.IN, "category");
+    chart.inputValueOnLatestFilter(FilterValueType.CATEGORY_TYPE, "TestCase11");
+    chart.clickGeneratePreviewChart();
+    chart.previewNumberForState("Open").shouldHave(Condition.exactText("1"));
   }
 
   @Test
