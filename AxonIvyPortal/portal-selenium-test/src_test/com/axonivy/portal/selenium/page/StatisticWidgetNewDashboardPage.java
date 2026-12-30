@@ -40,8 +40,12 @@ public class StatisticWidgetNewDashboardPage extends TemplatePage {
     this.widgetName = widgetName;
   }
 
+  private SelenideElement chartPanel() {
+    return $(".card-widget-panel[aria-label='" + widgetName + "']");
+  }
+
   public SelenideElement numberForState(String state) {
-    return $(".card-widget-panel[aria-label='" + widgetName + "']").$$(".chart-label-container")
+    return chartPanel().$$(".chart-label-container")
         .findBy(Condition.exactText(state)).closest(".chart-content-card").$("span.card-number");
   }
 
@@ -58,7 +62,7 @@ public class StatisticWidgetNewDashboardPage extends TemplatePage {
   }
   
   public ElementsCollection getAllChartNumbers() {
-    return $(widgetId).$$("div.chart-content-card > div.chart-number-container > span.card-number");
+    return chartPanel().$$("div.chart-content-card > div.chart-number-container > span.card-number");
   }
   
   public boolean isEmptyMessageAppear() {
