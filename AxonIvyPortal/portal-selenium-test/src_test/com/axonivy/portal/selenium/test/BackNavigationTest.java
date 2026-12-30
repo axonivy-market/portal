@@ -100,8 +100,10 @@ public class BackNavigationTest extends BaseTest {
   public void testFinishTaskFromGlobalSearchDetailsReturnsToSearchResults() {
     createTestingTasks();
     redirectToNewDashBoard();
-    SearchResultPage searchResultPage =
-        new NewDashboardPage().getGlobalSearch().inputSearchKeyword(DASHBOARD_TASK_NAME);
+    NewDashboardPage dashboard = new NewDashboardPage();
+    dashboard.getTaskWidgetTable().shouldHave(text(DASHBOARD_TASK_NAME));
+    SearchResultPage searchResultPage = dashboard.getGlobalSearch().inputSearchKeyword(DASHBOARD_TASK_NAME);
+    searchResultPage.waitForFirstTabFinishedLoading();
     searchResultPage.openTaskTab();
     taskDetailsPage = searchResultPage.openTaskDetails(DASHBOARD_TASK_NAME);
     finishTaskFromDetails(taskDetailsPage, DASHBOARD_TASK_NAME);
