@@ -235,8 +235,7 @@ public abstract class TemplatePage extends AbstractPage {
   protected void typeIntoTaskField(SelenideElement field, String value) {
     field.shouldBe(editable).scrollIntoCenter();
     actions().click(field).perform();
-    field.shouldBe(Condition.focused);
-    actions().sendKeys(value).perform();
+    field.shouldBe(Condition.focused).sendKeys(value);
     field.shouldHave(Condition.exactValue(value));
   }
 
