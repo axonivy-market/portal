@@ -138,7 +138,7 @@ public class StatisticWidgetTest extends BaseTest {
     statisticConfigurationPage.autoRefeshToggleVisible();
     statisticConfigurationPage.hideLabelVisible();
 
-    verifyOpenItemsByCategory(statisticConfigurationPage);
+    verifyOpenItemsByCategory(statisticConfigurationPage, "CaseGroup");
     statisticConfigurationPage.clickCreateStatisticChart();
 
     // Add Custom statistic widget
@@ -239,7 +239,7 @@ public class StatisticWidgetTest extends BaseTest {
     statisticConfigurationPage.autoRefeshToggleVisible();
     statisticConfigurationPage.hideLabelVisible();
 
-    verifyOpenItemsByCategory(statisticConfigurationPage);
+    verifyOpenItemsByCategory(statisticConfigurationPage, "TaskGroup");
     statisticConfigurationPage.clickCreateStatisticChart();
 
     // Add Custom statistic widget
@@ -249,15 +249,14 @@ public class StatisticWidgetTest extends BaseTest {
     openTasksWidget.getAllChartNumbers().shouldHave(CollectionCondition.size(1));
   }
 
-  private void verifyOpenItemsByCategory(StatisticConfigurationPage chart) {
+  private void verifyOpenItemsByCategory(StatisticConfigurationPage chart, String categoryGroup) {
     chart.addFilter("State", null);
     chart.inputValueOnLatestFilter(FilterValueType.STATE_TYPE, "OPEN");
-    chart.addFilter("Category", FilterOperator.CONTAINS);
-    chart.inputValueOnLatestFilter(FilterValueType.TEXT, "TestCase");
+    chart.addFilter("Category", FilterOperator.IN);
+    chart.inputValueOnLatestFilter(FilterValueType.CATEGORY_TYPE, categoryGroup);
     chart.clickGeneratePreviewChart();
     chart.previewNumberForState("Open").shouldHave(Condition.exactText("12"));
 
-    chart.changeOperator("Category", FilterOperator.IN, "category");
     chart.inputValueOnLatestFilter(FilterValueType.CATEGORY_TYPE, "TestCase11");
     chart.clickGeneratePreviewChart();
     chart.previewNumberForState("Open").shouldHave(Condition.exactText("1"));
