@@ -878,10 +878,26 @@ function labelInplaceEditorButtons() {
   });
 }
 
+function labelSelectionCheckboxes() {
+  $('.ui-selection-column [role="checkbox"]').each((index, checkbox) => {
+    let $checkbox = $(checkbox);
+    if ($checkbox.attr('aria-label') && $checkbox.attr('aria-label').trim()) {
+      return;
+    }
+    let $row = $checkbox.closest('tr');
+    let label = $row.find('td:not(.ui-selection-column)').first().text().trim();
+    if (!label) {
+      label = $checkbox.closest('th').length ? 'Select all' : 'Select row';
+    }
+    $checkbox.attr('aria-label', label);
+  });
+}
+
 function fixDynamicContentAccessibility() {
   labelInplaceEditorButtons();
   applyAccessibleNameToInputs();
   fixSelectOneButtonAccessibility();
+  labelSelectionCheckboxes();
 }
 
 /**

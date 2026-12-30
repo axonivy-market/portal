@@ -9,6 +9,7 @@ import com.axonivy.portal.selenium.common.BaseTest;
 import com.axonivy.portal.selenium.common.FileHelper;
 import com.axonivy.portal.selenium.common.TestAccount;
 import com.axonivy.portal.selenium.common.Variable;
+import com.axonivy.portal.selenium.common.WaitHelper;
 import com.axonivy.portal.selenium.page.CaseDetailsPage;
 import com.axonivy.portal.selenium.page.CaseWidgetNewDashBoardPage;
 import com.axonivy.portal.selenium.page.MainMenuPage;
@@ -64,7 +65,9 @@ public class TaskCaseDetailAccessibilityTest extends BaseTest{
     AccessibilityHelpers.makeElementA11yReport(taskDetailsPage.openDestroyDialog(), "destroy-dialog");
     taskDetailsPage.closeDestroyDialog();
 
-    AccessibilityHelpers.makeElementA11yReport(taskDetailsPage.openDelegateDialog(), "delegate-dialog");
+    var delegateDialog = taskDetailsPage.openDelegateDialog();
+    WaitHelper.waitPageNoAnimation();
+    AccessibilityHelpers.makeElementA11yReport(delegateDialog, "delegate-dialog");
     // taskDetailsPage.closeDelegateDialog();
   }
 

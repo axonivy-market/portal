@@ -1,6 +1,6 @@
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets"
   xmlns:cc="jakarta.faces.composite" xmlns:ic="http://ivyteam.ch/jsf/component" xmlns:p="primefaces" xmlns:pe="primefaces.extensions"
-  xmlns:c="jakarta.tags.core" xmlns:jsf="jakarta.faces">
+  xmlns:c="jakarta.tags.core" xmlns:jsf="jakarta.faces" xmlns:pt="jakarta.faces.passthrough">
 
 <cc:interface componentType="IvyComponent">
   <cc:attribute name="case" type="ch.ivyteam.ivy.workflow.ICase" />
@@ -36,7 +36,8 @@
               <p:ajax event="save" listener="#{caseDetailsBean.updateCaseDescription(case)}" update="#{cc.attrs.descriptionComponentToUpdate} case-description-form" />
               <p:ajax event="cancel" update="case-description-form" process="@none" />
               <p:inputTextarea id="case-description-input" cols="250" rows="5" styleClass="case-detail-description-input"
-                value="#{caseDetailsBean.caseDetailsDescription}" autoResize="false" />
+                value="#{caseDetailsBean.caseDetailsDescription}" autoResize="false"
+                pt:aria-label="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/description')}" />
             </p:inplace>
             <h:panelGroup id="case-description-output"
               styleClass="case-description-output js-case-description-output">
