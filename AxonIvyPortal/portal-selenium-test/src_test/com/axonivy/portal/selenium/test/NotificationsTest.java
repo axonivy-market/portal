@@ -30,6 +30,7 @@ public class NotificationsTest extends BaseTest {
     homepage.openNotificationsPanel();
     homepage.getNotificationItems().shouldHave(CollectionCondition.sizeGreaterThanOrEqual(12));
     redirectToRelativeLink(BaseTest.PORTAL_HOME_PAGE_URL);
+    homepage = new NewDashboardPage();
     int newBadge = homepage.getNotificationsBadge();
     assertEquals(newBadge - oldBadge >= 0, true);
 

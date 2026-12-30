@@ -967,7 +967,7 @@ public class NewDashboardPage extends TemplatePage {
 
   public void openNotificationsPanel() {
     waitForGlobalGrowlDisappear();
-    $("#open-notifications-panel").shouldBe(Condition.clickable).click();
+    $("#open-notifications-panel").shouldBe(Condition.clickable).pressEnter();
     $(".notifications-container-content").shouldBe(appear);
   }
 
