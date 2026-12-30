@@ -879,17 +879,26 @@ function labelInplaceEditorButtons() {
 }
 
 function labelSelectionCheckboxes() {
+  const body = document.body;
+  const selectAllLabel = body && body.dataset.selectAllLabel;
+  const selectRowLabel = body && body.dataset.selectRowLabel;
+
   $('.ui-selection-column [role="checkbox"]').each((index, checkbox) => {
     let $checkbox = $(checkbox);
     if ($checkbox.attr('aria-label') && $checkbox.attr('aria-label').trim()) {
       return;
     }
     let $row = $checkbox.closest('tr');
-    let label = $row.find('td:not(.ui-selection-column)').first().text().trim();
+    let $firstCell = $row.find('td:not(.ui-selection-column)').first();
+    let label = $firstCell.length
+      ? $firstCell.clone().children('.ui-column-title').remove().end().text().trim()
+      : '';
     if (!label) {
-      label = $checkbox.closest('th').length ? 'Select all' : 'Select row';
+      label = $checkbox.closest('th').length ? selectAllLabel : selectRowLabel;
     }
-    $checkbox.attr('aria-label', label);
+    if (label) {
+      $checkbox.attr('aria-label', label);
+    }
   });
 }
 
