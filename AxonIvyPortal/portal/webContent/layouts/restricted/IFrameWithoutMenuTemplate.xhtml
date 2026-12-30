@@ -5,7 +5,8 @@
   xmlns:ui="jakarta.faces.facelets"
   xmlns:p="primefaces"
   xmlns:c="jakarta.tags.core"
-  xmlns:ic="http://ivyteam.ch/jsf/component">
+  xmlns:ic="http://ivyteam.ch/jsf/component"
+  xmlns:pt="jakarta.faces.passthrough">
 <h:head>
   <f:facet name="first">
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -43,7 +44,9 @@
   <h:outputScript name="portal.js" library="js" rendered="#{loadPortalScript}" />
 </h:head>
 
-<h:body styleClass="iframe-body">
+<h:body styleClass="iframe-body"
+  pt:data-select-all-label="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/selectAll')}"
+  pt:data-select-row-label="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/select')}">
   <h:panelGroup layout="block" styleClass="layout-main js-layout-main portal-layout-container">
     <!-- layoutContentStyleClass: java.lang.String -->
     <div id="main-area-panel"
