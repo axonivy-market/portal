@@ -53,21 +53,11 @@ public class UploadDocumentTest extends BaseTest {
     casePage = menuPage.openCaseList();
 
     caseDetailsPage = casePage.openDetailsCase("Leave Request");
-    caseDetailsPage.openAddDocumentDialogAndUploadDocument(FileHelper.getAbsolutePathToTestFile("test-with-macro.doc"));
-    caseDetailsPage
-        .checkUploadDocumentErrorContent("This file is not allowed to upload because it contains some script!");
-    caseDetailsPage.closeUploadDocumentDialog();
-
-    caseDetailsPage.openAddDocumentDialogAndUploadDocument(FileHelper.getAbsolutePathToTestFile("test-with-macro.xls"));
-    caseDetailsPage
-        .checkUploadDocumentErrorContent("This file is not allowed to upload because it contains some script!");
-    caseDetailsPage.closeUploadDocumentDialog();
-
-    caseDetailsPage
-        .openAddDocumentDialogAndUploadDocument(FileHelper.getAbsolutePathToTestFile("test-no-files-with-js.pdf"));
-    caseDetailsPage
-        .checkUploadDocumentErrorContent("This file is not allowed to upload because it contains some script!");
-    caseDetailsPage.closeUploadDocumentDialog();
+    for (String file : new String[] { "test-with-macro.doc", "test-with-macro.xls", "test-no-files-with-js.pdf" }) {
+      caseDetailsPage.openAddDocumentDialogAndUploadDocument(FileHelper.getAbsolutePathToTestFile(file));
+      caseDetailsPage.checkUploadDocumentErrorContent("File contains potentially malicious content and cannot be uploaded!");
+      caseDetailsPage.closeUploadDocumentDialog();
+    }
   }
 
   @Test
