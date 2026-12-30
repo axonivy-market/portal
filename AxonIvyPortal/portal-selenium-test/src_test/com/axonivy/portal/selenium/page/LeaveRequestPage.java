@@ -53,8 +53,7 @@ public class LeaveRequestPage extends TaskTemplateIFramePage {
   }
 
   public void enterApproverComment(String approverComment) {
-    $(By.id("leave-request:approver-comment")).setValue(approverComment)
-        .shouldHave(Condition.exactValue(approverComment));
+    typeIntoTaskField($(By.id("leave-request:approver-comment")), approverComment);
   }
 
   public NewDashboardPage clickApproveBtn() {

@@ -92,13 +92,9 @@ public class StatisticConfigurationPage extends TemplatePage {
     return $$("select[id$='config-form:kpi-aggregation-method_input'] option");
   }
 
-  public String getPreviewChartNumberLabel() {
-    return $("div[id$='config-form:stat-chart-widget__content']").shouldBe(Condition.appear, DEFAULT_TIMEOUT).$$("div.chart-content-card > div.chart-label-container").first().text();
-  }
-
-  public double getPreviewChartNumberValue() {
-    String numberStr = $("div[id$='config-form:stat-chart-widget__content']").shouldBe(Condition.appear, DEFAULT_TIMEOUT).$$("div.chart-content-card > div.chart-number-container").first().text();
-    return Double.parseDouble(numberStr);
+  public SelenideElement previewNumberForState(String state) {
+    return $("div[id$='config-form:stat-chart-widget__content']").$$(".chart-label-container")
+        .findBy(Condition.exactText(state)).closest(".chart-content-card").$("span.card-number");
   }
 
   public void backgroundColorVisible() {

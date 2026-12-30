@@ -497,6 +497,17 @@ public class TaskDetailsPage extends TemplatePage {
     $("div[id$='destroy-task-confirmation-dialog']").shouldBe(disappear, DEFAULT_TIMEOUT);
   }
 
+  public void delegateToRole(String role) {
+    var dialog = openDelegateDialog();
+    dialog.$("label[for$=':activator-type-select:1']").click();
+    dialog.$("input[id$='group-activator-select_input']").setValue(role);
+    $("[id$='group-activator-select_panel']").$$(".ui-autocomplete-item")
+        .findBy(Condition.attribute("data-item-label", role)).click();
+    dialog.$("button[id$='proceed-task-delegate-command']").shouldBe(Condition.clickable).click();
+    dialog.shouldBe(disappear);
+    $(".task-general-info-responsibles").shouldHave(text(role));
+  }
+
   public SelenideElement openDelegateDialog() {
     openActionPanel();
     clickOnDelegateTaskLink();

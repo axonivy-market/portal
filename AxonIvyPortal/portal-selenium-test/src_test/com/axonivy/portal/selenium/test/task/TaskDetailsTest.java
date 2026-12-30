@@ -187,24 +187,13 @@ public class TaskDetailsTest extends BaseTest {
     createTestingTasks();
     redirectToNewDashBoard();
     NavigationHelper.navigateToTaskList();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-    taskWidget.expand().shouldHave(sizeGreaterThanOrEqual(1), DEFAULT_TIMEOUT);
-    String taskName = taskWidget.getNameOfTaskAt(0);
-
-    taskWidget.clickOnTaskActionLink(0);
-    taskWidget.clickTaskAction(0, "Delegate");
-    taskWidget.waitForTaskDelegateDialogContent();
-    taskWidget.selectDelegateResponsible("Backend Developer", true);
-
-    TaskDetailsPage taskDetailsPage = taskWidget.openDashboardTaskDetails(taskName);
-    taskDetailsPage.getUsersOfRoleButton().shouldBe(Condition.appear, DEFAULT_TIMEOUT).click();
-    taskDetailsPage.getUsersOfRoleOverlay().shouldBe(Condition.appear, DEFAULT_TIMEOUT);
-    taskDetailsPage.getUsersOfRoleUsers().shouldHave(size(2), DEFAULT_TIMEOUT)
-        .shouldHave(texts("Backend Developer 1", "Backend Developer 2"), DEFAULT_TIMEOUT);
+    TaskDetailsPage taskDetailsPage = new TopMenuTaskWidgetPage().openDashboardTaskDetails("Maternity Leave Request");
+    taskDetailsPage.delegateToRole("Backend Developer");
+    taskDetailsPage.getUsersOfRoleButton().shouldBe(Condition.visible).click();
+    taskDetailsPage.getUsersOfRoleUsers().shouldHave(size(2), texts("Backend Developer 1", "Backend Developer 2"));
 
     taskDetailsPage.filterUsersOfRole("1");
-    taskDetailsPage.getUsersOfRoleUsers().shouldHave(size(1), DEFAULT_TIMEOUT)
-        .shouldHave(texts("Backend Developer 1"), DEFAULT_TIMEOUT);
+    taskDetailsPage.getUsersOfRoleUsers().shouldHave(size(1), texts("Backend Developer 1"));
   }
 
   @Test
