@@ -965,13 +965,14 @@ public class CaseDetailsPage extends TemplatePage {
         .shouldBe(clickable(), DEFAULT_TIMEOUT).click();
   }
 
-  public boolean checkUploadDocumentErrorContent(String error) {
-    return $("div[id$='upload-messages']").shouldBe(appear, DEFAULT_TIMEOUT).is(Condition.text(error));
+  public void checkUploadDocumentErrorContent(String error) {
+    $("[id$=':upload-messages']").shouldBe(appear).shouldHave(Condition.text(error));
   }
 
   public void closeUploadDocumentDialog() {
-    $("button[id$='document-upload-close-command']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    $("[id$='document:document-upload-dialog']").shouldBe(disappear, DEFAULT_TIMEOUT);
+    var dialog = $("[id$='document:document-upload-dialog']").shouldBe(appear).cached();
+    dialog.$("button[id$=':document-upload-close-command']").shouldBe(Condition.clickable).click();
+    dialog.shouldNot(exist);
   }
 
   public ElementsCollection findDocumentItemInCaseDetailsDocumentTable() {
