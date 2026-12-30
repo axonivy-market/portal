@@ -1,0 +1,18 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "CreateTestTaskData",
+  "namespace" : "com.axonivy.portal",
+  "fields" : [ {
+      "name" : "name",
+      "type" : "String",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "category",
+      "type" : "String",
+      "modifiers" : [ "PERSISTENT" ]
+    }, {
+      "name" : "responsible",
+      "type" : "String",
+      "modifiers" : [ "PERSISTENT" ]
+    } ]
+}

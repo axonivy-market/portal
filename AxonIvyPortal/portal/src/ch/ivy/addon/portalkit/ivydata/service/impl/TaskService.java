@@ -122,7 +122,7 @@ public class TaskService {
     });
   }
   
-  private PriorityStatistic createPriorityStatistic(Recordset recordSet) {
+  protected PriorityStatistic createPriorityStatistic(Recordset recordSet) {
     PriorityStatistic priorityStatistic = new PriorityStatistic();
     if (recordSet != null) {
       recordSet.getRecords().forEach(record -> {
@@ -165,7 +165,7 @@ public class TaskService {
     });
   }
 
-  private TaskStateStatistic createTaskBusinessStateStatistic(Recordset recordSet) {
+  protected TaskStateStatistic createTaskBusinessStateStatistic(Recordset recordSet) {
     TaskStateStatistic taskStateStatistic = new TaskStateStatistic();
     taskStateStatistic.setNumberOfTasksByState(new HashMap<>());
     if (recordSet != null) {
@@ -189,7 +189,7 @@ public class TaskService {
     });
   }
 
-  private ExpiryStatistic createExpiryStatistic(List<ITask> tasks) {
+  protected ExpiryStatistic createExpiryStatistic(List<ITask> tasks) {
     ExpiryStatistic expiryStatistic = new ExpiryStatistic();
     long numberOfTasksExpiredToday = 0L;
     long numberOfTasksExpiredThisWeek = 0L;
@@ -208,7 +208,7 @@ public class TaskService {
     return expiryStatistic;
   }
 
-  private TaskQuery extendQueryWithUserHasPermissionToSee(
+  protected TaskQuery extendQueryWithUserHasPermissionToSee(
         TaskSearchCriteria criteria) {
     TaskQuery cloneQuery = criteria.createQuery();
 
@@ -229,7 +229,7 @@ public class TaskService {
     return currentUserIsInvolved;
   }
 
-  private TaskQuery extendQueryWithInvolvedUser(TaskSearchCriteria criteria) {
+  protected TaskQuery extendQueryWithInvolvedUser(TaskSearchCriteria criteria) {
     TaskQuery clonedQuery = criteria.createQuery();
 
     if (criteria.isFilterTasksByCurrentCaseOwner() && GlobalSettingService.getInstance().isCaseOwnerEnabled()) {
@@ -247,7 +247,7 @@ public class TaskService {
     return clonedQuery;
   }
   
-  private TaskQuery extendQueryWithUserCanWorkOn(TaskSearchCriteria criteria) {
+  protected TaskQuery extendQueryWithUserCanWorkOn(TaskSearchCriteria criteria) {
     TaskQuery finalQuery = criteria.createQuery();
     if (!criteria.isAdminQuery()) {
       finalQuery.where().and().currentUserCanWorkOn();
@@ -311,7 +311,7 @@ public class TaskService {
     return findTaskByUUID(uuid) != null;
   }
 
-  private TaskQuery queryForStates(EnumSet<TaskState> states) {
+  protected TaskQuery queryForStates(EnumSet<TaskState> states) {
     TaskQuery taskQuery = TaskQuery.create();
     for (TaskState state : states) {
       taskQuery.where().or().state().isEqual(state);
