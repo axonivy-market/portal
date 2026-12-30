@@ -23,7 +23,6 @@ import com.axonivy.portal.selenium.page.SearchResultPage;
 import com.axonivy.portal.selenium.page.TaskDetailsPage;
 import com.axonivy.portal.selenium.page.TaskIFrameTemplatePage;
 import com.axonivy.portal.selenium.page.TaskWidgetNewDashBoardPage;
-import com.axonivy.portal.selenium.page.TaskWidgetPage;
 import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
 
 
@@ -104,10 +103,7 @@ public class BackNavigationTest extends BaseTest {
     SearchResultPage searchResultPage =
         new NewDashboardPage().getGlobalSearch().inputSearchKeyword(DASHBOARD_TASK_NAME);
     searchResultPage.openTaskTab();
-    assertEquals(DASHBOARD_TASK_NAME, searchResultPage.getTaskResult(0));
-
-    TaskWidgetPage taskWidget = new TaskWidgetPage("search-results-tabview:task-results");
-    taskDetailsPage = taskWidget.openTaskDetailsFromActionMenu(0);
+    taskDetailsPage = searchResultPage.openTaskDetails(DASHBOARD_TASK_NAME);
     finishTaskFromDetails(taskDetailsPage, DASHBOARD_TASK_NAME);
 
     searchResultPage = new SearchResultPage();

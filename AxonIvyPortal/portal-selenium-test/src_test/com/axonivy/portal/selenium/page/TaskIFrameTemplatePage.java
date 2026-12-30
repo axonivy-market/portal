@@ -270,7 +270,7 @@ public class TaskIFrameTemplatePage extends TemplatePage {
   }
 
   public void inputValue(String employee, String from, String to, String representation) {
-    typeIntoTaskField(getEmployeeField(), employee);
+    typeIntoField(getEmployeeField(), employee);
     $(By.id("leave-request:substitute")).setValue(representation).shouldHave(Condition.exactValue(representation));
     $(By.id("leave-request:from_input")).setValue(from);
     $(By.id("leave-request:to_input")).setValue(to);

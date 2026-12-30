@@ -421,7 +421,7 @@ public class TaskWidgetPage extends TemplatePage {
   public void sideStepMenuOnActionButton(int index) {
     String actionButtonId = taskWidgetId + ":task-list-scroller:" + index
         + ":task-item:task-action:additional-options:task-side-steps-menu";
-    $(By.id(actionButtonId)).shouldBe(Condition.clickable).pressEnter();
+    waitForElementClickableThenClick($(By.id(actionButtonId)));
     String actionPanel = String
         .format(taskWidgetId + ":task-list-scroller:%d:task-item:task-action:additional-options:side-steps-panel", index);
     waitForElementDisplayed(By.id(actionPanel), true);
@@ -431,14 +431,6 @@ public class TaskWidgetPage extends TemplatePage {
     waitForElementDisplayed(
         By.cssSelector("[id$=':task-item:task-action:additional-options:side-steps-panel'].options-panel"), true);
     waitForElementClickableThenClick("a[id$=':task-item:task-action:additional-options:show-process-viewer-link']");
-  }
-
-  public TaskDetailsPage openTaskDetailsFromActionMenu(int index) {
-    sideStepMenuOnActionButton(index);
-    String detailOptionId = taskWidgetId + ":task-list-scroller:" + index
-        + ":task-item:task-action:additional-options:task-open-detail-command";
-    $(By.id(detailOptionId)).shouldBe(Condition.focused).pressEnter();
-    return new TaskDetailsPage();
   }
 
   public SelenideElement getSaveFilterDialog() {

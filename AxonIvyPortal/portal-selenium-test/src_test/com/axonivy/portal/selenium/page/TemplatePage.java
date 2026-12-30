@@ -232,7 +232,7 @@ public abstract class TemplatePage extends AbstractPage {
     return $(By.id(button.getDomAttribute("aria-controls"))).shouldBe(appear);
   }
 
-  protected void typeIntoTaskField(SelenideElement field, String value) {
+  protected void typeIntoField(SelenideElement field, String value) {
     field.shouldBe(editable).scrollIntoCenter();
     actions().click(field).perform();
     field.shouldBe(Condition.focused);
@@ -377,17 +377,10 @@ public abstract class TemplatePage extends AbstractPage {
     }
 
     public SearchResultPage inputSearchKeyword(String keyword) {
-      searchByKeywordInput(keyword);
-      waitForElementDisplayed(By.id("search-results-tabview"), true);
+      SelenideElement searchInput = $(By.id("global-search-component:global-search-data"));
+      typeIntoField(searchInput, keyword);
+      searchInput.pressEnter();
       return new SearchResultPage();
-    }
-
-    private void searchByKeywordInput(String keyword) {
-      SelenideElement searchInput = $(By.cssSelector("input[id$='global-search-component:global-search-data']")).shouldBe(appear, DEFAULT_TIMEOUT);
-      searchInput.click();
-      searchInput.sendKeys(keyword);
-      searchInput.click();
-      searchInput.sendKeys(Keys.RETURN);
     }
 
     public boolean isPresent() {

@@ -2,6 +2,7 @@ package com.axonivy.portal.selenium.page;
 
 import static com.codeborne.selenide.Condition.appear;
 import static com.codeborne.selenide.Condition.cssClass;
+import static com.codeborne.selenide.Condition.exactText;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
@@ -21,6 +22,12 @@ public class SearchResultPage extends TemplatePage {
   public void openTaskTab() {
     waitForPageLoad();
     waitForElementClickableThenClick($(By.cssSelector("li.task-tab-title")));
+  }
+
+  public TaskDetailsPage openTaskDetails(String taskName) {
+    $(By.id("search-results-tabview:task-results:task-list-scroller"))
+        .$$("[id$=':task-info'] [id$=':task-name']").findBy(exactText(taskName)).shouldBe(appear).click();
+    return new TaskDetailsPage();
   }
 
   public void assertTaskTabSelected() {
