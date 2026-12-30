@@ -656,6 +656,13 @@ public class TaskWidgetNewDashBoardPage extends TemplatePage {
     return $("div.filter-dialog[style*='display: block']").shouldBe(appear, DEFAULT_TIMEOUT);
   }
 
+  public void closeFilterWidget() {
+    SelenideElement filterDialog = getConfigurationFilter();
+    filterDialog.$("button[id$=':widget-filter-cancel-button']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT)
+        .click();
+    filterDialog.shouldBe(disappear, DEFAULT_TIMEOUT);
+  }
+
   public void removeFocusFilterDialog() {
     $("[id$=':widget-filter-content']").$("strong").click();
     $("[id$=':widget-filter-content']").scrollIntoView(ScrollIntoViewOptions.instant().block(Block.end));

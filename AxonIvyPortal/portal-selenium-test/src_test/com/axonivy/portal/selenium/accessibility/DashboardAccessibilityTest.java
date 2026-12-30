@@ -32,7 +32,8 @@ public class DashboardAccessibilityTest extends BaseTest {
   @Test
   public void loginPage() {
     redirectToNewDashBoard();
-    launchBrowserAndLogoutInDesigner();
+    new NewDashboardPage().waitPageLoaded();
+    logoutViaUserMenu();
     new LoginPage().waitPageLoaded();
     AccessibilityHelpers.makeA11yReport();
   }
@@ -97,6 +98,8 @@ public class DashboardAccessibilityTest extends BaseTest {
     AccessibilityHelpers.makeElementA11yReport(manageFiltersDialog, "manage-filters-dialog");
     taskWidget.removeAllFilterItems();
     manageFiltersDialog.$("a[aria-label='Close']").shouldBe(Condition.visible).click();
+    manageFiltersDialog.shouldBe(Condition.disappear);
+    taskWidget.closeFilterWidget();
 
     // Check accessibility of TASK WIDGET INFORMATION DIALOG
     taskWidget.clickOnButtonWidgetInformation();
