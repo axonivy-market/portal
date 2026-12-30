@@ -9,12 +9,12 @@ import com.axonivy.portal.selenium.common.BaseTest;
 import com.axonivy.portal.selenium.common.FileHelper;
 import com.axonivy.portal.selenium.common.TestAccount;
 import com.axonivy.portal.selenium.common.Variable;
-import com.axonivy.portal.selenium.common.WaitHelper;
 import com.axonivy.portal.selenium.page.CaseDetailsPage;
 import com.axonivy.portal.selenium.page.CaseWidgetNewDashBoardPage;
 import com.axonivy.portal.selenium.page.MainMenuPage;
 import com.axonivy.portal.selenium.page.TaskDetailsPage;
 import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
+import com.codeborne.selenide.Condition;
 
 import ch.ivy.addon.portalkit.enums.PortalPermission;
 
@@ -66,7 +66,8 @@ public class TaskCaseDetailAccessibilityTest extends BaseTest{
     taskDetailsPage.closeDestroyDialog();
 
     var delegateDialog = taskDetailsPage.openDelegateDialog();
-    WaitHelper.waitPageNoAnimation();
+    delegateDialog.shouldHave(Condition.cssValue("opacity", "1"), DEFAULT_TIMEOUT);
+    delegateDialog.$("input[id$='user-activator-select_input']").shouldBe(Condition.visible, DEFAULT_TIMEOUT);
     AccessibilityHelpers.makeElementA11yReport(delegateDialog, "delegate-dialog");
     // taskDetailsPage.closeDelegateDialog();
   }
