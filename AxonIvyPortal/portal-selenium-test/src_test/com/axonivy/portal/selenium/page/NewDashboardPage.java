@@ -965,17 +965,15 @@ public class NewDashboardPage extends TemplatePage {
     return $("[id='topbar-unread-notifications']").shouldBe(appear);
   }
 
-  public SelenideElement getNotificationsPanel() {
+  public void openNotificationsPanel() {
     waitForGlobalGrowlDisappear();
-    $("[id='topbar-unread-notifications']").shouldBe(appear, DEFAULT_TIMEOUT)
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    return $(".notifications-container-content").shouldBe(appear, DEFAULT_TIMEOUT);
+    $("#open-notifications-panel").shouldBe(Condition.clickable).click();
+    $(".notifications-container-content").shouldBe(appear);
   }
 
   public void hideNotificationsPanel() {
-    $("[id='topbar-unread-notifications']").shouldBe(appear, DEFAULT_TIMEOUT)
-        .shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    $(".notifications-container-content").shouldBe(disappear, DEFAULT_TIMEOUT);
+    $("#open-notifications-panel").shouldBe(Condition.clickable).click();
+    $(".notifications-container-content").shouldBe(disappear);
   }
 
   public boolean isOnlyUnreadDisplayed() {
@@ -1002,9 +1000,8 @@ public class NewDashboardPage extends TemplatePage {
         DEFAULT_TIMEOUT);
   }
 
-  public int findNumberOfNotificationsItem() {
-    ElementsCollection item = $$(".ui-datascroller-item");
-    return item.size();
+  public ElementsCollection getNotificationItems() {
+    return $$("#notification-compact-form .ui-datascroller-item");
   }
 
   public void markAsAllRead() {
