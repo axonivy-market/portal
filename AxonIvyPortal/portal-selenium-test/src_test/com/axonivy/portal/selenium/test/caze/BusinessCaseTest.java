@@ -1,5 +1,7 @@
 package com.axonivy.portal.selenium.test.caze;
 
+import static com.codeborne.selenide.Condition.text;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -28,6 +30,7 @@ public class BusinessCaseTest extends BaseTest {
   @Test
   public void testOnlyDisplayBusinessCaseOnGlobalSearch() {
     NewDashboardPage newDashboardPage = new NewDashboardPage();
+    newDashboardPage.getTaskWidgetTable().shouldHave(text(BUSINESS_CASE_NAME));
     GlobalSearch globalSearch = newDashboardPage.getGlobalSearch();
     SearchResultPage searchResultPage = globalSearch.inputSearchKeyword(BUSINESS_CASE_NAME);
     searchResultPage.openCaseTab();
