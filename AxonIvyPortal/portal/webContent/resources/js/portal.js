@@ -891,7 +891,7 @@ function labelSelectionCheckboxes() {
     let $row = $checkbox.closest('tr');
     let $firstCell = $row.find('td:not(.ui-selection-column)').first();
     let label = $firstCell.length
-      ? $firstCell.clone().children('.ui-column-title').remove().end().text().trim()
+      ? $firstCell.clone().children('.ui-column-title').remove().end().text().replace(/\s+/g, ' ').trim()
       : '';
     if (!label) {
       label = $checkbox.closest('th').length ? selectAllLabel : selectRowLabel;

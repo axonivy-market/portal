@@ -13,13 +13,14 @@ function initActionMenuKeyboard(panel) {
   allItems.filter('.ui-state-disabled').attr('aria-disabled', 'true');
   allItems.not('.ui-state-disabled').removeAttr('aria-disabled');
 
+  content.off('keydown.actionMenu');
   var items = allItems.not('.ui-state-disabled');
   if (!items.length) {
     return;
   }
   items.first().trigger('focus');
 
-  content.off('keydown.actionMenu').on('keydown.actionMenu', function (event) {
+  content.on('keydown.actionMenu', function (event) {
     var index = items.index(event.target);
     if (index === -1) {
       return;
