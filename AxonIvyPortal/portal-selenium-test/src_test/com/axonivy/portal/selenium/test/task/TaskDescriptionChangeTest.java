@@ -30,12 +30,10 @@ public class TaskDescriptionChangeTest extends BaseTest {
   public void testChangeTaskDescription() {
     login(TestAccount.ADMIN_USER);
     resizeBrowserToFullHDResolution();
-    redirectToNewDashBoard();
-    NewDashboardPage dashboard = new NewDashboardPage();
-    dashboard.assertSignedInUser(TestAccount.ADMIN_USER.getFullName());
-    dashboard.openMainMenu().selectTaskMenuItem();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
-    taskWidget.openTaskDetailsPageByAction(0);
+    int firstTask = 0;
+    TopMenuTaskWidgetPage taskWidget = openTaskListForSignedInUser(TestAccount.ADMIN_USER);
+
+    taskWidget.openTaskDetailsPageByAction(firstTask);
     testChangeTaskDescription("Hello World!", "Hello World!", taskWidget);
     testChangeTaskDescription(
         "<b>HTML</b> description could contain malicious script <script>alert('Attacking')</script> but it will be sanitized.",

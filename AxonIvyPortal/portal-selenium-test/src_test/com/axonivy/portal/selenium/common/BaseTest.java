@@ -18,6 +18,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.axonivy.ivy.webtest.engine.EngineUrl;
 import com.axonivy.portal.selenium.page.NewDashboardPage;
+import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.WebDriverRunner;
@@ -167,6 +168,14 @@ public class BaseTest {
   
   protected void redirectToNewDashBoard() {
     open(EngineUrl.createProcessUrl(PORTAL_HOME_PAGE_URL));
+  }
+
+  protected TopMenuTaskWidgetPage openTaskListForSignedInUser(TestAccount user) {
+    redirectToNewDashBoard();
+    var dashboard = new NewDashboardPage();
+    dashboard.assertSignedInUser(user.getFullName());
+    dashboard.openMainMenu().selectTaskMenuItem();
+    return new TopMenuTaskWidgetPage();
   }
 
   /**

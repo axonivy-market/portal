@@ -13,8 +13,6 @@ import com.axonivy.portal.selenium.common.DateTimePattern;
 import com.axonivy.portal.selenium.common.FilterOperator;
 import com.axonivy.portal.selenium.common.TestAccount;
 import com.axonivy.portal.selenium.page.LeaveRequestPage;
-import com.axonivy.portal.selenium.page.NewDashboardPage;
-import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
 
 @IvyWebTest
 public class LeaveRequestTest extends BaseTest {
@@ -66,22 +64,15 @@ public class LeaveRequestTest extends BaseTest {
     request.enterLeaveRequestInformation("Maternity Leave", today.minusDays(1).format(DATE_TIME), today.format(DATE_TIME),
         TestAccount.ADMIN_USER.getFullName(), "requester comment");
     request.clickSubmitButton();
-    openTaskListAs(TestAccount.ADMIN_USER).startTaskIFrameByIndex(0);
+    login(TestAccount.ADMIN_USER);
+    openTaskListForSignedInUser(TestAccount.ADMIN_USER).startTaskIFrameByIndex(0);
     request.assertPageTitle(APPROVAL_TITLE);
     return request;
   }
 
-  private TopMenuTaskWidgetPage openTaskListAs(TestAccount user) {
-    login(user);
-    redirectToNewDashBoard();
-    var dashboard = new NewDashboardPage();
-    dashboard.assertSignedInUser(user.getFullName());
-    dashboard.openMainMenu().selectTaskMenuItem();
-    return new TopMenuTaskWidgetPage();
-  }
-
   private void checkRequesterResult(String expectedTask) {
-    var taskWidget = openTaskListAs(TestAccount.DEMO_USER);
+    login(TestAccount.DEMO_USER);
+    var taskWidget = openTaskListForSignedInUser(TestAccount.DEMO_USER);
     taskWidget.applyTaskNameFilter(expectedTask, FilterOperator.IS);
     taskWidget.startTaskIFrameByIndex(0).assertPageTitle(APPROVAL_RESULT_TITLE);
   }
