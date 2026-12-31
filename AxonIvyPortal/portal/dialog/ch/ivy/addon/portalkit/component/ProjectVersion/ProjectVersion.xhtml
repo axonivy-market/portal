@@ -21,9 +21,9 @@
 
     <ui:repeat id="application-list" value="#{projectVersionBean.applications}" var="appInfo">
       <h:panelGroup layout="block" id="application-panel" styleClass="project-info-app">
-        <h3 id="application-name" class="project-info-card__title">
+        <h2 id="application-name" class="project-info-card__title">
           <h:outputText value="#{appInfo.name}" />
-        </h3>
+        </h2>
 
         <p:dataTable cellNavigation="false" id="application-version-table" value="#{appInfo.versions}" var="ver"
           styleClass="project-info-table" rowKey="#{ver.version()}" selectionMode="single" rowHover="true"
@@ -55,10 +55,10 @@
         </p:dataTable>
 
         <h:panelGroup layout="block" styleClass="project-info-projects" rendered="#{appInfo.selectedVersion ne null}">
-          <h4 class="project-info-card__subtitle">
+          <h3 class="project-info-card__subtitle">
             <h:outputText value="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/projectInfo/projectsOfVersion')}" />
             <h:outputText value=" #{appInfo.selectedVersion.version()}" />
-          </h4>
+          </h3>
           <p:dataTable cellNavigation="false" id="application-project-table" value="#{appInfo.projects}" var="pmv"
             styleClass="project-info-table" reflow="true" lazy="false">
             <p:column headerText="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/projectInfo/projectName')}" width="35%">

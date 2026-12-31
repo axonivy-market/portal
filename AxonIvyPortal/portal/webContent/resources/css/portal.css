@@ -1497,7 +1497,8 @@ body.in-dialog .ui-widget-overlay {
   font-size: 1em;
 }
 
-.login-body .login-wrapper .login-panel > p.text-style-h4 {
+.login-body .login-wrapper .login-panel > p.text-style-h4,
+.login-body .login-wrapper .login-panel > h1.text-style-h4 {
   font-weight: 600;
   margin: 1.5rem 0 1rem 0;
   color: inherit;

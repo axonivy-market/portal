@@ -17,6 +17,7 @@
   resizable="false"
   appendTo="#{not empty appendTo ? appendTo : ''}"
   onHide="#{onHide}"
+  onShow="syncPortalDialogAriaLabelledBy(this.jq); #{onShow}"
   pt:aria-labelledby="#{not empty id ? id : widgetVar}-dialog-title">
 
   <h:panelGroup layout="block" rendered="#{iconCircleRendered and not empty iconClass}"
@@ -25,7 +26,7 @@
   </h:panelGroup>
 
   <div class="text-center">
-    <p id="#{not empty id ? id : widgetVar}-dialog-title" class="text-style-h3">#{not empty headerText? headerText : ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/confirmationHeaderText')}</p>
+    <p id="#{not empty id ? id : widgetVar}-dialog-title" class="text-style-h3 portal-dialog-title">#{not empty headerText? headerText : ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/confirmationHeaderText')}</p>
   </div>
 
   <ui:insert name="dialogContentSection" />

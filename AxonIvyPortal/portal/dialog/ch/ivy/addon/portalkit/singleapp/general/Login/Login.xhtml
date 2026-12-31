@@ -12,13 +12,13 @@
 <cc:implementation>
   <h:form id="login-form">
     <div class="login-wrapper layout-wrapper">
-      <div class="login-panel">
+      <main class="login-panel">
         <div class="login-panel-header">
           <p:graphicImage name="#{themeBean.themeMode eq 'dark' ? 'logo_light': 'logo'}" library="ivy-branding"
             alt="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/loginLogo')}" />
         </div>
         <p:focus for="username" />
-        <p class="text-style-h4">#{cc.attrs.title}</p>
+        <h1 class="text-style-h4">#{cc.attrs.title}</h1>
 
         <p:messages id="login-message" showIcon="false"/>
 
@@ -56,11 +56,11 @@
             </c:forEach>
           </ul>
         </div>
-      </div>
-      <h:panelGroup layout="block" class="login-footer" rendered="#{visibilityBean.showLoginFooter}">
+      </main>
+      <footer class="login-footer" jsf:rendered="#{visibilityBean.showLoginFooter}">
         <p class="text-style-h4">#{ivy.cms.co('/Labels/Login/CompanyName')}</p>
         <p class="text-style-h6">#{ivy.cms.co('/Labels/Login/Copyright')}</p>
-      </h:panelGroup>
+      </footer>
     </div>
   </h:form>
 </cc:implementation>

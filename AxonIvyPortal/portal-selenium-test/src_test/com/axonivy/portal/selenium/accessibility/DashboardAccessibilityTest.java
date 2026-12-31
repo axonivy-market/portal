@@ -35,6 +35,9 @@ public class DashboardAccessibilityTest extends BaseTest {
     new NewDashboardPage().waitPageLoaded();
     logoutViaUserMenu();
     new LoginPage().waitPageLoaded();
+    $("main.login-panel").shouldBe(Condition.visible, DEFAULT_TIMEOUT);
+    $("main.login-panel > h1.text-style-h4").shouldBe(Condition.visible, DEFAULT_TIMEOUT).shouldNotBe(Condition.empty);
+    $("footer.login-footer").shouldBe(Condition.visible, DEFAULT_TIMEOUT);
     AccessibilityHelpers.makeA11yReport();
   }
 
@@ -71,6 +74,10 @@ public class DashboardAccessibilityTest extends BaseTest {
 
     ProjectVersionPage projectVersionPage = homePage.openProjectVersionPage();
     var projectVersionDialog = projectVersionPage.getProjectVersionDialog().shouldBe(Condition.visible);
+    projectVersionDialog.$("h2#application-name.project-info-card__title").shouldBe(Condition.visible, DEFAULT_TIMEOUT);
+    projectVersionDialog.$("h3.project-info-card__subtitle").shouldBe(Condition.visible, DEFAULT_TIMEOUT);
+    projectVersionDialog.$("h3#application-name").shouldNot(Condition.exist);
+    projectVersionDialog.$("h4.project-info-card__subtitle").shouldNot(Condition.exist);
     AccessibilityHelpers.makeElementA11yReport(projectVersionDialog, "project-version-dialog");
   }
 
@@ -95,6 +102,9 @@ public class DashboardAccessibilityTest extends BaseTest {
     taskWidget.openManageFiltersDialog();
     var manageFiltersDialog = $("div[id='manage-filter-dialog']").shouldBe(Condition.visible);
     taskWidget.getSavedFilterItemsByFilterNameOnWidgetManagement().shouldHave(CollectionCondition.size(1));
+    manageFiltersDialog.$("thead.ui-datatable-scrollable-theadclone")
+        .shouldHave(Condition.attribute("aria-hidden", "true"), DEFAULT_TIMEOUT)
+        .shouldHave(Condition.attribute("role", "presentation"), DEFAULT_TIMEOUT);
     AccessibilityHelpers.makeElementA11yReport(manageFiltersDialog, "manage-filters-dialog");
     taskWidget.removeAllFilterItems();
     manageFiltersDialog.$("a[aria-label='Close']").shouldBe(Condition.visible).click();

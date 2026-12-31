@@ -124,6 +124,9 @@
           emptyMessage="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/noRecordsFound')}"
           value="#{absenceManagementBean.selectedDeputies}" var="deputy">
           <p:column>
+            <f:facet name="header">
+              <span class="ui-helper-hidden-accessible">#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/AbsenceAndDeputy/Substitutes')}</span>
+            </f:facet>
             <c:set var="isPermanent" value="#{absenceManagementBean.permanentDeputies.contains(deputy)}" />
             <div class="flex align-items-center">
               <h:outputText rendered="#{not avatarBean.isShowAvatar()}"

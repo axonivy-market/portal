@@ -825,6 +825,7 @@ $(document).ready(function () {
   const userSettingsMenu = document.getElementById('user-settings-menu');
   syncAriaExpandedWithClass(userSettingsMenu, userSettingsMenu && userSettingsMenu.closest('li'), 'active-topmenuitem');
   focusFirstItemWhenOpened(userSettingsMenu, userSettingsMenu && userSettingsMenu.closest('li'), 'active-topmenuitem', document.getElementById('user-setting-container'));
+  patchPrimeFacesScrollableTableAccessibility();
   fixDynamicContentAccessibility();
   $(document).on('pfAjaxComplete', fixDynamicContentAccessibility);
 });
@@ -902,11 +903,111 @@ function labelSelectionCheckboxes() {
   });
 }
 
+function syncPortalDialogAriaLabelledBy($dialog) {
+  if (!$dialog || !$dialog.length) {
+    return;
+  }
+  let $title = $dialog.find('.portal-dialog-title').first();
+  if (!$title.length || !$title.text().trim()) {
+    return;
+  }
+  let dialogId = $dialog.attr('id');
+  let titleId = dialogId ? dialogId + '-dialog-title' : $title.attr('id');
+  if (titleId) {
+    $title.attr('id', titleId);
+    $dialog.attr('aria-labelledby', titleId);
+  }
+}
+
+function fixPortalDialogAccessibleNames() {
+  $('.portal-dialog[role="dialog"]').each((index, dialog) => {
+    syncPortalDialogAriaLabelledBy($(dialog));
+  });
+}
+
+function fixScrollableTableClonedHeaders(context) {
+  const $root = context ? $(context) : $(document);
+  $root.find('.ui-datatable-scrollable-theadclone, .ui-treetable-scrollable-theadclone').each((index, thead) => {
+    let $thead = $(thead);
+    $thead.attr({
+      'aria-hidden': 'true',
+      'role': 'presentation'
+    });
+    $thead.find('th').each((thIndex, th) => {
+      let $th = $(th);
+      let cloneId = $th.attr('id');
+      if ($th.hasClass('ui-sortable-column') && cloneId && cloneId.endsWith('_clone')) {
+        let originalEl = document.getElementById(cloneId.slice(0, -6));
+        if (originalEl) {
+          let $original = $(originalEl);
+          $original.attr('tabindex', '0');
+          $original.off('.portalSort')
+            .on('focus.portalSort', function () {
+              $(this).addClass('ui-state-focus');
+            })
+            .on('blur.portalSort', function () {
+              $(this).removeClass('ui-state-focus');
+            })
+            .on('keydown.portalSort', function (event) {
+              if (event.key === 'Enter' && $(event.target).is(':not(:input)')) {
+                $(this).trigger('click.dataTable', event.metaKey || event.ctrlKey);
+                event.preventDefault();
+              }
+            });
+        }
+      }
+      $th.off('blur.dataTable focus.dataTable keydown.dataTable')
+        .removeAttr('tabindex')
+        .removeAttr('scope')
+        .removeAttr('aria-sort')
+        .attr('role', 'presentation');
+    });
+    let $scrollBody = $thead.closest('.ui-datatable-scrollable-body, .ui-treetable-scrollable-body');
+    if ($scrollBody.length) {
+      let hasFocusableContent = $scrollBody
+        .find('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        .length > 0;
+      $scrollBody.attr('tabindex', hasFocusableContent ? '-1' : '0');
+    }
+  });
+}
+
+function patchPrimeFacesScrollableTableAccessibility() {
+  if (!window.PrimeFaces || !PrimeFaces.widget) {
+    return;
+  }
+  ['DataTable', 'TreeTable'].forEach((widgetName) => {
+    let Widget = PrimeFaces.widget[widgetName];
+    if (!Widget || !Widget.prototype || Widget.prototype._a11yClonedHeaderPatched) {
+      return;
+    }
+    if (typeof Widget.prototype.cloneHead === 'function') {
+      let originalCloneHead = Widget.prototype.cloneHead;
+      Widget.prototype.cloneHead = function () {
+        let result = originalCloneHead.apply(this, arguments);
+        fixScrollableTableClonedHeaders(this.jq);
+        return result;
+      };
+    }
+    if (typeof Widget.prototype.cloneTableHeader === 'function') {
+      let originalCloneTableHeader = Widget.prototype.cloneTableHeader;
+      Widget.prototype.cloneTableHeader = function () {
+        let result = originalCloneTableHeader.apply(this, arguments);
+        fixScrollableTableClonedHeaders(this.jq);
+        return result;
+      };
+    }
+    Widget.prototype._a11yClonedHeaderPatched = true;
+  });
+}
+
 function fixDynamicContentAccessibility() {
   labelInplaceEditorButtons();
   applyAccessibleNameToInputs();
   fixSelectOneButtonAccessibility();
   labelSelectionCheckboxes();
+  fixPortalDialogAccessibleNames();
+  fixScrollableTableClonedHeaders();
 }
 
 /**

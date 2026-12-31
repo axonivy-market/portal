@@ -1,7 +1,10 @@
 package com.axonivy.portal.selenium.accessibility;
 
+import static com.codeborne.selenide.Selenide.$;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
 
 import com.axonivy.ivy.webtest.IvyWebTest;
 import com.axonivy.portal.selenium.common.AccessibilityHelpers;
@@ -55,14 +58,20 @@ public class TaskCaseDetailAccessibilityTest extends BaseTest{
     taskDetailsPage.closeAddAttachmentDialog();
 
     taskDetailsPage.openWorkflowEventDialog();
-    AccessibilityHelpers.makeElementA11yReport(taskDetailsPage.getWorkflowEventsTable(), "workflow-event-dialog");
+    var workflowEventsTable = taskDetailsPage.getWorkflowEventsTable();
+    workflowEventsTable.$(".ui-datatable-scrollable-body").shouldHave(Condition.attribute("tabindex", "0"), DEFAULT_TIMEOUT);
+    AccessibilityHelpers.makeElementA11yReport(workflowEventsTable, "workflow-event-dialog");
     taskDetailsPage.closeWorkflowEventDialog();
 
     taskDetailsPage.openAfterEscalationDialog();
     AccessibilityHelpers.makeElementA11yReport(taskDetailsPage.getAfterEscalationDialog(), "after-escalation-dialog");
     taskDetailsPage.closeAfterEscalationDialog();
 
-    AccessibilityHelpers.makeElementA11yReport(taskDetailsPage.openDestroyDialog(), "destroy-dialog");
+    var destroyDialog = taskDetailsPage.openDestroyDialog();
+    String labelledById = destroyDialog.getAttribute("aria-labelledby");
+    assertTrue(labelledById != null && !labelledById.isBlank(), "Destroy dialog must have aria-labelledby");
+    $(By.id(labelledById)).shouldBe(Condition.visible, DEFAULT_TIMEOUT).shouldNotBe(Condition.empty);
+    AccessibilityHelpers.makeElementA11yReport(destroyDialog, "destroy-dialog");
     taskDetailsPage.closeDestroyDialog();
 
     var delegateDialog = taskDetailsPage.openDelegateDialog();
