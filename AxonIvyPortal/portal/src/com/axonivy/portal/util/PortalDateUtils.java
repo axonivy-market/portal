@@ -24,7 +24,8 @@ public class PortalDateUtils {
       return null;
     }
 
-    return DateUtils.addMilliseconds(DateUtils.ceiling(date, Calendar.DATE), -1);
+    LocalDate day = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+    return DateUtils.addMilliseconds(toDate(day.plusDays(1)), -1);
   }
 
   public static Date getStartOfToday() {
@@ -102,7 +103,8 @@ public class PortalDateUtils {
       return null;
     }
 
-    return DateUtils.addMilliseconds(DateUtils.ceiling(date, Calendar.MINUTE), -1);
+    Date nextMinute = DateUtils.addMinutes(getStartOfMinute(date), 1);
+    return DateUtils.addMilliseconds(nextMinute, -1);
   }
   
   public static Date getStartOfMinute(Date date) {
