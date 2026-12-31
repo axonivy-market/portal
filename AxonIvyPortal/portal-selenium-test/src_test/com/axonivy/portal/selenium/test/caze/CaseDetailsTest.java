@@ -436,7 +436,6 @@ public class CaseDetailsTest extends BaseTest {
     detailsPage.drapAndDropWidgets("information", "document");
     detailsPage.drapAndDropWidgets("document", "information");
     detailsPage.saveAndSwitchToViewMode();
-    refreshPage();
     detailsPage.switchToEditMode();
     detailsPage.resetToDefault();
     detailsPage.confirmResetToDefault();
