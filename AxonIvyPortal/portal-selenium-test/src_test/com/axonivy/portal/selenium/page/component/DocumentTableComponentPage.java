@@ -15,15 +15,25 @@ public class DocumentTableComponentPage extends TemplatePage {
   }
 
   public void uploadSampleDocument(String pathToFile) {
-    $("[id$=':open-upload-dialog-button']").shouldBe(Condition.appear, DEFAULT_TIMEOUT).click();
-    $("[id$=':document-upload-dialog']").shouldBe(Condition.visible, DEFAULT_TIMEOUT);
-    
-    $("[id$=':document-upload_input']").sendKeys(pathToFile);
+    selectDocuments(pathToFile);
     $("[id$=':document-upload-dialog'] span[class$='ui-messages-info-summary']").shouldBe(Condition.appear, DEFAULT_TIMEOUT);
   }
 
-  private ElementsCollection getDocuments() {
-    return $("[id$=':document-table-component:document-table']").find("table tbody").$$("tr");
+  public void uploadMultipleDocuments(String... paths) {
+    selectDocuments(String.join("\n", paths));
+    // The first response populates the empty table. Each pending upload still has a row in the dialog.
+    getDocumentNames().first().shouldBe(Condition.visible);
+    $("[id$=':document-upload-dialog']").$$(".ui-fileupload-row").shouldBe(CollectionCondition.empty);
+  }
+
+  private void selectDocuments(String paths) {
+    $("[id$=':open-upload-dialog-button']").shouldBe(Condition.appear, DEFAULT_TIMEOUT).click();
+    $("[id$=':document-upload-dialog']").shouldBe(Condition.visible, DEFAULT_TIMEOUT);
+    $("[id$=':document-upload_input']").sendKeys(paths);
+  }
+
+  private ElementsCollection getDocumentNames() {
+    return $("[id$=':document-table-component:document-table']").$$("td.document-name-column span[title]");
   }
 
   public void waitForDocumentTableComponentPageLoaded() {
@@ -31,10 +41,10 @@ public class DocumentTableComponentPage extends TemplatePage {
   }
 
   public void assertDocuments(String... names) {
-    var rows = getDocuments();
-    rows.shouldHave(CollectionCondition.size(names.length));
+    var documentNames = getDocumentNames();
+    documentNames.shouldHave(CollectionCondition.size(names.length));
     for (String name : names) {
-      rows.findBy(Condition.text(name)).shouldBe(Condition.visible);
+      documentNames.findBy(Condition.attribute("title", name)).shouldBe(Condition.visible);
     }
   }
 

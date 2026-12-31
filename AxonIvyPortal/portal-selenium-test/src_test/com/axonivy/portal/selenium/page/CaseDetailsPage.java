@@ -4,7 +4,6 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -12,7 +11,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Action;
 import org.openqa.selenium.interactions.Actions;
@@ -47,6 +45,7 @@ public class CaseDetailsPage extends TemplatePage {
   private static final String RELATED_CASES_COMPONENT_ID = "div[id='case-details-technicalCase-panel']";
   private static final String HISTORY_LIST_CSS_SELECTOR = "td.history-note a[id*=':case-histories:case-histories:']";
   private static final String LATEST_HISTORY_LIST_CSS_SELECTOR = "a[id*=':case-histories:case-histories:0:note-link']";
+  private static final String RESET_LAYOUT_DIALOG = "[id$=':reset-to-default-case-confirmation-dialog']";
   private static final String GENERAL_INFORMATION_COMPONENT_ID = "div[id='case-details-information-panel']";
   private static final String PROCESS_OVERVIEW_URL_CSS_SELECTOR = "a[id$=':show-process-overview-link']";
   private static final String VIEW_NOTE_DIALOG_SELECTOR = "[id$=':case-histories:view-note-dialog']";
@@ -336,8 +335,7 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public SelenideElement getResetButton() {
-    $(By.cssSelector("[id$=':reset-details-settings-button']")).shouldBe(Condition.visible, DEFAULT_TIMEOUT);
-    return $("[id$=':reset-details-settings-button']").shouldBe(Condition.visible, DEFAULT_TIMEOUT);
+    return $("button[id$=':reset-details-settings-button']").shouldBe(appear);
   }
 
   public void drapAndDropWidgets(String sourceName, String destinationName) {
@@ -579,16 +577,30 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void resetToDefault() {
-    $("button[id$=':reset-details-settings-button']").shouldBe(Condition.clickable).sendKeys(Keys.ENTER);
+    clickLayoutButton(getResetButton());
+    $(RESET_LAYOUT_DIALOG).shouldBe(appear);
   }
 
   public void confirmResetToDefault() {
+    var oldPanel = $(GENERAL_INFORMATION_COMPONENT_ID).cached();
     $("[id$=':reset-to-default-case-form:confirm-destruction']").shouldBe(Condition.clickable).click();
+    $(RESET_LAYOUT_DIALOG).shouldBe(disappear);
+    oldPanel.shouldNot(exist);
+    assertLayoutEditable();
   }
 
   public void switchToEditMode() {
-    $("button[id$=':switch-to-edit-mode-button']").shouldBe(Condition.clickable).sendKeys(Keys.ENTER);
-    $("#case-details-information-panel").shouldHave(Condition.cssClass("ui-resizable"))
+    clickLayoutButton(getSwitchToEditModeButton());
+    assertLayoutEditable();
+  }
+
+  private void clickLayoutButton(SelenideElement button) {
+    button.shouldBe(Condition.clickable).scrollIntoCenter();
+    Selenide.actions().click(button).perform();
+  }
+
+  private void assertLayoutEditable() {
+    $(GENERAL_INFORMATION_COMPONENT_ID).shouldHave(Condition.cssClass("ui-resizable"))
         .shouldNotHave(Condition.cssClass("ui-resizable-disabled"));
   }
 
@@ -597,8 +609,8 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public void saveAndSwitchToViewMode() {
-    $("[id$=':switch-to-view-mode-button']").shouldBe(Condition.clickable).click();
-    $("#case-details-information-panel").shouldHave(Condition.cssClass("ui-resizable-disabled"));
+    clickLayoutButton(getSwitchToViewModeButton());
+    $(GENERAL_INFORMATION_COMPONENT_ID).shouldHave(Condition.cssClass("ui-resizable-disabled"));
   }
 
   public String getProcessLinkInCustomIFrameWidget() {
@@ -730,10 +742,9 @@ public class CaseDetailsPage extends TemplatePage {
   }
 
   public Integer getTaskRowIndex(String taskName) {
-    ElementsCollection taskNames = $$(".task-name-value");
-    int taskIndex = IntStream.range(0, taskNames.size()).filter(i -> taskNames.get(i).getText().equals(taskName))
-        .findFirst().getAsInt();
-    return taskIndex;
+    var row = $("[id$=':task-widget:related-tasks_data']").$$(".task-name-value")
+        .findBy(Condition.exactText(taskName)).shouldBe(appear).closest("tr");
+    return Integer.valueOf(row.getDomAttribute("data-ri"));
   }
 
   public void reserveTask(String taskName) {
@@ -755,13 +766,6 @@ public class CaseDetailsPage extends TemplatePage {
 
   public SelenideElement getTaskCustomFieldsDialog() {
     return $("div[id$='task-custom-fields-dialog']");
-  }
-
-  public int getTaskRowIndexFromDetailPage(String taskName) {
-    ElementsCollection taskNames = $$(".task-name-value");
-    int taskIndex = IntStream.range(0, taskNames.size()).filter(i -> taskNames.get(i).getText().equals(taskName))
-        .findFirst().getAsInt();
-    return taskIndex;
   }
 
   public void openRelatedTaskWorkflowEvents(int index) {
@@ -961,13 +965,14 @@ public class CaseDetailsPage extends TemplatePage {
         .shouldBe(clickable(), DEFAULT_TIMEOUT).click();
   }
 
-  public boolean checkUploadDocumentErrorContent(String error) {
-    return $("div[id$='upload-messages']").shouldBe(appear, DEFAULT_TIMEOUT).is(Condition.text(error));
+  public void checkUploadDocumentErrorContent(String error) {
+    $("[id$=':upload-messages']").shouldBe(appear).shouldHave(Condition.text(error));
   }
 
   public void closeUploadDocumentDialog() {
-    $("button[id$='document-upload-close-command']").shouldBe(getClickableCondition(), DEFAULT_TIMEOUT).click();
-    $("[id$='document:document-upload-dialog']").shouldBe(disappear, DEFAULT_TIMEOUT);
+    var dialog = $("[id$='document:document-upload-dialog']").shouldBe(appear).cached();
+    dialog.$("button[id$=':document-upload-close-command']").shouldBe(Condition.clickable).click();
+    dialog.shouldNot(exist);
   }
 
   public ElementsCollection findDocumentItemInCaseDetailsDocumentTable() {

@@ -307,7 +307,7 @@ public class CaseDetailsTest extends BaseTest {
   public void testRelatedTaskOpenDetails() {
     createTestingTask();
     detailsPage.clickRelatedTaskActionButton(SICK_LEAVE_REQUEST_TASK);
-    int index = detailsPage.getTaskRowIndexFromDetailPage(SICK_LEAVE_REQUEST_TASK);
+    int index = detailsPage.getTaskRowIndex(SICK_LEAVE_REQUEST_TASK);
     TaskDetailsPage taskDetailsPage = detailsPage.openTasksOfCasePageViaDetailsAction(index);
     WaitHelper.assertTrueWithWait(() -> TASK_DETAILS_TITLE.equals(taskDetailsPage.getPageTitle()));
   }
@@ -355,7 +355,7 @@ public class CaseDetailsTest extends BaseTest {
   public void testRelatedTaskOpenWorkflowEvents() {
     createTestingTask();
     detailsPage.clickRelatedTaskActionButton(SICK_LEAVE_REQUEST_TASK);
-    int index = detailsPage.getTaskRowIndexFromDetailPage(SICK_LEAVE_REQUEST_TASK);
+    int index = detailsPage.getTaskRowIndex(SICK_LEAVE_REQUEST_TASK);
     detailsPage.openRelatedTaskWorkflowEvents(index);
     WaitHelper.assertTrueWithWait(() -> detailsPage.isRelatedTaskWorkflowEventsOpened());
   }

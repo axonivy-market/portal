@@ -12,6 +12,7 @@ import com.axonivy.portal.selenium.common.Variable;
 import com.axonivy.portal.selenium.page.NewDashboardPage;
 import com.axonivy.portal.selenium.page.TopMenuTaskWidgetPage;
 import com.axonivy.portal.selenium.page.UserProfilePage;
+import com.codeborne.selenide.Condition;
 
 @IvyWebTest
 public class TaskDescriptionChangeTest extends BaseTest {
@@ -30,8 +31,7 @@ public class TaskDescriptionChangeTest extends BaseTest {
     login(TestAccount.ADMIN_USER);
     resizeBrowserToFullHDResolution();
     int firstTask = 0;
-    NavigationHelper.navigateToTaskList();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
+    TopMenuTaskWidgetPage taskWidget = openTaskListForSignedInUser(TestAccount.ADMIN_USER);
 
     taskWidget.openTaskDetailsPageByAction(firstTask);
     testChangeTaskDescription("Hello World!", "Hello World!", taskWidget);
@@ -46,7 +46,7 @@ public class TaskDescriptionChangeTest extends BaseTest {
   private void testChangeTaskDescription(String newDescription, String shownDescriptionInDetails,
       TopMenuTaskWidgetPage taskWidgetPage) {
     taskWidgetPage.changeDescriptionOfTask(newDescription);
-    assertEquals(taskWidgetPage.getTaskDescription(), shownDescriptionInDetails);
+    taskWidgetPage.getTaskDescription().shouldHave(Condition.exactText(shownDescriptionInDetails));
   }
 
   @Test

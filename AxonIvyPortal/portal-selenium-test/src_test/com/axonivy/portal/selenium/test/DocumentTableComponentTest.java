@@ -1,8 +1,5 @@
 package com.axonivy.portal.selenium.test;
 
-import java.util.Arrays;
-import java.util.stream.Collectors;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -28,7 +25,13 @@ public class DocumentTableComponentTest extends BaseTest {
 
   @Test
   public void testUploadMultipleDocuments() {
-    uploadAndCheckPersistence("sample-file.txt", "test-no-files-no-js.pdf");
+    var documents = new DocumentTableComponentPage();
+    String textFile = "sample-file.txt";
+    String pdfFile = "test-no-files-no-js.pdf";
+    documents.uploadMultipleDocuments(FileHelper.getAbsolutePathToTestFile(textFile), FileHelper.getAbsolutePathToTestFile(pdfFile));
+    // Parallel responses can repaint the table out of order. Verify the persisted files on a fresh page.
+    refreshPage();
+    documents.assertDocuments(textFile, pdfFile);
   }
 
   @Test
@@ -39,13 +42,12 @@ public class DocumentTableComponentTest extends BaseTest {
     assertTrue(documents.isPreviewContentDisplayed());
   }
 
-  private DocumentTableComponentPage uploadAndCheckPersistence(String... names) {
+  private DocumentTableComponentPage uploadAndCheckPersistence(String name) {
     var documents = new DocumentTableComponentPage();
-    String paths = Arrays.stream(names).map(FileHelper::getAbsolutePathToTestFile).collect(Collectors.joining("\n"));
-    documents.uploadSampleDocument(paths);
-    documents.assertDocuments(names);
+    documents.uploadSampleDocument(FileHelper.getAbsolutePathToTestFile(name));
+    documents.assertDocuments(name);
     refreshPage();
-    documents.assertDocuments(names);
+    documents.assertDocuments(name);
     return documents;
   }
 

@@ -66,8 +66,7 @@ public class TaskWidgetTest extends BaseTest {
   public void testDisplayTaskAndCaseCategory() {
     login(TestAccount.ADMIN_USER);
     resizeBrowserToFullHDResolution();
-    NavigationHelper.navigateToTaskList();
-    TopMenuTaskWidgetPage taskWidget = new TopMenuTaskWidgetPage();
+    TopMenuTaskWidgetPage taskWidget = openTaskListForSignedInUser(TestAccount.ADMIN_USER);
     taskWidget.openTaskDetailsPageByAction(0);
     taskWidget.getTaskCategory().shouldHave(Condition.text("Other Leave/Maternity"));
     taskWidget.getCaseCategory().shouldHave(Condition.text("Leave Request"));

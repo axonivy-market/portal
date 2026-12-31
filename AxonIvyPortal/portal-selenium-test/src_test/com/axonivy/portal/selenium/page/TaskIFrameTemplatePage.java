@@ -1,7 +1,5 @@
 package com.axonivy.portal.selenium.page;
 
-import java.util.stream.IntStream;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
@@ -212,17 +210,9 @@ public class TaskIFrameTemplatePage extends TemplatePage {
   }
 
   public TaskDetailsPage openRelatedTaskInList(String taskName) {
-    Integer index = getTaskRowIndex(taskName);
-    waitForElementDisplayed(By.cssSelector("td.related-task-name-column"), true);
-    $$("td.related-task-name-column").get(index).shouldBe(clickable(), DEFAULT_TIMEOUT).click();
+    $$("td.related-task-name-column .task-name-value").findBy(Condition.exactText(taskName))
+        .shouldBe(Condition.clickable).click();
     return new TaskDetailsPage();
-  }
-
-  public Integer getTaskRowIndex(String taskName) {
-    ElementsCollection taskNames = $$(".task-name-value");
-    int taskIndex = IntStream.range(0, taskNames.size()).filter(i -> taskNames.get(i).getText().equals(taskName))
-        .findFirst().getAsInt();
-    return taskIndex;
   }
 
   private void closeReviewPage() {
@@ -270,7 +260,7 @@ public class TaskIFrameTemplatePage extends TemplatePage {
   }
 
   public void inputValue(String employee, String from, String to, String representation) {
-    $(By.id("leave-request:fullname")).setValue(employee).shouldHave(Condition.exactValue(employee));
+    typeIntoTaskField(getEmployeeField(), employee);
     $(By.id("leave-request:substitute")).setValue(representation).shouldHave(Condition.exactValue(representation));
     $(By.id("leave-request:from_input")).setValue(from);
     $(By.id("leave-request:to_input")).setValue(to);

@@ -37,8 +37,8 @@ public class StatisticWidgetTest extends BaseTest {
   @Test
   public void testNumberChart() {
     login(TestAccount.ADMIN_USER);
-    redirectToRelativeLink(create12CasesWithCategoryUrl);
-    redirectToRelativeLink(createCaseWithTechnicalCaseUrl);
+    createTestingTasks();
+    new TaskWidgetNewDashBoardPage().countTasks("Maternity Leave Request").shouldHave(CollectionCondition.size(1));
     redirectToNewDashBoard();
     ScreenshotUtils.maximizeBrowser();
     newDashboardPage.selectStatisticChartWidget("Open Tasks").numberForState("Open").shouldHave(Condition.matchText("\\d+"));

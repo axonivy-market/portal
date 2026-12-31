@@ -8,7 +8,7 @@ import com.axonivy.portal.selenium.common.BaseTest;
 import com.axonivy.portal.selenium.common.TestAccount;
 import com.axonivy.portal.selenium.page.NewDashboardPage;
 import com.axonivy.portal.selenium.page.UserProfilePage;
-import com.codeborne.selenide.SelenideElement;
+import com.codeborne.selenide.CollectionCondition;
 
 import ch.ivy.addon.portalkit.enums.PortalPermission;
 
@@ -27,17 +27,18 @@ public class NotificationsTest extends BaseTest {
     int oldBadge = homepage.getNotificationsBadge();
     redirectToRelativeLink(create12CasesWithCategoryUrl);
     homepage = new NewDashboardPage();
-    assertEquals(homepage.getNotificationsPanel().isDisplayed(), true);
+    homepage.openNotificationsPanel();
+    homepage.getNotificationItems().shouldHave(CollectionCondition.sizeGreaterThanOrEqual(12));
     redirectToRelativeLink(BaseTest.PORTAL_HOME_PAGE_URL);
+    homepage = new NewDashboardPage();
     int newBadge = homepage.getNotificationsBadge();
     assertEquals(newBadge - oldBadge >= 0, true);
 
-    @SuppressWarnings("unused")
-    SelenideElement notficationsPanel = homepage.getNotificationsPanel();
+    homepage.openNotificationsPanel();
     assertEquals(homepage.isOnlyUnreadDisplayed(), true);
     assertEquals(homepage.isMarkAllAsReadDisplayed(), true);
     assertEquals(homepage.isTodayGroupLineDisplayed(), true);
-    assertEquals(homepage.findNumberOfNotificationsItem() >= 12, true);
+    homepage.getNotificationItems().shouldHave(CollectionCondition.sizeGreaterThanOrEqual(12));
     // mark as read first notification
     homepage.markAsRead(newBadge - 1);
     assertEquals(homepage.getNotificationsBadge(), newBadge - 1);
@@ -50,7 +51,7 @@ public class NotificationsTest extends BaseTest {
   @Test
   public void testLinkToNotificationSetting() {
     NewDashboardPage homepage = new NewDashboardPage();
-    homepage.getNotificationsPanel();
+    homepage.openNotificationsPanel();
     homepage.clickNotificationSetting();
     homepage.waitForUserProfileDisplay();
   }
@@ -58,7 +59,7 @@ public class NotificationsTest extends BaseTest {
   @Test
   public void testLinkToNotificationFullPage() {
     NewDashboardPage homepage = new NewDashboardPage();
-    homepage.getNotificationsPanel();
+    homepage.openNotificationsPanel();
     homepage.clickNotificationFullPage();
     homepage.waitForNotificationFullpageDisplay();
   }

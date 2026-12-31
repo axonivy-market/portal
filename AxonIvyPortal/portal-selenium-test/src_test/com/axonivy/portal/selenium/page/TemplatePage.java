@@ -11,6 +11,7 @@ import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
+import static com.codeborne.selenide.Selenide.actions;
 import static com.codeborne.selenide.Selenide.refresh;
 import static com.codeborne.selenide.Selenide.webdriver;
 
@@ -231,6 +232,14 @@ public abstract class TemplatePage extends AbstractPage {
     return $(By.id(button.getDomAttribute("aria-controls"))).shouldBe(appear);
   }
 
+  protected void typeIntoTaskField(SelenideElement field, String value) {
+    field.shouldBe(editable).scrollIntoCenter();
+    actions().click(field).perform();
+    field.shouldBe(Condition.focused);
+    actions().sendKeys(value).perform();
+    field.shouldHave(Condition.exactValue(value));
+  }
+
   public void switchToIFrameOfTask() {
     switchToIframeWithId("iFrame");
   }
@@ -368,17 +377,9 @@ public abstract class TemplatePage extends AbstractPage {
     }
 
     public SearchResultPage inputSearchKeyword(String keyword) {
-      searchByKeywordInput(keyword);
-      waitForElementDisplayed(By.id("search-results-tabview"), true);
+      $(By.id("global-search-component:global-search-data")).shouldBe(editable)
+          .setValue(keyword).shouldHave(Condition.exactValue(keyword)).pressEnter();
       return new SearchResultPage();
-    }
-
-    private void searchByKeywordInput(String keyword) {
-      SelenideElement searchInput = $(By.cssSelector("input[id$='global-search-component:global-search-data']")).shouldBe(appear, DEFAULT_TIMEOUT);
-      searchInput.click();
-      searchInput.sendKeys(keyword);
-      searchInput.click();
-      searchInput.sendKeys(Keys.RETURN);
     }
 
     public boolean isPresent() {

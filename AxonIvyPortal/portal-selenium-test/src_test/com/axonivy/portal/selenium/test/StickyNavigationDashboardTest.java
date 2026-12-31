@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test;
 import com.axonivy.ivy.webtest.IvyWebTest;
 import com.axonivy.portal.selenium.common.BaseTest;
 import com.axonivy.portal.selenium.common.TestAccount;
-import com.axonivy.portal.selenium.common.WaitHelper;
 import com.axonivy.portal.selenium.page.DashboardModificationPage;
 import com.axonivy.portal.selenium.page.NewDashboardDetailsEditPage;
 import com.axonivy.portal.selenium.page.NewDashboardPage;
@@ -99,10 +98,12 @@ public class StickyNavigationDashboardTest extends BaseTest {
     newDashboardPage.waitForAbsencesGrowlMessageDisplay();
     newDashboardPage.getDashboardActive().shouldBe(Condition.text("New public dashboard"), DEFAULT_TIMEOUT);
     newDashboardPage.selectDashboard(1);
-    newDashboardPage.getDashboardActive().shouldBe(Condition.text("New public dashboard 1"), DEFAULT_TIMEOUT);
+    var previousDashboard = newDashboardPage.getDashboardActive()
+        .shouldHave(Condition.exactText("New public dashboard 1")).cached();
     ProcessWidgetNewDashBoardPage processWidget = new ProcessWidgetNewDashBoardPage();
     processWidget.expand().shouldHave(sizeGreaterThanOrEqual(1));
-    WaitHelper.waitForNavigation(() -> processWidget.startProcessByName("Categoried Leave Request"));
+    processWidget.startProcessByName("Categoried Leave Request");
+    previousDashboard.shouldNot(Condition.exist);
     newDashboardPage.waitPageLoaded();
     newDashboardPage.getDashboardActive().shouldHave(Condition.attribute("aria-label", "New public dashboard 1"),
         DEFAULT_TIMEOUT);

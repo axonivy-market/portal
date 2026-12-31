@@ -433,14 +433,6 @@ public class TaskWidgetPage extends TemplatePage {
     waitForElementClickableThenClick("a[id$=':task-item:task-action:additional-options:show-process-viewer-link']");
   }
 
-  public TaskDetailsPage openTaskDetailsFromActionMenu(int index) {
-    sideStepMenuOnActionButton(index);
-    String detailOptionId = taskWidgetId + ":task-list-scroller:" + index
-        + ":task-item:task-action:additional-options:task-open-detail-command";
-    waitForElementClickableThenClick($(By.id(detailOptionId)));
-    return new TaskDetailsPage();
-  }
-
   public SelenideElement getSaveFilterDialog() {
     $("[id$='task-widget:filter-save-action']").shouldBe(getClickableCondition()).click();
     $(By.id("task-widget:filter-save-form:save-filter-set-name-input")).shouldBe(Condition.appear, DEFAULT_TIMEOUT);
