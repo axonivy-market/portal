@@ -1,7 +1,5 @@
 package com.axonivy.portal.selenium.page;
 
-import java.util.stream.IntStream;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
@@ -212,17 +210,9 @@ public class TaskIFrameTemplatePage extends TemplatePage {
   }
 
   public TaskDetailsPage openRelatedTaskInList(String taskName) {
-    Integer index = getTaskRowIndex(taskName);
-    waitForElementDisplayed(By.cssSelector("td.related-task-name-column"), true);
-    $$("td.related-task-name-column").get(index).shouldBe(clickable(), DEFAULT_TIMEOUT).click();
+    $$("td.related-task-name-column .task-name-value").findBy(Condition.exactText(taskName))
+        .shouldBe(Condition.clickable).click();
     return new TaskDetailsPage();
-  }
-
-  public Integer getTaskRowIndex(String taskName) {
-    ElementsCollection taskNames = $$(".task-name-value");
-    int taskIndex = IntStream.range(0, taskNames.size()).filter(i -> taskNames.get(i).getText().equals(taskName))
-        .findFirst().getAsInt();
-    return taskIndex;
   }
 
   private void closeReviewPage() {
