@@ -59,7 +59,9 @@
             rendered="#{data.isUserDelegated}" completeMethod="#{logic.autoCompleteForUserDelegate}" 
             isRenderedMessage="false"
             autoCompletePanelStyleClass="ui-fluid"
-            hasCustomizedSelectionList="true">
+            hasCustomizedSelectionList="true"
+            label="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/taskDelegate/toUser')}"
+            labelStyleClass="ui-helper-hidden-accessible">
             <p:column>
               <pc:securityMemberNameAndAvatar displayName="#{securityMemberDisplayNameFormatBean.generateFullDisplayNameForUserDTO(user)}"
                 securityMember="#{user}" isStandAlone="false" />
@@ -75,7 +77,9 @@
             cache="true" queryDelay="500" completeMethod="#{logic.autoCompleteForRoleDelegate}"
             isRenderedMessage="false"
             appendOption="#{visibilityBean.delegationAppendOption()}"
-            autoCompletePanelStyleClass="ui-fluid">
+            autoCompletePanelStyleClass="ui-fluid"
+            label="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/taskDelegate/toGroup')}"
+            labelStyleClass="ui-helper-hidden-accessible">
             <f:facet name="event">
               <p:ajax event="itemSelect" listener="#{data.setDisabledDelegateButton(false)}"
                 update=":#{cc.clientId}:multiple-task-delegate-form:proceed-multiple-task-delegate-command" />

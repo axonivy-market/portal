@@ -50,7 +50,9 @@
             selectedUser="#{data.selectedUser}"
             rendered="#{data.isUserAssigned}"
             completeMethod="#{logic.autoCompleteForUser}"
-            isRenderedMessage="false" hasCustomizedSelectionList="true">
+            isRenderedMessage="false" hasCustomizedSelectionList="true"
+            label="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/taskDelegate/toUser')}"
+            labelStyleClass="ui-helper-hidden-accessible">
             <p:column>
               <pc:securityMemberNameAndAvatar displayName="#{securityMemberDisplayNameFormatBean.generateFullDisplayNameForUserDTO(user)}"
                 securityMember="#{user}" isStandAlone="false" />
@@ -68,7 +70,9 @@
             cache="true"
             queryDelay="500"
             completeMethod="#{logic.autoCompleteForRole}"
-            isRenderedMessage="false">
+            isRenderedMessage="false"
+            label="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/taskDelegate/toGroup')}"
+            labelStyleClass="ui-helper-hidden-accessible">
             <f:facet name="event">
               <p:ajax event="itemSelect" listener="#{data.setIsDisabledAssignButton(false)}" update="#{p:resolveFirstComponentWithId('assign-task-command', view).clientId}" />
             </f:facet>

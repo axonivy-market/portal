@@ -824,7 +824,7 @@ body .ui-datepicker .ui-timepicker-div dl dd {
   color: var(--task-note-link-hover-color); }
 
 .case-document-name .document-size, .task-document-name .document-size {
-  opacity: 0.65;
+  color: var(--portal-detail-label-color);
   font-size: var(--small-font-size);
   margin: auto 0px; }
 
@@ -1351,12 +1351,12 @@ color: var(--button-text-color);
 }
 
 .portal-remove-button {
-  background-color: var(--ivy-tertinary-color-red-medium) !important;
-  border-color: var(--ivy-tertinary-color-red-medium) !important;
+  background-color: var(--ivy-tertinary-color-red-dark) !important;
+  border-color: var(--ivy-tertinary-color-red-dark) !important;
 }
 
 .ui-button.portal-remove-button:active {
-  border-color: var(--ivy-tertinary-color-red-medium) !important;
+  border-color: var(--ivy-tertinary-color-red-dark) !important;
 }
 
 
@@ -1511,7 +1511,7 @@ body.in-dialog .ui-widget-overlay {
 .login-footer p.text-style-h6 {
   line-height: 17px;
   margin: 0;
-  color: rgba(41, 50, 65, 0.5);
+  color: var(--portal-detail-label-color);
   font-weight: 500;
 }
 
@@ -2263,7 +2263,7 @@ body .ui-button.portal-pill-btn-accent.ui-state-hover,
 body .ui-button.portal-pill-btn-accent:not(.ui-state-disabled):hover {
   background: var(--accent-btn-hover-bg);
   border-color: var(--accent-btn-border);
-  color: var(--accent-btn-text);
+  color: var(--accent-btn-hover-text);
 }
 
 .portal-pill-btn.portal-pill-btn-accent.ui-button,
@@ -2329,7 +2329,7 @@ body .ui-button.portal-pill-btn.portal-pill-btn-accent.ui-state-hover,
 body .portal-pill-btn.portal-pill-btn-accent:not(.ui-state-disabled):hover {
   background: var(--accent-btn-hover-bg);
   border-color: var(--accent-btn-border);
-  color: var(--accent-btn-text);
+  color: var(--accent-btn-hover-text);
 }
 body .portal-pill-btn.ui-state-disabled,
 body .portal-pill-btn.portal-pill-btn-accent.ui-state-disabled,
