@@ -214,6 +214,7 @@ public class NavigationDashboardWidgetBean implements Serializable {
   }
 
   public boolean isRenderDefaultImage(String imageLocation, String imageType) {
-    return !ImageUploadUtils.isValidImageUrl(imageLocation, imageType);
+    return !ImageUploadUtils.isValidImageUrl(imageLocation, imageType,
+        ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY);
   }
 }

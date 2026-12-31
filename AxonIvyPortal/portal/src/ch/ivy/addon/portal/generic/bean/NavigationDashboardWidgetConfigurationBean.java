@@ -84,11 +84,13 @@ public class NavigationDashboardWidgetConfigurationBean extends NavigationDashbo
    */
   public void removeImage(boolean isDarkMode) {
     if (StringUtils.isNotBlank(getWidget().getImageLocation()) && !isDarkMode) {
-      ImageUploadUtils.removeImage(getWidget().getImageLocation(), getWidget().getImageType());
+      ImageUploadUtils.removeImage(getWidget().getImageLocation(), getWidget().getImageType(),
+          ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY);
       getWidget().setImageLocation(null);
       getWidget().setImageType(null);
     } else if (StringUtils.isNotBlank(getWidget().getImageLocationDarkMode()) && isDarkMode) {
-      ImageUploadUtils.removeImage(getWidget().getImageLocationDarkMode(), getWidget().getImageTypeDarkMode());
+      ImageUploadUtils.removeImage(getWidget().getImageLocationDarkMode(), getWidget().getImageTypeDarkMode(),
+          ImageUploadUtils.NAVIGATION_WIDGET_IMAGE_DIRECTORY);
       getWidget().setImageLocationDarkMode(null);
       getWidget().setImageTypeDarkMode(null);
     }

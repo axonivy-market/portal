@@ -28,6 +28,7 @@ import ch.ivy.addon.portalkit.dto.dashboard.StatisticDashboardWidget;
 import ch.ivy.addon.portalkit.dto.dashboard.TaskDashboardWidget;
 import ch.ivy.addon.portalkit.dto.dashboard.WelcomeDashboardWidget;
 import ch.ivy.addon.portalkit.enums.DashboardWidgetType;
+import ch.ivy.addon.portalkit.persistence.converter.BusinessEntityConverter;
 import ch.ivy.addon.portalkit.util.CustomWidgetUtils;
 import ch.ivy.addon.portalkit.util.DashboardWidgetUtils;
 import ch.ivy.addon.portalkit.util.NavigationWidgetUtils;
@@ -101,13 +102,15 @@ public class DashboardCloneUtils {
         widget.setId(DashboardWidgetUtils.generateNewWidgetId(NOTIFICATION));
       }
       case NavigationDashboardWidget navigationDashboardWidget -> {
-        widget = navigationDashboardWidget;
-        widget.setId(DashboardWidgetUtils.generateNewWidgetId(DashboardWidgetType.NAVIGATION_DASHBOARD));
+        NavigationDashboardWidget clonedWidget = BusinessEntityConverter.jsonValueToEntity(
+            BusinessEntityConverter.entityToJsonValue(navigationDashboardWidget), NavigationDashboardWidget.class);
+        clonedWidget.setId(DashboardWidgetUtils.generateNewWidgetId(DashboardWidgetType.NAVIGATION_DASHBOARD));
+        widget = clonedWidget;
         try {
           NavigationWidgetUtils.cloneLightModeImage(navigationDashboardWidget.getImageType(), 
-              navigationDashboardWidget.getImageLocation(), (NavigationDashboardWidget) widget);
+              navigationDashboardWidget.getImageLocation(), clonedWidget);
           NavigationWidgetUtils.cloneDarkModeImage(navigationDashboardWidget.getImageTypeDarkMode(), 
-              navigationDashboardWidget.getImageLocationDarkMode(), (NavigationDashboardWidget) widget);
+              navigationDashboardWidget.getImageLocationDarkMode(), clonedWidget);
         } catch (IOException e) {
           Ivy.log().error(e);
         }

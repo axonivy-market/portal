@@ -2,6 +2,7 @@ package com.axonivy.portal.util;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
+import java.util.Locale;
 import java.util.UUID;
 
 import org.apache.commons.io.FilenameUtils;
@@ -23,6 +24,7 @@ public class ImageUploadUtils {
   public static final String DEFAULT_LOCALE_TAG = "en";
   public static final String EXTERNAL_LINK_IMAGE_DIRECTORY = "com/axonivy/portal/ExternalLink";
   public static final String NAVIGATION_WIDGET_IMAGE_DIRECTORY = "com/axonivy/portal/NavigationWidget";
+  private static final String FOLDER_DELIMITER = "/";
 
   public static ImageUploadResult handleImageUpload(FileUploadEvent event, String imageDir) {
     UploadedFile file = event.getFile();
@@ -61,13 +63,48 @@ public class ImageUploadUtils {
     }
   }
 
+  public static void removeImage(String imageUrl, String imageType, String imageDir) {
+    if (!isAllowedImageType(imageType) || !isImageInDirectory(imageUrl, imageDir)) {
+      return;
+    }
+    ContentObject imageObject = getImageObjectInDirectory(imageUrl, imageType, imageDir);
+    if (imageObject != null) {
+      imageObject.delete();
+    }
+  }
+
+  public static boolean isAllowedImageType(String imageType) {
+    return StringUtils.isNotBlank(imageType)
+        && ImageDocumentDetector.ALLOWED_IMAGE_EXTENSIONS.contains(imageType.toLowerCase(Locale.ROOT));
+  }
+
+  public static boolean isImageInDirectory(String imageLocation, String imageDir) {
+    if (StringUtils.isAnyBlank(imageLocation, imageDir)) {
+      return false;
+    }
+    String location = imageLocation.startsWith(FOLDER_DELIMITER) ? imageLocation.substring(1) : imageLocation;
+    String directory = imageDir.startsWith(FOLDER_DELIMITER) ? imageDir.substring(1) : imageDir;
+    String prefix = directory.endsWith(FOLDER_DELIMITER) ? directory : directory.concat(FOLDER_DELIMITER);
+    if (!location.startsWith(prefix)) {
+      return false;
+    }
+    String fileName = location.substring(prefix.length());
+    return StringUtils.isNotBlank(fileName)
+        && !StringUtils.containsAny(fileName, '/', '\\')
+        && !".".equals(fileName) && !"..".equals(fileName);
+  }
+
+  private static ContentObject getImageObjectInDirectory(String imageLocation, String imageType, String imageDir) {
+    return getApplicationCMS().child().folder(imageDir).child().file(getFileNameOfImage(imageLocation), imageType);
+  }
+
   public static String imageBase64ToApplicationCMSFile(String base64Data, String imageType, String imageDir) {
     try {
       if (UploadDocumentUtils.isBase64ImageSizeExceeded(base64Data)) {
         Ivy.log().warn("Image rejected: size exceeded limit (base64 path).");
         return StringUtils.EMPTY;
       }
-      if (!ImageDocumentDetector.isAllowedImageExtension(imageType)) {
+      if (!isAllowedImageType(imageType)) {
         Ivy.log().warn("Image rejected: invalid image extension (base64 path): {0}", imageType);
         return StringUtils.EMPTY;
       }
@@ -96,6 +133,13 @@ public class ImageUploadUtils {
 
     ContentObject imageCMSObject = getApplicationCMS().child().file(imageLocation, imageType);
     return imageCMSObject.exists();
+  }
+
+  public static boolean isValidImageUrl(String imageLocation, String imageType, String imageDir) {
+    if (!isAllowedImageType(imageType) || !isImageInDirectory(imageLocation, imageDir)) {
+      return false;
+    }
+    return getImageObjectInDirectory(imageLocation, imageType, imageDir).exists();
   }
 
   public static ContentObjectValue readObjectValueOfDefaultLocale(ContentObject contentObject) {
