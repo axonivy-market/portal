@@ -87,7 +87,7 @@ jobs:
                   const buildUrl = `${lastRun.html_url}`;        // URL to the last successful build
                   
                   // Create informational text showing what we're comparing against
-                  comparisonInfo = `📊 Comparing with last successful build: [#${lastRun.run_number}](${buildUrl}) - [${lastSuccessfulSha.substring(0, 7)}](https://github.com/${context.repo.owner}/${context.repo.repo}/commit/${lastSuccessfulSha}) (${lastSuccessfulDateFormatted})`;
+                  comparisonInfo = `📊 Comparing with last successful build: [Run #${lastRun.run_number}](${buildUrl}) - [${lastSuccessfulSha.substring(0, 7)}](https://github.com/${context.repo.owner}/${context.repo.repo}/commit/${lastSuccessfulSha}) (${lastSuccessfulDateFormatted})`;
                 } catch (compareError) {
                   // If comparison fails (e.g., commits are too far apart), fallback to recent commits
                   const { data: recentCommits } = await github.rest.repos.listCommits({
@@ -120,8 +120,8 @@ jobs:
               if (!commits || commits.length === 0) {
                 await core.summary
                   .addHeading(`📝 Changes since last successful build on '${branch}'`) // Add section heading
-                  .addRaw(comparisonInfo)                                              // Add comparison context
-                  .addRaw('\n\n*No new commits found*')                                // Add "no commits" message
+                  .addRaw(`\n${comparisonInfo}\n\n`)                                   // Separate Markdown from the HTML heading
+                  .addRaw('*No new commits found*')
                   .write();                                                            // Write to GitHub summary
                 return;                                                                // Exit early
               }
@@ -134,7 +134,7 @@ jobs:
               await core.summary
                 // Add heading with branch name and commit count (with proper pluralization)
                 .addHeading(`📝 Changes since last successful build on '${branch}' (${commitCount} commit${commitCount !== 1 ? 's' : ''})`)
-                .addRaw(comparisonInfo)                // Add the comparison context information
+                .addRaw(`\n${comparisonInfo}\n\n`)
                 .addTable([                            // Create a table with commit details
                   [                                    // Table header row
                     { data: 'Commit', header: true },   // Column 1: Commit SHA (as link)
@@ -173,7 +173,7 @@ jobs:
                     // Return table row array with formatted data
                     return [
                       
-                      `[${commit.sha.substring(0, 7)}](${commit.html_url})`,        // Column 1: Commit SHA as clickable link (shortened to 7 characters)
+                      `<a href="${commit.html_url}">${commit.sha.substring(0, 7)}</a>`,
                       
                       messageColumn,                                                // Column 2: Commit message (title + description)
                       
@@ -230,7 +230,7 @@ jobs:
                 
                 const buildUrl = `${lastRun.html_url}`;
                 
-                prComparisonInfo = `📊 PRs merged since last successful build: [#${lastRun.run_number}](${buildUrl}) (${lastSuccessfulDateFormatted})`;
+                prComparisonInfo = `📊 PRs merged since last successful build: [Run #${lastRun.run_number}](${buildUrl}) (${lastSuccessfulDateFormatted})`;
               } else {
                 prComparisonInfo = '🆕 No previous successful build found - showing recent merged PRs';
               }
@@ -263,8 +263,8 @@ jobs:
               if (relevantPrs.length === 0) {
                 await core.summary
                   .addHeading(`🔗 PRs merged since last successful build on '${branch}'`)
-                  .addRaw(prComparisonInfo)
-                  .addRaw('\n\n*No PRs merged since last successful build*')
+                  .addRaw(`\n${prComparisonInfo}\n\n`)
+                  .addRaw('*No PRs merged since last successful build*')
                   .write();
                 return;
               }
@@ -273,7 +273,7 @@ jobs:
               
               await core.summary
                 .addHeading(`🔗 PRs merged since last successful build on '${branch}' (${relevantPrs.length} PR${relevantPrs.length !== 1 ? 's' : ''})`)
-                .addRaw(prComparisonInfo)
+                .addRaw(`\n${prComparisonInfo}\n\n`)
                 .addTable([
                   [
                     { data: 'PR Number', header: true },
@@ -282,7 +282,7 @@ jobs:
                     { data: 'Merged At', header: true }
                   ],
                   ...relevantPrs.slice(0, maxDisplay).map(pr => [
-                    `[#${pr.number}](${pr.html_url})`,
+                    `<a href="${pr.html_url}">#${pr.number}</a>`,
                     pr.title.replace(/\|/g, '\\|'),
                     `@${pr.user.login}`,
                     new Date(pr.merged_at).toLocaleString('vi-VN', {
