@@ -14,12 +14,14 @@ import java.util.stream.Collectors;
 import org.apache.commons.lang3.StringUtils;
 
 import com.axonivy.portal.components.generic.navigation.BaseNavigator;
+import com.axonivy.portal.components.publicapi.PortalNavigatorAPI;
 import com.axonivy.portal.components.publicapi.ProcessStartAPI;
 import com.axonivy.portal.components.util.ProcessStartUtils;
 
 import com.axonivy.portal.components.enums.MenuKind;
 import ch.ivy.addon.portalkit.enums.SessionAttribute;
 import ch.ivy.addon.portalkit.service.AiProcessService;
+import ch.ivy.addon.portalkit.util.DashboardUtils;
 import ch.ivy.addon.portalkit.util.RequestUtils;
 import ch.ivyteam.ivy.environment.Ivy;
 import ch.ivyteam.ivy.model.value.WebLink;
@@ -120,6 +122,13 @@ public final class PortalNavigator extends BaseNavigator{
   }
 
   public static void navigateToPortalTask() {
+    boolean taskDashboardVisible = DashboardUtils.getPublicDashboards().stream()
+        .filter(dashboard -> DEFAULT_TASK_LIST_DASHBOARD.equals(dashboard.getId()))
+        .anyMatch(DashboardUtils::canSessionUserAccessDashboard);
+    if (!taskDashboardVisible) {
+      PortalNavigatorAPI.navigateToPortalHome();
+      return;
+    }
     navigateToDashboard(DEFAULT_TASK_LIST_DASHBOARD);
   }
 

@@ -64,14 +64,16 @@ public class DashboardUtils {
 
   public static List<Dashboard> getVisibleDashboards(String dashboardJson) {
     List<Dashboard> dashboards = jsonToDashboards(dashboardJson);
-    dashboards.removeIf(dashboard -> {
-      List<String> permissions = dashboard.getPermissions();
-      if (permissions == null) {
-        return false;
-      }
-      return permissions.stream().noneMatch(DashboardUtils::isSessionUserHasPermission);
-    });
+    dashboards.removeIf(dashboard -> !isVisiblePublicDashboard(dashboard));
     return dashboards;
+  }
+
+  private static boolean isVisiblePublicDashboard(Dashboard dashboard) {
+    if (isDefaultTaskListDashboard(dashboard) || isDefaultCaseListDashboard(dashboard)) {
+      return canSessionUserAccessDashboard(dashboard);
+    }
+    List<String> permissions = dashboard.getPermissions();
+    return permissions == null || permissions.stream().anyMatch(DashboardUtils::isSessionUserHasPermission);
   }
 
   private static boolean isSessionUserHasPermission(String permission) {
@@ -86,6 +88,10 @@ public class DashboardUtils {
    * @return {@code true} if the session user can access the dashboard.
    */
   public static boolean canSessionUserAccessDashboard(Dashboard dashboard) {
+    if ((isDefaultTaskListDashboard(dashboard) && !PermissionUtils.checkAccessFullTaskListPermission())
+        || (isDefaultCaseListDashboard(dashboard) && !PermissionUtils.checkAccessFullCaseListPermission())) {
+      return false;
+    }
     if (Optional.ofNullable(dashboard).map(Dashboard::getPermissions)
         .orElse(new ArrayList<>()).isEmpty()) {
       return false;
@@ -148,7 +154,8 @@ public class DashboardUtils {
     List<Dashboard> collectedDashboards = new ArrayList<>();
     String dashboardInUserProperty = readDashboardBySessionUser();
     try {
-      collectedDashboards.addAll(getVisiblePublicDashboards());
+      // Supply built-in defaults before checking visibility, not to replace a restricted dashboard.
+      collectedDashboards.addAll(getPublicDashboards().stream().filter(DashboardUtils::isVisiblePublicDashboard).toList());
       collectedDashboards.addAll(jsonToDashboards(dashboardInUserProperty));
     } catch (PortalException e) {
       // If errors like parsing JSON errors, ignore them
@@ -231,7 +238,6 @@ public class DashboardUtils {
       }
     }
     collectedDashboards.addAll(idToDashboard.values());
-    addDefaultTaskCaseListDashboardsIfMissing(collectedDashboards);
     return collectedDashboards;
   }
 
