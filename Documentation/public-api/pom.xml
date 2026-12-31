@@ -10,9 +10,6 @@
   <groupId>com.axonivy.portal</groupId>
   <artifactId>public-api</artifactId>
   <version>14.0.4-SNAPSHOT</version>
-  <properties>
-    <ivy.engine.version>14.0.2</ivy.engine.version>
-  </properties>
   <distributionManagement>
     <repository>
       <id>nexus.axonivy.com</id>
@@ -29,65 +26,13 @@
       <artifactId>jsoup</artifactId>
       <version>1.24.1</version>
     </dependency>
+    <dependency>
+      <groupId>com.axonivy.ivy.api</groupId>
+      <artifactId>ivy-api</artifactId>
+    </dependency>
   </dependencies>
   <build>
     <plugins>
-      <plugin>
-        <groupId>com.axonivy.ivy.ci</groupId>
-        <artifactId>project-build-plugin</artifactId>
-        <extensions>true</extensions>
-        <executions>
-          <execution>
-            <id>installEngine</id>
-            <phase>generate-sources</phase>
-            <goals>
-              <goal>installEngine</goal>
-            </goals>
-          </execution>
-          <execution>
-            <id>share-engine-core-classpath</id>
-            <phase>generate-sources</phase>
-            <goals>
-              <goal>share-engine-core-classpath</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>build-helper-maven-plugin</artifactId>
-        <version>3.9.0</version>
-        <executions>
-          <execution>
-            <id>regex-property</id>
-            <phase>generate-sources</phase>
-            <goals>
-              <goal>regex-property</goal>
-            </goals>
-            <configuration>
-              <name>standardized.maven.processor.classpath</name>
-              <value>${ivy.engine.core.classpath}</value>
-              <regex>,</regex>
-              
-              <replacement>:</replacement>
-              <failIfNoMatch>false</failIfNoMatch>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-dependency-plugin</artifactId>
-        <version>3.11.0</version>
-        <executions>
-          <execution>
-              <phase>initialize</phase>
-              <goals>
-                <goal>properties</goal>
-              </goals>
-          </execution>
-        </executions>
-      </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-javadoc-plugin</artifactId>
@@ -96,11 +41,6 @@
           
           <sourcepath>../../AxonIvyPortal/portal-components/src</sourcepath>
           <subpackages>com.axonivy.portal.components.publicapi</subpackages>
-          <additionalOptions>
-            <additionalOption>-classpath</additionalOption>
-            
-            <additionalOption>${standardized.maven.processor.classpath}:${org.jsoup:jsoup:jar}</additionalOption>
-          </additionalOptions>
           <show>public</show>
           <doclint>none</doclint>
           <windowtitle>Axon Ivy Public API</windowtitle>
